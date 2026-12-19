@@ -1,0 +1,862 @@
+{
+  "meta": {
+    "siteName": "Helunar",
+    "tagline": "月球氦-3图集",
+    "description": "了解月球上的氦-3可能分布在哪里、可能有多少、谁需要它。开放数据，通俗表述，坦诚说明我们尚不知道的部分。"
+  },
+  "nav": {
+    "home": "故事",
+    "atlas": "图集",
+    "market": "市场",
+    "learn": "了解",
+    "language": "语言",
+    "skip": "跳到正文",
+    "path": "Helunar 浏览路径",
+    "verb": {
+      "story": "了解",
+      "atlas": "探索",
+      "market": "追踪",
+      "learn": "核实"
+    },
+    "desc": {
+      "story": "9 章读懂氦-3",
+      "atlas": "浏览地图，点按任意地点",
+      "market": "价格、交易和值得关注的日期",
+      "learn": "我们有多确定、数据与方法"
+    },
+    "done": "（已完成）",
+    "here": "当前位置",
+    "modelHint": "模型版本和发布日期。打开数据与下载。",
+    "menu": "菜单",
+    "close": "关闭菜单",
+    "yourPath": "浏览路径",
+    "stepOf": "第 {n} 步，共 {total} 步。",
+    "nextIs": "下一步：{name}。",
+    "links": {
+      "faq": "常见问题",
+      "data": "数据与下载",
+      "about": "关于与致谢"
+    }
+  },
+  "home": {
+    "kicker": "月球氦-3图集",
+    "title": "四十亿年来，太阳一直在为月球注入一种稀有同位素。",
+    "lead": "氦-3在地球上几乎不存在。如今，量子计算机制冷需要它；将来，它或许能成为聚变燃料。在月球上，它以极微量藏在月壤中，分布在数百万平方千米的范围内。这里介绍它可能在哪里、可能有多少，以及人们为什么需要它。",
+    "start": "开始阅读",
+    "end": "现在请亲自探索",
+    "endLead": "这是一份开放、按版本发布的氦-3参考资料，这场竞赛中的任何人都能使用，不需要火箭，并会随着各项任务公布结果而更新。点击月球上任意位置，查看那里的情况。",
+    "legend": {
+      "he3": "氦-3，ppb",
+      "tio2": "二氧化钛，wt%",
+      "sun": "平均光照，时间占比 %",
+      "estimated": "估算值，非实测",
+      "orbit": "轨道实测",
+      "poles": "轨道实测，仅限极区"
+    },
+    "progress": "故事章节",
+    "ogTitle": "月球的氦-3藏在哪里",
+    "sources": "资料来源",
+    "sourcesTitle": "本故事的资料来源",
+    "inMethod": "方法页的来源中也有此条",
+    "titleEm": "四十亿年",
+    "openData": "开放数据 · CC BY 4.0",
+    "skip": "直接进入图集",
+    "duration": "约{min}分钟，共{n}章",
+    "three": {
+      "title": "三个数字",
+      "lead": "Helunar上的每个数字都附有范围和来源，方便您自行判断。",
+      "he3Value": "约{n}吨",
+      "he3Label": "月球表层3米内的氦-3",
+      "he3Range": "范围{low}至{high}吨",
+      "ppbValue": "{low}至{high} ppb",
+      "ppbLabel": "最富集的暗色平原，我们估算的中位数",
+      "ppbRange": "在未检验的地点约有{n} ppb的偏差",
+      "priceLabel": "目前地球上每升气体的价格，据行业报告",
+      "priceNote": "没有公布官方价格"
+    },
+    "nextChapter": "下一章：第{n}章，{title}",
+    "endEm": "亲自"
+  },
+  "atlas": {
+    "title": "图集",
+    "layers": "地图",
+    "loading": "正在加载月球",
+    "tapHint": "点击月球上任意位置",
+    "search": "查找地点",
+    "missions": "任务",
+    "close": "关闭",
+    "layer": {
+      "he3": "氦-3",
+      "tio2": "钛",
+      "elevation": "高程",
+      "temperature": "温度",
+      "illumination": "光照",
+      "basemap": "影像",
+      "slope": "坡度",
+      "omat": "土壤成熟度"
+    },
+    "layerHint": {
+      "he3": "表层月壤中的氦-3估算值，按质量计的十亿分之一（ppb）",
+      "tio2": "月壤中的二氧化钛。钛越多，氦-3通常也越多",
+      "elevation": "相对月球平均半径的高度",
+      "temperature": "月表白天最高温与夜间最低温的中值",
+      "illumination": "极区附近处于日照下的时间占比",
+      "basemap": "NASA月球勘测轨道器拍摄的影像镶嵌图",
+      "slope": "地面的陡峭程度。着陆器和挖掘机需要平坦地面，坡度约小于15°",
+      "omat": "土壤在表面停留了多久。新鲜明亮的土壤积累的氦-3较少"
+    },
+    "source": "来源",
+    "sourceModel": "我们的估算（模型 {model}）",
+    "he3Inputs": "钛含量取自NASA LRO相机制图（Sato et al. 2017）和Lunar Prospector伽马射线数据（Prettyman et al. 2006，NASA PDS），并用阿波罗和月球号月壤样品标定（Slyuta 2007）",
+    "sourceMore": "我们如何得知",
+    "overflow": "高于 {max} ppb 已超出我们最高的月壤样品值，属于外推。",
+    "heading": "月球氦-3图集",
+    "metaDescription": "探索一张开放的月球氦-3地图：估算浓度、钛、坡度、光照和着陆点，每个数字都注明来源。",
+    "noscript": "交互式月球仪需要 JavaScript。地图也可以在数据页面下载。",
+    "loadingData": "正在加载地图数值",
+    "whatToSee": "显示内容",
+    "layerWhy": {
+      "he3": "我们的估算值，单位为 ppb（十亿分率）",
+      "tio2": "主要线索：钛铁矿最能留住氦",
+      "omat": "越老的土壤积累的太阳风越多",
+      "elevation": "LOLA 激光测得的高程",
+      "slope": "平坦的地面更容易挖掘",
+      "illumination": "机器的电力来源，仅限两极",
+      "basemap": "LRO 相机拼接影像"
+    },
+    "missionsWhy": "着陆地点及年份",
+    "views": "月球的面",
+    "view": {
+      "near": "正面",
+      "far": "背面",
+      "north": "北极",
+      "south": "南极"
+    },
+    "searchPh": "搜索地点、任务或坐标",
+    "goTo": "前往此坐标",
+    "guide": {
+      "kicker": "入门",
+      "count": "已完成 {n}/{total}",
+      "title": "三步找到氦-3 最丰富的地方",
+      "layer": "选择显示内容",
+      "layerOn": "正在显示{layer}。试试钛，看看原因。",
+      "place": "点击月球上的一个地方",
+      "placeSub": "或从下方的推荐中选择",
+      "compare": "最多对比 3 个地点",
+      "compareSub": "并排显示，附带范围",
+      "skip": "跳过引导",
+      "how": "如何读这张地图",
+      "ticked": "已完成"
+    },
+    "startPlace": "从一个地点开始",
+    "hover": "光标所在位置",
+    "hoverPolar": "纬度 70° 以上不做估算",
+    "clickReport": "点击查看报告",
+    "medianSoil": "{v} 全月地图中位数",
+    "poleNote": "纬度 {lat}° 以上：不做估算。",
+    "whole": "整个月球",
+    "nextRichest": "下一个最丰富：{name}",
+    "nogl": {
+      "title": "此浏览器关闭了 3D 地图。",
+      "body": "WebGL 已关闭。你仍可查看静态地图、每个地点的报告和数据。",
+      "how": "如何开启",
+      "alt": "月球正面的静态地图，在影像拼图上叠加了我们的氦-3 估算",
+      "caption": "静态图像 · 正面",
+      "kicker": "地点，按丰富程度排序",
+      "listTitle": "打开任一地点查看完整报告",
+      "download": "下载网格数据",
+      "downloadSize": "下载网格数据（{size}）"
+    }
+  },
+  "inspect": {
+    "here": "所选位置",
+    "tio2": "二氧化钛",
+    "elevation": "高程",
+    "temperature": "温度",
+    "sunlight": "光照",
+    "terrain": "地形",
+    "mare": "暗色平原（月海）",
+    "highlands": "明亮高地",
+    "compare": "加入对比",
+    "inCompare": "已加入对比",
+    "noData": "此处无数据",
+    "range": "{low}至{high}",
+    "polarNote": "在极区附近，我们的模型没有样品可供核对。一些科学家认为，这里的低温能保留更多氦-3，但尚无人实测。",
+    "landingSite": "着陆点",
+    "percentile": "高于月球 {p}% 的地区",
+    "dayNight": "白天 / 夜间",
+    "dayNightValue": "{day} / {night}",
+    "slope": "坡度",
+    "notEstimated": "纬度 70° 以上不估算氦-3：两极没有土壤样品可用来检验模型。"
+  },
+  "report": {
+    "inPlace": "原地赋存的氦-3",
+    "recoverable": "按纸面设计可提取的量",
+    "efficiency": "机器可提取的比例",
+    "regolith": "获得1千克氦-3需搬运的月壤",
+    "valueNote": "这不是该地点的价值：目前尚未采集到任何月球氦-3，而且大量供应会改变价格。",
+    "conditions": "环境条件",
+    "missions": "附近的任务",
+    "copied": "链接已复制",
+    "download": "下载CSV",
+    "method": "我们如何得知",
+    "uncertainty": "已发表的全月估算值相差约四倍。这里给出的是我们的范围。",
+    "area": "范围：圆形半径",
+    "recoverableNote": "采用20世纪90年代威斯康星大学采矿机的假设，从未在月球上验证。并非储量。",
+    "price": "目前地球上的价格",
+    "priceValue": "每升 {low}至{high} 美元（每千克 {lowKg}至{highKg} 百万美元）",
+    "perKm2": "每平方千米（整个圆形区域挖至 3 米深）",
+    "avgPlace": "氦-3，此地点的平均值",
+    "atPoint": "此位置的氦-3",
+    "top": "月球前 {p}%",
+    "rangeLabel": "中心值 {c} ppb，范围 {low} 至 {high} ppb",
+    "howSure": "可信程度",
+    "howSureLead": "可信程度：",
+    "level": {
+      "medium": "中等",
+      "low": "低",
+      "veryLow": "很低",
+      "none": "无估算"
+    },
+    "how": {
+      "cam": {
+        "inside": "从轨道上能清楚看到钛，而且此地点内有一份实测的土壤样品。",
+        "near": "从轨道上能清楚看到钛。最近的实测土壤{name}在 {km} 千米外。",
+        "far": "从轨道上能清楚看到钛，但附近没有实测土壤。"
+      },
+      "lp": {
+        "inside": "这里的钛太少，轨道相机测不出，所以我们使用更粗的地图。此地点内有一份实测的土壤样品。",
+        "near": "这里的钛太少，轨道相机测不出，所以我们使用更粗的地图。最近的实测土壤{name}在 {km} 千米外。",
+        "far": "这里的钛太少，轨道相机测不出，所以我们使用更粗的地图，而且附近没有实测土壤。"
+      }
+    },
+    "and": "{a}和{b}",
+    "copyLink": "复制链接",
+    "ofMax": "{n}/{max}",
+    "more": "完整报告",
+    "swipe": "打开完整报告和时间线",
+    "amounts": "一片区域内的数量",
+    "mini": {
+      "km2": "每平方千米，表层 3 米",
+      "gram": "1 克所需土壤",
+      "slope": {
+        "flat": "坡度，平坦",
+        "gentle": "坡度，平缓",
+        "steep": "坡度，陡峭"
+      },
+      "near": "正面",
+      "far": "背面",
+      "nearSub": "朝向地球",
+      "farSub": "从不朝向地球"
+    },
+    "tl": {
+      "title": "这个地方的时间线",
+      "landed": "{name}在此着陆",
+      "crashed": "{name}在此坠毁",
+      "planned": "{name}计划在此着陆",
+      "soil": "带回地球的土壤：实测 {v} ppb",
+      "lro": "LRO 开始测绘",
+      "lroSub": "轨道上看到的钛，用于我们的地图",
+      "model": "Helunar {model}",
+      "modelSub": "中心值 {c} ppb，范围 {low} 至 {high}"
+    }
+  },
+  "compare": {
+    "title": "对比地点",
+    "empty": "从图集中添加最多3个地点，在此进行对比。",
+    "remove": "移除",
+    "clear": "清空",
+    "open": "对比（{n}）",
+    "emptyOne": "在地点面板中添加最多3个地点进行对比。",
+    "step": "第 3 步 · 对比",
+    "side": "{n} 个地点并排对比",
+    "overlap": "{a}和{b}的范围有重叠，因此无法确定哪个更丰富。",
+    "highest": "中心值最高",
+    "share": "分享此对比",
+    "csv": "CSV",
+    "none": "附近没有",
+    "row": {
+      "km2": "每平方千米",
+      "gram": "每克所需土壤",
+      "slope": "坡度",
+      "measured": "附近实测"
+    }
+  },
+  "market": {
+    "title": "氦-3市场",
+    "lead": "谁在生产，谁在购买，价格多少。每个数字都注明来源，并附上发布日期或我们查阅的日期。",
+    "updated": "更新于 {date}",
+    "priceNow": "当前价格",
+    "priceHistory": "价格走势",
+    "supply": "目前的来源",
+    "demand": "用途",
+    "contracts": "交易",
+    "companies": "公司",
+    "missions": "值得关注的任务",
+    "timeline": "时间线",
+    "sources": "资料来源",
+    "confidence": {
+      "verified": "已核实",
+      "secondary": "有报道",
+      "uncertain": "未证实"
+    },
+    "perLiter": "每升气体",
+    "litersYear": "升/年",
+    "trend": {
+      "up": "增长",
+      "down": "萎缩",
+      "flat": "平稳"
+    },
+    "deal": {
+      "buyer": "买方",
+      "seller": "卖方",
+      "what": "内容",
+      "signed": "签署"
+    },
+    "external": "将打开其他网站",
+    "more": "更多",
+    "today": "今天",
+    "confidenceHint": {
+      "secondary": "来自媒体或二手来源的报道，未经当事方确认",
+      "uncertain": "未经证实：估算、计划或单一未核实来源",
+      "verified": "已由当事方或官方文件确认"
+    },
+    "chart": {
+      "official": "官方销售价（美国能源部）",
+      "reported": "报道的市场价",
+      "estimate": "未证实（行业报道）",
+      "today": "今天",
+      "axis": "每升气体的美元价格，对数刻度。悬停或聚焦柱条可查看详情。",
+      "table": "以表格显示",
+      "period": "时期",
+      "price": "每升价格",
+      "note": "说明"
+    },
+    "accessed": "{date}访问",
+    "since": {
+      "title": "自您上次访问以来"
+    },
+    "tabs": {
+      "label": "本页内容",
+      "overview": "概览",
+      "flows": "供应与需求",
+      "sources": "来源（{n}）"
+    },
+    "pc": {
+      "noOfficial": "没有公布官方价格",
+      "scale": "报道的价格范围为每升{range}，刻度从0到{max}",
+      "why": "这个范围从何而来",
+      "asOf": "来源截至{date}"
+    },
+    "stat": {
+      "supply": "地球上已知的供应",
+      "liters": "{n}升",
+      "supplyNote": "每年来自美国氚的衰变（{year}年估算）",
+      "demand": "已签署的需求",
+      "upTo": "最多{n}升",
+      "demandNote": "每年，自{year}年起，一个买方（{buyer}），签署于{date}",
+      "delivered": "从月球运回的量",
+      "deliveredNote": "迄今为止。首次交付的期限是{date}。"
+    },
+    "legend": "如何理解这些标签",
+    "tl": {
+      "title": "从最初的协议到首次交付",
+      "remind": "在每个日期之前提醒我",
+      "soon": "即将推出",
+      "order": "先看即将发生的，再看已经发生的",
+      "happened": "已经发生",
+      "watch": "即将发生",
+      "earlier": "更早的事件（{n}项，自{year}年起）"
+    },
+    "flows": {
+      "title": "每年多少升氦-3（有数字的部分）",
+      "supply": "供应",
+      "demand": "需求",
+      "deal": "{buyer}与{seller}的协议",
+      "note": "带斜线的柱条是声称或潜力，不是当前产量。制冷机会重复使用气体，因此需求取决于新造的数量。",
+      "more": "全部来源和用途及说明（{n}）"
+    },
+    "bar": {
+      "estimate": "{year}年估算",
+      "potential": "{year}年估算，尚未生产",
+      "claim": "公司声称，如果扩大规模",
+      "below": "上限",
+      "upTo": "最多，自{from}年起"
+    },
+    "history": {
+      "title": "如今的价格是{year}年以前的{n}倍以上",
+      "gap": "{from}年至{to}年没有公开价格",
+      "lead": "每根柱条表示该时期公开的最低价和最高价。采用对数刻度。"
+    },
+    "deals": {
+      "title": "{n}项已签署的协议"
+    },
+    "sourcesTitle": "{n}个来源",
+    "co": {
+      "kicker": "参与者",
+      "title": "{n}家公司和研究机构",
+      "filter": "按角色筛选",
+      "all": "全部",
+      "shown": "显示{n}项"
+    },
+    "role": {
+      "seller": "卖方",
+      "buyer": "买方",
+      "explorer": "勘探",
+      "lander": "着陆器",
+      "fusion": "聚变",
+      "supplier": "供应方",
+      "equipment": "设备"
+    },
+    "next": {
+      "title": "这张地图有多可靠？看看背后的科学。",
+      "body": "{n}个校准地点、公式和全部数据文件。"
+    }
+  },
+  "learn": {
+    "title": "了解",
+    "method": "地图如何制作",
+    "glossary": "术语表",
+    "faq": "常见问题",
+    "about": "关于与致谢",
+    "forScientists": "供科学家参考",
+    "sources": "资料来源",
+    "methodLead": "地图的输入数据、计算公式，以及我们的把握程度。",
+    "glossaryLead": "本站用到的每个术语，一句话讲清楚。",
+    "faqLead": "对人们最常问的问题给出坦诚的回答。",
+    "aboutLead": "Helunar的制作者、数据致谢、许可协议和引用方式。",
+    "onThisPage": "本页内容",
+    "cite": {
+      "title": "引用本页",
+      "copy": "复制引用",
+      "copied": "已复制",
+      "method": "Helunar contributors ({year}). {work}, model {model}.",
+      "work": "Helunar lunar helium-3 atlas"
+    },
+    "data": {
+      "title": "每个数字背后的数据",
+      "lead": "图集的每个图层都来自下列公开数据集之一。模型 {model}，网格生成于 {date}。",
+      "provider": "提供方",
+      "resolution": "分辨率与覆盖范围",
+      "license": "许可协议",
+      "reference": "参考文献"
+    },
+    "az": "跳到字母",
+    "linkTo": "链接到 {term}",
+    "heading": "我们如何得知，有多大把握。",
+    "intro": "从来没有人测量过整个月球的氦-3。这些页面说明地图是如何估算的，以及每个数字的来源，方便您自行判断。您可以按顺序阅读，也可以直接跳到感兴趣的部分。",
+    "mostAsked": "最常见的问题",
+    "dataPage": "数据与下载",
+    "kicker": "第04步 · 核实科学依据",
+    "headingEm": "有多大把握",
+    "stepsLabel": "分步了解",
+    "trail": "您在这里",
+    "cards": {
+      "faqTitle": "通俗解答",
+      "faq": "最常被问到的{n}个问题",
+      "methodTitle": "地图如何制作",
+      "method": "先看简要版，再看公式",
+      "dataTitle": "数据与下载",
+      "data": "{n}个网格、校验和、引用方式",
+      "aboutTitle": "关于与致谢",
+      "about": "谁在制作Helunar，用了谁的数据"
+    },
+    "state": {
+      "read": "已读",
+      "next": "建议下一步"
+    },
+    "time": {
+      "method": "简要版{short}分钟 · 完整版{full}分钟"
+    },
+    "fullAnswer": "完整回答",
+    "allN": "全部{n}个问题",
+    "mistake": {
+      "title": "发现错误？",
+      "body": "欢迎指正和提供新数据。每次修改都会连同模型版本一起记录。",
+      "link": "查看更新日志"
+    },
+    "chart": {
+      "kicker": "有多大把握，一张图说明",
+      "title": "地图与迄今测量过的每一份月壤对比",
+      "unit": "氦-3，单位ppb（十亿分之一，按质量）",
+      "check": "检验",
+      "apollo": "阿波罗{n}号",
+      "luna": "月球{n}号",
+      "change5": "嫦娥五号",
+      "change6": "嫦娥六号",
+      "legend": {
+        "measured": "实测月壤",
+        "central": "地图中心值",
+        "range": "地图范围",
+        "independent": "独立检验，未用于调校"
+      },
+      "table": "查看数字",
+      "col": {
+        "site": "地点",
+        "measured": "实测值（ppb）",
+        "central": "地图中心值（ppb）",
+        "range": "地图范围（ppb）",
+        "used": "用于调校地图"
+      },
+      "yes": "是",
+      "no": "否，独立检验",
+      "two": "{a}（{sa}）和{b}（{sb}）",
+      "plainLabel": "通俗地说：",
+      "plain": "在地图没有用来调校的地点，误差约为{loo} ppb。在嫦娥六号着陆点，地图读数约为实测值的{ratio}倍；在嫦娥五号着陆点，两项研究的结果不一致，地图数值介于两者之间。"
+    },
+    "next": {
+      "method": {
+        "title": "看看地图是怎么做的",
+        "body": "先看简要版，再看每项输入数据、公式和检验。",
+        "cta": "阅读方法"
+      },
+      "data": {
+        "title": "亲自核对数字",
+        "body": "下载每个网格，附校验和与引用信息。",
+        "cta": "前往数据"
+      },
+      "atlas": {
+        "title": "现在看看一个地点",
+        "body": "打开图集，点击任意位置，查看它的范围。",
+        "cta": "打开图集"
+      }
+    }
+  },
+  "footer": {
+    "data": "数据：NASA、USGS、JAXA、ISRO及已发表的研究。均为估算，并非实测。",
+    "open": "开放数据，开放方法。",
+    "cite": "引用本站",
+    "mission": "一部开放的月球氦-3图集：它可能在哪里，可能有多少，获取它需要付出什么。",
+    "explore": "探索",
+    "sources": "数据与致谢",
+    "license": "数据 CC BY 4.0 · 模型 LHA-1.1",
+    "credits": "NASA LRO、USGS、JAXA Kaguya、ISRO及已发表的研究。"
+  },
+  "units": {
+    "ppb": "ppb",
+    "wtPct": "wt%",
+    "m": "米",
+    "km": "千米",
+    "kg": "千克",
+    "t": "吨",
+    "celsius": "°C",
+    "pct": "%"
+  },
+  "sites": {
+    "tranquillitatis": {
+      "name": "静海",
+      "iau": "Mare Tranquillitatis",
+      "blurb": "一片富含钛的暗色熔岩平原，是氦-3的最佳候选区之一。阿波罗11号在其边缘着陆。"
+    },
+    "procellarum": {
+      "name": "风暴洋",
+      "iau": "Oceanus Procellarum",
+      "blurb": "月球上最大的暗色平原。其中部分区域富含钛且年代古老，这两点都有利于氦-3富集。"
+    },
+    "imbrium": {
+      "name": "雨海",
+      "iau": "Mare Imbrium",
+      "blurb": "一个被熔岩填满的巨大撞击盆地。部分熔岩流富含钛，另一些则不然。"
+    },
+    "serenitatis": {
+      "name": "澄海",
+      "iau": "Mare Serenitatis",
+      "blurb": "紧邻静海的一片圆形熔岩平原，中部钛含量较低。"
+    },
+    "crisium": {
+      "name": "危海",
+      "iau": "Mare Crisium",
+      "blurb": "位于东缘的一片孤立熔岩平原。月球24号和蓝色幽灵1号曾在此着陆。"
+    },
+    "fecunditatis": {
+      "name": "丰富海",
+      "iau": "Mare Fecunditatis",
+      "blurb": "一片熔岩平原，月球16号于1970年在此采集了月壤。"
+    },
+    "apollo11": {
+      "name": "阿波罗11号着陆点",
+      "iau": "Statio Tranquillitatis",
+      "blurb": "人类首次踏上月球的地方。这里的月壤是迄今实测氦-3含量最高的之一。"
+    },
+    "apollo17": {
+      "name": "阿波罗17号着陆的山谷",
+      "iau": "Taurus-Littrow",
+      "blurb": "阿波罗计划的最后一次着陆。地质学家哈里森·施密特在此采集了月壤，他后来积极倡导开发月球氦-3。"
+    },
+    "rumker": {
+      "name": "嫦娥五号着陆点",
+      "iau": "Mons Rümker region",
+      "blurb": "年轻的熔岩区，中国于2020年在此采集了月壤。两项研究测得这些月壤的氦-3含量分别为3.7和11.2 ppb。"
+    },
+    "aristarchus": {
+      "name": "阿利斯塔克高原",
+      "iau": "Aristarchus",
+      "blurb": "月球上最明亮的地点之一，是火山地带上的一个新鲜撞击坑。地图在这里显示约7.4 ppb，但很可能偏高：这里的钛有很大一部分在火山玻璃中，而火山玻璃很难留住氦；明亮的新鲜溅射物也还没来得及积累多少氦。钛含量图无法区分这些情况。"
+    },
+    "tycho": {
+      "name": "第谷撞击坑",
+      "iau": "Tycho",
+      "blurb": "高地上一个年轻明亮的撞击坑。钛含量低、月壤新鲜，因此氦-3很少，是很好的对照。"
+    },
+    "vonkarman": {
+      "name": "冯·卡门撞击坑",
+      "iau": "Von Kármán",
+      "blurb": "位于月球背面，嫦娥四号于2019年在此实现人类首次月背着陆。"
+    },
+    "spa": {
+      "name": "南极-艾特肯盆地",
+      "iau": "South Pole-Aitken",
+      "blurb": "月球上最古老、最大的盆地，位于月球背面。钛含量低，但温度很低。"
+    },
+    "shackleton": {
+      "name": "沙克尔顿撞击坑",
+      "iau": "Shackleton",
+      "blurb": "位于月球南极。坑缘大部分时间有日照，坑底几乎终年不见阳光。是阿尔忒弥斯计划和嫦娥七号的目标区域。"
+    },
+    "peary": {
+      "name": "皮里撞击坑",
+      "iau": "Peary",
+      "blurb": "靠近月球北极，坑缘可长时间保持日照。"
+    }
+  },
+  "places": {
+    "kind": {
+      "mare": "暗色平原",
+      "highland": "高地",
+      "polar": "极区",
+      "landing": "着陆点"
+    }
+  },
+  "about": {
+    "title": "关于Helunar",
+    "what": "Helunar是一部开放的月球氦-3图集。它把已发表的科学成果和公开的任务数据转化为地图和通俗的解答，面向好奇的公众和专业人士。",
+    "why": "氦-3正在形成真实的市场，但关于它分布在哪里的知识散落在各篇论文中。Helunar是一份开放、按版本发布的氦-3参考资料，这场竞赛中的任何人都能使用，不需要火箭，并会随着各项任务公布结果而更新。我们列出每一个来源，并以范围的形式给出每一个估算值。",
+    "credits": "数据致谢",
+    "creditsLead": "Helunar建立在以下团队的工作之上。他们的数据是公开的；我们在使用中出现的任何错误由我们负责。",
+    "license": "许可协议",
+    "licenseBody": "我们的地图和衍生数据可依据CC BY 4.0协议免费使用。请注明“Helunar”及原始数据来源。",
+    "cite": "引用方式",
+    "contact": "联系我们",
+    "contactBody": "欢迎提出更正意见，以及数据和科研方面的合作。",
+    "who": "由谁制作",
+    "whoBody": "Helunar 是一个独立的开放项目，不隶属于任何航天机构、大学或公司。方法和数据全部公开，每个数字都可以核查。",
+    "changes": "更新记录",
+    "changesBody": "模型 LHA-1.1（2026年12月19日）用地图自身的钛数据重新校准；在轨道钛图看不到低值的地方改用 Lunar Prospector 数据；纬度70°以上模型不作判断，地图不再显示。同日发布的 LHA-1.0 是第一个版本。",
+    "changesLink": "完整更新记录与下载",
+    "contactSoon": "联系地址将在正式上线时公布。"
+  },
+  "pro": {
+    "title": "供专业人士参考",
+    "lead": "在明确假设下的排序，以及一个开采情景。这不是资源量估算：这些地点尚无人采样。",
+    "score": "远景评分",
+    "scoreOf": "{n}/100",
+    "blocked": "未通过硬性限制",
+    "preset": "权重",
+    "presets": {
+      "balanced": "均衡",
+      "grade": "仅看品位",
+      "lander": "安全着陆",
+      "harvester": "赤道采集机"
+    },
+    "factor": {
+      "grade": "氦-3品位",
+      "depth": "可挖掘深度",
+      "terrain": "平坦、岩石少",
+      "confidence": "附近有实测样品",
+      "comms": "可直接看到地球",
+      "power": "可供发电的光照"
+    },
+    "gate": {
+      "slope": "坡度超过15°",
+      "rocks": "岩石覆盖超过10%",
+      "regolith": "月壤厚度不足1米"
+    },
+    "missing": "尚未纳入：{list}。",
+    "scenario": "开采情景",
+    "scenarioNote": "基于假设的情景，并非预测。",
+    "in": {
+      "ppb": "品位",
+      "rate": "处理速率",
+      "units": "机器数量",
+      "hours": "每年运行小时数",
+      "depth": "深度",
+      "temp": "加热温度",
+      "sieve": "先筛出细颗粒"
+    },
+    "out": {
+      "he3": "每年氦-3产量",
+      "liters": "{n} 升气体",
+      "dug": "每年挖掘月壤量",
+      "area": "每年挖掘面积",
+      "heat": "每年所需热量",
+      "power": "运行时加热功率",
+      "electric": "每年耗电量",
+      "value": "按当前价格计的年产值",
+      "byproducts": "每年同时释放",
+      "for1kg": "年产1千克所需机器数",
+      "eff": "总回收率"
+    },
+    "how": "计算方法",
+    "howBody": "挖掘月壤量 = 机器数量 × 处理速率 × 小时数。氦-3 = 月壤量 × 品位 × 回收率，其中回收率 = 保留的细颗粒比例 × 该加热温度下的释放比例 × 捕集率（0.9）。热量 = 被加热的月壤量 × 0.78 kJ/kg·K × 温升 × (1 − 热回收率0.85)。默认设备：100 t/h（Interlune公布的目标）。核对：20世纪90年代威斯康星大学Mark II采矿机（1,258 t/h，10 ppb）每年约得34千克。",
+    "gas": {
+      "H2": "氢气",
+      "He4": "氦-4",
+      "H2O": "水",
+      "CO": "一氧化碳",
+      "CO2": "二氧化碳",
+      "CH4": "甲烷",
+      "N2": "氮气"
+    },
+    "weight": "权重 {n}%",
+    "level": {
+      "low": "低",
+      "fair": "一般",
+      "good": "良好",
+      "strong": "优秀"
+    },
+    "machine": "机器",
+    "process": "工艺",
+    "notValidated": "未经验证。在未参与拟合的嫦娥六号，地图数值约为实测氦-3的 2.2 倍。嫦娥五号的两项已发表测量结果不一致（3.7 和 11.2 ppb），地图数值（8.3 ppb）介于两者之间。",
+    "unconstrained": "此处（纬度 70° 以上）没有氦-3估算值，因此没有氦-3远景评分。"
+  },
+  "downloads": {
+    "title": "数据与下载",
+    "lead": "图集背后的全部网格数据，按 CC BY 4.0 免费使用，并附校验值，方便核对下载的文件。",
+    "meta": "版本 {id} · {date}",
+    "release": "版本 {id}",
+    "zipLead": "一个 zip 文件，包含全部 GeoTIFF、紧凑网格、清单、引用文件和更新记录。",
+    "zip": "全部下载（{size}）",
+    "missing": "{id} 的文件正在准备中，发布后会在这里列出。",
+    "apiTitle": "目前还没有 API。",
+    "api": "网格本身就是 API：图集显示的每个数值，都可以用几行代码从这些文件中读出。",
+    "files": "文件",
+    "filesLead": "每个 GeoTIFF 以每格0.25°覆盖整个月球。大小为单个文件的大小；zip 中包含全部文件。",
+    "size": "大小",
+    "units": "单位",
+    "licence": "许可",
+    "ownLicence": "CC BY 4.0，署名 Helunar",
+    "credit": "署名",
+    "sums": "全部校验值（SHA256SUMS）",
+    "readTitle": "如何读取",
+    "grid": "每个 GeoTIFF 有 1440 × 720 个0.25°网格，经度从西经180°到东经180°（东为正），纬度从北纬90°到南纬90°。数值为 Float32，空网格为 NaN。坐标为月球坐标（IAU_2015:30100，半径1737.4 km的球体）。",
+    "python": "Python（rasterio）",
+    "qgis1": "打开 QGIS，把 .tif 文件拖到地图上。",
+    "qgis2": "如果 QGIS 要求选择坐标系，请选 IAU_2015:30100（Moon 2015），或新建自定义坐标系：",
+    "qgis3": "不要把这些图层与地球图层混用：它们的坐标在月球上。",
+    "qgis4": "用“识别要素”工具点击网格，即可读取数值。",
+    "verifyTitle": "核对下载",
+    "verify": "在文件所在的文件夹中运行此命令，会把每个文件与其 SHA-256 校验值比对：",
+    "citeTitle": "如何引用数据",
+    "citeText": "{authors} ({year}). {title}, model {version}.",
+    "changelog": "更新记录",
+    "changelogEnglish": "更新记录以英文撰写。",
+    "changelogMissing": "更新记录将随版本发布显示在这里。",
+    "file": {
+      "he3": "氦-3，中心估算值（LHA-1.1）",
+      "he3_low": "氦-3，范围下限",
+      "he3_high": "氦-3，范围上限",
+      "he3_quality": "氦-3 输入质量（0 相机钛数据，1 月球勘探者号钛数据，2 纬度 70° 以上）",
+      "tio2": "二氧化钛",
+      "feo": "氧化铁",
+      "omat": "土壤成熟度（光学成熟度指数）",
+      "elevation": "相对月球平均半径的高度",
+      "slope": "坡度",
+      "temp_max": "白天最高温度",
+      "temp_min": "夜间最低温度",
+      "illumination": "日照时间占比（两极）",
+      "psr": "永久阴影区（两极）"
+    },
+    "ldDescription": "月壤中氦-3的开放估算（模型 LHA-1.1），包括范围下限和上限、输入质量，以及所用的钛、铁、成熟度、高度、坡度、温度和光照图层，以 0.25° 全球 GeoTIFF 网格提供，并附校验和。"
+  },
+  "kind": {
+    "measured": "实测",
+    "modelled": "模型估算",
+    "claimed": "声称",
+    "hint": {
+      "measured": "对带回地球的土壤样品的实验室结果",
+      "modelled": "我们的地图或已发表模型的估算值（含范围）",
+      "claimed": "企业、机构或媒体的声明，未经独立确认"
+    }
+  },
+  "range": {
+    "low": "下限",
+    "central": "中心",
+    "high": "上限"
+  },
+  "nextStep": "下一步",
+  "story": {
+    "chapterOf": "第{n}章 / 共{total}章",
+    "minRead": "阅读约{n}分钟",
+    "railTitle": "故事 · 共{n}章",
+    "minLeft": "还剩{n}分钟",
+    "keyFigure": "关键数字",
+    "rangeTitle": "我们的范围，以及其他研究的已发表数值",
+    "legend": {
+      "central": "中心值",
+      "range": "我们的范围",
+      "span": "已发表的范围",
+      "published": "已发表的研究",
+      "measured": "实测月壤"
+    },
+    "why": {
+      "title": "为什么给出范围，而不是一个数字？",
+      "body": "还没有人在整个月球上测量过氦-3。我们在每个地方都给出低、中心和高三个估算值，让您不会把推测当成事实。"
+    },
+    "map": {
+      "title": "在地图上查看",
+      "place": "在图集中打开{place}",
+      "whole": "在图集中查看整个月球"
+    },
+    "prevChapter": "上一章",
+    "nextChapter": "下一章",
+    "chip": "故事 {n}/{total}",
+    "readProgress": "阅读进度",
+    "toEnd": "接下来去哪里",
+    "end": {
+      "done": "故事已读完 · {n}/{total}",
+      "know": "您现在知道了",
+      "kicker": "第1步已完成，共4步",
+      "step": "第{n}步",
+      "recommended": "推荐",
+      "atlasTitle": "探索图集",
+      "atlasBody": "点击月球上的任意位置，查看估算值、范围以及附近的实测值。",
+      "atlasCta": "从{place}开始",
+      "marketTitle": "关注市场",
+      "marketBody": "价格、买家、协议和值得关注的日期。每个数字都有来源和日期。",
+      "marketCta": "价格与里程碑",
+      "learnTitle": "查看科学依据",
+      "learnBody": "公式、{n}个校准地点和数据文件，方便您自行判断。"
+    },
+    "ahead": {
+      "kicker": "接下来会发生什么",
+      "title": "可能改变这张地图的下一批日期",
+      "model": "模型 {model}"
+    }
+  },
+  "method": {
+    "model": "模型 {model}",
+    "updated": "更新于{date}",
+    "reading": "阅读进度",
+    "minLeft": "还剩{n}分钟",
+    "mode": {
+      "label": "详细程度",
+      "plain": "通俗",
+      "technical": "技术"
+    },
+    "short": {
+      "clues": "{n}条线索",
+      "cluesBody": "从轨道观测的钛含量，以及一个地点接收的太阳风多少",
+      "sites": "{n}个地点",
+      "sitesBody": "用于调校的阿波罗和月球号月壤，全部位于月球正面",
+      "error": "约{n} ppb",
+      "errorBody": "在未用于调校的地点的典型误差。纬度{lat}°以上不作任何判断"
+    },
+    "chart": {
+      "fit": "R² {r2} · 留一法误差 {loo} ppb"
+    },
+    "toTechnical": "阅读技术说明",
+    "sectionNav": "上一节和下一节",
+    "prev": "上一节",
+    "next": "下一节"
+  }
+}

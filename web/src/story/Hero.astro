@@ -1,0 +1,32 @@
+---
+import ThreeNumbers from './ThreeNumbers.astro';
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import { pad2, splitEm, type StoryChapter } from './page';
+interface Props { t: T; locale: Locale; chapters: StoryChapter[]; minutes: number }
+const { t, locale, chapters, minutes } = Astro.props;
+const [pre, em, post] = splitEm(t('home.title'), t('home.titleEm'));
+const first = chapters[0];
+---
+<header data-chapter="0" class="chapter hero">
+  <p class="hero-kicker"><span class="label-mono gold">{t('home.kicker')}</span><span class="label-mono hero-chip">{t('home.openData')}</span></p>
+  <h1 class="display hero-title">{pre}{em && <em>{em}</em>}{post}</h1>
+  <p class="lead">{t('home.lead')}</p>
+  <div class="cta">
+    <a class="btn btn-primary btn-arrow" href="#chapter-1">{t('home.start')}</a>
+    <a class="btn" href={href(locale, 'atlas')}>{t('home.skip')}</a>
+    <span class="hero-time">{t('home.duration', { min: minutes, n: chapters.length })}</span>
+  </div>
+</header>
+<div class="hero-foot">
+  <nav aria-label={t('home.progress')}>
+    <ol class="hero-row">
+      {chapters.map((c) => (
+        <li><a href={`#chapter-${c.n}`}><span class="num label-mono">{pad2(c.n)}</span>{c.title}</a></li>
+      ))}
+    </ol>
+  </nav>
+  <ThreeNumbers t={t} locale={locale} />
+  {first && <p class="hero-next"><a href="#chapter-1" class="link-arrow">{t('home.nextChapter', { n: 1, title: first.title })}</a></p>}
+</div>

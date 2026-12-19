@@ -1,0 +1,72 @@
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { createHash } from 'node:crypto';
+
+/** Build-time reader for a data release in data/release/<id>/, served at /downloads/<id>/. Every part may be missing. */
+export const RELEASE = 'lha-1.1';
+const ROOT = join(process.cwd(), '..', 'data', 'release');
+const DIR = join(ROOT, RELEASE);
+const URL_BASE = `/downloads/${RELEASE}/`;
+
+interface Layer { title?: string; units?: string; credit?: string; cog?: string; source?: { credit?: string; licence?: string } }
+export interface ReleaseFile { name: string; url?: string; bytes?: number; sha256?: string; title?: string; units?: string; licence?: string; credit?: string }
+export interface Release { id: string; ready: boolean; date?: string; zip?: ReleaseFile; tiffs: ReleaseFile[]; sumsUrl?: string; citation?: string; changelog?: string }
+
+const read = (p: string) => { try { return readFileSync(p, 'utf8'); } catch { return undefined; } };
+const hash = (p: string) => { try { return createHash('sha256').update(readFileSync(p)).digest('hex'); } catch { return undefined; } };
+const size = (p: string) => { try { return statSync(p).size; } catch { return undefined; } };
+
+/** "hash  path" lines (sha256sum format, optional "*" binary marker). */
+function sums(): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const line of (read(join(DIR, 'SHA256SUMS')) ?? '').split('\n')) {
+    const m = line.trim().match(/^([0-9a-f]{64})\s+\*?(?:\.\/)?(.+)$/i);
+    if (m) out.set(m[2], m[1].toLowerCase());
+  }
+  return out;
+}
+
+function layers(): Record<string, Layer> {
+  for (const p of [join(DIR, 'grids', 'manifest.json'), join(DIR, 'manifest.json'), join(process.cwd(), 'public', 'grids', 'manifest.json')]) {
+    const raw = read(p);
+    if (raw) { try { return JSON.parse(raw).layers ?? {}; } catch { /* try the next one */ } }
+  }
+  return {};
+}
+
+const list = (dir: string, ext: string) => { try { return readdirSync(dir).filter((f) => f.endsWith(ext)).sort(); } catch { return []; } };
+
+export function loadRelease(): Release {
+  const ready = existsSync(DIR);
+  const hashes = sums();
+  const meta = layers();
+  const file = (rel: string, path: string, url: string): ReleaseFile => ({ name: basename(rel), url, bytes: size(path), sha256: hashes.get(rel) });
+  // The zip cannot list its own checksum, so it is hashed here.
+  const zipFile = (rel: string, path: string, url: string) => { const f = file(rel, path, url); return { ...f, sha256: f.sha256 ?? hash(path) }; };
+  const byCog = new Map(Object.entries(meta).map(([k, l]) => [basename(l.cog ?? `${k}.tif`), l]));
+  const names = ready ? [...new Set([...[...hashes.keys()].filter((f) => f.endsWith('.tif')), ...list(DIR, '.tif')])] : [...byCog.keys()].filter((n) => n.endsWith('.tif'));
+  const tiffs = names.map((rel) => {
+    const l = byCog.get(basename(rel));
+    const f: ReleaseFile = ready ? file(rel, join(DIR, rel), URL_BASE + rel) : { name: basename(rel) };
+    return { ...f, title: l?.title, units: l?.units, licence: l?.source?.licence, credit: l?.source?.credit ?? l?.credit };
+  });
+  const zipIn = list(DIR, '.zip')[0];
+  const zipUp = list(ROOT, '.zip').find((f) => f.includes(RELEASE));
+  const zip = zipIn ? zipFile(zipIn, join(DIR, zipIn), URL_BASE + zipIn) : zipUp ? zipFile(zipUp, join(ROOT, zipUp), `/downloads/${zipUp}`) : undefined;
+  return {
+    id: RELEASE, ready, zip, tiffs,
+    sumsUrl: hashes.size ? `${URL_BASE}SHA256SUMS` : undefined,
+    citation: read(join(DIR, 'CITATION.cff')),
+    date: read(join(DIR, 'CITATION.cff'))?.match(/^date-released:\s*"?([\d-]+)/m)?.[1],
+    changelog: read(join(DIR, 'CHANGELOG.md')),
+  };
+}
+
+/** Bytes in the locale's number format, e.g. "4.1 MB". */
+export function fmtBytes(n: number | undefined, locale: string): string {
+  if (n == null) return '';
+  const units = ['B', 'kB', 'MB', 'GB'];
+  let i = 0; let v = n;
+  while (v >= 1000 && i < units.length - 1) { v /= 1000; i++; }
+  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: i ? 1 : 0 }).format(v)} ${units[i]}`;
+}

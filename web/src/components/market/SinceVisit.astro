@@ -1,0 +1,48 @@
+---
+import type { T } from '@/i18n/t';
+import { dateKey } from './format';
+import type { Ev } from './timeline';
+/**
+ * "Since your last visit": timeline items dated after the reader's last visit (localStorage helunar.market.lastVisit).
+ * Hidden on a first visit or when nothing is new. A small inline script runs before first paint, so showing it never shifts the page.
+ */
+interface Props { t: T; items: Ev[]; date: (d: string) => string }
+const { t, items, date } = Astro.props;
+---
+<aside class="since" aria-labelledby="since-title" hidden>
+  <div class="since-top">
+    <p id="since-title" class="label-mono">{t('market.since.title')}</p>
+    <time class="since-when label-mono" data-since-when></time>
+  </div>
+  <ul>
+    {items.map((e) => <li data-k={dateKey(e.date)} hidden><time datetime={e.date}>{date(e.date)}</time> {e.title}</li>)}
+  </ul>
+</aside>
+<script is:inline>
+  (function () {
+    var box = document.currentScript && document.currentScript.previousElementSibling;
+    if (!box) return;
+    try {
+      var KEY = 'helunar.market.lastVisit', now = new Date().toISOString().slice(0, 10), last = localStorage.getItem(KEY), n = 0;
+      if (last && /^\d{4}-\d{2}-\d{2}$/.test(last)) {
+        box.querySelectorAll('li').forEach(function (li) { if (li.dataset.k > last && li.dataset.k <= now) { li.hidden = false; n++; } });
+        if (n) {
+          var when = box.querySelector('[data-since-when]');
+          when.setAttribute('datetime', last);
+          when.textContent = new Intl.DateTimeFormat(document.documentElement.lang, { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(last + 'T00:00:00Z'));
+          box.hidden = false;
+        }
+      }
+      localStorage.setItem(KEY, now);
+    } catch (e) { /* storage blocked: keep the card hidden */ }
+  })();
+</script>
+<style>
+  .since { padding: var(--s-4) var(--s-5); border-radius: var(--r-md); border: 1px solid rgba(242, 181, 68, 0.45); background: linear-gradient(160deg, rgba(242, 181, 68, 0.08), transparent 70%), var(--bg-2); }
+  .since-top { display: flex; justify-content: space-between; gap: var(--s-3); align-items: baseline; margin-bottom: var(--s-2); }
+  .since-top p { margin: 0; color: var(--accent); }
+  .since-when { color: var(--text-2); text-transform: none; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--fs-small); color: var(--text); }
+  li time { font-family: var(--mono); font-size: var(--fs-label); color: var(--text-2); margin-inline-end: 4px; }
+  li[hidden] { display: none; }
+</style>

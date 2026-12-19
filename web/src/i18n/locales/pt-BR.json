@@ -1,0 +1,862 @@
+{
+  "meta": {
+    "siteName": "Helunar",
+    "tagline": "O atlas do hélio-3 da Lua",
+    "description": "Veja onde o hélio-3 provavelmente está na Lua, quanto pode haver e quem quer comprá-lo. Dados abertos, palavras simples e franqueza sobre o que não sabemos."
+  },
+  "nav": {
+    "home": "História",
+    "atlas": "Atlas",
+    "market": "Mercado",
+    "learn": "Saiba mais",
+    "language": "Idioma",
+    "skip": "Pular para o conteúdo",
+    "path": "Seu caminho pelo Helunar",
+    "verb": {
+      "story": "Entender",
+      "atlas": "Explorar",
+      "market": "Acompanhar",
+      "learn": "Conferir"
+    },
+    "desc": {
+      "story": "Entenda o hélio-3 em 9 capítulos",
+      "atlas": "Explore o mapa, toque em qualquer lugar",
+      "market": "Preço, acordos e datas para acompanhar",
+      "learn": "Quanta certeza temos, dados e método"
+    },
+    "done": "(concluído)",
+    "here": "Você está aqui",
+    "modelHint": "Versão do modelo e data de publicação. Abrir dados e downloads.",
+    "menu": "Menu",
+    "close": "Fechar menu",
+    "yourPath": "Seu caminho",
+    "stepOf": "Passo {n} de {total}.",
+    "nextIs": "Próximo: {name}.",
+    "links": {
+      "faq": "Perguntas",
+      "data": "Dados e downloads",
+      "about": "Sobre e créditos"
+    }
+  },
+  "home": {
+    "kicker": "O atlas do hélio-3 da Lua",
+    "title": "Há quatro bilhões de anos o Sol enche a Lua de um isótopo raro.",
+    "lead": "O hélio-3 quase não existe na Terra. Hoje ele é procurado para resfriar computadores quânticos e, um dia, talvez sirva de combustível para a fusão. Na Lua, ele está na poeira, em quantidades mínimas, espalhado por milhões de quilômetros quadrados. Aqui você vê onde ele provavelmente está, quanto pode haver e por que tanta gente o quer.",
+    "start": "Começar a história",
+    "end": "Agora explore você mesmo",
+    "endLead": "Uma referência aberta e versionada sobre o hélio-3, que qualquer um nessa corrida pode usar sem foguete, atualizada conforme as missões trazem resultados. Toque em qualquer ponto da Lua para ver o que há ali.",
+    "legend": {
+      "he3": "Hélio-3, ppb",
+      "tio2": "Dióxido de titânio, % em massa",
+      "sun": "Luz solar média, % do tempo",
+      "estimated": "Estimado, não medido",
+      "orbit": "Medido da órbita",
+      "poles": "Medido da órbita, só nos polos"
+    },
+    "progress": "Capítulos da história",
+    "ogTitle": "Onde a Lua guarda seu hélio-3",
+    "sources": "Fontes",
+    "sourcesTitle": "Fontes da história",
+    "inMethod": "Também nas fontes do método",
+    "titleEm": "quatro bilhões de anos",
+    "openData": "Dados abertos · CC BY 4.0",
+    "skip": "Pular para o atlas",
+    "duration": "Cerca de {min} minutos, {n} capítulos",
+    "three": {
+      "title": "Em três números",
+      "lead": "Todo número no Helunar vem com sua faixa e sua fonte, para você julgar.",
+      "he3Value": "Cerca de {n} t",
+      "he3Label": "de hélio-3 nos 3 m superiores da Lua",
+      "he3Range": "Faixa de {low} a {high} t",
+      "ppbValue": "{low} a {high} ppb",
+      "ppbLabel": "nas planícies escuras mais ricas, mediana da nossa estimativa",
+      "ppbRange": "Erro de cerca de {n} ppb em locais não testados",
+      "priceLabel": "por litro de gás na Terra hoje, segundo a indústria",
+      "priceNote": "Nenhum preço oficial é publicado"
+    },
+    "nextChapter": "Próximo: capítulo {n}, {title}",
+    "endEm": "você mesmo"
+  },
+  "atlas": {
+    "title": "Atlas",
+    "layers": "Mapa",
+    "loading": "Carregando a Lua",
+    "tapHint": "Toque em qualquer ponto da Lua",
+    "search": "Buscar um lugar",
+    "missions": "Missões",
+    "close": "Fechar",
+    "layer": {
+      "he3": "Hélio-3",
+      "tio2": "Titânio",
+      "elevation": "Altitude",
+      "temperature": "Temperatura",
+      "illumination": "Luz solar",
+      "basemap": "Foto",
+      "slope": "Declive",
+      "omat": "Maturidade do solo"
+    },
+    "layerHint": {
+      "he3": "Hélio-3 estimado na camada superior do solo, em partes por bilhão em massa",
+      "tio2": "Dióxido de titânio no solo. Mais titânio costuma significar mais hélio-3",
+      "elevation": "Altitude acima do raio médio da Lua",
+      "temperature": "Ponto médio entre a máxima do dia e a mínima da noite na superfície",
+      "illumination": "Parcela do tempo sob luz solar perto dos polos",
+      "basemap": "Mosaico de fotos da sonda Lunar Reconnaissance Orbiter, da NASA",
+      "slope": "Inclinação do terreno. Módulos de pouso e escavadeiras precisam de chão plano, abaixo de uns 15°",
+      "omat": "Há quanto tempo o solo está na superfície. Solo novo e claro acumulou menos hélio-3"
+    },
+    "source": "Fonte",
+    "sourceModel": "Nossa estimativa (modelo {model})",
+    "he3Inputs": "titânio dos mapas da câmera da sonda LRO, da NASA (Sato et al. 2017), e dos dados de raios gama da Lunar Prospector (Prettyman et al. 2006, NASA PDS), calibrado com amostras de solo das missões Apollo e Luna (Slyuta 2007)",
+    "sourceMore": "Como sabemos",
+    "overflow": "Acima de {max} ppb, o valor passa da nossa amostra de solo mais rica: é extrapolação.",
+    "heading": "Atlas do hélio-3 da Lua",
+    "metaDescription": "Explore um mapa aberto do hélio-3 na Lua: concentração estimada, titânio, inclinação, luz do sol e locais de pouso, com a fonte de cada número.",
+    "noscript": "O globo interativo precisa de JavaScript. Os mapas também podem ser baixados na página de dados.",
+    "loadingData": "Carregando os valores do mapa",
+    "whatToSee": "O que ver",
+    "layerWhy": {
+      "he3": "Nossa estimativa, em partes por bilhão",
+      "tio2": "A pista principal: a ilmenita retém melhor o hélio",
+      "omat": "Solo mais antigo acumulou mais vento solar",
+      "elevation": "Altitude medida pelo laser LOLA",
+      "slope": "Terreno plano é mais fácil de escavar",
+      "illumination": "Energia para as máquinas, só nos polos",
+      "basemap": "Mosaico da câmera do LRO"
+    },
+    "missionsWhy": "Locais de pouso, com o ano",
+    "views": "Lado da Lua",
+    "view": {
+      "near": "Lado visível",
+      "far": "Lado oculto",
+      "north": "Polo Norte",
+      "south": "Polo Sul"
+    },
+    "searchPh": "Busque um lugar, uma missão ou coordenadas",
+    "goTo": "Ir para estas coordenadas",
+    "guide": {
+      "kicker": "Primeiros passos",
+      "count": "{n} de {total} feitos",
+      "title": "Encontre o hélio-3 mais rico em três passos",
+      "layer": "Escolha o que ver",
+      "layerOn": "{layer} está ligado. Experimente Titânio para ver por quê.",
+      "place": "Toque em um lugar da Lua",
+      "placeSub": "Ou escolha uma das sugestões abaixo",
+      "compare": "Compare até 3 lugares",
+      "compareSub": "Lado a lado, com as faixas",
+      "skip": "Pular o guia",
+      "how": "Como ler o mapa",
+      "ticked": "feito"
+    },
+    "startPlace": "Comece por um lugar",
+    "hover": "Sob o cursor",
+    "hoverPolar": "Sem estimativa acima de 70° de latitude",
+    "clickReport": "clique para ver o relatório",
+    "medianSoil": "{v} mediana do mapa, Lua inteira",
+    "poleNote": "Acima de {lat}° de latitude: sem estimativa.",
+    "whole": "Lua inteira",
+    "nextRichest": "Próximo mais rico: {name}",
+    "nogl": {
+      "title": "O mapa 3D está desligado neste navegador.",
+      "body": "O WebGL está desativado. Você ainda tem um mapa fixo, o relatório de cada lugar e os dados.",
+      "how": "Como ativar",
+      "alt": "Mapa fixo do lado visível da Lua com nossa estimativa de hélio-3 sobre o mosaico de fotos",
+      "caption": "Imagem fixa · lado visível",
+      "kicker": "Lugares, do mais rico ao menos rico",
+      "listTitle": "Abra qualquer lugar para ver o relatório completo",
+      "download": "Baixar as grades",
+      "downloadSize": "Baixar as grades ({size})"
+    }
+  },
+  "inspect": {
+    "here": "Ponto escolhido",
+    "tio2": "Dióxido de titânio",
+    "elevation": "Altitude",
+    "temperature": "Temperatura",
+    "sunlight": "Luz solar",
+    "terrain": "Terreno",
+    "mare": "Planície escura (mar)",
+    "highlands": "Terras altas claras",
+    "compare": "Comparar",
+    "inCompare": "Na comparação",
+    "noData": "Sem dados aqui",
+    "range": "{low} a {high}",
+    "polarNote": "Perto dos polos, nosso modelo não tem amostra para conferir. Alguns cientistas acham que o frio retém mais hélio-3 ali; ninguém mediu.",
+    "landingSite": "Local de pouso",
+    "percentile": "Mais rico que {p}% da Lua",
+    "dayNight": "Dia / noite",
+    "dayNightValue": "{day} / {night}",
+    "slope": "Declive",
+    "notEstimated": "O hélio-3 não é estimado acima de 70° de latitude: não existe amostra de solo dos polos para conferir um modelo."
+  },
+  "report": {
+    "inPlace": "Hélio-3 no local",
+    "recoverable": "Recuperável segundo um projeto no papel",
+    "efficiency": "Parcela que uma máquina conseguiria extrair",
+    "regolith": "Solo a mover para 1 kg de hélio-3",
+    "valueNote": "Não é o valor deste local: nenhum hélio-3 lunar foi coletado até hoje, e grandes volumes mudariam o preço.",
+    "conditions": "Condições",
+    "missions": "Missões próximas",
+    "copied": "Link copiado",
+    "download": "Baixar CSV",
+    "method": "Como sabemos",
+    "uncertainty": "As estimativas globais publicadas diferem em cerca de quatro vezes. Mostramos a nossa faixa.",
+    "area": "Área: raio do círculo",
+    "recoverableNote": "Premissas da mineradora de Wisconsin dos anos 1990, nunca testadas na Lua. Não é uma reserva.",
+    "price": "Preço hoje na Terra",
+    "priceValue": "{low} a {high} dólares por litro ({lowKg} a {highKg} milhões de dólares por kg)",
+    "perKm2": "Por km², escavando todo o círculo até 3 m",
+    "avgPlace": "Hélio-3, média deste lugar",
+    "atPoint": "Hélio-3 neste ponto",
+    "top": "Entre os {p}% mais ricos da Lua",
+    "rangeLabel": "Central {c} ppb, faixa de {low} a {high} ppb",
+    "howSure": "Grau de certeza",
+    "howSureLead": "Grau de certeza:",
+    "level": {
+      "medium": "Médio",
+      "low": "Baixo",
+      "veryLow": "Muito baixo",
+      "none": "Sem estimativa"
+    },
+    "how": {
+      "cam": {
+        "inside": "O titânio é bem visto da órbita, e uma amostra de solo medida fica dentro deste lugar.",
+        "near": "O titânio é bem visto da órbita. O solo medido mais próximo, {name}, fica a {km} km.",
+        "far": "O titânio é bem visto da órbita, mas não há solo medido por perto."
+      },
+      "lp": {
+        "inside": "Há pouco titânio para a câmera em órbita, então usamos um mapa mais grosseiro. Uma amostra de solo medida fica dentro deste lugar.",
+        "near": "Há pouco titânio para a câmera em órbita, então usamos um mapa mais grosseiro. O solo medido mais próximo, {name}, fica a {km} km.",
+        "far": "Há pouco titânio para a câmera em órbita, então usamos um mapa mais grosseiro, e não há solo medido por perto."
+      }
+    },
+    "and": "{a} e {b}",
+    "copyLink": "Copiar link",
+    "ofMax": "{n}/{max}",
+    "more": "Relatório completo",
+    "swipe": "Abrir o relatório completo e a linha do tempo",
+    "amounts": "Quantidades numa área",
+    "mini": {
+      "km2": "por km², primeiros 3 m",
+      "gram": "de solo para 1 grama",
+      "slope": {
+        "flat": "declive, plano",
+        "gentle": "declive, suave",
+        "steep": "declive, íngreme"
+      },
+      "near": "Visível",
+      "far": "Oculto",
+      "nearSub": "voltado para a Terra",
+      "farSub": "nunca voltado para a Terra"
+    },
+    "tl": {
+      "title": "Este lugar ao longo do tempo",
+      "landed": "{name} pousa aqui",
+      "crashed": "{name} caiu aqui",
+      "planned": "{name} planeja pousar aqui",
+      "soil": "Solo trazido à Terra: {v} ppb medidos",
+      "lro": "O LRO começa a mapear",
+      "lroSub": "Titânio visto da órbita, usado no nosso mapa",
+      "model": "Helunar {model}",
+      "modelSub": "Central {c} ppb, faixa de {low} a {high}"
+    }
+  },
+  "compare": {
+    "title": "Comparar lugares",
+    "empty": "Adicione até 3 lugares do atlas para compará-los aqui.",
+    "remove": "Remover",
+    "clear": "Limpar",
+    "open": "Comparar ({n})",
+    "emptyOne": "Adicione até 3 lugares pelo painel de cada um para compará-los.",
+    "step": "Passo 3 · Comparar",
+    "side": "{n} lugares lado a lado",
+    "overlap": "As faixas de {a} e {b} se sobrepõem, então não é certo qual é mais rico.",
+    "highest": "Maior valor central",
+    "share": "Compartilhar esta comparação",
+    "csv": "CSV",
+    "none": "Nenhum por perto",
+    "row": {
+      "km2": "Por km²",
+      "gram": "Solo por grama",
+      "slope": "Declive",
+      "measured": "Medido por perto"
+    }
+  },
+  "market": {
+    "title": "Mercado de hélio-3",
+    "lead": "Quem produz, quem compra, quanto custa. Cada número tem fonte, com a data dela ou o dia em que a consultamos.",
+    "updated": "Atualizado em {date}",
+    "priceNow": "Preço hoje",
+    "priceHistory": "Histórico de preços",
+    "supply": "De onde vem hoje",
+    "demand": "Para que é usado",
+    "contracts": "Contratos",
+    "companies": "Empresas",
+    "missions": "Missões para acompanhar",
+    "timeline": "Linha do tempo",
+    "sources": "Fontes",
+    "confidence": {
+      "verified": "Verificado",
+      "secondary": "Noticiado",
+      "uncertain": "Não confirmado"
+    },
+    "perLiter": "por litro de gás",
+    "litersYear": "L/ano",
+    "trend": {
+      "up": "Em alta",
+      "down": "Em queda",
+      "flat": "Estável"
+    },
+    "deal": {
+      "buyer": "Comprador",
+      "seller": "Vendedor",
+      "what": "O quê",
+      "signed": "Assinado"
+    },
+    "external": "abre outro site",
+    "more": "Mais",
+    "today": "Hoje",
+    "confidenceHint": {
+      "secondary": "Noticiado pela imprensa ou por fontes secundárias, sem confirmação das partes",
+      "uncertain": "Não confirmado: estimativas, planos ou uma única fonte não verificada",
+      "verified": "Confirmado pelas partes ou por um documento oficial"
+    },
+    "chart": {
+      "official": "Vendas oficiais (DOE dos EUA)",
+      "reported": "Preços de mercado noticiados",
+      "estimate": "Não confirmado (relatos do setor)",
+      "today": "Hoje",
+      "axis": "Dólares americanos por litro de gás, escala logarítmica. Passe o mouse ou foque uma barra para ver detalhes.",
+      "table": "Ver como tabela",
+      "period": "Período",
+      "price": "Preço por litro",
+      "note": "Observação"
+    },
+    "accessed": "acessado em {date}",
+    "since": {
+      "title": "Desde a sua última visita"
+    },
+    "tabs": {
+      "label": "Nesta página",
+      "overview": "Visão geral",
+      "flows": "Oferta e demanda",
+      "sources": "Fontes ({n})"
+    },
+    "pc": {
+      "noOfficial": "não há preço oficial publicado",
+      "scale": "Faixa de preço relatada de {range} por litro, numa escala de 0 a {max}",
+      "why": "De onde vem esta faixa",
+      "asOf": "fontes até {date}"
+    },
+    "stat": {
+      "supply": "Oferta conhecida na Terra",
+      "liters": "{n} L",
+      "supplyNote": "por ano, do decaimento do trítio dos EUA (estimativa de {year})",
+      "demand": "Demanda assinada",
+      "upTo": "Até {n} L",
+      "demandNote": "por ano a partir de {year}, um comprador ({buyer}), assinado em {date}",
+      "delivered": "Entregue da Lua",
+      "deliveredNote": "até agora. A primeira entrega vence até {date}."
+    },
+    "legend": "Como ler os rótulos",
+    "tl": {
+      "title": "Dos primeiros acordos à primeira entrega",
+      "remind": "Me avise antes de cada data",
+      "soon": "em breve",
+      "order": "O que acompanhar, depois o que já aconteceu",
+      "happened": "O que aconteceu",
+      "watch": "O que acompanhar",
+      "earlier": "Eventos anteriores ({n}, desde {year})"
+    },
+    "flows": {
+      "title": "Litros de hélio-3 por ano, onde há um número",
+      "supply": "Oferta",
+      "demand": "Demanda",
+      "deal": "Acordo de {buyer} com {seller}",
+      "note": "Barras hachuradas são alegações ou potencial, não produção atual. Os refrigeradores reutilizam o gás, então a demanda acompanha os novos aparelhos.",
+      "more": "Todas as fontes e usos, com notas ({n})"
+    },
+    "bar": {
+      "estimate": "Estimativa de {year}",
+      "potential": "Estimativa de {year}, sem produção",
+      "claim": "Alegação da empresa, se ampliado",
+      "below": "Limite máximo",
+      "upTo": "Até, a partir de {from}"
+    },
+    "history": {
+      "title": "Hoje mais de {n} vezes o preço de antes de {year}",
+      "gap": "Nenhum preço publicado de {from} a {to}",
+      "lead": "Cada barra vai do menor ao maior preço publicado no período. A escala é logarítmica."
+    },
+    "deals": {
+      "title": "{n} acordos assinados"
+    },
+    "sourcesTitle": "{n} fontes",
+    "co": {
+      "kicker": "Quem participa",
+      "title": "{n} empresas e laboratórios",
+      "filter": "Filtrar por papel",
+      "all": "Todos",
+      "shown": "{n} exibidos"
+    },
+    "role": {
+      "seller": "Vendedor",
+      "buyer": "Comprador",
+      "explorer": "Exploração",
+      "lander": "Módulo de pouso",
+      "fusion": "Fusão",
+      "supplier": "Fornecedor",
+      "equipment": "Equipamento"
+    },
+    "next": {
+      "title": "Quão confiável é o mapa? Confira a ciência.",
+      "body": "Os {n} locais de calibração, a fórmula e todos os arquivos de dados."
+    }
+  },
+  "learn": {
+    "title": "Saiba mais",
+    "method": "Como o mapa funciona",
+    "glossary": "Glossário",
+    "faq": "Perguntas",
+    "about": "Sobre e créditos",
+    "forScientists": "Para cientistas",
+    "sources": "Fontes",
+    "methodLead": "O que entra no mapa, a fórmula e o grau de certeza.",
+    "glossaryLead": "Cada palavra deste site numa frase simples.",
+    "faqLead": "Respostas francas às perguntas mais comuns.",
+    "aboutLead": "Quem faz o Helunar, créditos dos dados, licença e como citar.",
+    "onThisPage": "Nesta página",
+    "cite": {
+      "title": "Citar esta página",
+      "copy": "Copiar citação",
+      "copied": "Copiado",
+      "method": "Helunar contributors ({year}). {work}, model {model}.",
+      "work": "Helunar lunar helium-3 atlas"
+    },
+    "data": {
+      "title": "Os dados por trás de cada número",
+      "lead": "Cada camada do atlas vem de um destes conjuntos de dados públicos. Modelo {model}, grades geradas em {date}.",
+      "provider": "Fornecedor",
+      "resolution": "Resolução e cobertura",
+      "license": "Licença",
+      "reference": "Referência"
+    },
+    "az": "Ir para a letra",
+    "linkTo": "Link para {term}",
+    "heading": "Como sabemos e qual o grau de certeza.",
+    "intro": "Ninguém mediu o hélio-3 na Lua inteira. Estas páginas explicam como o mapa é estimado e de onde vem cada número, para você julgar por conta própria. Leia na ordem ou vá direto ao que quiser.",
+    "mostAsked": "Mais comuns",
+    "dataPage": "Dados e downloads",
+    "kicker": "Passo 04 · Confira a ciência",
+    "headingEm": "qual o grau de certeza",
+    "stepsLabel": "Aprenda, passo a passo",
+    "trail": "Você está aqui",
+    "cards": {
+      "faqTitle": "Respostas diretas",
+      "faq": "As {n} perguntas mais comuns",
+      "methodTitle": "Como o mapa funciona",
+      "method": "Primeiro a versão curta, depois a fórmula",
+      "dataTitle": "Dados e downloads",
+      "data": "{n} grades, somas de verificação, como citar",
+      "aboutTitle": "Sobre e créditos",
+      "about": "Quem faz o Helunar e de quem são os dados que ele usa"
+    },
+    "state": {
+      "read": "Lido",
+      "next": "Próximo para você"
+    },
+    "time": {
+      "method": "{short} min a curta · {full} min completa"
+    },
+    "fullAnswer": "Resposta completa",
+    "allN": "Todas as {n} perguntas",
+    "mistake": {
+      "title": "Encontrou um erro?",
+      "body": "Correções e dados novos são bem-vindos. Cada mudança fica registrada com a versão do modelo.",
+      "link": "Ver o registro de mudanças"
+    },
+    "chart": {
+      "kicker": "Qual a certeza, em uma imagem",
+      "title": "O mapa diante de cada solo já medido",
+      "unit": "Hélio-3 em ppb (partes por bilhão, em massa)",
+      "check": "checagem",
+      "apollo": "Apollo {n}",
+      "luna": "Luna {n}",
+      "change5": "Chang'e-5",
+      "change6": "Chang'e-6",
+      "legend": {
+        "measured": "Solo medido",
+        "central": "Mapa, valor central",
+        "range": "Faixa do mapa",
+        "independent": "Checagem independente, não usada para ajustar"
+      },
+      "table": "Ver os números",
+      "col": {
+        "site": "Local",
+        "measured": "Medido (ppb)",
+        "central": "Mapa, central (ppb)",
+        "range": "Faixa do mapa (ppb)",
+        "used": "Usado para ajustar o mapa"
+      },
+      "yes": "Sim",
+      "no": "Não, checagem independente",
+      "two": "{a} ({sa}) e {b} ({sb})",
+      "plainLabel": "Em poucas palavras:",
+      "plain": "num lugar em que o mapa não foi ajustado, espere um erro de cerca de {loo} ppb. Em Chang'e-6 ele marca cerca de {ratio} vezes o valor medido; em Chang'e-5 dois estudos discordam e o mapa fica entre os dois."
+    },
+    "next": {
+      "method": {
+        "title": "Veja como o mapa é feito",
+        "body": "Primeiro a versão curta, depois cada dado de entrada, fórmula e teste.",
+        "cta": "Ler o método"
+      },
+      "data": {
+        "title": "Confira os números você mesmo",
+        "body": "Baixe cada grade, com somas de verificação e uma citação.",
+        "cta": "Ir para os dados"
+      },
+      "atlas": {
+        "title": "Agora veja um lugar",
+        "body": "Abra o atlas, toque em qualquer ponto e veja a faixa dele.",
+        "cta": "Abrir o atlas"
+      }
+    }
+  },
+  "footer": {
+    "data": "Dados: NASA, USGS, JAXA, ISRO e pesquisas publicadas. Estimativas, não medições.",
+    "open": "Dados abertos, método aberto.",
+    "cite": "Citar",
+    "mission": "Um atlas aberto do hélio-3 na Lua: onde pode estar, quanto há e o que seria preciso para obtê-lo.",
+    "explore": "Explorar",
+    "sources": "Dados e créditos",
+    "license": "Dados CC BY 4.0 · Modelo LHA-1.1",
+    "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO e pesquisas publicadas."
+  },
+  "units": {
+    "ppb": "ppb",
+    "wtPct": "% em massa",
+    "m": "m",
+    "km": "km",
+    "kg": "kg",
+    "t": "t",
+    "celsius": "°C",
+    "pct": "%"
+  },
+  "sites": {
+    "tranquillitatis": {
+      "name": "Mar da Tranquilidade",
+      "iau": "Mare Tranquillitatis",
+      "blurb": "Uma planície escura de lava rica em titânio, e uma das melhores candidatas a hélio-3. A Apollo 11 pousou na sua borda."
+    },
+    "procellarum": {
+      "name": "Oceano das Tempestades",
+      "iau": "Oceanus Procellarum",
+      "blurb": "A maior planície escura da Lua. Partes dela são ricas em titânio e antigas, duas qualidades boas para o hélio-3."
+    },
+    "imbrium": {
+      "name": "Mar das Chuvas",
+      "iau": "Mare Imbrium",
+      "blurb": "Uma enorme bacia de impacto preenchida por lava. Alguns derrames são ricos em titânio, outros não."
+    },
+    "serenitatis": {
+      "name": "Mar da Serenidade",
+      "iau": "Mare Serenitatis",
+      "blurb": "Uma planície de lava redonda ao lado do Mar da Tranquilidade, com menos titânio no centro."
+    },
+    "crisium": {
+      "name": "Mar das Crises",
+      "iau": "Mare Crisium",
+      "blurb": "Uma planície de lava isolada na borda leste. A Luna 24 e a Blue Ghost 1 pousaram aqui."
+    },
+    "fecunditatis": {
+      "name": "Mar da Fecundidade",
+      "iau": "Mare Fecunditatis",
+      "blurb": "Uma planície de lava onde a Luna 16 coletou solo em 1970."
+    },
+    "apollo11": {
+      "name": "Local de pouso da Apollo 11",
+      "iau": "Statio Tranquillitatis",
+      "blurb": "Onde os primeiros seres humanos andaram na Lua. Seu solo está entre os mais ricos em hélio-3 já medidos."
+    },
+    "apollo17": {
+      "name": "Vale da Apollo 17",
+      "iau": "Taurus-Littrow",
+      "blurb": "O último pouso das Apollo. O geólogo Harrison Schmitt, que depois defendeu o hélio-3 lunar, coletou o solo daqui."
+    },
+    "rumker": {
+      "name": "Local de pouso da Chang'e 5",
+      "iau": "região do Mons Rümker",
+      "blurb": "Lava jovem onde a China coletou solo em 2020. Dois estudos desse solo mediram 3,7 e 11,2 ppb de hélio-3."
+    },
+    "aristarchus": {
+      "name": "Planalto de Aristarco",
+      "iau": "Aristarchus",
+      "blurb": "Um dos pontos mais brilhantes da Lua, uma cratera recente em terreno vulcânico. O mapa mostra cerca de 7,4 ppb aqui, mas o valor deve estar alto demais: boa parte do titânio fica em vidro vulcânico, que retém mal o hélio, e o material claro e recente lançado pela cratera teve pouco tempo para acumulá-lo. O mapa de titânio não distingue esses casos."
+    },
+    "tycho": {
+      "name": "Cratera Tycho",
+      "iau": "Tycho",
+      "blurb": "Uma cratera jovem e brilhante nas terras altas. Pouco titânio e solo recente, logo pouco hélio-3. Um bom contraste."
+    },
+    "vonkarman": {
+      "name": "Cratera Von Kármán",
+      "iau": "Von Kármán",
+      "blurb": "No lado oculto, onde a Chang'e 4 fez o primeiro pouso nessa face, em 2019."
+    },
+    "spa": {
+      "name": "Bacia do Polo Sul-Aitken",
+      "iau": "South Pole-Aitken",
+      "blurb": "A bacia mais antiga e maior da Lua, no lado oculto. Pouco titânio, mas fria."
+    },
+    "shackleton": {
+      "name": "Cratera Shackleton",
+      "iau": "Shackleton",
+      "blurb": "No polo sul. A borda recebe sol na maior parte do tempo, o fundo quase nunca. Alvo da Artemis e da Chang'e 7."
+    },
+    "peary": {
+      "name": "Cratera Peary",
+      "iau": "Peary",
+      "blurb": "Perto do polo norte, com bordas que ficam sob luz solar por longos períodos."
+    }
+  },
+  "places": {
+    "kind": {
+      "mare": "Planície escura",
+      "highland": "Terras altas",
+      "polar": "Polo",
+      "landing": "Local de pouso"
+    }
+  },
+  "about": {
+    "title": "Sobre o Helunar",
+    "what": "O Helunar é um atlas aberto do hélio-3 na Lua. Ele transforma ciência publicada e dados públicos de missões em mapas e respostas simples, para curiosos e para profissionais.",
+    "why": "O hélio-3 está virando um mercado de verdade, mas o que se sabe sobre onde ele está fica espalhado em artigos científicos. O Helunar é uma referência aberta e versionada sobre o hélio-3, que qualquer um nessa corrida pode usar sem foguete, atualizada conforme as missões trazem resultados. Cada fonte fica à vista e cada estimativa vem como faixa.",
+    "credits": "Créditos dos dados",
+    "creditsLead": "O Helunar se apoia no trabalho das equipes abaixo. Os dados delas são públicos; qualquer erro no uso que fazemos deles é nosso.",
+    "license": "Licença",
+    "licenseBody": "Nossos mapas e dados derivados são de uso livre sob a licença CC BY 4.0. Dê crédito ao \"Helunar\" e às fontes originais dos dados.",
+    "cite": "Como citar",
+    "contact": "Contato",
+    "contactBody": "Correções, dados e colaborações de pesquisa são bem-vindos.",
+    "who": "Quem faz isto",
+    "whoBody": "O Helunar é um projeto aberto e independente. Não é dirigido por nenhuma agência espacial, universidade ou empresa. O método e os dados são abertos, então você pode conferir cada número.",
+    "changes": "Registro de mudanças",
+    "changesBody": "O modelo LHA-1.1 (19 de dezembro de 2026) é calibrado com os próprios dados de titânio do mapa, usa o Lunar Prospector onde o mapa de titânio feito em órbita não enxerga valores baixos e esconde o mapa acima de 70° de latitude, onde o modelo não afirma nada. O LHA-1.0, do mesmo dia, foi a primeira versão.",
+    "changesLink": "Registro completo e downloads",
+    "contactSoon": "O endereço de contato chega no lançamento."
+  },
+  "pro": {
+    "title": "Para profissionais",
+    "lead": "Uma classificação sob premissas declaradas e um cenário de mineração. Não é uma estimativa de recurso: ninguém coletou amostras nesses lugares ainda.",
+    "score": "Pontuação de prospecção",
+    "scoreOf": "{n} de 100",
+    "blocked": "Reprovado num limite rígido",
+    "preset": "Pesos",
+    "presets": {
+      "balanced": "Equilibrado",
+      "grade": "Só teor",
+      "lander": "Pouso seguro",
+      "harvester": "Coletora equatorial"
+    },
+    "factor": {
+      "grade": "Teor de hélio-3",
+      "depth": "Profundidade útil",
+      "terrain": "Plano, poucas rochas",
+      "confidence": "Amostra medida por perto",
+      "comms": "Visada direta da Terra",
+      "power": "Luz solar para energia"
+    },
+    "gate": {
+      "slope": "Declive acima de 15°",
+      "rocks": "Rochas acima de 10%",
+      "regolith": "Solo com menos de 1 m"
+    },
+    "missing": "Ainda não incluído: {list}.",
+    "scenario": "Cenário de mineração",
+    "scenarioNote": "Um cenário sob premissas, não uma previsão.",
+    "in": {
+      "ppb": "Teor",
+      "rate": "Ritmo da usina",
+      "units": "Máquinas",
+      "hours": "Horas por ano",
+      "depth": "Profundidade",
+      "temp": "Aquecimento",
+      "sieve": "Peneirar os grãos finos antes"
+    },
+    "out": {
+      "he3": "Hélio-3 por ano",
+      "liters": "{n} L de gás",
+      "dug": "Solo escavado por ano",
+      "area": "Área por ano",
+      "heat": "Calor necessário por ano",
+      "power": "Potência do aquecedor em operação",
+      "electric": "Eletricidade por ano",
+      "value": "Valor por ano ao preço de hoje",
+      "byproducts": "Também liberado por ano",
+      "for1kg": "Máquinas para 1 kg por ano",
+      "eff": "Recuperação total"
+    },
+    "how": "Como isto é calculado",
+    "howBody": "Solo escavado = máquinas × ritmo × horas. Hélio-3 = solo × teor × recuperação, em que recuperação = finos retidos × liberação na temperatura de aquecimento × captura (0,9). Calor = solo aquecido × 0,78 kJ/kg·K × aumento de temperatura × (1 − recuperação de calor de 0,85). Usina padrão: 100 t/h (a meta declarada da Interlune). Conferência: a mineradora Mark II de Wisconsin, dos anos 1990 (1.258 t/h, 10 ppb), dá cerca de 34 kg por ano.",
+    "gas": {
+      "H2": "Hidrogênio",
+      "He4": "Hélio-4",
+      "H2O": "Água",
+      "CO": "Monóxido de carbono",
+      "CO2": "Dióxido de carbono",
+      "CH4": "Metano",
+      "N2": "Nitrogênio"
+    },
+    "weight": "peso {n}%",
+    "level": {
+      "low": "Baixo",
+      "fair": "Razoável",
+      "good": "Bom",
+      "strong": "Forte"
+    },
+    "machine": "Máquina",
+    "process": "Processo",
+    "notValidated": "Não validado. Na Chang’e-6, deixada fora do ajuste, o mapa deu cerca de 2,2 vezes o hélio-3 medido. Na Chang’e-5, duas medições publicadas discordam (3,7 e 11,2 ppb); o mapa (8,3 ppb) fica entre elas.",
+    "unconstrained": "Não há estimativa de hélio-3 aqui (acima de 70° de latitude), então não há pontuação de prospecção de hélio-3."
+  },
+  "downloads": {
+    "title": "Dados e downloads",
+    "lead": "Todas as grades por trás do atlas, de uso livre sob CC BY 4.0, com somas de verificação para você conferir o que baixou.",
+    "meta": "Versão {id} · {date}",
+    "release": "Versão {id}",
+    "zipLead": "Um zip com todos os GeoTIFFs, as grades compactas, o manifesto, o arquivo de citação e o registro de mudanças.",
+    "zip": "Baixar tudo ({size})",
+    "missing": "Os arquivos da {id} estão sendo preparados. Eles aparecem aqui assim que forem publicados.",
+    "apiTitle": "Ainda não há API.",
+    "api": "As grades são a API: cada valor que o atlas mostra pode ser lido destes arquivos com poucas linhas de código.",
+    "files": "Arquivos",
+    "filesLead": "Cada GeoTIFF cobre a Lua inteira com 0,25° por célula. Os tamanhos são de cada arquivo; o zip tem todos.",
+    "size": "Tamanho",
+    "units": "Unidades",
+    "licence": "Licença",
+    "ownLicence": "CC BY 4.0, com crédito ao Helunar",
+    "credit": "Crédito",
+    "sums": "Todas as somas de verificação (SHA256SUMS)",
+    "readTitle": "Como ler os arquivos",
+    "grid": "Cada GeoTIFF tem 1440 × 720 células de 0,25°, longitude de 180° O a 180° L (leste positivo), latitude de 90° N a 90° S. Os valores são Float32; células vazias são NaN. As coordenadas são da Lua (IAU_2015:30100, uma esfera de 1737,4 km de raio).",
+    "python": "Python, com rasterio",
+    "qgis1": "Abra o QGIS e arraste um arquivo .tif para o mapa.",
+    "qgis2": "Se o QGIS pedir um sistema de coordenadas, escolha IAU_2015:30100 (Moon 2015) ou crie um personalizado:",
+    "qgis3": "Não misture estas camadas com camadas da Terra: as coordenadas delas estão na Lua.",
+    "qgis4": "Use Identificar feições e clique em uma célula para ler o valor.",
+    "verifyTitle": "Confira seu download",
+    "verify": "Na pasta com os arquivos, este comando compara cada arquivo com sua soma SHA-256:",
+    "citeTitle": "Como citar os dados",
+    "citeText": "{authors} ({year}). {title}, model {version}.",
+    "changelog": "Registro de mudanças",
+    "changelogEnglish": "O registro de mudanças está em inglês.",
+    "changelogMissing": "O registro de mudanças aparece aqui junto com a versão.",
+    "file": {
+      "he3": "Hélio-3, estimativa central (LHA-1.1)",
+      "he3_low": "Hélio-3, limite inferior da faixa",
+      "he3_high": "Hélio-3, limite superior da faixa",
+      "he3_quality": "Qualidade da entrada do hélio-3 (0 titânio da câmera, 1 titânio do Lunar Prospector, 2 acima de 70°)",
+      "tio2": "Dióxido de titânio",
+      "feo": "Óxido de ferro",
+      "omat": "Maturidade do solo (índice de maturidade óptica)",
+      "elevation": "Altura em relação ao raio médio da Lua",
+      "slope": "Inclinação",
+      "temp_max": "Temperatura máxima de dia",
+      "temp_min": "Temperatura mínima de noite",
+      "illumination": "Parcela do tempo ao sol (polos)",
+      "psr": "Regiões permanentemente sombreadas (polos)"
+    },
+    "ldDescription": "Estimativa aberta do hélio-3 no solo lunar (modelo LHA-1.1), com a faixa baixa e alta, a qualidade da entrada e as camadas de titânio, ferro, maturidade, altura, inclinação, temperatura e luz do sol que ela usa, em grades globais GeoTIFF de 0,25°, com somas de verificação."
+  },
+  "kind": {
+    "measured": "Medido",
+    "modelled": "Modelado",
+    "claimed": "Declarado",
+    "hint": {
+      "measured": "Resultado de laboratório numa amostra de solo trazida à Terra",
+      "modelled": "Nosso mapa ou um modelo publicado: uma estimativa com faixa",
+      "claimed": "Declaração de empresa, agência ou imprensa, sem confirmação independente"
+    }
+  },
+  "range": {
+    "low": "baixo",
+    "central": "central",
+    "high": "alto"
+  },
+  "nextStep": "Próximo passo",
+  "story": {
+    "chapterOf": "Capítulo {n} / {total}",
+    "minRead": "{n} min de leitura",
+    "railTitle": "A história · {n} capítulos",
+    "minLeft": "Faltam {n} min",
+    "keyFigure": "O número-chave",
+    "rangeTitle": "Nossa faixa e o que outros publicaram",
+    "legend": {
+      "central": "Central",
+      "range": "Nossa faixa",
+      "span": "Faixa publicada",
+      "published": "Estudos publicados",
+      "measured": "Solo medido"
+    },
+    "why": {
+      "title": "Por que uma faixa e não um número só?",
+      "body": "Ninguém mediu o hélio-3 na Lua inteira. Mostramos em todo lugar a estimativa baixa, central e alta, para você nunca ler um palpite como fato."
+    },
+    "map": {
+      "title": "Veja no mapa",
+      "place": "Abrir o atlas: {place}",
+      "whole": "Abrir a Lua inteira no atlas"
+    },
+    "prevChapter": "Capítulo anterior",
+    "nextChapter": "Próximo capítulo",
+    "chip": "História {n}/{total}",
+    "readProgress": "Progresso da leitura",
+    "toEnd": "Para onde ir agora",
+    "end": {
+      "done": "História concluída · {n} de {total}",
+      "know": "O que você já sabe",
+      "kicker": "Passo 1 de 4 concluído",
+      "step": "Passo {n}",
+      "recommended": "Recomendado",
+      "atlasTitle": "Explore o atlas",
+      "atlasBody": "Toque em qualquer ponto da Lua para ver a estimativa, sua faixa e o que foi medido perto.",
+      "atlasCta": "Começar: {place}",
+      "marketTitle": "Acompanhe o mercado",
+      "marketBody": "Preço, compradores, acordos e as datas para acompanhar. Todo número tem fonte e data.",
+      "marketCta": "Preço e marcos",
+      "learnTitle": "Confira a ciência",
+      "learnBody": "A fórmula, os {n} locais de calibração e os arquivos de dados, para você julgar."
+    },
+    "ahead": {
+      "kicker": "O que vem a seguir",
+      "title": "As próximas datas que podem mudar este mapa",
+      "model": "Modelo {model}"
+    }
+  },
+  "method": {
+    "model": "Modelo {model}",
+    "updated": "Atualizado em {date}",
+    "reading": "Leitura",
+    "minLeft": "Faltam {n} min",
+    "mode": {
+      "label": "Nível de detalhe",
+      "plain": "Simples",
+      "technical": "Técnico"
+    },
+    "short": {
+      "clues": "{n} pistas",
+      "cluesBody": "O titânio visto da órbita e quanto vento solar um lugar recebe",
+      "sites": "{n} locais",
+      "sitesBody": "Solos das Apollo e Luna usados para ajustá-lo, todos no lado visível",
+      "error": "cerca de {n} ppb",
+      "errorBody": "erro típico num lugar em que não foi ajustado. Nenhuma afirmação acima de {lat}° de latitude"
+    },
+    "chart": {
+      "fit": "R² {r2} · erro leave-one-out {loo} ppb"
+    },
+    "toTechnical": "Ler a descrição técnica",
+    "sectionNav": "Seção anterior e próxima",
+    "prev": "Seção anterior",
+    "next": "Próxima seção"
+  }
+}

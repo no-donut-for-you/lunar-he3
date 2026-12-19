@@ -1,0 +1,50 @@
+---
+import Cite from '@/components/Cite.astro';
+import Confidence from '@/components/Confidence.astro';
+import type { T } from '@/i18n/t';
+import type { marketFor } from '@/data/market';
+/** Row 1 next to the price: known supply, signed demand, delivered from the Moon, and how to read the labels. */
+interface Props { t: T; m: ReturnType<typeof marketFor>; num: (n: number) => string; date: (d: string | null) => string; cite: (ids?: string[]) => Array<{ id: string; n: number }> }
+const { t, m, num, date, cite } = Astro.props;
+const supply = m.supply.find((s) => s.bar?.kind === 'estimate' && s.litersPerYear != null);
+const deal = m.contracts.find((c) => c.bar?.kind === 'upTo');
+const due = m.contracts.find((c) => c.id === m.delivered.contract);
+const cards = [
+  supply && {
+    id: 'supply', label: t('market.stat.supply'), value: t('market.stat.liters', { n: num(supply.litersPerYear ?? 0) }),
+    note: t('market.stat.supplyNote', { year: supply.bar?.year ?? '' }), confidence: supply.confidence, refs: cite(supply.sources),
+  },
+  deal && {
+    id: 'demand', label: t('market.stat.demand'), value: t('market.stat.upTo', { n: num(deal.bar?.liters ?? 0) }),
+    note: t('market.stat.demandNote', { year: deal.bar?.from ?? '', buyer: deal.buyer, date: date(deal.date) }), confidence: deal.confidence, refs: cite(deal.sources),
+  },
+  {
+    id: 'delivered', label: t('market.stat.delivered'), value: t('market.stat.liters', { n: num(m.delivered.liters) }),
+    note: t('market.stat.deliveredNote', { date: date(m.delivered.due) }), confidence: due?.confidence, refs: cite(due?.sources),
+  },
+].filter((x) => !!x);
+const levels = ['verified', 'secondary', 'uncertain'];
+---
+{cards.map((c) => (
+  <article class="stat card" aria-labelledby={`stat-${c.id}`}>
+    <div class="s-top"><h3 id={`stat-${c.id}`} class="label-mono">{c.label}</h3><Confidence t={t} level={c.confidence} /></div>
+    <p class="num-big s-val">{c.value}</p>
+    <p class="s-note">{c.note}<Cite refs={c.refs} /></p>
+  </article>
+))}
+<aside class="legend card" aria-labelledby="legend-title">
+  <h3 id="legend-title" class="label-mono">{t('market.legend')}</h3>
+  <ul>{levels.map((l) => <li><Confidence t={t} level={l} /> <span>{t(`market.confidenceHint.${l}`)}</span></li>)}</ul>
+</aside>
+<style>
+  .stat { padding: var(--s-5); display: grid; gap: var(--s-2); align-content: start; }
+  .s-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-2); }
+  .s-top h3, .legend h3 { margin: 0; color: var(--text-2); font-weight: 400; line-height: 1.5; }
+  .s-val { font-size: clamp(1.875rem, 1.6rem + 0.8vw, 2.375rem); margin: var(--s-2) 0 0; }
+  .s-note { margin: 0; font-size: var(--fs-small); color: var(--text-2); }
+  .legend { padding: var(--s-4) var(--s-5); display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 3fr); gap: var(--s-4); align-items: center; }
+  .legend ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); font-size: var(--fs-small); color: var(--text-2); }
+  .legend li { line-height: 1.5; }
+  @media (max-width: 1100px) { .legend { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .legend ul { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); } }
+</style>

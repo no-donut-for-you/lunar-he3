@@ -1,0 +1,10 @@
+[
+  {"name":"LROC Wide Angle Camera global mosaic and TiO₂ map","org":"NASA LRO, Arizona State University","url":"https://lroc.im-ldi.com/"},
+  {"name":"Lunar Prospector gamma-ray titanium (Prettyman et al. 2006)","org":"NASA Lunar Prospector, Los Alamos National Laboratory, NASA PDS","url":"https://pds-geosciences.wustl.edu/missions/lunarp/reduced_special.html"},
+  {"name":"LOLA elevation","org":"NASA LRO, Goddard Space Flight Center","url":"https://pds-geosciences.wustl.edu/missions/lro/lola.htm"},
+  {"name":"LOLA polar illumination (Mazarico et al. 2011)","org":"NASA LRO, Goddard Space Flight Center","url":"https://pgda.gsfc.nasa.gov/products/69"},
+  {"name":"Diviner surface temperature","org":"NASA LRO, UCLA","url":"https://www.diviner.ucla.edu/"},
+  {"name":"Kaguya Multiband Imager mineral maps (Lemelin et al. 2016)","org":"JAXA, USGS Astrogeology","url":"https://astrogeology.usgs.gov/"},
+  {"name":"Planetary maps and mosaics","org":"USGS Astrogeology Science Center","url":"https://planetarymaps.usgs.gov/"},
+  {"name":"Planetary Data System","org":"NASA","url":"https://pds.nasa.gov/"}
+]

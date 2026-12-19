@@ -1,0 +1,423 @@
+{
+  "price": {
+    "current": {
+      "note": "Aucun prix officiel n’est publié. Les sources du secteur font état d’environ 1 900 à 2 600 dollars le litre (PostQuantum, de 1 900 à 2 600, mai 2026 ; Pulsar Helium, de 2 000 à 2 500, d’après les ventes du DOE en 2024 et 2025), et l’Edelgas Group d’environ 2 500. Interlune, une entreprise qui prévoit de le vendre, avance son propre chiffre de 20 millions de dollars le kilogramme, soit environ 2 700 dollars le litre ; ce chiffre ne fait pas partie de notre fourchette."
+    }
+  },
+  "history": {
+    "0": {
+      "note": "Enchères publiques. Les prix sont restés stables."
+    },
+    "1": {
+      "note": "Ventes rationnées. 450 pour les utilisateurs fédéraux et commerciaux, 600 pour la qualité médicale."
+    },
+    "2": {
+      "note": "Ventes rationnées. 365 pour les utilisateurs fédéraux et commerciaux, 485 pour l’usage médical."
+    },
+    "3": {
+      "note": "Pendant la pénurie, certains acheteurs ont payé plus de 2 000 dollars le litre hors du système de rationnement.",
+      "period": "2010, marché libre"
+    },
+    "4": {
+      "note": "Ventes rationnées. 600 pour les utilisateurs fédéraux, 720 pour l’usage médical, 1 000 pour les utilisateurs commerciaux."
+    },
+    "5": {
+      "note": "Rapporté par des sources du secteur. Aucune liste de prix officielle trouvée."
+    }
+  },
+  "supply": {
+    "us-tritium": {
+      "name": "Stock de tritium des États-Unis (site de Savannah River)",
+      "note": "L’hélium 3 se forme à mesure que le tritium stocké se désintègre. Il est collecté à Savannah River et vendu par le programme Isotopes du DOE. Le chiffre de 8 000 litres est une estimation de 2011. Le DOE indique seulement aujourd’hui que des milliers de litres sont libérés chaque année. Une estimation plus récente d’entreprises (Pulsar Helium et Lunar Helium-3 Mining, octobre 2026) situe la production américaine vers 1 à 2 kg (environ 7 400 à 14 900 litres) par an, avec moins de 5 kg en stock."
+    },
+    "us-stockpile": {
+      "name": "Stock du gouvernement des États-Unis",
+      "note": "Environ 235 000 litres au pic de 2001. Environ 50 000 litres en 2010. Aucun chiffre public récent."
+    },
+    "russia": {
+      "name": "Russie (stock de tritium)",
+      "note": "Les États-Unis en ont importé environ 25 000 litres par an de 2004 à 2008. La Russie a réduit ses exportations en 2008."
+    },
+    "opg-darlington": {
+      "name": "Canada : centrale nucléaire de Darlington (Laurentis Energy Partners, Ontario Power Generation)",
+      "note": "Le tritium retiré de l’eau des réacteurs CANDU se désintègre en hélium 3. L’extraction devait commencer fin 2021 (Laurentis, septembre 2021), et Air Liquide a signé en décembre 2021 un accord de long terme pour le purifier et le vendre. La production annuelle n’est pas publiée."
+    },
+    "interlune-cold-capture": {
+      "name": "Interlune Cold Capture (hélium 3 issu de l’hélium du gaz naturel américain)",
+      "note": "A produit de l’hélium 3 pur à 99 % lors d’un essai. Interlune affirme pouvoir produire jusqu’à 2,5 kg (environ 18 600 litres) par an à grande échelle. Il s’agit d’une affirmation de l’entreprise, pas d’une production actuelle."
+    },
+    "pulsar-topaz": {
+      "name": "Puits Topaz de Pulsar Helium (Minnesota)",
+      "note": "Deux laboratoires fédéraux ont mesuré environ 11 à 12 parties par milliard d’hélium 3 dans le gaz. Aucune production pour l’instant."
+    },
+    "natural-gas-potential": {
+      "name": "Gaz naturel américain (potentiel)",
+      "note": "Une estimation de 2011 de ce que pourrait fournir le gaz national. Pas de production à cette échelle."
+    }
+  },
+  "demand": {
+    "quantum": {
+      "use": "Réfrigérateurs à dilution pour ordinateurs quantiques et laboratoires de physique",
+      "note": "Ces réfrigérateurs refroidissent des puces à moins de 0,01 degré au-dessus du zéro absolu. Chacun contient aujourd’hui environ 5 à 40 litres. Des machines plus grandes pourraient en demander des centaines ou des milliers de litres. Les réfrigérateurs réutilisent leur gaz : la demande suit donc les nouvelles installations. Maybell affirme que son système ColdCloud demande jusqu’à 80 % d’hélium 3 en moins par qubit (déclaration de l’entreprise, mars 2026), ce qui pourrait freiner la demande."
+    },
+    "neutron-detection": {
+      "use": "Détecteurs de neutrons (portiques frontaliers, science, puits de pétrole)",
+      "note": "C’est ce qui a provoqué la pénurie de 2008. Chaque portique de contrôle aux frontières utilisait environ 50 litres. La plupart des nouveaux détecteurs utilisent désormais du bore ou du lithium."
+    },
+    "lung-mri": {
+      "use": "IRM pulmonaire",
+      "note": "Le xénon 129 est le principal substitut de l’hélium 3 pour l’imagerie pulmonaire."
+    },
+    "fusion": {
+      "use": "Combustible de fusion (deutérium et hélium 3)",
+      "note": "Helion prévoit de l’utiliser à l’avenir, mais compte produire son propre hélium 3 à partir de deutérium dans ses machines ; ses projets ne sont donc pas une demande d’hélium 3 lunaire. Aucune machine n’a encore fonctionné avec ce combustible."
+    },
+    "federal": {
+      "use": "Programmes fédéraux américains",
+      "note": "Le DOE prévoit une demande fédérale inférieure à 6 000 litres par an. En octobre 2026, le DOE a classé l’hélium parmi les matériaux critiques ; ce classement porte sur l’hélium en général, pas spécifiquement sur l’hélium 3."
+    }
+  },
+  "contracts": {
+    "doe-interlune": {
+      "buyer": "Programme Isotopes du département de l’Énergie des États-Unis",
+      "volume": "3 litres d’hélium 3 lunaire",
+      "period": "Livraison d’ici avril 2029",
+      "note": "Prix fixé près du prix du marché à la date de signature. Interlune le présente comme le premier achat public d’une ressource venue de l’espace ; la NASA avait déjà accepté en 2020 d’acheter de petites quantités de sol lunaire à quatre entreprises, pour 1 à 15 000 dollars chacune."
+    },
+    "maybell-interlune": {
+      "volume": "Des milliers de litres par an",
+      "period": "De 2029 à 2035",
+      "note": "Interlune indique que ses premières livraisons pourraient être de l’hélium 3 séparé d’hélium terrestre (Cold Capture), et non de l’hélium 3 lunaire."
+    },
+    "bluefors-interlune": {
+      "volume": "Jusqu’à 10 000 litres par an",
+      "period": "De 2028 à 2037",
+      "value": "Plus de 300 millions d’USD (selon la presse, non confirmé par les entreprises)",
+      "note": "Interlune indique que ses premières livraisons pourraient être de l’hélium 3 séparé d’hélium terrestre (Cold Capture), et non de l’hélium 3 lunaire."
+    },
+    "nasa-interlune-payload": {
+      "volume": "Une charge utile pour extraire l’hélium 3 du sol lunaire",
+      "period": "18 mois, vol en 2028",
+      "value": "6,9 millions d’USD"
+    },
+    "afwerx-interlune": {
+      "buyer": "US Air Force (AFWERX)",
+      "volume": "Passer à l’échelle la séparation de l’hélium 3 sur Terre",
+      "value": "1,25 million d’USD (selon la presse)"
+    },
+    "magnapetra-ispace": {
+      "volume": "Faire voler l’instrument MSOLO de la NASA pour mesurer l’hélium 3 sur la Lune",
+      "period": "Transféré de la mission 3 à la mission 4 ou ultérieure (mission 4 prévue pour 2029)",
+      "value": "Environ 22 millions d’USD"
+    },
+    "airliquide-laurentis": {
+      "volume": "Hélium 3 issu du tritium de Darlington",
+      "period": "Long terme"
+    },
+    "pulsar-lh3m": {
+      "buyer": "Lunar Helium-3 Mining",
+      "seller": "Pulsar Helium",
+      "volume": "Évaluer la récupération de l’hélium 3 du gaz du puits Topaz",
+      "period": "D’abord une étude sur dossier, puis peut-être un pilote",
+      "note": "Un accord d’évaluation, pas un achat. L’objectif est un hélium 3 d’au moins 95 % de pureté."
+    }
+  },
+  "companies": {
+    "interlune": {
+      "country": "États-Unis",
+      "role": "Prévoit de récolter de l’hélium 3 sur la Lune. Sépare aussi l’hélium 3 sur Terre.",
+      "note": "Fondée en 2020. Dirigée par Rob Meyerson, ancien président de Blue Origin. L’astronaute d’Apollo 17 Harrison Schmitt en est conseiller. Fait état de 23 millions d’USD de capital-risque et de près de 500 millions d’USD de contrats d’achat signés."
+    },
+    "bluefors": {
+      "country": "Finlande",
+      "role": "Fabrique des réfrigérateurs à dilution. Acheteur d’hélium 3 lunaire.",
+      "note": "S’est engagée à acheter jusqu’à 10 000 litres par an à Interlune. Les premières livraisons pourraient provenir d’hélium terrestre, et non de la Lune."
+    },
+    "maybell": {
+      "country": "États-Unis",
+      "role": "Fabrique des réfrigérateurs à dilution. Acheteur d’hélium 3 lunaire.",
+      "note": "Premier client commercial d’Interlune. Les premières livraisons pourraient provenir d’hélium terrestre, et non de la Lune."
+    },
+    "quantum-design-nanoscience": {
+      "name": "Oxford Instruments NanoScience (désormais filiale de Quantum Design)",
+      "country": "Royaume-Uni (propriétaire aux États-Unis)",
+      "role": "Fabrique des réfrigérateurs à dilution.",
+      "note": "Quantum Design a finalisé l’achat en janvier 2026 (accord de 60 millions de livres sterling annoncé en juin 2025)."
+    },
+    "vermeer": {
+      "country": "États-Unis",
+      "role": "Construit l’excavatrice lunaire d’Interlune.",
+      "note": "Le prototype grandeur nature est conçu pour excaver 100 tonnes de sol par heure. C’est un objectif de conception, pas un débit testé."
+    },
+    "astrolab": {
+      "country": "États-Unis",
+      "role": "Construit le rover FLIP qui emporte la caméra hélium 3 d’Interlune.",
+      "note": "FLIP voyage à bord de l’atterrisseur Griffin-1 d’Astrobotic."
+    },
+    "astrobotic": {
+      "country": "États-Unis",
+      "role": "Construit l’atterrisseur Griffin.",
+      "note": "Griffin-1 est prévu au plus tôt en janvier 2027, sur une Falcon Heavy."
+    },
+    "magna-petra": {
+      "country": "États-Unis",
+      "role": "Start-up qui prévoit de mesurer et d’extraire l’hélium 3 lunaire.",
+      "note": "Travaille avec ispace et le centre spatial Kennedy de la NASA. Son instrument hélium 3 est passé à la mission 4 d’ispace ou à une mission ultérieure."
+    },
+    "ispace": {
+      "country": "Japon",
+      "role": "Entreprise d’atterrisseurs lunaires. Emportera l’instrument hélium 3 de Magna Petra sur la mission 4 ou une mission ultérieure.",
+      "note": "La NASA et ispace ont mis fin d’un commun accord, en juillet 2026, à sa commande CLPS avec Draper (CP-12)."
+    },
+    "laurentis": {
+      "country": "Canada",
+      "role": "Récupère l’hélium 3 du tritium stocké issu des réacteurs.",
+      "note": "Air Liquide distribue le gaz."
+    },
+    "pulsar": {
+      "country": "États-Unis / Canada",
+      "role": "Explorateur d’hélium disposant d’un puits riche en hélium 3 au Minnesota.",
+      "note": "A signé un accord d’évaluation avec Lunar Helium-3 Mining en octobre 2026 (d’abord une étude sur dossier, puis peut-être un pilote ; objectif d’au moins 95 % de pureté)."
+    },
+    "helion": {
+      "country": "États-Unis",
+      "role": "Entreprise de fusion qui veut utiliser l’hélium 3 comme combustible.",
+      "note": "Construit une centrale de 50 MW pour Microsoft. Annonce une première mise en service en 2028 et la pleine puissance plus tard. N’a pas encore fonctionné avec de l’hélium 3. Compte produire son propre hélium 3 à partir de deutérium dans ses machines."
+    },
+    "cas-nimte": {
+      "name": "Académie chinoise des sciences (NIMTE)",
+      "country": "Chine",
+      "role": "Étudie l’hélium 3 dans les échantillons lunaires de Chang'e-5.",
+      "note": "A trouvé de l’hélium 3 piégé dans de minuscules bulles du sol lunaire. La Chine n’a pas annoncé de programme d’exploitation de l’hélium 3."
+    }
+  },
+  "missions": {
+    "change5": {
+      "agency": "CNSA (Chine)",
+      "target": "Océan des Tempêtes, près du mont Rümker",
+      "he3Relevance": "Son sol a deux valeurs d’hélium 3 publiées qui divergent : 3,7 ppb (Li et al. 2023) et 11,2 ppb (Zhang et al. 2024), sur des prélèvements différents mesurés de la même façon. De l’hélium 3 a aussi été trouvé dans de minuscules bulles au sein de ses grains."
+    },
+    "peregrine1": {
+      "target": "Golfe de la Viscosité (Sinus Viscositatis), près des dômes de Gruithuisen",
+      "he3Relevance": "Aucune. Une fuite de carburant l’a arrêtée avant l’alunissage."
+    },
+    "im1": {
+      "target": "Près de Malapert A, région polaire sud",
+      "he3Relevance": "Aucune directement. S’est posé, mais a basculé."
+    },
+    "change6": {
+      "agency": "CNSA (Chine)",
+      "target": "Bassin Apollo, face cachée",
+      "he3Relevance": "Premiers échantillons de la face cachée. Son sol contient environ 4,4 ppb d’hélium 3 (Zhang et al. 2026), et son hélium suit l’ilménite, le minéral titanifère."
+    },
+    "blueghost1": {
+      "target": "Mont Latreille, mer des Crises",
+      "he3Relevance": "Aucune directement. Premier alunissage CLPS entièrement réussi."
+    },
+    "im2": {
+      "target": "Mont Mouton, région polaire sud",
+      "he3Relevance": "Emportait une foreuse et un spectromètre de masse pour les gaz du sol. A basculé à l’alunissage."
+    },
+    "artemis2": {
+      "target": "Survol habité de la Lune",
+      "he3Relevance": "Aucune. Pas d’alunissage."
+    },
+    "griffin1": {
+      "name": "Griffin Mission One (avec le rover FLIP)",
+      "target": "Près du cratère Nobile, région polaire sud",
+      "he3Relevance": "Emporte la caméra d’Interlune, le premier instrument conçu pour estimer l’hélium 3 à partir d’images prises en surface. Elle lit le titane et l’âge du sol, les mêmes indices que notre carte, et se pose près du pôle Sud, où la carte n’avance rien.",
+      "dateNote": "Pas avant janvier 2027 (NASA et Voyager, fin 2026). Objectifs précédents : fin 2026, juillet 2026."
+    },
+    "change7": {
+      "agency": "CNSA (Chine)",
+      "target": "Rebord du cratère Shackleton, pôle Sud",
+      "he3Relevance": "Étudiera des ressources comme la glace d’eau près du pôle."
+    },
+    "bluemoon-mk1": {
+      "target": "Crête reliant Shackleton, pôle Sud",
+      "he3Relevance": "Aucune directement. Retardée après l’explosion de la fusée New Glenn sur son pas de tir en mai 2026."
+    },
+    "im3": {
+      "he3Relevance": "Aucune directement."
+    },
+    "artemis3": {
+      "target": "Vol d’essai en orbite terrestre",
+      "he3Relevance": "Aucune. Transformée en février 2026 en essai d’amarrage en orbite terrestre, sans alunissage."
+    },
+    "ispace-m3": {
+      "name": "Mission 4 d’ispace ou ultérieure (MSOLO pour Magna Petra)",
+      "target": "Non annoncée",
+      "he3Relevance": "Emporte un spectromètre de masse de la NASA capable de mesurer l’hélium 3. Il était prévu sur la mission 3 (désormais 2028) et a été transféré à la mission 4 ou à une mission ultérieure."
+    },
+    "interlune-payload": {
+      "name": "Charge utile d’extraction d’hélium 3 d’Interlune",
+      "target": "Non annoncée (Interlune privilégie les sites proches de l’équateur)",
+      "he3Relevance": "Excavera du sol, le chauffera pour libérer les gaz, et mesurera l’hélium 3 obtenu."
+    },
+    "artemis4": {
+      "target": "Région polaire sud (site non choisi)",
+      "he3Relevance": "Premier alunissage habité depuis Apollo. Pourrait rapporter des échantillons polaires."
+    },
+    "change8": {
+      "agency": "CNSA (Chine)",
+      "target": "Région polaire sud",
+      "he3Relevance": "Testera l’utilisation du sol lunaire comme ressource."
+    },
+    "ilrs": {
+      "name": "Station internationale de recherche lunaire (version de base)",
+      "agency": "Chine, Russie et partenaires",
+      "target": "Région polaire sud",
+      "he3Relevance": "Une base de long terme qui pourrait soutenir l’exploitation des ressources."
+    }
+  },
+  "timeline": {
+    "1967-10-10#0": {
+      "title": "Entrée en vigueur du traité de l’espace",
+      "detail": "Aucun pays ne peut s’approprier la Lune. Les États sont responsables de leurs entreprises dans l’espace."
+    },
+    "2001#1": {
+      "title": "Pic du stock américain d’hélium 3",
+      "detail": "Le stock a atteint environ 235 000 litres."
+    },
+    "2008#2": {
+      "title": "Début de la pénurie d’hélium 3",
+      "detail": "La demande des détecteurs de neutrons aux frontières a atteint environ 70 000 à 80 000 litres par an. La Russie a réduit ses exportations."
+    },
+    "2009-09#3": {
+      "title": "Fin des enchères américaines d’hélium 3",
+      "detail": "Un comité de la Maison-Blanche a instauré un rationnement. Le prix a été fixé à 450 dollars le litre."
+    },
+    "2010#4": {
+      "title": "Pic de la pénurie",
+      "detail": "Le stock est tombé à environ 50 000 litres. Certains acheteurs ont payé plus de 2 000 dollars le litre."
+    },
+    "2015-11-25#5": {
+      "title": "Loi américaine sur les ressources spatiales",
+      "detail": "Les citoyens américains peuvent posséder et vendre les ressources qu’ils collectent dans l’espace."
+    },
+    "2020#6": {
+      "title": "Fondation d’Interlune",
+      "detail": "Une entreprise de Seattle créée pour récolter de l’hélium 3 sur la Lune."
+    },
+    "2020-10-13#7": {
+      "title": "Signature des accords Artemis",
+      "detail": "Huit pays se sont accordés sur des règles pour les activités lunaires, dont l’utilisation des ressources."
+    },
+    "2021-12#8": {
+      "title": "Le Canada commence à produire de l’hélium 3",
+      "detail": "Laurentis prévoyait de lancer l’extraction à Darlington fin 2021, et Air Liquide a signé pour le vendre."
+    },
+    "2024-03-13#9": {
+      "title": "Interlune sort de l’ombre",
+      "detail": "L’entreprise a annoncé une levée d’amorçage de 18 millions de dollars."
+    },
+    "2024-06-25#10": {
+      "title": "Chang'e-6 rapporte des échantillons de la face cachée",
+      "detail": "La Chine a rapporté le premier sol de la face cachée de la Lune, environ 1,9 kg."
+    },
+    "2024-12-10#11": {
+      "title": "Alliance entre ispace et Magna Petra",
+      "detail": "Elles se sont accordées pour travailler sur des missions visant à trouver et collecter l’hélium 3 lunaire."
+    },
+    "2025-03-02#12": {
+      "title": "Blue Ghost se pose sur la Lune",
+      "detail": "Le premier alunissage commercial de la NASA entièrement réussi."
+    },
+    "2025-05#13": {
+      "title": "Présentation d’un prototype d’excavatrice lunaire",
+      "detail": "Interlune et Vermeer ont présenté un engin grandeur nature conçu pour traiter 100 tonnes de sol par heure."
+    },
+    "2025-05-07#14": {
+      "title": "Le DOE et Maybell s’engagent à acheter de l’hélium 3 lunaire",
+      "detail": "Le DOE achètera 3 litres d’ici avril 2029. Maybell achètera des milliers de litres par an de 2029 à 2035."
+    },
+    "2025-08-05#15": {
+      "title": "La caméra hélium 3 trouve un transport",
+      "detail": "La caméra d’Interlune volera sur le rover FLIP d’Astrolab, à bord de Griffin-1."
+    },
+    "2025-09-16#16": {
+      "title": "Contrat avec Bluefors",
+      "detail": "Bluefors s’est engagée à acheter jusqu’à 10 000 litres par an de 2028 à 2037. La presse l’évalue à plus de 300 millions de dollars."
+    },
+    "2025-10-03#17": {
+      "title": "Un instrument hélium 3 réservé chez ispace",
+      "detail": "Magna Petra paiera environ 22 millions de dollars à ispace pour faire voler un instrument de la NASA qui mesure l’hélium 3."
+    },
+    "2025-11-19#18": {
+      "title": "Contrat de l’US Air Force pour l’hélium 3 terrestre",
+      "detail": "Interlune a obtenu un contrat de 1,25 million de dollars pour passer à l’échelle sa méthode de séparation de l’hélium 3 et de l’hélium ordinaire."
+    },
+    "2026-01-19#19": {
+      "title": "De l’hélium 3 trouvé dans un gaz du Minnesota",
+      "detail": "Deux laboratoires fédéraux américains ont confirmé environ 11 à 12 parties par milliard d’hélium 3 dans le puits de Pulsar Helium."
+    },
+    "2026-01-28#20": {
+      "title": "Tour de financement SAFE d’Interlune",
+      "detail": "Interlune a déposé en janvier 2026 un SAFE de 5 millions de dollars, dont 500 000 dollars souscrits par six investisseurs à la date du dépôt. Une nouvelle déclaration à la SEC, du 15 septembre, fait état d’un SAFE de 5 millions de dollars souscrit par un seul investisseur, première vente le 31 août."
+    },
+    "2026-02-27#21": {
+      "title": "Artemis III modifiée",
+      "detail": "La NASA a fait d’Artemis III un essai en orbite terrestre. Le premier alunissage habité passe à Artemis IV, en 2028."
+    },
+    "2026-03-13#22": {
+      "title": "Maybell présente ColdCloud",
+      "detail": "Maybell affirme que son nouveau système de refroidissement demande jusqu’à 80 % d’hélium 3 en moins par qubit. C’est une déclaration de l’entreprise."
+    },
+    "2026-04#23": {
+      "title": "Artemis II fait le tour de la Lune",
+      "detail": "Quatre astronautes ont survolé la Lune avant de revenir."
+    },
+    "2026-05-04#24": {
+      "title": "La NASA finance un essai d’extraction d’hélium 3",
+      "detail": "La NASA a accordé 6,9 millions de dollars à Interlune pour une charge utile qui tentera d’extraire l’hélium 3 du sol lunaire en 2028."
+    },
+    "2026-05-28#25": {
+      "title": "New Glenn explose sur son pas de tir",
+      "detail": "L’explosion a repoussé l’atterrisseur Blue Moon de Blue Origin à 2027."
+    },
+    "2026-07-09#26": {
+      "title": "Fin de la commande ispace et Draper",
+      "detail": "La commande CLPS CP-12 de la NASA avec Draper et ispace-U.S. a pris fin d’un commun accord (annonce le 15 juillet)."
+    },
+    "2026-07-20#27": {
+      "title": "De l’hélium 3 pur produit à partir d’hélium américain",
+      "detail": "Interlune a produit sur Terre de l’hélium 3 pur à 99 %. Elle affirme disposer de près de 500 millions de dollars de contrats d’achat signés."
+    },
+    "2026-07-24#28": {
+      "title": "Des bulles d’hélium 3 dans le sol de Chang'e-5",
+      "detail": "Des scientifiques chinois ont signalé de l’hélium 3 piégé dans de minuscules bulles du sol lunaire."
+    },
+    "2026-08-12#29": {
+      "title": "L’instrument de Magna Petra quitte la mission 3 d’ispace",
+      "detail": "ispace a indiqué que l’instrument hélium 3 volera sur la mission 4 ou une mission ultérieure, prévue pour 2029. La mission 3 est désormais prévue pour 2028."
+    },
+    "2026-08-23#30": {
+      "title": "Chang'e-7 retardée",
+      "detail": "La Chine a manqué sa fenêtre de lancement de 2026. La mission vers le pôle Sud est repoussée à 2027."
+    },
+    "2026-10-14#31": {
+      "title": "Accord entre Pulsar Helium et Lunar Helium-3 Mining",
+      "detail": "Un accord d’évaluation sur la récupération de l’hélium 3 du gaz du puits Topaz : d’abord une étude sur dossier, puis peut-être un pilote."
+    },
+    "2026-10-21#32": {
+      "title": "Le DOE classe l’hélium parmi les matériaux critiques",
+      "detail": "Ce classement porte sur l’hélium en général, pas spécifiquement sur l’hélium 3."
+    },
+    "2026-12-13#33": {
+      "title": "Les accords Artemis atteignent 79 pays",
+      "detail": "Le Kazakhstan a signé. 20 pays les ont rejoints en 2026, un record."
+    },
+    "2027-01#34": {
+      "title": "Lancement de Griffin-1 (pas avant janvier 2027)",
+      "detail": "Emportera la première caméra conçue pour chercher l’hélium 3 sur la Lune. Il se pose près du pôle Sud, où notre carte n’avance rien."
+    },
+    "2028#35": {
+      "title": "Essai d’extraction d’Interlune et Artemis IV (prévus)",
+      "detail": "Interlune prévoit sa première extraction d’hélium 3 sur la Lune. La NASA prévoit le premier alunissage habité depuis 1972. Les livraisons à Bluefors pourraient commencer, peut-être avec de l’hélium 3 terrestre (Cold Capture)."
+    },
+    "2029-04#36": {
+      "title": "Échéance de livraison d’hélium 3 au DOE",
+      "detail": "Interlune doit livrer 3 litres d’hélium 3 lunaire au DOE d’ici cette date."
+    }
+  }
+}

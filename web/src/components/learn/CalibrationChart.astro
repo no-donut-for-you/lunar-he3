@@ -1,0 +1,69 @@
+---
+/**
+ * "The map against every soil ever measured": one row per site with the map's range, its central value and
+ * the measured soil. Chang'e-5 and Chang'e-6 are the independent checks (blue). The picture is hidden from
+ * screen readers; the table under "See the numbers" carries the same values.
+ */
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { calibrationRows, chartScale } from './calibration';
+import './calibration.css';
+interface Props { t: T; locale: Locale; id: string; title: string; level?: 2 | 3 | 4; chip?: string }
+const { t, locale, id, title, level = 2, chip } = Astro.props;
+const rows = calibrationRows(t);
+const { max, ticks } = chartScale(rows);
+const at = (v: number) => `${((Math.max(0, v) / max) * 100).toFixed(2)}%`;
+const nf = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 2 });
+const n1 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 });
+const range = (r: { low: number; high: number }) => t('inspect.range', { low: n1.format(r.low), high: n1.format(r.high) });
+const measuredText = (r: (typeof rows)[number]) => r.measured.length === 2
+  ? t('learn.chart.two', { a: nf.format(r.measured[0]), sa: r.sources[0], b: nf.format(r.measured[1]), sb: r.sources[1] })
+  : nf.format(r.measured[0]);
+const H = `h${level}` as 'h2';
+---
+<figure class="cal card" aria-labelledby={`${id}-title`}>
+  <div class="cal-head">
+    <div>
+      <p class="label-mono cal-kicker">{t('learn.chart.kicker')}</p>
+      <H id={`${id}-title`} class="cal-title">{title}</H>
+      <p class="cal-unit">{t('learn.chart.unit')}</p>
+    </div>
+    {chip && <span class="cal-chip label-mono">{chip}</span>}
+  </div>
+  <div class="plot" aria-hidden="true" style={`--cols:${ticks.length - 1}`}>
+    {rows.map((r) => (
+      <div class:list={['row', { ind: r.independent }]}>
+        <span class="site">{r.name}{r.independent && <span class="chk"> {t('learn.chart.check')}</span>}</span>
+        <span class="lane">
+          <span class="band" style={`inset-inline-start:${at(r.low)};width:calc(${at(r.high)} - ${at(r.low)})`}></span>
+          <span class="tick" style={`inset-inline-start:${at(r.central)}`}></span>
+          {r.measured.map((v, i) => <span class:list={['dot', { ring: i > 0 }]} style={`inset-inline-start:${at(v)}`}></span>)}
+        </span>
+      </div>
+    ))}
+    <div class="row axis">
+      <span></span>
+      <span class="lane">{ticks.map((v) => <span class="ax" style={`inset-inline-start:${at(v)}`}>{n1.format(v)}</span>)}</span>
+    </div>
+  </div>
+  <ul class="legend">
+    <li><span class="k dot"></span>{t('learn.chart.legend.measured')}</li>
+    <li><span class="k tick"></span>{t('learn.chart.legend.central')}</li>
+    <li><span class="k band"></span>{t('learn.chart.legend.range')}</li>
+    <li><span class="k dot ind"></span>{t('learn.chart.legend.independent')}</li>
+  </ul>
+  <details class="numbers">
+    <summary>{t('learn.chart.table')}</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">{t('learn.chart.col.site')}</th><th scope="col">{t('learn.chart.col.measured')}</th><th scope="col">{t('learn.chart.col.central')}</th><th scope="col">{t('learn.chart.col.range')}</th><th scope="col">{t('learn.chart.col.used')}</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr><th scope="row">{r.name}</th><td>{measuredText(r)}</td><td>{n1.format(r.central)}</td><td>{range(r)}</td><td>{t(r.independent ? 'learn.chart.no' : 'learn.chart.yes')}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <slot />
+</figure>

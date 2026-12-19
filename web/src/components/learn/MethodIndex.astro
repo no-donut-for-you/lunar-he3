@@ -1,0 +1,68 @@
+---
+/**
+ * Side index of the method page: reading meter (bar and "N min left"), the sections (read ones get a check,
+ * the current one is highlighted) and the Plain / Technical switch. methodRead.ts drives it on the client.
+ */
+import type { T } from '@/i18n/t';
+import type { MethodSection } from './methodSections';
+interface Props { t: T; sections: MethodSection[] }
+const { t, sections } = Astro.props;
+const items = sections.filter((s) => s.nav);
+const total = Math.max(1, Math.round(items.reduce((a, s) => a + s.secs, 0) / 60));
+const tpl = t('method.minLeft');
+---
+<aside class="side" aria-label={t('learn.onThisPage')}>
+  <div class="reading">
+    <p class="label-mono">{t('method.reading')}</p>
+    <div class="meter"><span class="track"><span class="fill" data-m-fill></span></span><span class="left" data-m-left data-tpl={tpl}>{tpl.replace('{n}', String(total))}</span></div>
+  </div>
+  <div class="mode" role="group" aria-label={t('method.mode.label')}>
+    <button type="button" data-mode-btn="plain" aria-pressed="true">{t('method.mode.plain')}</button>
+    <button type="button" data-mode-btn="technical" aria-pressed="false">{t('method.mode.technical')}</button>
+  </div>
+  <details class="toc" data-m-toc>
+    <summary>{t('learn.onThisPage')}</summary>
+    <ol>
+      {items.map((s) => (
+        <li data-m-item={s.id} data-secs={Math.round(s.secs)} data-technical={s.technical ? '' : undefined}>
+          <a href={`#${s.id}`}><span class="mk" aria-hidden="true"></span><span>{s.title}</span></a>
+        </li>
+      ))}
+    </ol>
+  </details>
+</aside>
+<script is:inline>
+  // Open the index on wide screens before the first paint, so nothing moves.
+  if (matchMedia('(min-width: 1100px)').matches) document.querySelector('[data-m-toc]')?.setAttribute('open', '');
+</script>
+<style>
+  .side { display: grid; gap: var(--s-4); align-content: start; font-size: var(--fs-small); }
+  .reading { display: none; padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-2); }
+  .reading p { margin: 0 0 var(--s-3); color: var(--muted); }
+  .meter { display: flex; align-items: center; gap: var(--s-3); }
+  .track { flex: 1; height: 4px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+  .fill { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+  [dir='rtl'] .fill { transform-origin: right; }
+  .left { font-family: var(--mono); font-size: var(--fs-label); color: var(--text-2); white-space: nowrap; }
+  .mode { display: none; gap: var(--s-2); }
+  :global(html[data-method-mode]) .mode { display: flex; }
+  .mode button { min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-pill); border: 1px solid var(--line-2); background: transparent; color: var(--text-2); font: inherit; font-family: var(--mono); font-size: var(--fs-small); cursor: pointer; }
+  .mode button[aria-pressed='true'] { background: var(--accent-soft); border-color: rgba(242, 181, 68, 0.5); color: var(--accent-2); }
+  .toc { border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 var(--s-4); }
+  .toc summary { min-height: 48px; font-weight: 600; color: var(--text); }
+  ol { list-style: none; margin: 0 0 var(--s-3); padding: 0; }
+  li a { display: flex; align-items: center; gap: var(--s-3); min-height: 36px; padding: 4px var(--s-3); border-radius: var(--r-sm); color: var(--text-2); text-decoration: none; line-height: 1.3; }
+  li a:hover { color: var(--text); background: var(--bg-3); }
+  .mk { flex: none; width: 12px; display: inline-grid; place-items: center; color: var(--ok); }
+  .mk::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--line-2); }
+  li[data-state='done'] .mk::before { content: "✓"; width: auto; height: auto; background: none; font-size: 12px; }
+  li[data-state='current'] a { background: var(--bg-3); color: var(--text); font-weight: 600; }
+  li[data-state='current'] .mk::before { background: var(--accent); width: 7px; height: 7px; }
+  @media (min-width: 1100px) {
+    .side { position: sticky; top: calc(var(--header-h) + var(--s-5)); max-height: calc(100dvh - var(--header-h) - var(--s-7)); overflow-y: auto; }
+    .reading { display: block; }
+    .mode { order: 3; }
+    .toc { border: 0; padding: 0; }
+    .toc[open] summary { display: none; }
+  }
+</style>

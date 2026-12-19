@@ -1,0 +1,13 @@
+---
+/** Put at the end of a Learn page: when it scrolls into view the page counts as read (helunar.learn.read). */
+interface Props { page: 'faq' | 'method' | 'data' | 'about' }
+const { page } = Astro.props;
+---
+<span class="read-end" data-read-end={page} aria-hidden="true"></span>
+<script>
+  import { markReadAtEnd } from './readState';
+  for (const el of document.querySelectorAll<HTMLElement>('[data-read-end]')) markReadAtEnd(el.dataset.readEnd ?? '', el);
+</script>
+<style>
+  .read-end { display: block; height: 1px; }
+</style>

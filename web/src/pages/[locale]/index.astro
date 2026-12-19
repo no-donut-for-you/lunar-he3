@@ -1,0 +1,56 @@
+---
+import Base from '@/layouts/Base.astro';
+import StoryGlobe from '@/story/StoryGlobe';
+import Rail from '@/story/Rail';
+import Hero from '@/story/Hero.astro';
+import Chapter from '@/story/Chapter.astro';
+import StoryBar from '@/story/StoryBar.astro';
+import End from '@/story/End.astro';
+import { globeSetup, minutes, storyChapters } from '@/story/page';
+import { fitSites, type ChapterIn } from '@/story/data';
+import { sourceIds, storySources } from '@/story/sources';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+import { translator } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import { getDoc } from '@/i18n/docs';
+import '@/story/chapter.css';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const t = translator(locale);
+const story = await getDoc(locale, 'story');
+const raw = (story?.data.chapters ?? []) as ChapterIn[];
+const chapters = storyChapters(raw, t, locale);
+const { images, views, legends } = globeSetup(raw, t, locale);
+const total = chapters.length;
+const totalMin = minutes(chapters.reduce((s, c) => s + c.secs, 0));
+const methodHref = href(locale, 'learn/method');
+const methodDoc = await getDoc(locale, 'methodology');
+const sources = storySources(story?.rendered?.html ?? '', { ids: sourceIds(methodDoc?.rendered?.html ?? ''), href: methodHref, label: t('home.inMethod') });
+const rail = chapters.map((c) => ({ n: c.n, title: c.title, short: c.key?.short ?? '', secs: c.secs }));
+---
+<Base locale={locale}>
+  <StoryBar t={t} total={total} />
+  <section id="story" class="story">
+    <div class="globe-col">
+      <StoryGlobe client:idle views={views} images={images} label={t('meta.tagline')} legends={legends} />
+    </div>
+    <Hero t={t} locale={locale} chapters={chapters} minutes={totalMin} />
+    <aside class="rail-col">
+      <Rail items={rail} title={t('story.railTitle', { n: total })} leftTpl={t('story.minLeft', { n: '{n}' })} label={t('story.railTitle', { n: total })} />
+    </aside>
+    <ol class="chapters">
+      {chapters.map((c, i) => <Chapter t={t} c={c} total={total} prev={chapters[i - 1]} next={chapters[i + 1]} known={sources.ids} methodHref={methodHref} />)}
+    </ol>
+  </section>
+  <End t={t} locale={locale} chapters={chapters} sites={fitSites()} />
+  {sources.html && (
+    <section class="story-sources wrap" aria-labelledby="story-sources">
+      <h2 id="story-sources">{t('home.sourcesTitle')}</h2>
+      <div class="list" set:html={sources.html} />
+    </section>
+  )}
+</Base>
+<script>
+  import '@/story/progress';
+</script>

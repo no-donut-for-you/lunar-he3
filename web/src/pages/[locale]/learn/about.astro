@@ -1,0 +1,66 @@
+---
+import Base from '@/layouts/Base.astro';
+import LearnHead from '@/components/learn/LearnHead.astro';
+import CiteBox from '@/components/learn/CiteBox.astro';
+import ReadMark from '@/components/learn/ReadMark.astro';
+import NextStep from '@/components/ui/NextStep.astro';
+import { pageCitation } from '@/components/learn/cite';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+import { translator } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import credits from '@/data/credits.json';
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const t = translator(locale);
+const cite = pageCitation(t, locale, '');
+const data = href(locale, 'learn/data');
+---
+<Base locale={locale} title={t('about.title')} description={t('learn.aboutLead')}>
+  <div class="wrap">
+    <LearnHead locale={locale} t={t} title={t('about.title')} crumb={t('learn.cards.aboutTitle')} lead={t('about.what')} />
+    <div class="about prose">
+      <p>{t('about.why')}</p>
+      <section class="block card">
+        <h2 id="who">{t('about.who')}</h2>
+        <p>{t('about.whoBody')}</p>
+      </section>
+      <section class="block card">
+        <h2>{t('about.credits')}</h2>
+        <p class="muted">{t('about.creditsLead')}</p>
+        <ul class="credits">{credits.map((c) => <li><a href={c.url} rel="noopener">{c.name}</a><span>{c.org}</span></li>)}</ul>
+      </section>
+      <section class="block card">
+        <h2>{t('about.license')}</h2>
+        <p>{t('about.licenseBody')}</p>
+        <h2 id="changes">{t('about.changes')}</h2>
+        <p>{t('about.changesBody')}</p>
+        <p><a href={`${data}#changes`}>{t('about.changesLink')}</a></p>
+      </section>
+      <CiteBox t={t} text={cite.text} accessed={cite.accessed} heading={t('about.cite')} id="about-cite" />
+      <section class="block card">
+        <h2 id="contact">{t('about.contact')}</h2>
+        <p>{t('about.contactBody')}</p>
+        <p class="muted">{t('about.contactSoon')}</p>
+      </section>
+      <ReadMark page="about" />
+    </div>
+    <div class="end"><NextStep kicker={t('nextStep')} title={t('learn.next.atlas.title')} body={t('learn.next.atlas.body')} href={href(locale, 'atlas')} cta={t('learn.next.atlas.cta')} /></div>
+  </div>
+</Base>
+<style>
+  .about { max-width: 76ch; }
+  .about > p { color: var(--text-2); }
+  .block { margin-top: var(--s-5); padding: var(--s-5) var(--s-6); }
+  .block h2 { font-size: var(--fs-h3); font-weight: 600; margin: 0 0 var(--s-3); }
+  .block h2 + p { margin-top: 0; }
+  .block p { color: var(--text-2); }
+  .block p:last-child { margin-bottom: 0; }
+  .block h2:not(:first-child) { margin-top: var(--s-6); }
+  .credits { list-style: none; margin: var(--s-4) 0 0; padding: 0; }
+  .credits li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-4); padding-block: var(--s-3); border-top: 1px solid var(--line); margin: 0; }
+  .credits a { display: inline-flex; align-items: center; min-height: 24px; }
+  .credits span { color: var(--muted); font-size: var(--fs-small); }
+  .about :global(.cite) { margin-top: var(--s-5); }
+  .end { max-width: 76ch; margin: var(--s-8) 0 var(--s-9); }
+  @media (max-width: 560px) { .block { padding: var(--s-4) var(--s-5); } }
+</style>

@@ -1,0 +1,32 @@
+---
+/** Renders CHANGELOG.md: "## version (date)" headings, "- " items, **bold** and `code`. */
+interface Props { md?: string }
+const { md = '' } = Astro.props;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inline = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+const blocks: Array<{ head: string; items: string[]; text: string[] }> = [];
+for (const raw of md.split('\n')) {
+  const line = raw.trimEnd();
+  const h = line.match(/^##\s+(.+)/);
+  if (h) { blocks.push({ head: h[1], items: [], text: [] }); continue; }
+  const cur = blocks.at(-1);
+  if (!cur || !line || line.startsWith('# ')) continue;
+  if (line.startsWith('- ')) cur.items.push(line.slice(2));
+  else if (cur.items.length && /^\s/.test(raw)) cur.items[cur.items.length - 1] += ` ${line.trim()}`;
+  else cur.text.push(line);
+}
+---
+<div class="log">
+  {blocks.map((b) => (
+    <section>
+      <h3>{b.head}</h3>
+      {b.text.length > 0 && <p set:html={inline(b.text.join(' '))} />}
+      {b.items.length > 0 && <ul>{b.items.map((i) => <li set:html={inline(i)} />)}</ul>}
+    </section>
+  ))}
+</div>
+<style>
+  .log section + section { border-top: 1px solid var(--line); margin-top: var(--s-5); }
+  .log h3 { font-family: var(--mono); font-size: var(--fs-ui); }
+  .log li { margin-bottom: var(--s-2); color: var(--text-2); }
+</style>

@@ -1,0 +1,31 @@
+---
+import { marks, scales, Y_TICKS, type Frame, type PriceRow } from './chartGeom';
+interface Props {
+  rows: PriceRow[]; current: PriceRow; frame: Frame; xTicks: number[]; fmt: (n: number) => string; describe: (r: PriceRow) => string;
+  cls: string; label: string; today: number; todayLabel: string; gap: [number, number] | null;
+}
+const { rows, current, frame: f, xTicks, fmt, describe, cls, label, today, todayLabel, gap } = Astro.props;
+const { x, y } = scales(f);
+const ms = marks(rows, current, f);
+const base = f.H - f.bottom;
+const hatch = `hatch-${cls}`;
+---
+<svg class={`plot ${cls}`} viewBox={`0 0 ${f.W} ${f.H}`} width={f.W} height={f.H} role="group" aria-label={label}>
+  <defs>
+    <pattern id={hatch} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="6" /></pattern>
+  </defs>
+  <g class="grid" aria-hidden="true">
+    {gap && <rect class="gap" x={x(gap[0])} y={f.top} width={x(gap[1] + 1) - x(gap[0])} height={base - f.top} fill={`url(#${hatch})`} />}
+    {Y_TICKS.map((v) => (<g><line x1={f.left} x2={f.W - f.right} y1={y(v)} y2={y(v)} /><text x={f.left - 8} y={y(v) + 4} text-anchor="end">{fmt(v)}</text></g>))}
+    <line class="base" x1={f.left} x2={f.W - f.right} y1={base} y2={base} />
+    {xTicks.map((yr) => (<text x={x(yr)} y={base + 18} text-anchor="middle">{yr}</text>))}
+    <line class="today" x1={x(today)} x2={x(today)} y1={f.top - 8} y2={base} />
+    <text class="today-t" x={x(today) - 6} y={base - 8} text-anchor="end">{todayLabel}</text>
+  </g>
+  {ms.map((m) => (
+    <g class={`mark ${m.kind}${m.to - m.from > 1 && !m.now ? ' span' : ''}`} tabindex="0" role="img" aria-label={describe(m.row)} data-tip={describe(m.row)}>
+      <rect class="hit" x={m.x - 8} y={m.y - 8} width={m.w + 16} height={m.h + 16} />
+      <rect class="bar" x={m.x} y={m.y} width={m.w} height={m.h} rx="3" />
+    </g>
+  ))}
+</svg>

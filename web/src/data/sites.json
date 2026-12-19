@@ -1,0 +1,107 @@
+[
+  {
+    "id": "tranquillitatis",
+    "kind": "mare",
+    "lat": 8.5,
+    "lon": 31.4,
+    "radiusKm": 150
+  },
+  {
+    "id": "procellarum",
+    "kind": "mare",
+    "lat": 18.4,
+    "lon": -57.4,
+    "radiusKm": 250
+  },
+  {
+    "id": "imbrium",
+    "kind": "mare",
+    "lat": 32.8,
+    "lon": -15.6,
+    "radiusKm": 200
+  },
+  {
+    "id": "serenitatis",
+    "kind": "mare",
+    "lat": 28.0,
+    "lon": 17.5,
+    "radiusKm": 150
+  },
+  {
+    "id": "crisium",
+    "kind": "mare",
+    "lat": 17.0,
+    "lon": 59.1,
+    "radiusKm": 120
+  },
+  {
+    "id": "fecunditatis",
+    "kind": "mare",
+    "lat": -7.8,
+    "lon": 51.3,
+    "radiusKm": 120
+  },
+  {
+    "id": "apollo11",
+    "kind": "landing",
+    "lat": 0.674,
+    "lon": 23.473,
+    "radiusKm": 30
+  },
+  {
+    "id": "apollo17",
+    "kind": "landing",
+    "lat": 20.191,
+    "lon": 30.772,
+    "radiusKm": 30
+  },
+  {
+    "id": "rumker",
+    "kind": "landing",
+    "lat": 43.06,
+    "lon": -51.92,
+    "radiusKm": 40
+  },
+  {
+    "id": "aristarchus",
+    "kind": "mare",
+    "lat": 23.7,
+    "lon": -47.4,
+    "radiusKm": 40
+  },
+  {
+    "id": "tycho",
+    "kind": "highland",
+    "lat": -43.3,
+    "lon": -11.2,
+    "radiusKm": 45
+  },
+  {
+    "id": "vonkarman",
+    "kind": "highland",
+    "lat": -44.8,
+    "lon": 175.9,
+    "radiusKm": 60
+  },
+  {
+    "id": "spa",
+    "kind": "highland",
+    "lat": -53.0,
+    "lon": -169.0,
+    "radiusKm": 300
+  },
+  {
+    "id": "shackleton",
+    "kind": "polar",
+    "lat": -89.9,
+    "lon": 0.0,
+    "radiusKm": 30
+  },
+  {
+    "id": "peary",
+    "kind": "polar",
+    "lat": 88.6,
+    "lon": 33.0,
+    "radiusKm": 40
+  }
+]

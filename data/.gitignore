@@ -1,0 +1,8 @@
+# Reproducible with `python -m pipeline build`; only grids/ (small) is tracked.
+raw/
+work/
+cog/
+tiles/
+release/
+*.log
+*.aux.xml

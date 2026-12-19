@@ -1,0 +1,55 @@
+---
+/** The four Learn steps as cards in sequence. "Read" and "Next for you" come from helunar.learn.read on the client. */
+import type { T } from '@/i18n/t';
+import type { HubCard } from './hub';
+interface Props { t: T; cards: HubCard[]; label: string }
+const { t, cards, label } = Astro.props;
+---
+<ol class="steps" aria-label={label}>
+  {cards.map((c, i) => (
+    <li>
+      <a class="step" href={c.href} data-learn-card={c.id} data-state={i === 0 ? 'next' : ''}>
+        <span class="top">
+          <span class="n label-mono">{String(c.n).padStart(2, '0')}</span>
+          <span class="badge b-read label-mono">✓ {t('learn.state.read')}</span>
+          <span class="badge b-next label-mono">{t('learn.state.next')}</span>
+        </span>
+        <span class="title display">{c.title}</span>
+        <span class="body">{c.body}</span>
+        <span class="meta label-mono">{c.meta}</span>
+      </a>
+    </li>
+  ))}
+</ol>
+<script>
+  import { readPages } from './readState';
+  const read = readPages();
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-learn-card]')];
+  const next = cards.find((c) => !read.includes(c.dataset.learnCard ?? ''));
+  for (const c of cards) c.dataset.state = read.includes(c.dataset.learnCard ?? '') ? 'read' : c === next ? 'next' : '';
+</script>
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .steps li { position: relative; margin: 0; display: flex; }
+  .steps li + li::before { content: ""; position: absolute; top: 50%; inset-inline-start: calc(-1 * var(--s-4)); width: var(--s-4); height: 1px; background: var(--line-2); }
+  .step { flex: 1; display: flex; flex-direction: column; gap: var(--s-2); min-height: 220px; padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-2); text-decoration: none; color: var(--text); transition: border-color var(--t-fast), background var(--t-fast); }
+  .step:hover { border-color: var(--line-2); background: var(--bg-3); }
+  .step[data-state='next'] { border-color: rgba(242, 181, 68, 0.55); background: linear-gradient(180deg, rgba(242, 181, 68, 0.07), transparent 70%), var(--bg-2); }
+  .top { position: relative; display: flex; align-items: center; min-height: 28px; margin-bottom: var(--s-5); }
+  .n { color: var(--muted); }
+  .step[data-state='next'] .n { color: var(--accent); }
+  .badge { position: absolute; inset-inline-end: 0; top: 0; display: none; padding: 4px 10px; border-radius: var(--r-pill); text-transform: none; letter-spacing: 0.02em; }
+  .b-read { color: var(--ok); background: rgba(127, 209, 168, 0.12); }
+  .b-next { color: var(--accent-2); background: rgba(242, 181, 68, 0.14); }
+  .step[data-state='read'] .b-read, .step[data-state='next'] .b-next { display: inline-block; }
+  .title { font-size: clamp(1.75rem, 1.4rem + 1vw, 2.125rem); line-height: 1.1; }
+  .body { color: var(--text-2); font-size: var(--fs-ui); }
+  .meta { margin-top: auto; padding-top: var(--s-3); color: var(--muted); text-transform: none; letter-spacing: 0.02em; }
+  @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps li:nth-child(odd)::before { display: none; } }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; gap: var(--s-3); }
+    .steps li::before { display: none; }
+    .step { min-height: 0; padding: var(--s-4) var(--s-5); }
+    .top { margin-bottom: var(--s-2); }
+  }
+</style>

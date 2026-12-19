@@ -1,0 +1,81 @@
+---
+import Base from '@/layouts/Base.astro';
+import LearnHead from '@/components/learn/LearnHead.astro';
+import MethodIndex from '@/components/learn/MethodIndex.astro';
+import ShortVersion from '@/components/learn/ShortVersion.astro';
+import SectionNav from '@/components/learn/SectionNav.astro';
+import CalibrationChart from '@/components/learn/CalibrationChart.astro';
+import CiteBox from '@/components/learn/CiteBox.astro';
+import DataSources from '@/components/learn/DataSources.astro';
+import ReadMark from '@/components/learn/ReadMark.astro';
+import NextStep from '@/components/ui/NextStep.astro';
+import { localDate, pageCitation } from '@/components/learn/cite';
+import { methodPage } from '@/components/learn/methodHtml';
+import { methodSections } from '@/components/learn/methodSections';
+import { calibrationFacts } from '@/components/learn/calibration';
+import { manifest } from '@/story/legends';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+import { translator } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import { getDoc } from '@/i18n/docs';
+import '@/components/learn/method.css';
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const t = translator(locale);
+const doc = await getDoc(locale, 'methodology');
+const sections = methodSections(methodPage(doc?.rendered?.html ?? '').html);
+const nav = sections.filter((s) => s.nav);
+const title = doc?.data.title ?? t('learn.method');
+const model = String(manifest().model ?? doc?.data.model ?? '');
+const cite = pageCitation(t, locale, 'learn/method');
+const f = calibrationFacts();
+const n2 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 2 });
+const chart = { t, locale, title: t('learn.chart.title'), chip: t('method.chart.fit', { r2: n2.format(f.r2), loo: n2.format(f.loo) }) };
+const split = (body: string) => { const at = body.indexOf('</table>'); return at < 0 ? [body, ''] : [body.slice(0, at + 8), body.slice(at + 8)]; };
+---
+<Base locale={locale} title={title} description={t('learn.methodLead')}>
+  <script is:inline>
+    // Plain or Technical before the first paint. A link to a technical section opens Technical.
+    (function () {
+      var m = 'plain';
+      try { m = localStorage.getItem('helunar.method.mode') === 'technical' ? 'technical' : 'plain'; } catch (e) {}
+      if (location.hash.length > 1 && location.hash !== '#short') m = 'technical';
+      document.documentElement.dataset.methodMode = m;
+    })();
+  </script>
+  <div class="wrap">
+    <LearnHead locale={locale} t={t} title={title} crumb={t('learn.method')} chip={t('method.model', { model })} meta={t('method.updated', { date: localDate(doc?.data.updated ?? '', locale) })} />
+    <div class="method-layout">
+      <MethodIndex t={t} sections={sections} />
+      <article class="prose method">
+        {sections.map((s) => {
+          const i = nav.indexOf(s);
+          const [table, rest] = s.id === 'data' ? split(s.body) : [s.body, ''];
+          return (
+            <section data-sec={s.nav ? s.id : undefined} data-technical={s.technical ? '' : undefined} class={`sec sec-${s.id}`}>
+              <Fragment set:html={s.head} />
+              {s.id === 'short' && <ShortVersion t={t} locale={locale} />}
+              {s.id === 'calibration' && <CalibrationChart {...chart} id="cal-tech" level={4} />}
+              <Fragment set:html={table} />
+              {s.id === 'data' && <DataSources t={t} />}
+              <Fragment set:html={rest} />
+              {s.id === 'short' && (
+                <div class="plain-only">
+                  <CalibrationChart {...chart} id="cal-plain" level={3} />
+                  <button type="button" class="btn btn-arrow to-tech" data-to-technical>{t('method.toTechnical')}</button>
+                </div>
+              )}
+              {s.nav && <SectionNav t={t} prev={nav[i - 1]} next={nav[i + 1]} />}
+            </section>
+          );
+        })}
+        <CiteBox t={t} text={cite.text} accessed={cite.accessed} />
+        <div class="end"><NextStep kicker={t('nextStep')} title={t('learn.next.data.title')} body={t('learn.next.data.body')} href={href(locale, 'learn/data')} cta={t('learn.next.data.cta')} /></div>
+        <ReadMark page="method" />
+      </article>
+    </div>
+  </div>
+</Base>
+<script>
+  import '@/components/learn/methodRead';
+</script>

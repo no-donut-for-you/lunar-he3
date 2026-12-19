@@ -1,0 +1,1660 @@
+{
+  "updated": "2026-12-19",
+  "delivered": { "liters": 0, "due": "2029-04", "contract": "doe-interlune" },
+  "notes": {
+    "units": "Prices and volumes are liters of helium-3 gas at standard temperature and pressure. 1 liter weighs about 0.1345 grams, so 1 kilogram is about 7,430 liters.",
+    "coordinates": "Landing coordinates are approximate public values in selenographic degrees (east longitude positive). Check them before precise mapping. coordsConfidence tells how sure we are."
+  },
+  "price": {
+    "current": {
+      "low": 1900,
+      "high": 2600,
+      "unit": "USD/L",
+      "label": "estimate",
+      "note": "No official price is published. Industry sources report about 1,900 to 2,600 dollars per liter (PostQuantum 1,900 to 2,600, May 2026; Pulsar Helium 2,000 to 2,500, citing DOE sales in 2024 and 2025), and the Edelgas Group about 2,500. Interlune, a company that plans to sell it, gives its own figure of 20 million dollars per kilogram, about 2,700 dollars per liter; that figure is not part of our range.",
+      "confidence": "uncertain",
+      "sources": [
+        "postquantum-cryo",
+        "pulsar-about-he3",
+        "cim-helium-2025"
+      ]
+    },
+    "history": [
+      {
+        "period": "pre-2008",
+        "low": 40,
+        "high": 85,
+        "note": "Government auctions. Prices stayed steady.",
+        "confidence": "verified",
+        "sources": [
+          "crs-r41419",
+          "gao-11-472"
+        ]
+      },
+      {
+        "period": "2009",
+        "low": 450,
+        "high": 600,
+        "note": "Rationed sales. 450 for federal and commercial users, 600 for medical grade.",
+        "confidence": "verified",
+        "sources": [
+          "crs-r41419",
+          "gao-11-472"
+        ]
+      },
+      {
+        "period": "2010",
+        "low": 365,
+        "high": 485,
+        "note": "Rationed sales. 365 for federal and commercial users, 485 for medical.",
+        "confidence": "verified",
+        "sources": [
+          "crs-r41419"
+        ]
+      },
+      {
+        "period": "2010 open market",
+        "low": 2000,
+        "high": 2100,
+        "note": "During the shortage some buyers paid more than 2,000 dollars per liter outside the rationed system.",
+        "confidence": "secondary",
+        "sources": [
+          "physicstoday-2010",
+          "crs-r41419"
+        ]
+      },
+      {
+        "period": "2011",
+        "low": 600,
+        "high": 1000,
+        "note": "Rationed sales. 600 federal, 720 medical, 1,000 commercial.",
+        "confidence": "verified",
+        "sources": [
+          "crs-r41419"
+        ]
+      },
+      {
+        "period": "2024-2025",
+        "low": 2000,
+        "high": 2600,
+        "note": "Reported by industry sources. No official price list found.",
+        "confidence": "uncertain",
+        "sources": [
+          "pulsar-about-he3",
+          "postquantum-cryo"
+        ]
+      }
+    ]
+  },
+  "supply": [
+    {
+      "id": "us-tritium",
+      "bar": { "kind": "estimate", "year": 2011 },
+      "name": "US tritium stockpile (Savannah River Site)",
+      "litersPerYear": 8000,
+      "note": "Helium-3 forms as stored tritium decays. It is collected at Savannah River and sold by the DOE Isotope Program. The 8,000 liters figure is a 2011 estimate. DOE now says only that thousands of liters are released each year. A newer company estimate (Pulsar Helium and Lunar Helium-3 Mining, October 2026) puts US output at about 1 to 2 kg (about 7,400 to 14,900 liters) a year, with under 5 kg in stock.",
+      "confidence": "verified",
+      "sources": [
+        "doe-isotopes-he3",
+        "crs-r41419",
+        "pulsar-lh3m-2026"
+      ]
+    },
+    {
+      "id": "us-stockpile",
+      "name": "US government stockpile",
+      "litersPerYear": null,
+      "note": "About 235,000 liters at the 2001 peak. About 50,000 liters in 2010. No current public figure.",
+      "confidence": "verified",
+      "sources": [
+        "crs-r41419"
+      ]
+    },
+    {
+      "id": "russia",
+      "name": "Russia (tritium stockpile)",
+      "litersPerYear": null,
+      "note": "The US imported about 25,000 liters a year from 2004 to 2008. Russia cut exports in 2008.",
+      "confidence": "verified",
+      "sources": [
+        "crs-r41419",
+        "doe-isotopes-he3"
+      ]
+    },
+    {
+      "id": "opg-darlington",
+      "name": "Canada: Darlington nuclear station (Laurentis Energy Partners, Ontario Power Generation)",
+      "litersPerYear": null,
+      "note": "Tritium removed from CANDU reactor water decays into helium-3. Extraction was planned to start at the end of 2021 (Laurentis, September 2021), and Air Liquide signed a long-term deal in December 2021 to purify and sell it. Yearly output is not published.",
+      "confidence": "secondary",
+      "sources": [
+        "wnn-darlington",
+        "airliquide-2021",
+        "ans-darlington"
+      ]
+    },
+    {
+      "id": "interlune-cold-capture",
+      "bar": { "kind": "claim", "liters": 18600 },
+      "name": "Interlune Cold Capture (helium-3 from US natural-gas helium)",
+      "litersPerYear": null,
+      "note": "Made 99 percent pure helium-3 in a test. Interlune says it could make up to 2.5 kg (about 18,600 liters) a year if used widely. This is a company claim, not current output.",
+      "confidence": "verified",
+      "sources": [
+        "interlune-cold-capture-2026",
+        "interlune-afwerx-2025"
+      ]
+    },
+    {
+      "id": "pulsar-topaz",
+      "name": "Pulsar Helium Topaz well (Minnesota)",
+      "litersPerYear": null,
+      "note": "Two federal labs measured about 11 to 12 parts per billion of helium-3 in the gas. No production yet.",
+      "confidence": "verified",
+      "sources": [
+        "pulsar-labs-2026"
+      ]
+    },
+    {
+      "id": "natural-gas-potential",
+      "bar": { "kind": "potential", "year": 2011 },
+      "name": "US natural gas (potential)",
+      "litersPerYear": 26000,
+      "note": "A 2011 estimate of what domestic gas could yield. Not in production at that scale.",
+      "confidence": "verified",
+      "sources": [
+        "crs-r41419"
+      ]
+    }
+  ],
+  "demand": [
+    {
+      "id": "quantum",
+      "use": "Dilution refrigerators for quantum computers and physics labs",
+      "trend": "up",
+      "note": "These fridges cool chips to below 0.01 degrees above absolute zero. Each one holds about 5 to 40 liters today. Bigger machines may need hundreds or thousands of liters. The fridges reuse their gas, so demand follows new builds. Maybell says its ColdCloud design needs up to 80% less helium-3 per qubit (company claim, March 2026), which could slow demand.",
+      "confidence": "secondary",
+      "sources": [
+        "postquantum-cryo",
+        "tqi-maybell-2025",
+        "bluefors-2025",
+        "tqi-coldcloud-2026"
+      ]
+    },
+    {
+      "id": "neutron-detection",
+      "use": "Neutron detectors (border portals, science, oil wells)",
+      "trend": "down",
+      "note": "This drove the 2008 shortage. Each border portal monitor used about 50 liters. Most new detectors now use boron or lithium instead.",
+      "confidence": "verified",
+      "sources": [
+        "crs-r41419"
+      ]
+    },
+    {
+      "id": "lung-mri",
+      "use": "Lung MRI imaging",
+      "trend": "down",
+      "note": "Xenon-129 is the main replacement for helium-3 in lung scans.",
+      "confidence": "secondary",
+      "sources": [
+        "crs-r41419"
+      ]
+    },
+    {
+      "id": "fusion",
+      "use": "Fusion fuel (deuterium plus helium-3)",
+      "trend": "flat",
+      "note": "Helion plans to use it in the future, but to make its own helium-3 from deuterium in its machines, so its plans are not demand for helium-3 from the Moon. No machine has run on this fuel yet.",
+      "confidence": "secondary",
+      "sources": [
+        "helion-polaris-2026",
+        "axios-helion-2026",
+        "helion-faq"
+      ]
+    },
+    {
+      "id": "federal",
+      "bar": { "kind": "below", "liters": 6000 },
+      "use": "US federal programs",
+      "trend": "flat",
+      "note": "DOE expects federal demand below 6,000 liters a year. In October 2026 DOE named helium a critical material; the designation covers helium in general, not helium-3 specifically.",
+      "confidence": "verified",
+      "sources": [
+        "doe-isotopes-he3",
+        "doe-helium-critical-2026"
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "id": "doe-interlune",
+      "buyer": "US Department of Energy Isotope Program",
+      "seller": "Interlune",
+      "volume": "3 liters of helium-3 from the Moon",
+      "period": "Delivery by April 2029",
+      "value": null,
+      "status": "signed",
+      "date": "2025-05-07",
+      "note": "Price set near the market price on the signing date. Interlune calls it the first government purchase of a resource from space; NASA had already agreed in 2020 to buy small amounts of lunar soil from four companies for 1 to 15,000 dollars each.",
+      "confidence": "verified",
+      "sources": [
+        "interlune-doe-2025",
+        "nasa-regolith-2020"
+      ]
+    },
+    {
+      "id": "maybell-interlune",
+      "buyer": "Maybell Quantum",
+      "seller": "Interlune",
+      "volume": "Thousands of liters per year",
+      "period": "2029-2035",
+      "value": null,
+      "status": "signed",
+      "date": "2025-05-07",
+      "confidence": "verified",
+      "sources": [
+        "interlune-maybell-2025",
+        "geekwire-cold-capture-2026"
+      ],
+      "note": "Interlune says its first deliveries may be helium-3 separated from helium on Earth (Cold Capture), not helium-3 from the Moon."
+    },
+    {
+      "id": "bluefors-interlune",
+      "bar": { "kind": "upTo", "liters": 10000, "from": 2028 },
+      "buyer": "Bluefors",
+      "seller": "Interlune",
+      "volume": "Up to 10,000 liters per year",
+      "period": "2028-2037",
+      "value": "More than 300 million USD (press reports, not confirmed by the companies)",
+      "status": "signed",
+      "date": "2025-09-16",
+      "confidence": "verified",
+      "sources": [
+        "bluefors-2025",
+        "cim-helium-2025",
+        "geekwire-cold-capture-2026"
+      ],
+      "note": "Interlune says its first deliveries may be helium-3 separated from helium on Earth (Cold Capture), not helium-3 from the Moon."
+    },
+    {
+      "id": "nasa-interlune-payload",
+      "buyer": "NASA",
+      "seller": "Interlune",
+      "volume": "A payload to extract helium-3 from Moon soil",
+      "period": "18 months, flight in 2028",
+      "value": "6.9 million USD",
+      "status": "signed",
+      "date": "2026-05-04",
+      "confidence": "verified",
+      "sources": [
+        "interlune-nasa-2026"
+      ]
+    },
+    {
+      "id": "afwerx-interlune",
+      "buyer": "US Air Force (AFWERX)",
+      "seller": "Interlune",
+      "volume": "Scale up helium-3 separation on Earth",
+      "period": null,
+      "value": "1.25 million USD (press report)",
+      "status": "signed",
+      "date": "2025-11-19",
+      "confidence": "verified",
+      "sources": [
+        "interlune-afwerx-2025",
+        "tectonic-afwerx-2025"
+      ]
+    },
+    {
+      "id": "magnapetra-ispace",
+      "buyer": "Magna Petra",
+      "seller": "ispace-EUROPE",
+      "volume": "Fly NASA's MSOLO instrument to measure helium-3 on the Moon",
+      "period": "Moved from Mission 3 to Mission 4 or later (Mission 4 planned for 2029)",
+      "value": "About 22 million USD",
+      "status": "signed",
+      "date": "2025-10-03",
+      "confidence": "verified",
+      "sources": [
+        "ispace-magnapetra-2025",
+        "ispace-earnings-2026"
+      ]
+    },
+    {
+      "id": "airliquide-laurentis",
+      "buyer": "Air Liquide",
+      "seller": "Laurentis Energy Partners",
+      "volume": "Helium-3 from Darlington tritium",
+      "period": "Long term",
+      "value": null,
+      "status": "signed",
+      "date": "2021-12-07",
+      "confidence": "verified",
+      "sources": [
+        "airliquide-2021"
+      ]
+    },
+    {
+      "id": "pulsar-lh3m",
+      "buyer": "Lunar Helium-3 Mining",
+      "seller": "Pulsar Helium",
+      "volume": "Evaluate recovering helium-3 from the Topaz well gas",
+      "period": "Desk review first, then a possible pilot",
+      "value": null,
+      "status": "signed",
+      "date": "2026-10-14",
+      "note": "An evaluation agreement, not a purchase. The target is helium-3 of at least 95% purity.",
+      "confidence": "verified",
+      "sources": [
+        "pulsar-lh3m-2026"
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "id": "interlune",
+      "roles": ["seller"],
+      "name": "Interlune",
+      "country": "USA",
+      "role": "Plans to harvest helium-3 from the Moon. Also separates helium-3 on Earth.",
+      "url": "https://www.interlune.space",
+      "note": "Founded 2020. Led by former Blue Origin president Rob Meyerson. Apollo 17 astronaut Harrison Schmitt is an advisor. Reports 23 million USD of venture money and nearly 500 million USD in signed purchase agreements.",
+      "confidence": "verified",
+      "sources": [
+        "interlune-about",
+        "interlune-cold-capture-2026"
+      ]
+    },
+    {
+      "id": "bluefors",
+      "roles": ["buyer"],
+      "name": "Bluefors",
+      "country": "Finland",
+      "role": "Makes dilution refrigerators. Buyer of lunar helium-3.",
+      "url": "https://bluefors.com",
+      "note": "Agreed to buy up to 10,000 liters a year from Interlune. First deliveries may come from helium on Earth, not the Moon.",
+      "confidence": "verified",
+      "sources": [
+        "bluefors-2025",
+        "geekwire-cold-capture-2026"
+      ]
+    },
+    {
+      "id": "maybell",
+      "roles": ["buyer"],
+      "name": "Maybell Quantum",
+      "country": "USA",
+      "role": "Makes dilution refrigerators. Buyer of lunar helium-3.",
+      "url": "https://www.maybellquantum.com",
+      "note": "Interlune's first commercial customer. First deliveries may come from helium on Earth, not the Moon.",
+      "confidence": "verified",
+      "sources": [
+        "interlune-maybell-2025",
+        "geekwire-cold-capture-2026"
+      ]
+    },
+    {
+      "id": "quantum-design-nanoscience",
+      "roles": ["equipment"],
+      "name": "Oxford Instruments NanoScience (now part of Quantum Design)",
+      "country": "UK (owner in USA)",
+      "role": "Makes dilution refrigerators.",
+      "url": "https://nanoscience.oxinst.com",
+      "note": "Quantum Design completed the purchase in January 2026 (a 60 million GBP deal announced in June 2025).",
+      "confidence": "verified",
+      "sources": [
+        "oxinst-sale-2025",
+        "tqi-qd-nanoscience-2026"
+      ]
+    },
+    {
+      "id": "vermeer",
+      "roles": ["equipment"],
+      "name": "Vermeer",
+      "country": "USA",
+      "role": "Builds Interlune's Moon excavator.",
+      "url": "https://www.vermeer.com",
+      "note": "The full-size prototype is designed to dig 100 metric tons of soil per hour. That is a design goal, not a tested rate.",
+      "confidence": "secondary",
+      "sources": [
+        "space-excavator-2025",
+        "interlune-vermeer-2026"
+      ]
+    },
+    {
+      "id": "astrolab",
+      "roles": ["equipment"],
+      "name": "Astrolab",
+      "country": "USA",
+      "role": "Builds the FLIP rover that carries Interlune's helium-3 camera.",
+      "url": "https://www.astrolab.space",
+      "note": "FLIP rides on Astrobotic's Griffin-1 lander.",
+      "confidence": "verified",
+      "sources": [
+        "astrolab-interlune-2025"
+      ]
+    },
+    {
+      "id": "astrobotic",
+      "roles": ["lander"],
+      "name": "Astrobotic",
+      "country": "USA",
+      "role": "Builds the Griffin lander.",
+      "url": "https://www.astrobotic.com",
+      "note": "Griffin-1 is planned no earlier than January 2027 on a Falcon Heavy.",
+      "confidence": "secondary",
+      "sources": [
+        "astrobotic-griffin-update",
+        "wiki-griffin1"
+      ]
+    },
+    {
+      "id": "magna-petra",
+      "roles": ["explorer"],
+      "name": "Magna Petra",
+      "country": "USA",
+      "role": "Startup planning to measure and extract lunar helium-3.",
+      "url": "https://magnapetra.com",
+      "note": "Working with ispace and NASA Kennedy Space Center. Its helium-3 instrument moved to ispace Mission 4 or later.",
+      "confidence": "verified",
+      "sources": [
+        "ispace-magnapetra-2024",
+        "ispace-magnapetra-2025",
+        "ispace-earnings-2026"
+      ]
+    },
+    {
+      "id": "ispace",
+      "roles": ["lander"],
+      "name": "ispace",
+      "country": "Japan",
+      "role": "Lunar lander company. Will fly Magna Petra's helium-3 instrument on Mission 4 or later.",
+      "url": "https://ispace-inc.com",
+      "note": "NASA and ispace ended its CLPS task order with Draper (CP-12) by mutual agreement in July 2026.",
+      "confidence": "secondary",
+      "sources": [
+        "ispace-draper-2026",
+        "ispace-earnings-2026"
+      ]
+    },
+    {
+      "id": "laurentis",
+      "roles": ["supplier"],
+      "name": "Laurentis Energy Partners (Ontario Power Generation)",
+      "country": "Canada",
+      "role": "Collects helium-3 from stored reactor tritium.",
+      "url": "https://www.laurentis.com",
+      "note": "Air Liquide distributes the gas.",
+      "confidence": "secondary",
+      "sources": [
+        "wnn-darlington",
+        "airliquide-2021"
+      ]
+    },
+    {
+      "id": "pulsar",
+      "roles": ["explorer"],
+      "name": "Pulsar Helium",
+      "country": "USA / Canada",
+      "role": "Helium explorer with a helium-3 rich well in Minnesota.",
+      "url": "https://pulsarhelium.com",
+      "note": "Signed an evaluation agreement with Lunar Helium-3 Mining in October 2026 (desk review first, then a possible pilot; target at least 95% purity).",
+      "confidence": "verified",
+      "sources": [
+        "pulsar-labs-2026",
+        "pulsar-lh3m-2026"
+      ]
+    },
+    {
+      "id": "helion",
+      "roles": ["fusion"],
+      "name": "Helion Energy",
+      "country": "USA",
+      "role": "Fusion company that wants to use helium-3 as fuel.",
+      "url": "https://www.helionenergy.com",
+      "note": "Building a 50 MW plant for Microsoft. Says first operations in 2028 and full power later. Has not yet run on helium-3 fuel. Plans to make its own helium-3 from deuterium in its machines.",
+      "confidence": "secondary",
+      "sources": [
+        "helion-polaris-2026",
+        "axios-helion-2026",
+        "helion-license-2026",
+        "helion-faq"
+      ]
+    },
+    {
+      "id": "cas-nimte",
+      "roles": ["explorer"],
+      "name": "Chinese Academy of Sciences (NIMTE)",
+      "country": "China",
+      "role": "Studies helium-3 in Chang'e-5 Moon samples.",
+      "url": "https://english.cas.cn",
+      "note": "Found helium-3 trapped in tiny bubbles in lunar soil. China has not announced a helium-3 mining program.",
+      "confidence": "verified",
+      "sources": [
+        "cas-nimte-2026"
+      ]
+    }
+  ],
+  "missions": [
+    {
+      "id": "change5",
+      "name": "Chang'e-5",
+      "agency": "CNSA (China)",
+      "target": "Oceanus Procellarum, near Mons Rumker",
+      "date": "2020-12",
+      "status": "success",
+      "he3Relevance": "Its soil has two published helium-3 values that disagree: 3.7 ppb (Li et al. 2023) and 11.2 ppb (Zhang et al. 2024), from different scoops measured the same way. Helium-3 was also found in tiny bubbles in its grains.",
+      "lat": 43.06,
+      "lon": -51.92,
+      "coordsConfidence": "secondary",
+      "sources": [
+        "li-change5-2023",
+        "zhang-change5-2024",
+        "cas-nimte-2026"
+      ]
+    },
+    {
+      "id": "peregrine1",
+      "name": "Peregrine Mission One",
+      "agency": "Astrobotic / NASA CLPS",
+      "target": "Sinus Viscositatis, near the Gruithuisen Domes",
+      "date": "2024-01-08",
+      "status": "failed",
+      "he3Relevance": "None. A fuel leak stopped it before landing.",
+      "lat": null,
+      "lon": null,
+      "coordsConfidence": null,
+      "sources": [
+        "wiki-clps"
+      ]
+    },
+    {
+      "id": "im1",
+      "name": "IM-1 Odysseus",
+      "agency": "Intuitive Machines / NASA CLPS",
+      "target": "Near Malapert A, south polar region",
+      "date": "2024-02-22",
+      "status": "partial",
+      "he3Relevance": "None directly. Landed but tipped over.",
+      "lat": -80.13,
+      "lon": 1.44,
+      "coordsConfidence": "secondary",
+      "sources": [
+        "wiki-clps"
+      ]
+    },
+    {
+      "id": "change6",
+      "name": "Chang'e-6",
+      "agency": "CNSA (China)",
+      "target": "Apollo basin, far side",
+      "date": "2024-06-25",
+      "status": "success",
+      "he3Relevance": "First samples from the far side. Its soil holds about 4.4 ppb of helium-3 (Zhang et al. 2026), and its helium follows the titanium mineral ilmenite.",
+      "lat": -41.63,
+      "lon": -153.99,
+      "coordsConfidence": "secondary",
+      "sources": [
+        "wiki-change6",
+        "xinhua-change6-2024",
+        "zhang-change6-2026"
+      ]
+    },
+    {
+      "id": "blueghost1",
+      "name": "Blue Ghost Mission 1",
+      "agency": "Firefly / NASA CLPS",
+      "target": "Mons Latreille, Mare Crisium",
+      "date": "2025-03-02",
+      "status": "success",
+      "he3Relevance": "None directly. First fully successful CLPS landing.",
+      "lat": 18.56,
+      "lon": 61.81,
+      "coordsConfidence": "secondary",
+      "sources": [
+        "wiki-clps"
+      ]
+    },
+    {
+      "id": "im2",
+      "name": "IM-2 Athena",
+      "agency": "Intuitive Machines / NASA CLPS",
+      "target": "Mons Mouton, south polar region",
+      "date": "2025-03-06",
+      "status": "partial",
+      "he3Relevance": "Carried a drill and mass spectrometer for gases in the soil. Tipped over on landing.",
+      "lat": -84.79,
+      "lon": 29.2,
+      "coordsConfidence": "secondary",
+      "sources": [
+        "wiki-im2"
+      ]
+    },
+    {
+      "id": "artemis2",
+      "name": "Artemis II",
+      "agency": "NASA",
+      "target": "Crewed flyby of the Moon",
+      "date": "2026-04",
+      "status": "success",
+      "he3Relevance": "None. No landing.",
+      "lat": null,
+      "lon": null,
+      "coordsConfidence": null,
+      "sources": [
+        "wiki-artemis"
+      ]
+    },
+    {
+      "id": "griffin1",
+      "name": "Griffin Mission One (with FLIP rover)",
+      "agency": "Astrobotic / Astrolab / NASA CLPS",
+      "target": "Near Nobile crater, south polar region",
+      "date": "2027",
+      "status": "planned",
+      "he3Relevance": "Carries Interlune's camera, the first instrument built to estimate helium-3 from pictures taken on the surface. It reads titanium and soil age, the same clues our map uses, and lands near the south pole, where the map makes no claim.",
+      "lat": -85.2,
+      "lon": 53.5,
+      "coordsConfidence": "uncertain",
+      "dateConfidence": "uncertain",
+      "dateNote": "No earlier than January 2027 (NASA and Voyager, late 2026). Earlier targets: late 2026, July 2026.",
+      "sources": [
+        "astrobotic-griffin-update",
+        "wiki-griffin1",
+        "space-griffin-2026",
+        "astrolab-interlune-2025"
+      ]
+    },
+    {
+      "id": "change7",
+      "name": "Chang'e-7",
+      "agency": "CNSA (China)",
+      "target": "Rim of Shackleton crater, south pole",
+      "date": "2027",
+      "status": "delayed",
+      "he3Relevance": "Will survey resources such as water ice near the pole.",
+      "lat": null,
+      "lon": null,
+      "coordsConfidence": null,
+      "sources": [
+        "spacewatch-change7",
+        "sciam-change7"
+      ]
+    },
+    {
+      "id": "bluemoon-mk1",
+      "name": "Blue Moon MK1 Pathfinder",
+      "agency": "Blue Origin / NASA CLPS",
+      "target": "Shackleton connecting ridge, south pole",
+      "date": "2027",
+      "status": "delayed",
+      "he3Relevance": "None directly. Delayed after the New Glenn rocket exploded on its pad in May 2026.",
+      "lat": -89.4,
+      "lon": -137,
+      "coordsConfidence": "uncertain",
+      "sources": [
+        "sfn-newglenn-2026",
+        "tnw-newglenn-2027"
+      ]
+    },
+    {
+      "id": "im3",
+      "name": "IM-3",
+      "agency": "Intuitive Machines / NASA CLPS",
+      "target": "Reiner Gamma",
+      "date": "2027",
+      "status": "planned",
+      "he3Relevance": "None directly.",
+      "lat": 7.5,
+      "lon": -59.0,
+      "coordsConfidence": "uncertain",
+      "sources": [
+        "wiki-clps"
+      ]
+    },
+    {
+      "id": "artemis3",
+      "name": "Artemis III",
+      "agency": "NASA",
+      "target": "Test flight in Earth orbit",
+      "date": "2027",
+      "status": "planned",
+      "he3Relevance": "None. Changed in February 2026 to a docking test in Earth orbit without a landing.",
+      "lat": null,
+      "lon": null,
+      "coordsConfidence": null,
+      "sources": [
+        "wiki-artemis3"
+      ]
+    },
+    {
+      "id": "ispace-m3",
+      "name": "ispace Mission 4 or later (MSOLO for Magna Petra)",
+      "agency": "ispace-EUROPE",
+      "target": "Not announced",
+      "date": "2029",
+      "status": "planned",
+      "he3Relevance": "Carries a NASA mass spectrometer that can measure helium-3. It was planned for Mission 3 (now 2028) and moved to Mission 4 or later.",
+      "lat": null,
+      "lon": null,
+      "coordsConfidence": null,
+      "dateConfidence": "uncertain",
+      "sources": [
+        "ispace-magnapetra-2025",
+        "ispace-earnings-2026"
+      ]
+    },
+    {
+      "id": "interlune-payload",
+      "name": "Interlune helium-3 extraction payload",
+      "agency": "Interlune / NASA CLPS",
+      "target": "Not announced (Interlune prefers sites near the equator)",
+      "date": "2028",
+      "status": "planned",
+      "he3Relevance": "Will dig soil, heat it to release gases, and measure the helium-3 it gets.",
+      "lat": null,
+      "lon": null,
+      "coordsConfidence": null,
+      "sources": [
+        "interlune-nasa-2026",
+        "universetoday-prospect"
+      ]
+    },
+    {
+      "id": "artemis4",
+      "name": "Artemis IV",
+      "agency": "NASA",
+      "target": "South polar region (site not chosen)",
+      "date": "2028",
+      "status": "planned",
+      "he3Relevance": "First crewed landing since Apollo. Could bring back polar samples.",
+      "lat": null,
+      "lon": null,
+      "coordsConfidence": null,
+      "sources": [
+        "wiki-artemis3"
+      ]
+    },
+    {
+      "id": "change8",
+      "name": "Chang'e-8",
+      "agency": "CNSA (China)",
+      "target": "South polar region",
+      "date": "2029",
+      "status": "planned",
+      "he3Relevance": "Will test using Moon soil as a resource.",
+      "lat": null,
+      "lon": null,
+      "coordsConfidence": null,
+      "sources": [
+        "people-change8"
+      ]
+    },
+    {
+      "id": "ilrs",
+      "name": "International Lunar Research Station (basic)",
+      "agency": "China, Russia and partners",
+      "target": "South polar region",
+      "date": "2035",
+      "status": "planned",
+      "he3Relevance": "A long-term base that could support resource work.",
+      "lat": null,
+      "lon": null,
+      "coordsConfidence": null,
+      "sources": [
+        "people-change8"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "1967-10-10",
+      "title": "Outer Space Treaty takes effect",
+      "detail": "No country can claim the Moon. Countries are responsible for their companies in space.",
+      "category": "policy",
+      "confidence": "verified",
+      "sources": [
+        "unoosa-ost"
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "US helium-3 stockpile peaks",
+      "detail": "The stockpile reached about 235,000 liters.",
+      "category": "supply",
+      "confidence": "verified",
+      "sources": [
+        "crs-r41419"
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Helium-3 shortage begins",
+      "detail": "Demand for border neutron detectors grew to about 70,000 to 80,000 liters a year. Russia cut exports.",
+      "category": "supply",
+      "confidence": "verified",
+      "sources": [
+        "crs-r41419",
+        "doe-isotopes-he3"
+      ]
+    },
+    {
+      "date": "2009-09",
+      "title": "US ends helium-3 auctions",
+      "detail": "A White House committee started rationing. The price was set at 450 dollars per liter.",
+      "category": "price",
+      "confidence": "verified",
+      "sources": [
+        "crs-r41419"
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "Shortage peak",
+      "detail": "The stockpile fell to about 50,000 liters. Some buyers paid more than 2,000 dollars per liter.",
+      "category": "price",
+      "confidence": "secondary",
+      "sources": [
+        "crs-r41419",
+        "physicstoday-2010"
+      ]
+    },
+    {
+      "date": "2015-11-25",
+      "title": "US law on space resources",
+      "detail": "US citizens may own and sell resources they collect in space.",
+      "category": "policy",
+      "confidence": "verified",
+      "sources": [
+        "congress-hr2262"
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Interlune founded",
+      "detail": "A Seattle company formed to harvest helium-3 from the Moon.",
+      "category": "company",
+      "confidence": "verified",
+      "sources": [
+        "interlune-doe-2025"
+      ]
+    },
+    {
+      "date": "2020-10-13",
+      "title": "Artemis Accords signed",
+      "detail": "Eight countries agreed on rules for Moon work, including using resources.",
+      "category": "policy",
+      "confidence": "verified",
+      "sources": [
+        "state-artemis-accords"
+      ]
+    },
+    {
+      "date": "2021-12",
+      "title": "Canada starts producing helium-3",
+      "detail": "Laurentis planned to start extraction at Darlington by the end of 2021, and Air Liquide signed to sell it.",
+      "category": "supply",
+      "confidence": "verified",
+      "sources": [
+        "wnn-darlington",
+        "airliquide-2021"
+      ]
+    },
+    {
+      "date": "2024-03-13",
+      "title": "Interlune comes out of stealth",
+      "detail": "It announced 18 million dollars in seed funding.",
+      "category": "company",
+      "confidence": "verified",
+      "sources": [
+        "interlune-seed-2024"
+      ]
+    },
+    {
+      "date": "2024-06-25",
+      "title": "Chang'e-6 returns far side samples",
+      "detail": "China brought back the first soil from the far side of the Moon, about 1.9 kg.",
+      "category": "mission",
+      "confidence": "secondary",
+      "sources": [
+        "wiki-change6",
+        "xinhua-change6-2024"
+      ]
+    },
+    {
+      "date": "2024-12-10",
+      "title": "ispace and Magna Petra team up",
+      "detail": "They agreed to work on missions to find and collect lunar helium-3.",
+      "category": "company",
+      "confidence": "verified",
+      "sources": [
+        "ispace-magnapetra-2024"
+      ]
+    },
+    {
+      "date": "2025-03-02",
+      "title": "Blue Ghost lands on the Moon",
+      "detail": "The first fully successful NASA commercial landing.",
+      "category": "mission",
+      "confidence": "secondary",
+      "sources": [
+        "wiki-clps"
+      ]
+    },
+    {
+      "date": "2025-05",
+      "title": "Moon excavator prototype shown",
+      "detail": "Interlune and Vermeer showed a full-size digger designed to handle 100 tons of soil per hour.",
+      "category": "company",
+      "confidence": "secondary",
+      "sources": [
+        "space-excavator-2025"
+      ]
+    },
+    {
+      "date": "2025-05-07",
+      "title": "DOE and Maybell agree to buy lunar helium-3",
+      "detail": "DOE will buy 3 liters by April 2029. Maybell will buy thousands of liters a year from 2029 to 2035.",
+      "category": "contract",
+      "confidence": "verified",
+      "sources": [
+        "interlune-doe-2025",
+        "interlune-maybell-2025"
+      ]
+    },
+    {
+      "date": "2025-08-05",
+      "title": "Helium-3 camera gets a ride",
+      "detail": "Interlune's camera will fly on the Astrolab FLIP rover aboard Griffin-1.",
+      "category": "mission",
+      "confidence": "verified",
+      "sources": [
+        "astrolab-interlune-2025"
+      ]
+    },
+    {
+      "date": "2025-09-16",
+      "title": "Bluefors deal",
+      "detail": "Bluefors agreed to buy up to 10,000 liters a year from 2028 to 2037. Press reports value it at over 300 million dollars.",
+      "category": "contract",
+      "confidence": "verified",
+      "sources": [
+        "bluefors-2025",
+        "cim-helium-2025"
+      ]
+    },
+    {
+      "date": "2025-10-03",
+      "title": "Helium-3 instrument booked on ispace",
+      "detail": "Magna Petra will pay ispace about 22 million dollars to fly a NASA instrument that measures helium-3.",
+      "category": "contract",
+      "confidence": "verified",
+      "sources": [
+        "ispace-magnapetra-2025"
+      ]
+    },
+    {
+      "date": "2025-11-19",
+      "title": "Air Force contract for Earth helium-3",
+      "detail": "Interlune got a contract worth 1.25 million dollars to scale up its method for separating helium-3 from ordinary helium.",
+      "category": "contract",
+      "confidence": "verified",
+      "sources": [
+        "interlune-afwerx-2025",
+        "tectonic-afwerx-2025"
+      ]
+    },
+    {
+      "date": "2026-01-19",
+      "title": "Helium-3 found in Minnesota gas",
+      "detail": "Two US federal labs confirmed about 11 to 12 parts per billion of helium-3 at Pulsar Helium's well.",
+      "category": "supply",
+      "confidence": "verified",
+      "sources": [
+        "pulsar-labs-2026"
+      ]
+    },
+    {
+      "date": "2026-01-28",
+      "title": "Interlune SAFE round",
+      "detail": "Interlune filed for a 5 million dollar SAFE in January 2026, with 500,000 dollars sold to six investors at filing. A new SEC filing on September 15 shows a 5 million dollar SAFE bought by one investor, first sale August 31.",
+      "category": "company",
+      "confidence": "secondary",
+      "sources": [
+        "cosmiclog-interlune-2026",
+        "geekwire-safe-2026",
+        "runtimewire-interlune"
+      ]
+    },
+    {
+      "date": "2026-02-27",
+      "title": "Artemis III changed",
+      "detail": "NASA made Artemis III a test in Earth orbit. The first crewed landing moved to Artemis IV in 2028.",
+      "category": "mission",
+      "confidence": "secondary",
+      "sources": [
+        "wiki-artemis3"
+      ]
+    },
+    {
+      "date": "2026-03-13",
+      "title": "Maybell shows ColdCloud",
+      "detail": "Maybell says its new cooling design needs up to 80% less helium-3 per qubit. This is a company claim.",
+      "category": "company",
+      "confidence": "secondary",
+      "sources": [
+        "tqi-coldcloud-2026"
+      ]
+    },
+    {
+      "date": "2026-04",
+      "title": "Artemis II flies around the Moon",
+      "detail": "Four astronauts flew past the Moon and came back.",
+      "category": "mission",
+      "confidence": "secondary",
+      "sources": [
+        "wiki-artemis"
+      ]
+    },
+    {
+      "date": "2026-05-04",
+      "title": "NASA funds helium-3 extraction test",
+      "detail": "NASA gave Interlune 6.9 million dollars for a payload that will try to pull helium-3 from Moon soil in 2028.",
+      "category": "contract",
+      "confidence": "verified",
+      "sources": [
+        "interlune-nasa-2026"
+      ]
+    },
+    {
+      "date": "2026-05-28",
+      "title": "New Glenn explodes on the pad",
+      "detail": "The blast delayed Blue Origin's Blue Moon lander to 2027.",
+      "category": "mission",
+      "confidence": "secondary",
+      "sources": [
+        "sfn-newglenn-2026"
+      ]
+    },
+    {
+      "date": "2026-07-09",
+      "title": "ispace and Draper task order ended",
+      "detail": "NASA's CLPS task order CP-12 with Draper and ispace-U.S. was ended by mutual agreement (announced July 15).",
+      "category": "mission",
+      "confidence": "verified",
+      "sources": [
+        "ispace-draper-2026"
+      ]
+    },
+    {
+      "date": "2026-07-20",
+      "title": "Pure helium-3 made from US helium",
+      "detail": "Interlune made 99 percent pure helium-3 on Earth. It says it has nearly 500 million dollars in signed purchase deals.",
+      "category": "supply",
+      "confidence": "verified",
+      "sources": [
+        "interlune-cold-capture-2026"
+      ]
+    },
+    {
+      "date": "2026-07-24",
+      "title": "Helium-3 bubbles in Chang'e-5 soil",
+      "detail": "Chinese scientists reported helium-3 trapped in tiny bubbles in Moon soil.",
+      "category": "mission",
+      "confidence": "verified",
+      "sources": [
+        "cas-nimte-2026"
+      ]
+    },
+    {
+      "date": "2026-08-12",
+      "title": "Magna Petra instrument moves off ispace Mission 3",
+      "detail": "ispace said the helium-3 instrument will fly on Mission 4 or later, planned for 2029. Mission 3 is now planned for 2028.",
+      "category": "mission",
+      "confidence": "verified",
+      "sources": [
+        "ispace-earnings-2026"
+      ]
+    },
+    {
+      "date": "2026-08-23",
+      "title": "Chang'e-7 delayed",
+      "detail": "China missed its 2026 launch window. The south pole mission moved to 2027.",
+      "category": "mission",
+      "confidence": "secondary",
+      "sources": [
+        "spacewatch-change7"
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "title": "Pulsar Helium and Lunar Helium-3 Mining sign",
+      "detail": "An evaluation agreement on recovering helium-3 from the Topaz well gas: desk review first, then a possible pilot.",
+      "category": "supply",
+      "confidence": "verified",
+      "sources": [
+        "pulsar-lh3m-2026"
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "title": "DOE names helium a critical material",
+      "detail": "The designation covers helium in general, not helium-3 specifically.",
+      "category": "policy",
+      "confidence": "verified",
+      "sources": [
+        "doe-helium-critical-2026",
+        "fedreg-helium-2026"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Artemis Accords reach 79 countries",
+      "detail": "Kazakhstan signed. 20 countries joined in 2026, a record.",
+      "category": "policy",
+      "confidence": "verified",
+      "sources": [
+        "nasa-kazakhstan-2026"
+      ]
+    },
+    {
+      "date": "2027-01",
+      "title": "Griffin-1 launch (no earlier than January 2027)",
+      "detail": "Will carry the first camera built to look for helium-3 on the Moon. It lands near the south pole, where our map makes no claim.",
+      "category": "mission",
+      "confidence": "uncertain",
+      "sources": [
+        "astrobotic-griffin-update",
+        "wiki-griffin1"
+      ]
+    },
+    {
+      "date": "2028",
+      "title": "Interlune extraction test and Artemis IV (planned)",
+      "detail": "Interlune plans its first helium-3 extraction on the Moon. NASA plans the first crewed landing since 1972. Bluefors deliveries may start, possibly with helium-3 from Earth (Cold Capture).",
+      "category": "mission",
+      "confidence": "uncertain",
+      "sources": [
+        "interlune-nasa-2026",
+        "wiki-artemis3",
+        "bluefors-2025",
+        "geekwire-cold-capture-2026"
+      ]
+    },
+    {
+      "date": "2029-04",
+      "title": "DOE helium-3 delivery deadline",
+      "detail": "Interlune must deliver 3 liters of lunar helium-3 to DOE by this date.",
+      "category": "contract",
+      "confidence": "verified",
+      "sources": [
+        "interlune-doe-2025"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "doe-isotopes-he3",
+      "title": "Supply and Demand of Helium-3",
+      "publisher": "DOE Isotope Program",
+      "url": "https://www.isotopes.gov/Supply-and-Demand-of-Helium-3",
+      "date": null, "accessed": "2026-12-19"
+    },
+    {
+      "id": "crs-r41419",
+      "title": "The Helium-3 Shortage: Supply, Demand, and Options for Congress (R41419)",
+      "publisher": "Congressional Research Service",
+      "url": "https://www.everycrsreport.com/files/20111006_R41419_7303f1d7c70786db47dd2aa18ba24f7a85e9c23d.html",
+      "date": "2011-10-06"
+    },
+    {
+      "id": "gao-11-472",
+      "title": "Managing Critical Isotopes: Weaknesses in DOE's Management of Helium-3",
+      "publisher": "GAO",
+      "url": "https://www.gao.gov/assets/a318380.html",
+      "date": "2011"
+    },
+    {
+      "id": "physicstoday-2010",
+      "title": "DOE begins rationing helium-3",
+      "publisher": "Physics Today",
+      "url": "https://physicstoday.aip.org/news/doe-begins-rationing-helium-3",
+      "date": "2010"
+    },
+    {
+      "id": "pulsar-about-he3",
+      "title": "About helium-3",
+      "publisher": "Pulsar Helium",
+      "url": "https://pulsarhelium.com/he-hub/about-he/",
+      "date": null, "accessed": "2026-12-19"
+    },
+    {
+      "id": "postquantum-cryo",
+      "title": "Quantum Cryogenic Infrastructure and Helium-3 Guide",
+      "publisher": "PostQuantum",
+      "url": "https://postquantum.com/building-quantum-computers/quantum-cryogenic-infrastructure-helium3/",
+      "date": "2026-05-23"
+    },
+    {
+      "id": "wnn-darlington",
+      "title": "Helium-3 to be extracted from Canadian tritium",
+      "publisher": "World Nuclear News",
+      "url": "https://world-nuclear-news.org/articles/helium-3-to-be-extracted-from-canadian-tritium",
+      "date": "2021-09-16"
+    },
+    {
+      "id": "ans-darlington",
+      "title": "Helium-3 to be produced from tritium stored at Canada's Darlington station",
+      "publisher": "American Nuclear Society",
+      "url": "https://ans.org/news/article-3256/helium3-to-be-produced-from-tritium-stored-at-canadas-darlington-station",
+      "date": null, "accessed": "2026-12-19"
+    },
+    {
+      "id": "interlune-cold-capture-2026",
+      "title": "Interlune Produces Pure Helium-3 from Domestic Helium Using Novel Cryogenic Technology",
+      "publisher": "Interlune",
+      "url": "https://www.interlune.space/press-release/interlune-produces-pure-helium-3-from-domestic-helium-using-novel-cryogenic-technology",
+      "date": "2026-07-20"
+    },
+    {
+      "id": "interlune-afwerx-2025",
+      "title": "Interlune Receives U.S. Air Force SBIR Direct-to-Phase II Contract",
+      "publisher": "Interlune",
+      "url": "https://www.interlune.space/press-release/interlune-receives-u-s-air-force-sbir-direct-to-phase-ii-contract-to-increase-domestic-supply-of-helium-3-for-quantum-r-d-programs",
+      "date": "2025-11-19"
+    },
+    {
+      "id": "pulsar-labs-2026",
+      "title": "U.S. Federal Government Laboratories Verify Helium-3 Results at Pulsar Helium's Topaz Project",
+      "publisher": "Pulsar Helium",
+      "url": "https://s203.q4cdn.com/212931576/files/doc_news/U-S--Federal-Government-Laboratories-Verify-Helium-3-Results-at-Pulsar-Heliums-Topaz-Project-in-the-USA-2026.pdf",
+      "date": "2026-01-19"
+    },
+    {
+      "id": "tqi-maybell-2025",
+      "title": "Maybell Quantum Secures Helium-3 Supply from Interlune",
+      "publisher": "The Quantum Insider",
+      "url": "https://thequantuminsider.com/2025/05/08/maybell-quantum-secures-helium-3-supply-from-interlune-for-scalable-cryogenics/",
+      "date": "2025-05-08"
+    },
+    {
+      "id": "bluefors-2025",
+      "title": "Bluefors to source Helium-3 from the Moon with Interlune",
+      "publisher": "Bluefors",
+      "url": "https://bluefors.com/news/bluefors-to-source-helium-3-from-the-moon-with-interlune-to-power-next-phase-of-quantum-industry-growth/",
+      "date": "2025-09-16"
+    },
+    {
+      "id": "helion-polaris-2026",
+      "title": "Helion Achieves New Industry-First Fusion Energy Milestones",
+      "publisher": "Helion Energy",
+      "url": "https://www.helionenergy.com/newsroom/helion-achieves-new-fusion-energy-milestones",
+      "date": "2026-02"
+    },
+    {
+      "id": "axios-helion-2026",
+      "title": "Helion hedges on how soon it expects to sell electricity from fusion",
+      "publisher": "Axios",
+      "url": "https://www.axios.com/pro/climate-deals/2026/09/08/helion-energy-fusion-net-electricity-date-year",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "helion-license-2026",
+      "title": "Helion clears key regulatory milestone",
+      "publisher": "Helion Energy",
+      "url": "https://www.helionenergy.com/newsroom/helion-clears-key-regulatory-milestone-on-the-path-to-building-and-operating-the-worlds-first-fusion-power-plant",
+      "date": "2026-06-16"
+    },
+    {
+      "id": "interlune-doe-2025",
+      "title": "U.S. Department of Energy Buys Helium-3 from Interlune in Historic Agreement",
+      "publisher": "Interlune",
+      "url": "https://www.interlune.space/press-release/u-s-department-of-energy-buys-helium-3-from-u-s-space-resources-company-interlune-in-historic-agreement",
+      "date": "2025-05-07"
+    },
+    {
+      "id": "interlune-maybell-2025",
+      "title": "Interlune Announces Maybell Quantum as First Commercial Customer to Buy Helium-3",
+      "publisher": "Interlune",
+      "url": "https://www.interlune.space/press-release/interlune-announces-maybell-quantum-as-first-commercial-customer-to-buy-helium-3",
+      "date": "2025-05-07"
+    },
+    {
+      "id": "interlune-nasa-2026",
+      "title": "Interlune Awarded $6.9 Million Contract from NASA for Lunar Resource Development",
+      "publisher": "Interlune",
+      "url": "https://www.interlune.space/press-release/interlune-awarded-6-9-million-contract-from-nasa-for-lunar-resource-development",
+      "date": "2026-05-04"
+    },
+    {
+      "id": "ispace-magnapetra-2024",
+      "title": "ispace and Magna Petra MOU",
+      "publisher": "ispace",
+      "url": "https://www.ispace-inc.com/wp-content/uploads/2024/12/20241210_MagnaPetra_MOU.pdf",
+      "date": "2024-12-10"
+    },
+    {
+      "id": "ispace-magnapetra-2025",
+      "title": "ispace and Magna Petra payload service agreement",
+      "publisher": "ispace",
+      "url": "https://ispace-inc.com/wp-content/uploads/2025/10/20251003-MagnaPetra_ispace.pdf",
+      "date": "2025-10-03"
+    },
+    {
+      "id": "interlune-about",
+      "title": "About Interlune",
+      "publisher": "Interlune",
+      "url": "https://www.interlune.space/about",
+      "date": null, "accessed": "2026-12-19"
+    },
+    {
+      "id": "oxinst-sale-2025",
+      "title": "Sale of Oxford Instruments' quantum business, NanoScience",
+      "publisher": "Oxford Instruments",
+      "url": "https://www.oxinst.com/news/sale-of-oxford-instruments’-quantum-business,-nanoscience/",
+      "date": "2025-06-10"
+    },
+    {
+      "id": "space-excavator-2025",
+      "title": "Moon mining machine: Interlune unveils helium-3 harvester prototype",
+      "publisher": "Space.com",
+      "url": "https://www.space.com/astronomy/moon/moon-mining-machine-interlune-unveils-helium-3-harvester-prototype-photo",
+      "date": "2025-05"
+    },
+    {
+      "id": "interlune-vermeer-2026",
+      "title": "Interlune and Vermeer Expand Strategic Partnership",
+      "publisher": "Interlune",
+      "url": "https://www.interlune.space/press-release/interlune-and-vermeer-expand-strategic-partnership-to-build-essential-moon-base-infrastructure",
+      "date": "2026-07-30"
+    },
+    {
+      "id": "astrolab-interlune-2025",
+      "title": "Interlune to Fly Multispectral Camera on Astrolab FLIP Rover to Measure Helium-3 on the Moon",
+      "publisher": "Astrolab",
+      "url": "https://www.astrolab.space/2025/08/05/interlune-to-fly-multispectral-camera-on-astrolab-flip-rover-to-measure-helium-3-on-the-moon/",
+      "date": "2025-08-05"
+    },
+    {
+      "id": "astrobotic-griffin-update",
+      "title": "Griffin-1 Mission Update",
+      "publisher": "Astrobotic",
+      "url": "https://www.astrobotic.com/griffin-1-mission-update/",
+      "date": "2025-10-24"
+    },
+    {
+      "id": "space-griffin-2026",
+      "title": "Astrobotic unveils Griffin-1 lunar lander for NASA Moon Base mission",
+      "publisher": "Space.com",
+      "url": "https://www.space.com/space-exploration/astrobotic-unveils-griffin-1-lunar-lander-for-nasa-moon-base-mission",
+      "date": "2026-06-15"
+    },
+    {
+      "id": "wiki-clps",
+      "title": "Commercial Lunar Payload Services",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Commercial_Lunar_Payload_Services",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "wiki-im2",
+      "title": "IM-2",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/IM-2",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "wiki-artemis",
+      "title": "Artemis program",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Artemis_program",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "wiki-artemis3",
+      "title": "Artemis III",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Artemis_III",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "cas-nimte-2026",
+      "title": "CNA Spotlights NIMTE's Lunar Helium-3 Discovery",
+      "publisher": "Chinese Academy of Sciences",
+      "url": "https://english.cas.cn/newsroom/cas-in-media/202607/t20260729_1179339.shtml",
+      "date": "2026-07-24"
+    },
+    {
+      "id": "spacewatch-change7",
+      "title": "China Postpones Chang'e-7 Mission as Narrow Lunar South Pole Launch Window Closes",
+      "publisher": "SpaceWatch.Global",
+      "url": "https://spacewatch.global/2026/08/china-postpones-change-7-mission-as-narrow-lunar-south-pole-launch-window-closes/",
+      "date": "2026-08"
+    },
+    {
+      "id": "sciam-change7",
+      "title": "China's Chang'e 7 moonshot will seek water ice at the lunar south pole",
+      "publisher": "Scientific American",
+      "url": "https://www.scientificamerican.com/article/chinas-change-7-moonshot-will-seek-water-ice-at-the-lunar-south-pole/",
+      "date": null, "accessed": "2026-12-19"
+    },
+    {
+      "id": "sfn-newglenn-2026",
+      "title": "Blue Origin's New Glenn rocket explodes during prelaunch testing at Cape Canaveral",
+      "publisher": "Spaceflight Now",
+      "url": "https://spaceflightnow.com/2026/05/29/blue-origins-new-glenn-rocket-explodes-during-prelaunch-testing-at-cape-canaveral/",
+      "date": "2026-05-29"
+    },
+    {
+      "id": "tnw-newglenn-2027",
+      "title": "Blue Origin delays New Glenn's return to flight until January",
+      "publisher": "The Next Web",
+      "url": "https://thenextweb.com/news/blue-origin-new-glenn-return-to-flight-delayed-january",
+      "date": null, "accessed": "2026-12-19"
+    },
+    {
+      "id": "universetoday-prospect",
+      "title": "A New Company Plans to Prospect the Moon",
+      "publisher": "Universe Today",
+      "url": "https://www.universetoday.com/articles/a-new-company-plans-to-prospect-the-moon",
+      "date": null, "accessed": "2026-12-19"
+    },
+    {
+      "id": "people-change8",
+      "title": "China to launch Chang'e-8 lunar mission around 2029",
+      "publisher": "People's Daily",
+      "url": "https://en.people.cn/n3/2025/0424/c90000-20306806.html",
+      "date": "2025-04-24"
+    },
+    {
+      "id": "unoosa-ost",
+      "title": "Outer Space Treaty",
+      "publisher": "UNOOSA",
+      "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html",
+      "date": "1967"
+    },
+    {
+      "id": "congress-hr2262",
+      "title": "H.R.2262, U.S. Commercial Space Launch Competitiveness Act",
+      "publisher": "Congress.gov",
+      "url": "https://www.congress.gov/bill/114th-congress/house-bill/2262",
+      "date": "2015-11-25"
+    },
+    {
+      "id": "state-artemis-accords",
+      "title": "Artemis Accords",
+      "publisher": "US Department of State",
+      "url": "https://www.state.gov/bureau-of-oceans-and-international-environmental-and-scientific-affairs/artemis-accords",
+      "date": null, "accessed": "2026-12-19"
+    },
+    {
+      "id": "nasa-kazakhstan-2026",
+      "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+      "publisher": "NASA",
+      "url": "https://nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "interlune-seed-2024",
+      "title": "Space Resources Startup Interlune Raises $18 Million in Seed Capital",
+      "publisher": "Interlune",
+      "url": "https://www.interlune.space/press-release/space-resources-startup-interlune-raises-18-million-in-seed-capital",
+      "date": "2024-03-13"
+    },
+    {
+      "id": "cosmiclog-interlune-2026",
+      "title": "Interlune brings in more cash to get set for moon mining",
+      "publisher": "Cosmic Log",
+      "url": "https://cosmiclog.com/2026/01/29/interlune-brings-in-more-cash-to-get-set-for-moon-mining/",
+      "date": "2026-01-29"
+    },
+    {
+      "id": "runtimewire-interlune",
+      "title": "Interlune sold a $5M SAFE to one investor for its Moon helium bet",
+      "publisher": "RuntimeWire",
+      "url": "https://runtimewire.com/article/interlune-sold-single-investor-5m-safe-moon-helium",
+      "date": "2026-09"
+    },
+    {
+      "id": "cim-helium-2025",
+      "title": "Mining the moon’s helium",
+      "publisher": "CIM Magazine",
+      "url": "https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/",
+      "date": "2025-09-25"
+    },
+    {
+      "id": "geekwire-cold-capture-2026",
+      "title": "Interlune's Cold Capture: first helium-3 shipments likely to come from helium on Earth",
+      "publisher": "GeekWire",
+      "url": "https://www.geekwire.com/2026/interlune-helium-3-cold-capture-moon/",
+      "date": "2026"
+    },
+    {
+      "id": "helion-faq",
+      "title": "FAQ: Helion plans to produce helium-3 in its machines through a closed-loop fuel cycle",
+      "publisher": "Helion Energy",
+      "url": "https://www.helionenergy.com/faq/",
+      "date": null, "accessed": "2026-12-19"
+    },
+    {
+      "id": "airliquide-2021",
+      "title": "Air Liquide enters long-term partnership to secure its supply of helium-3",
+      "publisher": "Air Liquide",
+      "url": "https://www.airliquide.com/group/press-releases-news/2021-12-07/air-liquide-enters-long-term-partnership-secure-its-supply-helium-3",
+      "date": "2021-12-07"
+    },
+    {
+      "id": "pulsar-lh3m-2026",
+      "title": "Pulsar Helium and Lunar Helium-3 Mining evaluation agreement",
+      "publisher": "Pulsar Helium",
+      "url": "https://pulsarhelium.com/wp-content/uploads/2026/10/PLSRNR2026-73_LH3MAgreement.pdf",
+      "date": "2026-10-14"
+    },
+    {
+      "id": "tqi-coldcloud-2026",
+      "title": "Maybell ColdCloud (up to 80% less helium-3 per qubit, company claim)",
+      "publisher": "The Quantum Insider",
+      "url": "https://thequantuminsider.com/?p=2385727",
+      "date": "2026-03-13"
+    },
+    {
+      "id": "doe-helium-critical-2026",
+      "title": "Energy Department designates helium a critical material",
+      "publisher": "US Department of Energy",
+      "url": "https://www.energy.gov/articles/energy-department-designates-helium-critical-material-strengthen-american-manufacturing",
+      "date": "2026-10-23"
+    },
+    {
+      "id": "fedreg-helium-2026",
+      "title": "Federal Register document 2026-21884 (helium critical material designation, signed 2026-10-21)",
+      "publisher": "Federal Register",
+      "url": "https://public-inspection.federalregister.gov/2026-21884.pdf",
+      "date": "2026-10-21"
+    },
+    {
+      "id": "nasa-regolith-2020",
+      "title": "NASA selects companies to collect lunar resources for Artemis demonstrations",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/news-release/nasa-selects-companies-to-collect-lunar-resources-for-artemis-demonstrations/",
+      "date": "2020-12-03"
+    },
+    {
+      "id": "tectonic-afwerx-2025",
+      "title": "Exclusive: Interlune snags 1.25M AFWERX contract for quantum-focused terrestrial helium-3 mining",
+      "publisher": "Tectonic",
+      "url": "https://www.tectonicdefense.com/exclusive-interlune-snags-1-25m-afwerx-contract-for-quantum-focused-terrestrial-helium-3-mining/",
+      "date": "2025-11-19"
+    },
+    {
+      "id": "ispace-earnings-2026",
+      "title": "ispace FY2026 Q1 earnings call transcript (Magna Petra moved to Mission 4 or later)",
+      "publisher": "Stock Analysis",
+      "url": "https://stockanalysis.com/quote/tyo/9348/transcripts/669940-q1-26-27/",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "ispace-draper-2026",
+      "title": "ispace-U.S. update on contract with Draper",
+      "publisher": "ispace",
+      "url": "https://www.ispace-inc.com/2026/07/15/ispace-u-s-update-on-contract-with-draper/",
+      "date": "2026-07-15"
+    },
+    {
+      "id": "tqi-qd-nanoscience-2026",
+      "title": "Quantum Design acquires Oxford NanoScience",
+      "publisher": "The Quantum Insider",
+      "url": "https://thequantuminsider.com/2026/01/05/quantum-design-acquires-oxford-nanoscience-joining-two-historic-cryogeniccompanies/",
+      "date": "2026-01-05"
+    },
+    {
+      "id": "wiki-griffin1",
+      "title": "Griffin Mission One",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Griffin_Mission_One",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "wiki-change6",
+      "title": "Chang'e 6",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chang%27e_6",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "xinhua-change6-2024",
+      "title": "China's Chang'e-6 collects 1,935.3 grams of samples from moon's far side",
+      "publisher": "Xinhua",
+      "url": "https://english.news.cn/20240628/4be0972f277c4b8eb3b0bf53e456052c/c.html",
+      "date": "2024-06-28"
+    },
+    {
+      "id": "geekwire-safe-2026",
+      "title": "Interlune raises 5M for initiatives that go beyond mining the Moon",
+      "publisher": "GeekWire",
+      "url": "https://geekwire.com/2026/interlune-raises-5m-for-initiatives-that-go-beyond-mining-the-moon/",
+      "date": "2026-09"
+    },
+    {
+      "id": "li-change5-2023",
+      "title": "Weak influence of the secondary surface processes on the regolith of Chang'E-5 landing site (Li, J. et al., Commun. Earth Environ. 4, 278)",
+      "publisher": "Communications Earth & Environment",
+      "url": "https://doi.org/10.1038/s43247-023-00937-9",
+      "date": "2023"
+    },
+    {
+      "id": "zhang-change5-2024",
+      "title": "Presence of non-solar derived krypton and xenon unveiled by Chang'e-5 lunar soils (Zhang, X. et al., Earth Planet. Sci. Lett. 637, 118725)",
+      "publisher": "Earth and Planetary Science Letters",
+      "url": "https://doi.org/10.1016/j.epsl.2024.118725",
+      "date": "2024"
+    },
+    {
+      "id": "zhang-change6-2026",
+      "title": "Deeper solar wind penetration on the Moon's farside from noble gas records (Zhang, X.-H. et al., Nat. Geosci. 19, 887-892)",
+      "publisher": "Nature Geoscience",
+      "url": "https://doi.org/10.1038/s41561-026-02042-w",
+      "date": "2026"
+    }
+  ]
+}

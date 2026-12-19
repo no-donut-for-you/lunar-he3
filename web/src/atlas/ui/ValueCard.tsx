@@ -1,0 +1,43 @@
+import type { ClientT } from '@/i18n/client';
+import { RangeBar } from '@/components/ui/RangeBar';
+import type { Mark } from '@/components/ui/range';
+import type { Format } from '../format';
+import { HE3_MAX_LAT } from '../reading';
+import type { PlaceSummary } from '../summary';
+import { sampleMarks, sampleValue } from '../sure';
+import { Kind } from './Kind';
+
+interface Props { t: ClientT; f: Format; sum: PlaceSummary; area: boolean; percentile: number | null; median: number | null; loading: boolean }
+
+/** "How sure: medium. Titanium seen clearly from orbit, and a measured sample sits inside this place." */
+export function sureText(t: ClientT, f: Format, sum: PlaceSummary): string {
+  const s = sum.sure;
+  const why = t(`report.how.${s.ti}.${s.where}`, { name: s.sample?.name ?? '', km: s.km != null ? f.int(s.km) : '' });
+  return `${t(`report.level.${s.level}`)}. ${why}`;
+}
+
+export const sampleLabel = (t: ClientT, f: Format, sum: PlaceSummary) =>
+  sum.sure.sample ? `${sum.sure.sample.name}: ${sampleValue(sum.sure.sample, f.one, (a, b) => t('report.and', { a, b }))}` : '';
+
+/** Big He-3 value with its kind, percentile, range bar (nearest measured soil and median soil marked) and how sure. */
+export function ValueCard({ t, f, sum, area, percentile, median, loading }: Props) {
+  if (Math.abs(sum.point.lat) > HE3_MAX_LAT) return <div class="value-card"><p class="muted">{t('inspect.notEstimated')}</p><p class="note">{t('inspect.polarNote')}</p></div>;
+  if (sum.he3 == null) return <div class="value-card"><p class="muted">{loading ? t('atlas.loadingData') : t('inspect.noData')}</p></div>;
+  const marks: Mark[] = [...sampleMarks(sum.sure.sample, sampleLabel(t, f, sum))];
+  if (median != null) marks.push({ value: median, kind: 'mean', label: t('atlas.medianSoil', { v: f.ppb(median) }) });
+  const top = percentile == null ? null : percentile >= 50 ? t('report.top', { p: Math.max(1, Math.round(100 - percentile)) }) : t('inspect.percentile', { p: Math.round(percentile) });
+  const low = sum.low ?? sum.he3, high = sum.high ?? sum.he3;
+  return (
+    <div class="value-card">
+      <div class="vc-head"><span class="vc-label">{t(area ? 'report.avgPlace' : 'report.atPoint')}</span><Kind t={t} kind="modelled" /></div>
+      <div class="vc-row">
+        <p class="vc-num"><span class="num-big">{f.ppb(sum.he3)}</span> <span class="vc-unit">{t('units.ppb')}</span></p>
+        {top && <span class="vc-top num">{top}</span>}
+      </div>
+      <RangeBar low={low} central={sum.he3} high={high} min={0} marks={marks} showLegend
+        lowLabel={`${t('range.low')} ${f.ppb(low)}`} centralLabel={`${t('range.central')} ${f.ppb(sum.he3)}`} highLabel={`${t('range.high')} ${f.ppb(high)}`}
+        label={t('report.rangeLabel', { c: f.ppb(sum.he3), low: f.ppb(low), high: f.ppb(high) })} />
+      <p class="vc-sure"><strong>{t('report.howSureLead')}</strong> {sureText(t, f, sum)}</p>
+    </div>
+  );
+}

@@ -1,0 +1,75 @@
+---
+import Base from '@/layouts/Base.astro';
+import LearnHead from '@/components/learn/LearnHead.astro';
+import { letterOf, termId } from '@/components/learn/slug';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+import { translator } from '@/i18n/t';
+import { getDoc } from '@/i18n/docs';
+import { href } from '@/i18n/paths';
+import NextStep from '@/components/ui/NextStep.astro';
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const t = translator(locale);
+const doc = await getDoc(locale, 'glossary');
+const terms = (doc?.data.terms ?? []).filter((x) => x.term);
+const alphabetic = terms.every((x) => letterOf(x.term));
+const sorted = alphabetic ? [...terms].sort((a, b) => a.term.localeCompare(b.term, locale.code)) : terms;
+const groups = new Map<string, typeof terms>();
+for (const x of sorted) { const k = alphabetic ? letterOf(x.term)! : ''; groups.set(k, [...(groups.get(k) ?? []), x]); }
+const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const science = (s?: string) => (s && !s.includes('TODO') ? s : '');
+---
+<Base locale={locale} title={doc?.data.title ?? t('learn.glossary')} description={t('learn.glossaryLead')}>
+  <div class="wrap">
+    <LearnHead locale={locale} t={t} title={doc?.data.title ?? t('learn.glossary')} lead={t('learn.glossaryLead')} />
+    {alphabetic && (
+      <nav class="az" aria-label={t('learn.az')}>
+        {AZ.map((l) => (groups.has(l) ? <a href={`#letter-${l}`}>{l}</a> : <span aria-hidden="true">{l}</span>))}
+      </nav>
+    )}
+    <div class="glossary">
+      {[...groups].map(([letter, items]) => (
+        <section aria-labelledby={letter ? `letter-${letter}` : undefined}>
+          {letter && <h2 id={`letter-${letter}`} class="letter">{letter}</h2>}
+          <dl>
+            {items.map((x) => (
+              <div class="term" id={termId(x.term)}>
+                <dt><dfn>{x.term}</dfn><a class="self" href={`#${termId(x.term)}`} aria-label={t('learn.linkTo', { term: x.term })}>#</a></dt>
+                <dd>
+                  <p>{x.plain}</p>
+                  {science(x.science) && <details><summary>{t('learn.forScientists')}</summary><p class="sci">{science(x.science)}</p></details>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+    <div class="end"><NextStep kicker={t('nextStep')} title={t('learn.next.atlas.title')} body={t('learn.next.atlas.body')} href={href(locale, 'atlas')} cta={t('learn.next.atlas.cta')} /></div>
+  </div>
+</Base>
+<style>
+  .az { position: sticky; top: var(--header-h); z-index: 5; display: flex; flex-wrap: wrap; gap: 2px; padding-block: var(--s-3); background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: var(--s-5); }
+  .az a, .az span { min-width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: var(--r-sm); font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
+  .az a { color: var(--text); } .az a:hover { background: var(--bg-3); }
+  .az span { color: var(--line-2); }
+  .glossary { max-width: 72ch; }
+  .end { max-width: 72ch; margin: var(--s-8) 0 var(--s-9); }
+  section { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-4); border-top: 1px solid var(--line); padding-top: var(--s-4); margin-top: var(--s-5); scroll-margin-top: calc(var(--header-h) + 64px); }
+  .letter { font-family: var(--display); font-weight: 400; font-size: 2.5rem; line-height: 1; color: var(--accent); margin: 0; }
+  dl { margin: 0; }
+  .term { padding-block: var(--s-3) var(--s-4); scroll-margin-top: calc(var(--header-h) + 72px); border-radius: var(--r-sm); }
+  .term + .term { border-top: 1px solid var(--line); }
+  .term:target { background: var(--accent-soft); box-shadow: 0 0 0 8px var(--accent-soft); }
+  dt { display: flex; align-items: baseline; gap: var(--s-2); font-weight: 600; font-size: var(--fs-h3); }
+  dfn { font-style: normal; }
+  .self { color: var(--muted); text-decoration: none; font-weight: 400; opacity: 0; transition: opacity var(--t-fast); }
+  .term:hover .self, .self:focus-visible { opacity: 1; }
+  dd { margin: var(--s-1) 0 0; }
+  dd p { margin: 0; color: var(--text-2); }
+  details { margin-top: var(--s-2); }
+  summary { justify-content: flex-start !important; font-size: var(--fs-small); color: var(--muted); width: fit-content; }
+  summary:hover { color: var(--text); }
+  .sci { margin-top: var(--s-2) !important; font-size: var(--fs-small); color: var(--muted) !important; }
+  @media (max-width: 560px) { section { grid-template-columns: 1fr; gap: 0; } }
+</style>

@@ -1,0 +1,77 @@
+---
+import Cite from '@/components/Cite.astro';
+import Confidence from '@/components/Confidence.astro';
+import SectionHead from './SectionHead.astro';
+import type { T } from '@/i18n/t';
+/** Companies and labs in a 4-column grid with role chips. The role filter needs JS; without it every card stays visible. */
+interface Co { id: string; name: string; country: string; role: string; roles: string[]; url?: string | null; note?: string; confidence?: string; sources?: string[] }
+interface Props { t: T; items: Co[]; cite: (ids?: string[]) => Array<{ id: string; n: number }> }
+const { t, items, cite } = Astro.props;
+const ORDER = ['seller', 'buyer', 'explorer', 'lander', 'fusion', 'supplier', 'equipment'];
+const roles = ORDER.filter((r) => items.some((c) => c.roles.includes(r)));
+---
+<section id="companies" aria-labelledby="companies-title" data-companies>
+  <SectionHead kicker={t('market.co.kicker')} title={t('market.co.title', { n: items.length })} id="companies-title">
+    <div class="filter" role="group" aria-label={t('market.co.filter')}>
+      <button type="button" aria-pressed="true" data-role="">{t('market.co.all')}</button>
+      {roles.map((r) => <button type="button" aria-pressed="false" data-role={r}>{t(`market.role.${r}`)}</button>)}
+    </div>
+  </SectionHead>
+  <p class="sr-only" aria-live="polite" data-count data-tpl={t('market.co.shown', { n: '{n}' })}></p>
+  <ul class="grid">
+    {items.map((c) => (
+      <li class="card co" data-roles={c.roles.join(' ')}>
+        <div class="head">
+          <h3>{c.url ? <a href={c.url} rel="noopener nofollow">{c.name}<span class="sr-only"> ({t('market.external')})</span></a> : c.name}</h3>
+          <span class="roles">{c.roles.map((r) => <span class="role label-mono">{t(`market.role.${r}`)}</span>)}</span>
+        </div>
+        <p class="country">{c.country}</p>
+        <p class="what">{c.role}</p>
+        {c.note && (
+          <details>
+            <summary>{t('market.more')}</summary>
+            <p>{c.note}<Cite refs={cite(c.sources)} /> <Confidence t={t} level={c.confidence} /></p>
+          </details>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-companies]')) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-role]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-roles]')];
+    const count = root.querySelector<HTMLElement>('[data-count]');
+    for (const b of buttons) b.addEventListener('click', () => {
+      const role = b.dataset.role ?? '';
+      for (const x of buttons) x.setAttribute('aria-pressed', String(x === b));
+      let n = 0;
+      for (const c of cards) { const on = !role || (c.dataset.roles ?? '').split(' ').includes(role); c.hidden = !on; if (on) n++; }
+      if (count) count.textContent = (count.dataset.tpl ?? '').replace('{n}', String(n));
+    });
+  }
+</script>
+<style>
+  .filter { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter button { min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-pill); border: 1px solid var(--line-2); background: transparent; color: var(--text-2); font-size: var(--fs-small); cursor: pointer; }
+  .filter button:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.3); }
+  .filter button[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+  .grid [hidden] { display: none; }
+  .co { padding: var(--s-4) var(--s-5); border-radius: var(--r-md); display: flex; flex-direction: column; gap: 4px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-2); }
+  h3 { margin: 0; font-size: var(--fs-ui); line-height: 1.35; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { color: var(--accent-2); text-decoration: underline; }
+  .roles { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+  .role { padding: 2px 8px; border-radius: 6px; background: var(--bg-3); color: var(--text-2); text-transform: none; letter-spacing: 0.02em; white-space: nowrap; }
+  p { margin: 0; font-size: var(--fs-small); }
+  .country { color: var(--text-2); }
+  .what { color: var(--text); margin-top: var(--s-2); }
+  details { margin-top: auto; padding-top: 2px; }
+  summary { min-height: 44px; justify-content: flex-start; color: var(--info); width: fit-content; font-size: var(--fs-small); }
+  details p { color: var(--text-2); }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

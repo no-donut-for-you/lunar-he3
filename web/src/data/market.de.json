@@ -1,0 +1,422 @@
+{
+  "price": {
+    "current": {
+      "note": "Es wird kein offizieller Preis veröffentlicht. Branchenquellen nennen etwa 1900 bis 2600 Dollar pro Liter (PostQuantum 1900 bis 2600, Mai 2026; Pulsar Helium 2000 bis 2500, mit Verweis auf DOE-Verkäufe 2024 und 2025), die Edelgas Group etwa 2500. Interlune, ein Unternehmen, das das Gas verkaufen will, nennt eine eigene Zahl von 20 Millionen Dollar pro Kilogramm, etwa 2700 Dollar pro Liter; diese Zahl gehört nicht zu unserer Spanne."
+    }
+  },
+  "history": {
+    "0": {
+      "note": "Staatliche Auktionen. Die Preise blieben stabil."
+    },
+    "1": {
+      "note": "Rationierte Verkäufe. 450 für staatliche und gewerbliche Nutzer, 600 für medizinische Qualität."
+    },
+    "2": {
+      "note": "Rationierte Verkäufe. 365 für staatliche und gewerbliche Nutzer, 485 für medizinische Zwecke."
+    },
+    "3": {
+      "period": "2010 freier Markt",
+      "note": "Während des Engpasses zahlten manche Käufer außerhalb des Rationierungssystems mehr als 2000 Dollar pro Liter."
+    },
+    "4": {
+      "note": "Rationierte Verkäufe. 600 staatlich, 720 medizinisch, 1000 gewerblich."
+    },
+    "5": {
+      "note": "Von Branchenquellen gemeldet. Keine offizielle Preisliste gefunden."
+    }
+  },
+  "supply": {
+    "us-tritium": {
+      "name": "Tritiumvorrat der USA (Savannah River Site)",
+      "note": "Helium-3 entsteht beim Zerfall von gelagertem Tritium. Es wird in Savannah River gesammelt und vom DOE Isotope Program verkauft. Die Zahl von 8000 Litern ist eine Schätzung von 2011. Das DOE sagt heute nur, dass jedes Jahr einige tausend Liter freigegeben werden. Eine neuere Unternehmensschätzung (Pulsar Helium und Lunar Helium-3 Mining, Oktober 2026) beziffert die US-Produktion auf etwa 1 bis 2 kg (etwa 7400 bis 14.900 Liter) pro Jahr, bei einem Vorrat unter 5 kg."
+    },
+    "us-stockpile": {
+      "name": "Staatlicher Vorrat der USA",
+      "note": "Etwa 235.000 Liter auf dem Höchststand 2001. Etwa 50.000 Liter im Jahr 2010. Keine aktuelle öffentliche Zahl."
+    },
+    "russia": {
+      "name": "Russland (Tritiumvorrat)",
+      "note": "Die USA importierten von 2004 bis 2008 etwa 25.000 Liter pro Jahr. Russland drosselte die Exporte 2008."
+    },
+    "opg-darlington": {
+      "name": "Kanada: Kernkraftwerk Darlington (Laurentis Energy Partners, Ontario Power Generation)",
+      "note": "Tritium aus dem Wasser von CANDU-Reaktoren zerfällt zu Helium-3. Die Gewinnung sollte Ende 2021 beginnen (Laurentis, September 2021), und Air Liquide unterzeichnete im Dezember 2021 einen langfristigen Vertrag, um das Gas zu reinigen und zu verkaufen. Die jährliche Menge wird nicht veröffentlicht."
+    },
+    "interlune-cold-capture": {
+      "name": "Interlune Cold Capture (Helium-3 aus dem Helium von US-Erdgas)",
+      "note": "Erzeugte in einem Test Helium-3 mit 99 Prozent Reinheit. Interlune sagt, es könnte bei breitem Einsatz bis zu 2,5 kg (etwa 18.600 Liter) pro Jahr herstellen. Das ist eine Unternehmensangabe, keine aktuelle Produktion."
+    },
+    "pulsar-topaz": {
+      "name": "Bohrung Topaz von Pulsar Helium (Minnesota)",
+      "note": "Zwei staatliche Labore der USA maßen etwa 11 bis 12 Milliardstel (ppb) Helium-3 im Gas. Noch keine Produktion."
+    },
+    "natural-gas-potential": {
+      "name": "Erdgas der USA (Potenzial)",
+      "note": "Eine Schätzung von 2011, was heimisches Gas liefern könnte. In diesem Umfang nicht in Produktion."
+    }
+  },
+  "demand": {
+    "quantum": {
+      "use": "Entmischungskryostaten für Quantencomputer und Physiklabore",
+      "note": "Diese Kühlgeräte kühlen Chips auf weniger als 0,01 Grad über dem absoluten Nullpunkt. Jedes enthält heute etwa 5 bis 40 Liter. Größere Anlagen könnten Hunderte oder Tausende Liter brauchen. Die Geräte nutzen ihr Gas wieder, daher folgt die Nachfrage den Neubauten. Maybell sagt, sein Design ColdCloud brauche bis zu 80 % weniger Helium-3 pro Qubit (Angabe des Unternehmens, März 2026), was die Nachfrage bremsen könnte."
+    },
+    "neutron-detection": {
+      "use": "Neutronendetektoren (Grenzkontrollen, Forschung, Ölbohrungen)",
+      "note": "Sie lösten den Engpass von 2008 aus. Jedes Strahlenportal an der Grenze brauchte etwa 50 Liter. Die meisten neuen Detektoren nutzen stattdessen Bor oder Lithium."
+    },
+    "lung-mri": {
+      "use": "MRT-Aufnahmen der Lunge",
+      "note": "Xenon-129 ist der wichtigste Ersatz für Helium-3 bei Lungenaufnahmen."
+    },
+    "fusion": {
+      "use": "Fusionsbrennstoff (Deuterium plus Helium-3)",
+      "note": "Helion will es künftig nutzen, plant aber, sein Helium-3 in den eigenen Anlagen aus Deuterium selbst zu erzeugen; seine Pläne sind daher keine Nachfrage nach Helium-3 vom Mond. Noch keine Anlage ist mit diesem Brennstoff gelaufen."
+    },
+    "federal": {
+      "use": "Staatliche Programme der USA",
+      "note": "Das DOE erwartet eine staatliche Nachfrage unter 6000 Litern pro Jahr. Im Oktober 2026 stufte das DOE Helium als kritischen Rohstoff ein; die Einstufung gilt für Helium allgemein, nicht speziell für Helium-3."
+    }
+  },
+  "contracts": {
+    "doe-interlune": {
+      "volume": "3 Liter Helium-3 vom Mond",
+      "period": "Lieferung bis April 2029",
+      "note": "Preis nahe dem Marktpreis am Tag der Unterzeichnung festgelegt. Interlune nennt es den ersten staatlichen Kauf eines Rohstoffs aus dem All; die NASA hatte jedoch schon 2020 vereinbart, kleine Mengen Mondboden von vier Unternehmen für je 1 bis 15.000 Dollar zu kaufen."
+    },
+    "maybell-interlune": {
+      "volume": "Einige tausend Liter pro Jahr",
+      "period": "2029 bis 2035",
+      "note": "Interlune sagt, dass die ersten Lieferungen Helium-3 sein könnten, das auf der Erde aus Helium abgetrennt wurde (Cold Capture), nicht Helium-3 vom Mond."
+    },
+    "bluefors-interlune": {
+      "volume": "Bis zu 10.000 Liter pro Jahr",
+      "period": "2028 bis 2037",
+      "value": "Mehr als 300 Millionen US-Dollar (Presseberichte, von den Unternehmen nicht bestätigt)",
+      "note": "Interlune sagt, dass die ersten Lieferungen Helium-3 sein könnten, das auf der Erde aus Helium abgetrennt wurde (Cold Capture), nicht Helium-3 vom Mond."
+    },
+    "nasa-interlune-payload": {
+      "volume": "Eine Nutzlast, die Helium-3 aus Mondboden gewinnen soll",
+      "period": "18 Monate, Flug 2028",
+      "value": "6,9 Millionen US-Dollar"
+    },
+    "afwerx-interlune": {
+      "buyer": "US Air Force (AFWERX)",
+      "volume": "Helium-3-Trennung auf der Erde hochskalieren",
+      "value": "1,25 Millionen US-Dollar (Pressebericht)"
+    },
+    "magnapetra-ispace": {
+      "volume": "Das NASA-Instrument MSOLO zum Mond fliegen, um dort Helium-3 zu messen",
+      "period": "Von Mission 3 auf Mission 4 oder später verschoben (Mission 4 geplant für 2029)",
+      "value": "Etwa 22 Millionen US-Dollar"
+    },
+    "airliquide-laurentis": {
+      "volume": "Helium-3 aus Tritium von Darlington",
+      "period": "Langfristig"
+    },
+    "pulsar-lh3m": {
+      "buyer": "Lunar Helium-3 Mining",
+      "seller": "Pulsar Helium",
+      "volume": "Prüfung, ob sich Helium-3 aus dem Gas der Topaz-Bohrung gewinnen lässt",
+      "period": "Zuerst eine Prüfung am Schreibtisch, dann möglicherweise ein Pilotversuch",
+      "note": "Eine Prüfvereinbarung, kein Kauf. Ziel ist Helium-3 mit mindestens 95 % Reinheit."
+    }
+  },
+  "companies": {
+    "interlune": {
+      "country": "USA",
+      "role": "Will Helium-3 auf dem Mond gewinnen. Trennt Helium-3 auch auf der Erde ab.",
+      "note": "Gegründet 2020. Geleitet vom früheren Präsidenten von Blue Origin, Rob Meyerson. Der Apollo-17-Astronaut Harrison Schmitt ist Berater. Meldet 23 Millionen US-Dollar Risikokapital und knapp 500 Millionen US-Dollar an unterzeichneten Kaufverträgen."
+    },
+    "bluefors": {
+      "country": "Finnland",
+      "role": "Baut Entmischungskryostaten. Käufer von Helium-3 vom Mond.",
+      "note": "Hat vereinbart, von Interlune bis zu 10.000 Liter pro Jahr zu kaufen. Die ersten Lieferungen könnten aus Helium von der Erde stammen, nicht vom Mond."
+    },
+    "maybell": {
+      "country": "USA",
+      "role": "Baut Entmischungskryostaten. Käufer von Helium-3 vom Mond.",
+      "note": "Der erste gewerbliche Kunde von Interlune. Die ersten Lieferungen könnten aus Helium von der Erde stammen, nicht vom Mond."
+    },
+    "quantum-design-nanoscience": {
+      "name": "Oxford Instruments NanoScience (jetzt Teil von Quantum Design)",
+      "country": "Großbritannien (Eigentümer in den USA)",
+      "role": "Baut Entmischungskryostaten.",
+      "note": "Quantum Design schloss den Kauf im Januar 2026 ab (ein im Juni 2025 angekündigter Kauf für 60 Millionen GBP)."
+    },
+    "vermeer": {
+      "country": "USA",
+      "role": "Baut den Mondbagger von Interlune.",
+      "note": "Der Prototyp in voller Größe ist darauf ausgelegt, 100 Tonnen Boden pro Stunde abzubauen. Das ist ein Entwurfsziel, keine erprobte Leistung."
+    },
+    "astrolab": {
+      "country": "USA",
+      "role": "Baut den Rover FLIP, der die Helium-3-Kamera von Interlune trägt.",
+      "note": "FLIP fliegt auf dem Lander Griffin-1 von Astrobotic."
+    },
+    "astrobotic": {
+      "country": "USA",
+      "role": "Baut den Lander Griffin.",
+      "note": "Griffin-1 ist frühestens für Januar 2027 auf einer Falcon Heavy geplant."
+    },
+    "magna-petra": {
+      "country": "USA",
+      "role": "Start-up, das Helium-3 auf dem Mond messen und gewinnen will.",
+      "note": "Arbeitet mit ispace und dem Kennedy Space Center der NASA zusammen. Sein Helium-3-Instrument wurde auf ispace Mission 4 oder später verschoben."
+    },
+    "ispace": {
+      "country": "Japan",
+      "role": "Unternehmen für Mondlander. Soll das Helium-3-Instrument von Magna Petra auf Mission 4 oder später fliegen.",
+      "note": "NASA und ispace beendeten im Juli 2026 einvernehmlich den CLPS-Auftrag mit Draper (CP-12)."
+    },
+    "laurentis": {
+      "country": "Kanada",
+      "role": "Sammelt Helium-3 aus gelagertem Reaktortritium.",
+      "note": "Air Liquide vertreibt das Gas."
+    },
+    "pulsar": {
+      "country": "USA / Kanada",
+      "role": "Heliumexplorer mit einer an Helium-3 reichen Bohrung in Minnesota.",
+      "note": "Unterzeichnete im Oktober 2026 eine Prüfvereinbarung mit Lunar Helium-3 Mining (zuerst Prüfung am Schreibtisch, dann möglicherweise ein Pilotversuch; Ziel mindestens 95 % Reinheit)."
+    },
+    "helion": {
+      "country": "USA",
+      "role": "Fusionsunternehmen, das Helium-3 als Brennstoff nutzen will.",
+      "note": "Baut ein 50-MW-Kraftwerk für Microsoft. Nennt erste Betriebsaufnahme 2028 und volle Leistung später. Ist noch nicht mit Helium-3-Brennstoff gelaufen. Plant, sein Helium-3 in den eigenen Anlagen aus Deuterium selbst zu erzeugen."
+    },
+    "cas-nimte": {
+      "name": "Chinesische Akademie der Wissenschaften (NIMTE)",
+      "country": "China",
+      "role": "Untersucht Helium-3 in Mondproben von Chang'e-5.",
+      "note": "Fand Helium-3 in winzigen Bläschen im Mondboden eingeschlossen. China hat kein Programm zum Abbau von Helium-3 angekündigt."
+    }
+  },
+  "missions": {
+    "change5": {
+      "agency": "CNSA (China)",
+      "target": "Oceanus Procellarum, nahe Mons Rümker",
+      "he3Relevance": "Für seinen Boden gibt es zwei veröffentlichte Helium-3-Werte, die sich widersprechen: 3,7 ppb (Li et al. 2023) und 11,2 ppb (Zhang et al. 2024), an verschiedenen Schaufelproben auf dieselbe Weise gemessen. Außerdem wurde Helium-3 in winzigen Bläschen in seinen Körnern gefunden."
+    },
+    "peregrine1": {
+      "target": "Sinus Viscositatis, nahe den Gruithuisen-Domen",
+      "he3Relevance": "Keine. Ein Treibstoffleck beendete die Mission vor der Landung."
+    },
+    "im1": {
+      "target": "Nahe Malapert A, Südpolregion",
+      "he3Relevance": "Keine direkte. Gelandet, aber umgekippt."
+    },
+    "change6": {
+      "agency": "CNSA (China)",
+      "target": "Apollo-Becken, Rückseite",
+      "he3Relevance": "Erste Proben von der Rückseite. Sein Boden enthält etwa 4,4 ppb Helium-3 (Zhang et al. 2026), und sein Helium folgt dem Titanmineral Ilmenit."
+    },
+    "blueghost1": {
+      "target": "Mons Latreille, Mare Crisium",
+      "he3Relevance": "Keine direkte. Erste vollständig erfolgreiche CLPS-Landung."
+    },
+    "im2": {
+      "target": "Mons Mouton, Südpolregion",
+      "he3Relevance": "Hatte einen Bohrer und ein Massenspektrometer für Gase im Boden an Bord. Kippte bei der Landung um."
+    },
+    "artemis2": {
+      "target": "Bemannter Vorbeiflug am Mond",
+      "he3Relevance": "Keine. Keine Landung."
+    },
+    "griffin1": {
+      "name": "Griffin Mission One (mit dem Rover FLIP)",
+      "target": "Nahe dem Krater Nobile, Südpolregion",
+      "he3Relevance": "Trägt die Kamera von Interlune, das erste Instrument, das Helium-3 anhand von Bildern von der Oberfläche schätzen soll. Sie liest Titan und Bodenalter, dieselben Hinweise, die unsere Karte nutzt, und landet nahe dem Südpol, wo die Karte keine Aussage trifft.",
+      "dateNote": "Frühestens Januar 2027 (NASA und Voyager, Ende 2026). Frühere Ziele: Ende 2026, Juli 2026."
+    },
+    "change7": {
+      "agency": "CNSA (China)",
+      "target": "Rand des Shackleton-Kraters, Südpol",
+      "he3Relevance": "Soll Ressourcen wie Wassereis in Polnähe erkunden."
+    },
+    "bluemoon-mk1": {
+      "target": "Verbindungsgrat am Shackleton-Krater, Südpol",
+      "he3Relevance": "Keine direkte. Verzögert, nachdem die Rakete New Glenn im Mai 2026 auf der Startrampe explodierte."
+    },
+    "im3": {
+      "he3Relevance": "Keine direkte."
+    },
+    "artemis3": {
+      "target": "Testflug in der Erdumlaufbahn",
+      "he3Relevance": "Keine. Im Februar 2026 zu einem Kopplungstest in der Erdumlaufbahn ohne Landung umgeplant."
+    },
+    "ispace-m3": {
+      "name": "ispace Mission 4 oder später (MSOLO für Magna Petra)",
+      "target": "Nicht bekannt gegeben",
+      "he3Relevance": "Trägt ein Massenspektrometer der NASA, das Helium-3 messen kann. Es war für Mission 3 (jetzt 2028) geplant und wurde auf Mission 4 oder später verschoben."
+    },
+    "interlune-payload": {
+      "name": "Nutzlast von Interlune zur Gewinnung von Helium-3",
+      "target": "Nicht bekannt gegeben (Interlune bevorzugt Orte nahe dem Äquator)",
+      "he3Relevance": "Soll Boden abbauen, ihn erhitzen, um Gase freizusetzen, und das gewonnene Helium-3 messen."
+    },
+    "artemis4": {
+      "target": "Südpolregion (Ort nicht gewählt)",
+      "he3Relevance": "Erste bemannte Landung seit Apollo. Könnte polare Proben mitbringen."
+    },
+    "change8": {
+      "agency": "CNSA (China)",
+      "target": "Südpolregion",
+      "he3Relevance": "Soll erproben, Mondboden als Ressource zu nutzen."
+    },
+    "ilrs": {
+      "name": "Internationale Mondforschungsstation (Grundausbau)",
+      "agency": "China, Russland und Partner",
+      "target": "Südpolregion",
+      "he3Relevance": "Eine langfristige Basis, die Arbeiten an Ressourcen unterstützen könnte."
+    }
+  },
+  "timeline": {
+    "1967-10-10#0": {
+      "title": "Weltraumvertrag tritt in Kraft",
+      "detail": "Kein Staat kann den Mond beanspruchen. Staaten sind für ihre Unternehmen im All verantwortlich."
+    },
+    "2001#1": {
+      "title": "Helium-3-Vorrat der USA erreicht Höchststand",
+      "detail": "Der Vorrat erreichte etwa 235.000 Liter."
+    },
+    "2008#2": {
+      "title": "Helium-3-Engpass beginnt",
+      "detail": "Die Nachfrage nach Neutronendetektoren an Grenzen stieg auf etwa 70.000 bis 80.000 Liter pro Jahr. Russland drosselte die Exporte."
+    },
+    "2009-09#3": {
+      "title": "USA beenden Helium-3-Auktionen",
+      "detail": "Ein Ausschuss des Weißen Hauses führte eine Rationierung ein. Der Preis wurde auf 450 Dollar pro Liter festgesetzt."
+    },
+    "2010#4": {
+      "title": "Höhepunkt des Engpasses",
+      "detail": "Der Vorrat fiel auf etwa 50.000 Liter. Manche Käufer zahlten mehr als 2000 Dollar pro Liter."
+    },
+    "2015-11-25#5": {
+      "title": "US-Gesetz zu Weltraumressourcen",
+      "detail": "US-Bürger dürfen Ressourcen, die sie im All gewinnen, besitzen und verkaufen."
+    },
+    "2020#6": {
+      "title": "Interlune gegründet",
+      "detail": "Ein Unternehmen aus Seattle, gegründet, um Helium-3 auf dem Mond zu gewinnen."
+    },
+    "2020-10-13#7": {
+      "title": "Artemis Accords unterzeichnet",
+      "detail": "Acht Staaten einigten sich auf Regeln für Arbeiten auf dem Mond, einschließlich der Nutzung von Ressourcen."
+    },
+    "2021-12#8": {
+      "title": "Kanada beginnt mit der Produktion von Helium-3",
+      "detail": "Laurentis wollte die Gewinnung in Darlington bis Ende 2021 starten, und Air Liquide unterzeichnete einen Vertrag, um das Helium-3 zu verkaufen."
+    },
+    "2024-03-13#9": {
+      "title": "Interlune tritt an die Öffentlichkeit",
+      "detail": "Es gab 18 Millionen Dollar Startkapital bekannt."
+    },
+    "2024-06-25#10": {
+      "title": "Chang'e-6 bringt Proben von der Rückseite",
+      "detail": "China brachte den ersten Boden von der Rückseite des Mondes zurück, etwa 1,9 kg."
+    },
+    "2024-12-10#11": {
+      "title": "ispace und Magna Petra tun sich zusammen",
+      "detail": "Sie vereinbarten, gemeinsam an Missionen zu arbeiten, um Helium-3 auf dem Mond zu finden und zu gewinnen."
+    },
+    "2025-03-02#12": {
+      "title": "Blue Ghost landet auf dem Mond",
+      "detail": "Die erste vollständig erfolgreiche kommerzielle Landung der NASA."
+    },
+    "2025-05#13": {
+      "title": "Prototyp eines Mondbaggers vorgestellt",
+      "detail": "Interlune und Vermeer zeigten einen Bagger in voller Größe, ausgelegt für 100 Tonnen Boden pro Stunde."
+    },
+    "2025-05-07#14": {
+      "title": "DOE und Maybell wollen Helium-3 vom Mond kaufen",
+      "detail": "Das DOE kauft 3 Liter bis April 2029. Maybell kauft von 2029 bis 2035 einige tausend Liter pro Jahr."
+    },
+    "2025-08-05#15": {
+      "title": "Helium-3-Kamera bekommt einen Flug",
+      "detail": "Die Kamera von Interlune fliegt auf dem Rover FLIP von Astrolab an Bord von Griffin-1."
+    },
+    "2025-09-16#16": {
+      "title": "Vertrag mit Bluefors",
+      "detail": "Bluefors vereinbarte, von 2028 bis 2037 bis zu 10.000 Liter pro Jahr zu kaufen. Presseberichte beziffern den Wert auf über 300 Millionen Dollar."
+    },
+    "2025-10-03#17": {
+      "title": "Helium-3-Instrument bei ispace gebucht",
+      "detail": "Magna Petra zahlt ispace etwa 22 Millionen Dollar, um ein Instrument der NASA zu fliegen, das Helium-3 misst."
+    },
+    "2025-11-19#18": {
+      "title": "Vertrag der Air Force für Helium-3 von der Erde",
+      "detail": "Interlune erhielt einen Auftrag über 1,25 Millionen Dollar, um sein Verfahren zur Abtrennung von Helium-3 aus gewöhnlichem Helium auszubauen."
+    },
+    "2026-01-19#19": {
+      "title": "Helium-3 in Gas aus Minnesota gefunden",
+      "detail": "Zwei staatliche Labore der USA bestätigten etwa 11 bis 12 Milliardstel (ppb) Helium-3 in der Bohrung von Pulsar Helium."
+    },
+    "2026-01-28#20": {
+      "title": "SAFE-Runde von Interlune",
+      "detail": "Interlune meldete im Januar 2026 einen SAFE über 5 Millionen Dollar an; bei der Einreichung waren 500.000 Dollar an sechs Investoren verkauft. Eine neue Meldung bei der SEC vom 15. September zeigt einen SAFE über 5 Millionen Dollar, gekauft von einem Investor, erster Verkauf am 31. August."
+    },
+    "2026-02-27#21": {
+      "title": "Artemis III umgeplant",
+      "detail": "Die NASA machte Artemis III zu einem Test in der Erdumlaufbahn. Die erste bemannte Landung rückte zu Artemis IV im Jahr 2028."
+    },
+    "2026-03-13#22": {
+      "title": "Maybell stellt ColdCloud vor",
+      "detail": "Maybell sagt, sein neues Kühldesign brauche bis zu 80 % weniger Helium-3 pro Qubit. Das ist eine Angabe des Unternehmens."
+    },
+    "2026-04#23": {
+      "title": "Artemis II fliegt um den Mond",
+      "detail": "Vier Astronauten flogen am Mond vorbei und kehrten zurück."
+    },
+    "2026-05-04#24": {
+      "title": "NASA finanziert Test zur Gewinnung von Helium-3",
+      "detail": "Die NASA gab Interlune 6,9 Millionen Dollar für eine Nutzlast, die 2028 versuchen soll, Helium-3 aus Mondboden zu holen."
+    },
+    "2026-05-28#25": {
+      "title": "New Glenn explodiert auf der Startrampe",
+      "detail": "Die Explosion verzögerte den Lander Blue Moon von Blue Origin auf 2027."
+    },
+    "2026-07-09#26": {
+      "title": "Auftrag von ispace und Draper beendet",
+      "detail": "Der CLPS-Auftrag CP-12 der NASA mit Draper und ispace-U.S. wurde einvernehmlich beendet (bekannt gegeben am 15. Juli)."
+    },
+    "2026-07-20#27": {
+      "title": "Reines Helium-3 aus Helium der USA",
+      "detail": "Interlune stellte auf der Erde Helium-3 mit 99 Prozent Reinheit her. Es nennt knapp 500 Millionen Dollar an unterzeichneten Kaufverträgen."
+    },
+    "2026-07-24#28": {
+      "title": "Helium-3-Bläschen im Boden von Chang'e-5",
+      "detail": "Chinesische Fachleute berichteten von Helium-3, das in winzigen Bläschen im Mondboden eingeschlossen ist."
+    },
+    "2026-08-12#29": {
+      "title": "Instrument von Magna Petra verlässt ispace Mission 3",
+      "detail": "ispace sagte, das Helium-3-Instrument fliege auf Mission 4 oder später, geplant für 2029. Mission 3 ist jetzt für 2028 geplant."
+    },
+    "2026-08-23#30": {
+      "title": "Chang'e-7 verschoben",
+      "detail": "China verpasste sein Startfenster 2026. Die Südpolmission rückte auf 2027."
+    },
+    "2026-10-14#31": {
+      "title": "Pulsar Helium und Lunar Helium-3 Mining unterzeichnen",
+      "detail": "Eine Prüfvereinbarung zur Gewinnung von Helium-3 aus dem Gas der Topaz-Bohrung: zuerst eine Prüfung am Schreibtisch, dann möglicherweise ein Pilotversuch."
+    },
+    "2026-10-21#32": {
+      "title": "DOE stuft Helium als kritischen Rohstoff ein",
+      "detail": "Die Einstufung gilt für Helium allgemein, nicht speziell für Helium-3."
+    },
+    "2026-12-13#33": {
+      "title": "Artemis Accords erreichen 79 Staaten",
+      "detail": "Kasachstan unterzeichnete. 2026 traten 20 Staaten bei, ein Rekord."
+    },
+    "2027-01#34": {
+      "title": "Start von Griffin-1 (frühestens Januar 2027)",
+      "detail": "Wird die erste Kamera tragen, die gebaut wurde, um auf dem Mond nach Helium-3 zu suchen. Sie landet nahe dem Südpol, wo unsere Karte keine Aussage trifft."
+    },
+    "2028#35": {
+      "title": "Gewinnungstest von Interlune und Artemis IV (geplant)",
+      "detail": "Interlune plant seine erste Gewinnung von Helium-3 auf dem Mond. Die NASA plant die erste bemannte Landung seit 1972. Lieferungen an Bluefors könnten beginnen, möglicherweise mit Helium-3 von der Erde (Cold Capture)."
+    },
+    "2029-04#36": {
+      "title": "Lieferfrist für Helium-3 an das DOE",
+      "detail": "Interlune muss bis zu diesem Datum 3 Liter Helium-3 vom Mond an das DOE liefern."
+    }
+  }
+}

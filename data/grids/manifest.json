@@ -1,0 +1,1456 @@
+{
+  "layers": {
+    "basemap": {
+      "title": "LROC WAC global mosaic",
+      "units": "reflectance (I/F)",
+      "note": null,
+      "credit": "NASA/GSFC/Arizona State University (LROC)",
+      "source": {
+        "title": "LRO LROC WAC Global Morphology Mosaic, 64 ppd",
+        "credit": "NASA/GSFC/Arizona State University (LROC)",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "64 ppd (~474 m/px), global",
+        "citation": "Speyerer et al. (2011); LROC RDR WAC_GLOBAL, PDS Imaging Node"
+      },
+      "images": [
+        "images/basemap_2048.webp",
+        "images/basemap_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/basemap/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 6
+      }
+    },
+    "hillshade": {
+      "title": "LOLA hillshade",
+      "units": "shade",
+      "note": null,
+      "credit": "NASA/GSFC LOLA Science Team",
+      "source": {
+        "title": "LRO LOLA Gridded Data Record LDEM_64",
+        "credit": "NASA/GSFC LOLA Science Team",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "64 ppd (~474 m/px), global",
+        "citation": "Smith et al. (2010); LRO-L-LOLA-4-GDR-V1.0, PDS Geosciences Node"
+      },
+      "images": [
+        "images/hillshade_2048.webp",
+        "images/hillshade_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/hillshade/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 6
+      }
+    },
+    "elevation": {
+      "title": "Elevation (LOLA)",
+      "units": "m",
+      "note": "Height above the 1737.4 km reference sphere",
+      "credit": "NASA/GSFC LOLA Science Team",
+      "source": {
+        "title": "LRO LOLA Gridded Data Record LDEM_64",
+        "credit": "NASA/GSFC LOLA Science Team",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "64 ppd (~474 m/px), global",
+        "citation": "Smith et al. (2010); LRO-L-LOLA-4-GDR-V1.0, PDS Geosciences Node"
+      },
+      "cog": "cog/elevation.tif",
+      "grid": {
+        "file": "elevation.i16",
+        "bytes": 2073600,
+        "sha256": "c28997c1a9bcc42d",
+        "dtype": "int16",
+        "scale": 1.0,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": -8673.5117,
+          "max": 10477.9219,
+          "area_weighted_mean": -248.6138,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": -8000,
+        "max": 8000,
+        "units": "m",
+        "ramp": "batlow",
+        "stops": [
+          {
+            "value": -8000.0,
+            "color": "#011959"
+          },
+          {
+            "value": -6000.0,
+            "color": "#10405f"
+          },
+          {
+            "value": -4000.0,
+            "color": "#285f5c"
+          },
+          {
+            "value": -2000.0,
+            "color": "#50704a"
+          },
+          {
+            "value": 0.0,
+            "color": "#807a36"
+          },
+          {
+            "value": 2000.0,
+            "color": "#b48a3e"
+          },
+          {
+            "value": 4000.0,
+            "color": "#e09a6b"
+          },
+          {
+            "value": 6000.0,
+            "color": "#fbb0a8"
+          },
+          {
+            "value": 8000.0,
+            "color": "#faccfa"
+          }
+        ]
+      },
+      "images": [
+        "images/elevation_2048.webp",
+        "images/elevation_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/elevation/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 6
+      }
+    },
+    "slope": {
+      "title": "Slope (LOLA, 474 m baseline)",
+      "units": "deg",
+      "note": "Grid cell value is the mean slope of 64 ppd pixels in the cell; unreliable poleward of 85 deg (source is interpolated there)",
+      "credit": "NASA/GSFC LOLA Science Team",
+      "source": {
+        "title": "LRO LOLA Gridded Data Record LDEM_64",
+        "credit": "NASA/GSFC LOLA Science Team",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "64 ppd (~474 m/px), global",
+        "citation": "Smith et al. (2010); LRO-L-LOLA-4-GDR-V1.0, PDS Geosciences Node"
+      },
+      "cog": "cog/slope.tif",
+      "grid": {
+        "file": "slope.i16",
+        "bytes": 2073600,
+        "sha256": "ed787157159e600f",
+        "dtype": "int16",
+        "scale": 0.01,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.0653,
+          "max": 83.3104,
+          "area_weighted_mean": 6.5409,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 0,
+        "max": 30,
+        "units": "deg",
+        "ramp": "cividis",
+        "stops": [
+          {
+            "value": 0.0,
+            "color": "#00224e"
+          },
+          {
+            "value": 3.333333,
+            "color": "#123570"
+          },
+          {
+            "value": 6.666667,
+            "color": "#3b496c"
+          },
+          {
+            "value": 10.0,
+            "color": "#575d6d"
+          },
+          {
+            "value": 13.333333,
+            "color": "#707173"
+          },
+          {
+            "value": 16.666667,
+            "color": "#8a8678"
+          },
+          {
+            "value": 20.0,
+            "color": "#a59c74"
+          },
+          {
+            "value": 23.333333,
+            "color": "#c3b369"
+          },
+          {
+            "value": 26.666667,
+            "color": "#e1cc55"
+          },
+          {
+            "value": 30.0,
+            "color": "#fee838"
+          }
+        ]
+      },
+      "images": [
+        "images/slope_2048.webp",
+        "images/slope_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/slope/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 5
+      }
+    },
+    "tio2": {
+      "title": "TiO2 abundance (LROC WAC)",
+      "units": "wt%",
+      "note": "Producers set values <2 wt% (detection limit) to 1 wt%; >15 wt% unreliable",
+      "credit": "NASA/GSFC/Arizona State University (LROC); Sato et al. 2017",
+      "source": {
+        "title": "LROC WAC TiO2 abundance (Sato et al. 2017)",
+        "credit": "NASA/GSFC/Arizona State University (LROC); Sato et al. 2017",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "400 m/px, 70S to 70N; values <2 wt% set to 1 wt% by the producers",
+        "citation": "Sato, H. et al. (2017) Icarus 296, 216-238, doi:10.1016/j.icarus.2017.06.013"
+      },
+      "cog": "cog/tio2.tif",
+      "grid": {
+        "file": "tio2.i16",
+        "bytes": 2073600,
+        "sha256": "400a05182bf06a7d",
+        "dtype": "int16",
+        "scale": 0.001,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 1.0,
+          "max": 23.8237,
+          "area_weighted_mean": 1.5354,
+          "valid_fraction": 0.7778
+        },
+        "lat_coverage": [
+          [
+            -70.0,
+            70.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 1,
+        "max": 12,
+        "units": "wt%",
+        "ramp": "viridis",
+        "stops": [
+          {
+            "value": 1.0,
+            "color": "#440154"
+          },
+          {
+            "value": 2.222222,
+            "color": "#482878"
+          },
+          {
+            "value": 3.444444,
+            "color": "#3e4a89"
+          },
+          {
+            "value": 4.666667,
+            "color": "#31688e"
+          },
+          {
+            "value": 5.888889,
+            "color": "#26828e"
+          },
+          {
+            "value": 7.111111,
+            "color": "#1f9e89"
+          },
+          {
+            "value": 8.333333,
+            "color": "#35b779"
+          },
+          {
+            "value": 9.555556,
+            "color": "#6ece58"
+          },
+          {
+            "value": 10.777778,
+            "color": "#b5de2b"
+          },
+          {
+            "value": 12.0,
+            "color": "#fde725"
+          }
+        ]
+      },
+      "images": [
+        "images/tio2_2048.webp",
+        "images/tio2_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/tio2/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 6
+      }
+    },
+    "feo": {
+      "title": "FeO abundance (Kaguya MI)",
+      "units": "wt%",
+      "note": null,
+      "credit": "JAXA/SELENE MI; Lemelin et al. (2019); USGS Astrogeology",
+      "source": {
+        "title": "Kaguya Multiband Imager mineral and FeO/OMAT maps, 4 ppd (Lemelin et al.)",
+        "credit": "JAXA/SELENE MI; Lemelin et al. (2019); USGS Astrogeology",
+        "licence": "Derived product hosted by USGS Astrogeology (public); JAXA data policy for source images",
+        "resolution": "4 ppd (0.25 deg), 50S to 50N; one single-band file each for FeO wt% and OMAT",
+        "citation": "Lemelin, M. et al. (2019) Planet. Space Sci. 165, 230-243, doi:10.1016/j.pss.2018.10.003"
+      },
+      "cog": "cog/feo.tif",
+      "grid": {
+        "file": "feo.i16",
+        "bytes": 2073600,
+        "sha256": "297f525357666a72",
+        "dtype": "int16",
+        "scale": 0.001,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 1.3543,
+          "max": 29.6911,
+          "area_weighted_mean": 8.8722,
+          "valid_fraction": 0.5555
+        },
+        "lat_coverage": [
+          [
+            -50.0,
+            50.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 2,
+        "max": 22,
+        "units": "wt%",
+        "ramp": "magma",
+        "stops": [
+          {
+            "value": 2.0,
+            "color": "#000004"
+          },
+          {
+            "value": 4.222222,
+            "color": "#180f3d"
+          },
+          {
+            "value": 6.444444,
+            "color": "#440f76"
+          },
+          {
+            "value": 8.666667,
+            "color": "#721f81"
+          },
+          {
+            "value": 10.888889,
+            "color": "#9e2f7f"
+          },
+          {
+            "value": 13.111111,
+            "color": "#cd4071"
+          },
+          {
+            "value": 15.333333,
+            "color": "#f1605d"
+          },
+          {
+            "value": 17.555556,
+            "color": "#fd9668"
+          },
+          {
+            "value": 19.777778,
+            "color": "#feca8d"
+          },
+          {
+            "value": 22.0,
+            "color": "#fcfdbf"
+          }
+        ]
+      },
+      "images": [
+        "images/feo_2048.webp",
+        "images/feo_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/feo/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 2
+      }
+    },
+    "omat": {
+      "title": "Optical maturity OMAT (Kaguya MI)",
+      "units": "index",
+      "note": "Lower OMAT = more mature (longer exposed) soil",
+      "credit": "JAXA/SELENE MI; Lemelin et al. (2019); USGS Astrogeology",
+      "source": {
+        "title": "Kaguya Multiband Imager mineral and FeO/OMAT maps, 4 ppd (Lemelin et al.)",
+        "credit": "JAXA/SELENE MI; Lemelin et al. (2019); USGS Astrogeology",
+        "licence": "Derived product hosted by USGS Astrogeology (public); JAXA data policy for source images",
+        "resolution": "4 ppd (0.25 deg), 50S to 50N; one single-band file each for FeO wt% and OMAT",
+        "citation": "Lemelin, M. et al. (2019) Planet. Space Sci. 165, 230-243, doi:10.1016/j.pss.2018.10.003"
+      },
+      "cog": "cog/omat.tif",
+      "grid": {
+        "file": "omat.i16",
+        "bytes": 2073600,
+        "sha256": "a661d86ff88ff8d3",
+        "dtype": "int16",
+        "scale": 0.0001,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.001,
+          "max": 0.9988,
+          "area_weighted_mean": 0.1672,
+          "valid_fraction": 0.5549
+        },
+        "lat_coverage": [
+          [
+            -50.0,
+            50.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 0.05,
+        "max": 0.35,
+        "units": "index",
+        "ramp": "cividis",
+        "stops": [
+          {
+            "value": 0.05,
+            "color": "#00224e"
+          },
+          {
+            "value": 0.083333,
+            "color": "#123570"
+          },
+          {
+            "value": 0.116667,
+            "color": "#3b496c"
+          },
+          {
+            "value": 0.15,
+            "color": "#575d6d"
+          },
+          {
+            "value": 0.183333,
+            "color": "#707173"
+          },
+          {
+            "value": 0.216667,
+            "color": "#8a8678"
+          },
+          {
+            "value": 0.25,
+            "color": "#a59c74"
+          },
+          {
+            "value": 0.283333,
+            "color": "#c3b369"
+          },
+          {
+            "value": 0.316667,
+            "color": "#e1cc55"
+          },
+          {
+            "value": 0.35,
+            "color": "#fee838"
+          }
+        ]
+      },
+      "images": [
+        "images/omat_2048.webp",
+        "images/omat_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/omat/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 2
+      }
+    },
+    "temp_max": {
+      "title": "Maximum surface temperature (Diviner)",
+      "units": "K",
+      "note": "0.5 deg bins, bilinear-resampled to 0.25 deg",
+      "credit": "NASA/GSFC/UCLA Diviner Lunar Radiometer Experiment team",
+      "source": {
+        "title": "LRO Diviner bolometric temperature, max and min (Williams et al. 2017)",
+        "credit": "NASA/GSFC/UCLA Diviner Lunar Radiometer Experiment team",
+        "licence": "Derived from NASA PDS GCP data, public (credit requested)",
+        "resolution": "0.5 deg (0.5 x 0.5 deg bins, data 2009-07-05 to 2015-04-01), global",
+        "citation": "Williams, J.-P. et al. (2017) Icarus 283, 300-325, doi:10.1016/j.icarus.2016.08.012"
+      },
+      "cog": "cog/temp_max.tif",
+      "grid": {
+        "file": "temp_max.i16",
+        "bytes": 2073600,
+        "sha256": "45236254b8fcc991",
+        "dtype": "int16",
+        "scale": 0.1,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 57.8838,
+          "max": 419.5301,
+          "area_weighted_mean": 361.5162,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      }
+    },
+    "temp_min": {
+      "title": "Minimum surface temperature (Diviner)",
+      "units": "K",
+      "note": "0.5 deg bins, bilinear-resampled to 0.25 deg",
+      "credit": "NASA/GSFC/UCLA Diviner Lunar Radiometer Experiment team",
+      "source": {
+        "title": "LRO Diviner bolometric temperature, max and min (Williams et al. 2017)",
+        "credit": "NASA/GSFC/UCLA Diviner Lunar Radiometer Experiment team",
+        "licence": "Derived from NASA PDS GCP data, public (credit requested)",
+        "resolution": "0.5 deg (0.5 x 0.5 deg bins, data 2009-07-05 to 2015-04-01), global",
+        "citation": "Williams, J.-P. et al. (2017) Icarus 283, 300-325, doi:10.1016/j.icarus.2016.08.012"
+      },
+      "cog": "cog/temp_min.tif",
+      "grid": {
+        "file": "temp_min.i16",
+        "bytes": 2073600,
+        "sha256": "d3a23ea54aa7c51f",
+        "dtype": "int16",
+        "scale": 0.1,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 23.0621,
+          "max": 127.946,
+          "area_weighted_mean": 88.8067,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      }
+    },
+    "temperature": {
+      "title": "Surface temperature, midpoint of max and min (Diviner)",
+      "units": "K",
+      "note": "(Tmax + Tmin) / 2, a display summary, not a time average",
+      "credit": "NASA/GSFC/UCLA Diviner Lunar Radiometer Experiment team",
+      "source": {
+        "title": "LRO Diviner bolometric temperature, max and min (Williams et al. 2017)",
+        "credit": "NASA/GSFC/UCLA Diviner Lunar Radiometer Experiment team",
+        "licence": "Derived from NASA PDS GCP data, public (credit requested)",
+        "resolution": "0.5 deg (0.5 x 0.5 deg bins, data 2009-07-05 to 2015-04-01), global",
+        "citation": "Williams, J.-P. et al. (2017) Icarus 283, 300-325, doi:10.1016/j.icarus.2016.08.012"
+      },
+      "cog": "cog/temperature.tif",
+      "grid": {
+        "file": "temperature.i16",
+        "bytes": 2073600,
+        "sha256": "2b18d83981ba2be7",
+        "dtype": "int16",
+        "scale": 0.1,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 42.9331,
+          "max": 256.6392,
+          "area_weighted_mean": 225.1614,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 40,
+        "max": 300,
+        "units": "K",
+        "ramp": "inferno",
+        "stops": [
+          {
+            "value": 40.0,
+            "color": "#000004"
+          },
+          {
+            "value": 68.888889,
+            "color": "#1b0c41"
+          },
+          {
+            "value": 97.777778,
+            "color": "#4a0c6b"
+          },
+          {
+            "value": 126.666667,
+            "color": "#781c6d"
+          },
+          {
+            "value": 155.555556,
+            "color": "#a52c60"
+          },
+          {
+            "value": 184.444444,
+            "color": "#cf4446"
+          },
+          {
+            "value": 213.333333,
+            "color": "#ed6925"
+          },
+          {
+            "value": 242.222222,
+            "color": "#fb9b06"
+          },
+          {
+            "value": 271.111111,
+            "color": "#f7d13d"
+          },
+          {
+            "value": 300.0,
+            "color": "#fcffa4"
+          }
+        ]
+      },
+      "images": [
+        "images/temperature_2048.webp",
+        "images/temperature_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/temperature/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 2
+      }
+    },
+    "illumination": {
+      "title": "Average sunlight, poles (LOLA)",
+      "units": "% of time",
+      "note": "Average solar-disc visibility; only poleward of 65 deg (display fades in over 65-66 deg), no data elsewhere",
+      "credit": "NASA/GSFC LOLA Science Team; Mazarico et al. (2011)",
+      "source": {
+        "title": "LOLA average solar visibility and permanently shadowed regions, 65-90 deg (Mazarico et al. 2011)",
+        "credit": "NASA/GSFC LOLA Science Team; Mazarico et al. (2011)",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "240 m/px polar stereographic, poleward of 65 deg N and S",
+        "citation": "Mazarico, E. et al. (2011) Icarus 211, 1066-1081, doi:10.1016/j.icarus.2010.10.030"
+      },
+      "cog": "cog/illumination.tif",
+      "grid": {
+        "file": "illumination.i16",
+        "bytes": 2073600,
+        "sha256": "f180128892753c7f",
+        "dtype": "int16",
+        "scale": 0.01,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.0,
+          "max": 56.5536,
+          "area_weighted_mean": 38.9801,
+          "valid_fraction": 0.2778
+        },
+        "lat_coverage": [
+          [
+            65.0,
+            90.0
+          ],
+          [
+            -90.0,
+            -65.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 0,
+        "max": 80,
+        "units": "% of time",
+        "ramp": "cividis",
+        "stops": [
+          {
+            "value": 0.0,
+            "color": "#00224e"
+          },
+          {
+            "value": 8.888889,
+            "color": "#123570"
+          },
+          {
+            "value": 17.777778,
+            "color": "#3b496c"
+          },
+          {
+            "value": 26.666667,
+            "color": "#575d6d"
+          },
+          {
+            "value": 35.555556,
+            "color": "#707173"
+          },
+          {
+            "value": 44.444444,
+            "color": "#8a8678"
+          },
+          {
+            "value": 53.333333,
+            "color": "#a59c74"
+          },
+          {
+            "value": 62.222222,
+            "color": "#c3b369"
+          },
+          {
+            "value": 71.111111,
+            "color": "#e1cc55"
+          },
+          {
+            "value": 80.0,
+            "color": "#fee838"
+          }
+        ]
+      },
+      "images": [
+        "images/illumination_2048.webp",
+        "images/illumination_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/illumination/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 4
+      }
+    },
+    "psr": {
+      "title": "Permanently shadowed regions (LOLA)",
+      "units": "% of area",
+      "note": "Share of each cell in permanent shadow; only poleward of 65 deg",
+      "credit": "NASA/GSFC LOLA Science Team; Mazarico et al. (2011)",
+      "source": {
+        "title": "LOLA average solar visibility and permanently shadowed regions, 65-90 deg (Mazarico et al. 2011)",
+        "credit": "NASA/GSFC LOLA Science Team; Mazarico et al. (2011)",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "240 m/px polar stereographic, poleward of 65 deg N and S",
+        "citation": "Mazarico, E. et al. (2011) Icarus 211, 1066-1081, doi:10.1016/j.icarus.2010.10.030"
+      },
+      "cog": "cog/psr.tif",
+      "grid": {
+        "file": "psr.i16",
+        "bytes": 2073600,
+        "sha256": "dd3c417bf27581a5",
+        "dtype": "int16",
+        "scale": 0.01,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.0,
+          "max": 100.0,
+          "area_weighted_mean": 1.496,
+          "valid_fraction": 0.2778
+        },
+        "lat_coverage": [
+          [
+            65.0,
+            90.0
+          ],
+          [
+            -90.0,
+            -65.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 0,
+        "max": 100,
+        "units": "% of area",
+        "ramp": "psr",
+        "stops": [
+          {
+            "value": 0.0,
+            "color": "#08306b00"
+          },
+          {
+            "value": 33.333333,
+            "color": "#2171b5ff"
+          },
+          {
+            "value": 66.666667,
+            "color": "#6baed6ff"
+          },
+          {
+            "value": 100.0,
+            "color": "#c6dbefff"
+          }
+        ]
+      },
+      "images": [
+        "images/psr_2048.webp",
+        "images/psr_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/psr/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 4
+      }
+    },
+    "he3": {
+      "title": "Helium-3 surface concentration (LHA-1.1, central)",
+      "units": "ppb",
+      "note": "Values above 18 ppb are extrapolation (highest bulk sample 17.9 ppb); model unconstrained above 70 deg latitude; see he3_quality",
+      "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)",
+      "source": {
+        "title": "Helunar He-3 model LHA-1.1",
+        "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)"
+      },
+      "cog": "cog/he3.tif",
+      "grid": {
+        "file": "he3.i16",
+        "bytes": 2073600,
+        "sha256": "6a32b91920e2b6c1",
+        "dtype": "int16",
+        "scale": 0.01,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.0022,
+          "max": 18.335,
+          "area_weighted_mean": 2.241,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 0,
+        "max": 18,
+        "units": "ppb",
+        "ramp": "helio",
+        "stops": [
+          {
+            "value": 0,
+            "color": "#1c1640"
+          },
+          {
+            "value": 3.6,
+            "color": "#3e1f6e"
+          },
+          {
+            "value": 7.2,
+            "color": "#7a2b7c"
+          },
+          {
+            "value": 9.9,
+            "color": "#b8406c"
+          },
+          {
+            "value": 12.6,
+            "color": "#e2664c"
+          },
+          {
+            "value": 15.3,
+            "color": "#f4a142"
+          },
+          {
+            "value": 18.0,
+            "color": "#fff1c2"
+          }
+        ],
+        "alphaRamp": [
+          [
+            1.5,
+            0.12
+          ],
+          [
+            6,
+            0.55
+          ],
+          [
+            11,
+            0.92
+          ]
+        ],
+        "transparentBelow": 0.083333,
+        "overflowAbove": 18
+      },
+      "tiles": {
+        "url": "tiles/he3/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 3
+      },
+      "maskAboveLat": 70,
+      "model": "LHA-1.1",
+      "he3UnconstrainedAboveLat": 70,
+      "rangeWidenPpb": 3.34,
+      "lowTiExtraPpb": 1.0,
+      "fit": {
+        "A": {
+          "coef": [
+            0.6408,
+            1.2999
+          ],
+          "rmse": 2.368,
+          "r2": 0.612,
+          "looRmse": 3.34,
+          "looCoefRange": [
+            [
+              -0.2642,
+              0.7919
+            ],
+            [
+              1.9381,
+              1.5526
+            ]
+          ]
+        },
+        "B": {
+          "coef": [
+            0.8246,
+            1.4303
+          ],
+          "rmse": 1.944,
+          "r2": 0.739,
+          "looRmse": 2.763,
+          "looCoefRange": [
+            [
+              -0.0613,
+              0.9466
+            ],
+            [
+              2.0077,
+              1.567
+            ]
+          ]
+        },
+        "C_ding2023": {
+          "rmse": 2.256,
+          "r2": 0.648
+        },
+        "n": 9,
+        "fluenceCheck": {
+          "shieldUsed": 0.769,
+          "looRmseByShield": {
+            "0.0": 2.683,
+            "0.1": 2.743,
+            "0.2": 2.809,
+            "0.3": 2.881,
+            "0.4": 2.961,
+            "0.5": 3.049,
+            "0.6": 3.148,
+            "0.7": 3.258,
+            "0.8": 3.38,
+            "0.9": 3.518,
+            "1.0": 3.672
+          }
+        }
+      },
+      "validation": [
+        {
+          "name": "Apollo 11",
+          "lat": 0.674,
+          "lon": 23.473,
+          "measured": 15.1,
+          "tio2Map": 7.69,
+          "fn": 0.675,
+          "independent": false,
+          "modelled": 11.07,
+          "low": 6.28,
+          "high": 15.16,
+          "inside": true,
+          "residual": -4.03,
+          "residualNote": "map underestimates by 4.0 ppb (0.73x); measured value inside the map range"
+        },
+        {
+          "name": "Apollo 12",
+          "lat": -3.012,
+          "lon": -23.422,
+          "measured": 7.1,
+          "tio2Map": 2.21,
+          "fn": 0.674,
+          "independent": false,
+          "modelled": 3.65,
+          "low": 0.31,
+          "high": 7.42,
+          "inside": true,
+          "residual": -3.45,
+          "residualNote": "map underestimates by 3.4 ppb (0.51x); measured value inside the map range"
+        },
+        {
+          "name": "Apollo 14",
+          "lat": -3.645,
+          "lon": -17.471,
+          "measured": 5.7,
+          "tio2Map": 3.46,
+          "fn": 0.661,
+          "independent": false,
+          "modelled": 5.23,
+          "low": 0.74,
+          "high": 10.11,
+          "inside": true,
+          "residual": -0.47,
+          "residualNote": "map underestimates by 0.5 ppb (0.92x); measured value inside the map range"
+        },
+        {
+          "name": "Apollo 15",
+          "lat": 26.132,
+          "lon": 3.634,
+          "measured": 4.4,
+          "tio2Map": 2.02,
+          "fn": 0.581,
+          "independent": false,
+          "modelled": 2.92,
+          "low": 0.0,
+          "high": 7.94,
+          "inside": true,
+          "residual": -1.48,
+          "residualNote": "map underestimates by 1.5 ppb (0.66x); measured value inside the map range"
+        },
+        {
+          "name": "Apollo 16",
+          "lat": -8.973,
+          "lon": 15.5,
+          "measured": 1.4,
+          "tio2Map": 0.64,
+          "fn": 0.651,
+          "independent": false,
+          "modelled": 1.48,
+          "low": 0.0,
+          "high": 6.38,
+          "inside": true,
+          "residual": 0.08,
+          "residualNote": "map overestimates by 0.1 ppb (1.06x); measured value inside the map range"
+        },
+        {
+          "name": "Apollo 17",
+          "lat": 20.191,
+          "lon": 30.772,
+          "measured": 8.0,
+          "tio2Map": 6.31,
+          "fn": 0.653,
+          "independent": false,
+          "modelled": 8.9,
+          "low": 4.62,
+          "high": 13.39,
+          "inside": true,
+          "residual": 0.9,
+          "residualNote": "map overestimates by 0.9 ppb (1.11x); measured value inside the map range"
+        },
+        {
+          "name": "Luna 16",
+          "lat": -0.513,
+          "lon": 56.364,
+          "measured": 7.9,
+          "tio2Map": 6.3,
+          "fn": 0.804,
+          "independent": false,
+          "modelled": 10.93,
+          "low": 4.79,
+          "high": 14.27,
+          "inside": true,
+          "residual": 3.03,
+          "residualNote": "map overestimates by 3.0 ppb (1.38x); measured value inside the map range"
+        },
+        {
+          "name": "Luna 20",
+          "lat": 3.787,
+          "lon": 56.625,
+          "measured": 3.1,
+          "tio2Map": 1.97,
+          "fn": 0.803,
+          "independent": false,
+          "modelled": 3.96,
+          "low": 0.0,
+          "high": 8.3,
+          "inside": true,
+          "residual": 0.86,
+          "residualNote": "map overestimates by 0.9 ppb (1.28x); measured value inside the map range"
+        },
+        {
+          "name": "Luna 24",
+          "lat": 12.714,
+          "lon": 62.213,
+          "measured": 3.4,
+          "tio2Map": 3.44,
+          "fn": 0.814,
+          "independent": false,
+          "modelled": 6.42,
+          "low": 1.7,
+          "high": 9.79,
+          "inside": true,
+          "residual": 3.02,
+          "residualNote": "map overestimates by 3.0 ppb (1.89x); measured value inside the map range"
+        },
+        {
+          "name": "Chang'e-5",
+          "lat": 43.06,
+          "lon": -51.92,
+          "measured": 3.74,
+          "measuredRange": [
+            2.53,
+            4.56
+          ],
+          "doi": "10.1038/s43247-023-00937-9",
+          "year": 2023,
+          "title": "Weak influence of the secondary surface processes on the regolith of Chang'E-5 landing site",
+          "authors": "Li, Junjie; Li, Ziying; Huang, Zhixin; et al. (20 authors)",
+          "source": "Li, J. et al. (2023) Commun. Earth Environ. 4, 278, doi:10.1038/s43247-023-00937-9, Supplementary Data 1: three bulk soils, 4He 4.49, 7.86, 8.51 x 1e-2 cm3 STP/g, 3He/4He 4.18, 3.91, 3.98 x 1e-4 -> 2.53, 4.14, 4.56 ppb (mean 3.74)",
+          "measuredLow": 3.74,
+          "measuredHigh": 11.2,
+          "measuredHighSource": "Zhang, X. et al. (2024) Earth Planet. Sci. Lett. 637, 118725, doi:10.1016/j.epsl.2024.118725: scooped soil CE5C0600YJFM00306, 0.2 to 1 mg subsamples by total fusion and step heating (summed), mean 4He (19.85 +/- 2.1) x 1e-2 cm3 STP/g, 3He/4He (4.20 +/- 0.02) x 1e-4 -> 11.2 ppb",
+          "measuredDois": [
+            "10.1038/s43247-023-00937-9",
+            "10.1016/j.epsl.2024.118725"
+          ],
+          "sampleTio2": 5.0,
+          "sampleTio2Source": "Li, C. et al. (2022) Natl Sci. Rev. 9, nwab188, doi:10.1093/nsr/nwab188, Table 1 (XRF bulk soil)",
+          "independent": true,
+          "modelled": 8.34,
+          "low": 4.98,
+          "high": 13.89,
+          "tio2Map": 6.79,
+          "inside": false,
+          "residual": 4.6,
+          "residualNote": "map overestimates by 4.6 ppb (2.23x); measured value outside the map range",
+          "insideMeasuredRange": true,
+          "counterfactual": {
+            "tio2": 5.0,
+            "modelled": 6.28,
+            "low": 2.93,
+            "high": 11.33,
+            "residual": 2.54,
+            "ratio": 1.68,
+            "inside": true,
+            "shareOfMissFromTio2": 0.45
+          }
+        },
+        {
+          "name": "Chang'e-6",
+          "lat": -41.6,
+          "lon": -153.98,
+          "measured": 4.42,
+          "measuredRange": [
+            2.69,
+            5.99
+          ],
+          "doi": "10.1038/s41561-026-02042-w",
+          "year": 2026,
+          "title": "Deeper solar wind penetration on the Moon's farside from noble gas records",
+          "authors": "Zhang, Xu-Hang; Su, Fei; Li, You-Juan; et al. (13 authors)",
+          "source": "Zhang, X.-H. et al. (2026) Nature Geoscience 19, 887-892, doi:10.1038/s41561-026-02042-w: regolith aliquots, mean 4He (7.9 +/- 2.4) x 1e-2 cm3 STP/g (4.8 to 10.7), 3He/4He (4.16 +/- 0.15) x 1e-4 -> 4.42 ppb (2.69 to 5.99)",
+          "sampleTio2": 2.7,
+          "sampleTio2Source": "Li, C. et al. (2024) Natl Sci. Rev. 11, nwae328, doi:10.1093/nsr/nwae328, Table 2 (two scooped soils, 2.7 wt% each; local basalt 5.08 wt%)",
+          "independent": true,
+          "modelled": 9.9,
+          "low": 4.59,
+          "high": 13.24,
+          "tio2Map": 6.11,
+          "inside": false,
+          "residual": 5.48,
+          "residualNote": "map overestimates by 5.5 ppb (2.24x); measured value outside the map range",
+          "counterfactual": {
+            "tio2": 2.7,
+            "modelled": 4.78,
+            "low": 0.93,
+            "high": 8.13,
+            "residual": 0.36,
+            "ratio": 1.08,
+            "inside": true,
+            "shareOfMissFromTio2": 0.93
+          }
+        }
+      ],
+      "inventory": {
+        "globalTonnesTop3m": 423327,
+        "tonnesTop3m": {
+          "low": 66632,
+          "central": 423327,
+          "high": 1323902
+        },
+        "centralExcludingAbove70Tonnes": 419273,
+        "shareAbove70": 0.01,
+        "shareHighland": 0.612,
+        "highlandDefinition": "he3_quality == 1: TiO2 mostly from Lunar Prospector because WAC TiO2 is near or below 2 wt% (a low-titanium proxy for highlands; it also takes in the lowest-Ti mare)",
+        "interceptSensitivity": {
+          "note": "central total with the A intercept at the lowest and highest value of the nine leave-one-out refits (slope unchanged)",
+          "intercept": 0.6408,
+          "interceptLooRange": [
+            -0.2642,
+            1.9381
+          ],
+          "tonnesTop3m": [
+            240697,
+            685123
+          ]
+        },
+        "depthM": 3.0,
+        "densityKgM3": 1660.0,
+        "medianPpb": {
+          "Mare Tranquillitatis": 11.33,
+          "Western Oceanus Procellarum": 10.27,
+          "Far-side highlands": 1.6
+        }
+      }
+    },
+    "he3_low": {
+      "title": "Helium-3, low bound",
+      "units": "ppb",
+      "note": "max(0, min(A, B, C) - w); w = leave-one-out RMSE of A, +1 ppb where he3_quality >= 1",
+      "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)",
+      "source": {
+        "title": "Helunar He-3 model LHA-1.1",
+        "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)"
+      },
+      "cog": "cog/he3_low.tif",
+      "grid": {
+        "file": "he3_low.i16",
+        "bytes": 2073600,
+        "sha256": "31db33f405609125",
+        "dtype": "int16",
+        "scale": 0.01,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.0,
+          "max": 11.3404,
+          "area_weighted_mean": 0.3527,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      },
+      "maskAboveLat": 70,
+      "model": "LHA-1.1",
+      "he3UnconstrainedAboveLat": 70,
+      "rangeWidenPpb": 3.34,
+      "lowTiExtraPpb": 1.0
+    },
+    "he3_high": {
+      "title": "Helium-3, high bound",
+      "units": "ppb",
+      "note": "max(A, B, C) + w; w = leave-one-out RMSE of A, +1 ppb where he3_quality >= 1",
+      "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)",
+      "source": {
+        "title": "Helunar He-3 model LHA-1.1",
+        "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)"
+      },
+      "cog": "cog/he3_high.tif",
+      "grid": {
+        "file": "he3_high.i16",
+        "bytes": 2073600,
+        "sha256": "f951891a7a3fb1a5",
+        "dtype": "int16",
+        "scale": 0.01,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 5.8658,
+          "max": 21.9117,
+          "area_weighted_mean": 7.0084,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      },
+      "maskAboveLat": 70,
+      "model": "LHA-1.1",
+      "he3UnconstrainedAboveLat": 70,
+      "rangeWidenPpb": 3.34,
+      "lowTiExtraPpb": 1.0
+    },
+    "he3_quality": {
+      "title": "He-3 input quality",
+      "units": "code",
+      "note": "Majority code per cell: 0 = WAC TiO2 >= 2 wt%, 1 = Lunar Prospector TiO2 (WAC below detection limit, range +1 ppb), 2 = above 70 deg, unconstrained",
+      "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)",
+      "source": {
+        "title": "Helunar He-3 model LHA-1.1",
+        "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)"
+      },
+      "cog": "cog/he3_quality.tif",
+      "grid": {
+        "file": "he3_quality.i16",
+        "bytes": 2073600,
+        "sha256": "c0a1b000540c987b",
+        "dtype": "int16",
+        "scale": 1.0,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.0,
+          "max": 2.0,
+          "area_weighted_mean": 0.9394,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      },
+      "model": "LHA-1.1",
+      "he3UnconstrainedAboveLat": 70,
+      "rangeWidenPpb": 3.34,
+      "lowTiExtraPpb": 1.0
+    }
+  },
+  "product": "Helunar",
+  "generated": "2026-12-19",
+  "grid": {
+    "width": 1440,
+    "height": 720,
+    "ppd": 4,
+    "cell_deg": 0.25,
+    "bounds": {
+      "west": -180,
+      "south": -90,
+      "east": 180,
+      "north": 90
+    },
+    "registration": "pixel-is-area: row 0 spans 90N..89.75N, col 0 spans 180W..179.75W",
+    "index": "row = floor((90 - lat) * 4), col = floor((lon + 180) * 4) % 1440, i = row * 1440 + col",
+    "dtype": "int16",
+    "endianness": "little",
+    "nodata": -32768,
+    "decode": "physical = raw * scale + offset (raw == nodata means no data)",
+    "aggregation": "mean of finer source pixels inside each cell (NaN ignored) unless noted",
+    "crs": "Moon sphere R = 1737400 m (IAU_2015:30100), planetocentric lat, lon east -180..180"
+  },
+  "tiles": {
+    "scheme": "geodetic (equirectangular) XYZ, 2x1 tiles at level 0, 256 px, y=0 at north",
+    "cesium": "UrlTemplateImageryProvider + GeographicTilingScheme({ellipsoid: Ellipsoid.MOON})",
+    "format": "webp"
+  },
+  "model": "LHA-1.1",
+  "he3Model": {
+    "id": "LHA-1.1",
+    "central": "A: C0 = (0.641 + 1.300 T) * Fn / 0.649",
+    "alternatives": {
+      "B_tio2only": "C0 = 0.825 + 1.430 T",
+      "C_ding2023": "C0 = 1.379 + 1.072 T"
+    },
+    "bounds": "low = max(0, min(A, B, C) - w), high = max(A, B, C) + w, w = 3.34 ppb (leave-one-out RMSE of A) + 1.0 ppb x Lunar Prospector share of the TiO2 blend",
+    "rangeWidenPpb": 3.34,
+    "fluence": "Fn = cos(lat) * (2 - s (2 - g(p))) / 2, magnetotail f = 4.5/29.53 = 0.152 of the orbit, s = 0.77 (plasma sheet ~25 h of ~108 h in the tail); near-side centre = 0.65 of far side. Hapgood (2007) Ann. Geophys. 25, 2037-2044, doi:10.5194/angeo-25-2037-2007",
+    "fit": {
+      "A": {
+        "coef": [
+          0.6408,
+          1.2999
+        ],
+        "rmse": 2.368,
+        "r2": 0.612,
+        "looRmse": 3.34,
+        "looCoefRange": [
+          [
+            -0.2642,
+            0.7919
+          ],
+          [
+            1.9381,
+            1.5526
+          ]
+        ]
+      },
+      "B": {
+        "coef": [
+          0.8246,
+          1.4303
+        ],
+        "rmse": 1.944,
+        "r2": 0.739,
+        "looRmse": 2.763,
+        "looCoefRange": [
+          [
+            -0.0613,
+            0.9466
+          ],
+          [
+            2.0077,
+            1.567
+          ]
+        ]
+      },
+      "C_ding2023": {
+        "rmse": 2.256,
+        "r2": 0.648
+      },
+      "n": 9,
+      "fluenceCheck": {
+        "shieldUsed": 0.769,
+        "looRmseByShield": {
+          "0.0": 2.683,
+          "0.1": 2.743,
+          "0.2": 2.809,
+          "0.3": 2.881,
+          "0.4": 2.961,
+          "0.5": 3.049,
+          "0.6": 3.148,
+          "0.7": 3.258,
+          "0.8": 3.38,
+          "0.9": 3.518,
+          "1.0": 3.672
+        }
+      }
+    },
+    "tio2": "Blend of WAC TiO2 (Sato et al. 2017, 16 ppd mean) and Lunar Prospector GRS TiO2 (Prettyman et al. 2006, 2 deg bins, Gaussian sigma 2 deg, bilinear): all WAC at >= 2.5 wt%, all LP at <= 1.5 wt%, linear between, weight blurred (sigma 0.25 deg); faded to LP over 68-70 deg; WAC > 15 wt% poleward of 60 deg dropped as artefacts; floor 0.3 wt%",
+    "quality": {
+      "0": "mostly WAC TiO2 (blend weight >= 0.5)",
+      "1": "mostly Lunar Prospector GRS TiO2 (WAC near or below its 2 wt% detection limit)",
+      "2": "above 70 deg latitude: model unconstrained (Lunar Prospector TiO2)"
+    },
+    "unconstrainedAboveLat": 70,
+    "overflowAbove": 18,
+    "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)"
+  },
+  "he3UnconstrainedAboveLat": 70,
+  "images": "images/<layer>_{2048,1024}.webp: whole globe, equirectangular 2:1, lon -180 at left, north up, same colours as the tiles, transparent where no data"
+}

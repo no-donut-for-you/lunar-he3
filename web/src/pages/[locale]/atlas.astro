@@ -1,0 +1,48 @@
+---
+import Base from '@/layouts/Base.astro';
+import Atlas from '@/atlas/Atlas';
+import '@/atlas/atlas.css';
+import '@/atlas/atlas-side.css';
+import '@/atlas/atlas-report.css';
+import '@/atlas/atlas-compare.css';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+import { clientDict } from '@/i18n/dict';
+import { translator } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import sites from '@/data/sites.json';
+import landings from '@/data/landings.json';
+import market from '@/data/market.json';
+import type { AtlasFacts, Mission, Site } from '@/atlas/types';
+import { POSTER_SIZES, diameterFraction } from '@/atlas/poster';
+import { modelDate, placeValues, soilMedian } from '@/atlas/build/placeStats';
+import { fmtBytes, loadRelease } from '@/components/data/release';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const t = translator(locale);
+const dict = clientDict(locale, ['atlas', 'inspect', 'report', 'compare', 'units', 'sites', 'places', 'pro', 'kind', 'range']);
+const price = { low: market.price.current.low, high: market.price.current.high };
+const srcset = (f: string) => POSTER_SIZES.map((w) => `/images/atlas-${f}-${w}.webp ${w}w`).join(', ');
+const wide = diameterFraction('wide'), tall = diameterFraction('tall');
+// The map area starts after the 320 px layer panel on wide screens (atlas-side.css, --side-w).
+const wideSizes = `(min-width: 1100px) calc(${(wide * 100).toFixed(2)}vw - ${Math.round(wide * 320)}px), ${(wide * 100).toFixed(2)}vw`;
+const zip = loadRelease().zip;
+const facts: AtlasFacts = {
+  places: placeValues(sites as Site[]), median: soilMedian(), generated: modelDate(),
+  gridsHref: zip?.url ?? `${href(locale, 'learn/data')}#files`, gridsBytes: zip?.bytes ?? null,
+};
+const gridsSize = facts.gridsBytes != null ? fmtBytes(facts.gridsBytes, locale.code) : null;
+---
+<Base locale={locale} title={t('atlas.title')} description={t('atlas.metaDescription')} fullBleed>
+  <h1 class="sr-only">{t('atlas.heading')}</h1>
+  <!-- The opening globe view as an image: it paints with the HTML (the LCP element) while Cesium waits for input or idle time. -->
+  <div class="atlas-poster" aria-hidden="true" style={`--poster-wide:${wide.toFixed(4)};--poster-tall:${tall.toFixed(4)}`}>
+    <script is:inline>if (/[?&](at|place|site)=/.test(location.search)) document.currentScript.parentElement.hidden = true;</script>
+    <picture>
+      <source media="(orientation: portrait)" srcset={srcset('tall')} sizes={`calc(${(tall * 100).toFixed(2)}vh - ${Math.round(tall * 56)}px)`} />
+      <img src="/images/atlas-wide-1024.webp" srcset={srcset('wide')} sizes={wideSizes} width="1024" height="1024" alt="" fetchpriority="high" decoding="async" />
+    </picture>
+  </div>
+  <noscript><p class="wrap">{t('atlas.noscript')}</p></noscript>
+  <Atlas client:only="preact" dict={dict} locale={locale.code} sites={sites as Site[]} missions={landings as Mission[]} price={price} methodHref={href(locale, 'learn/method')} facts={facts} gridsSize={gridsSize} />
+</Base>

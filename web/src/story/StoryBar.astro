@@ -1,0 +1,20 @@
+---
+import type { T } from '@/i18n/t';
+import { pad2 } from './page';
+interface Props { t: T; total: number }
+const { t, total } = Astro.props;
+const chipTpl = t('story.chip', { n: '{n}', total: pad2(total) });
+---
+<!-- Reading progress under the header (desktop: one thin bar; phone: one segment per chapter and the "Story 05/09" chip). -->
+<div class="story-bar" data-story-bar>
+  <div class="sb-line" role="progressbar" aria-label={t('story.readProgress')} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-read><span class="sb-fill"></span></div>
+  <div class="sb-phone" aria-hidden="true">
+    <ol class="sb-segs">{Array.from({ length: total }, () => <li data-seg></li>)}</ol>
+    <span class="sb-chip label-mono" data-story-chip data-tpl={chipTpl}>{chipTpl.replace('{n}', pad2(0))}</span>
+  </div>
+</div>
+<!-- Phone: previous and next chapter, fixed at the bottom while a chapter is in view. -->
+<nav class="story-nav" data-story-nav aria-label={t('story.readProgress')} data-end={t('story.toEnd')}>
+  <a class="sn-prev" href="#story" data-prev><span class="sr-only">{t('story.prevChapter')}</span><span aria-hidden="true">‹</span></a>
+  <a class="btn btn-primary btn-arrow sn-next" href="#chapter-1" data-next>{t('story.nextChapter')}</a>
+</nav>

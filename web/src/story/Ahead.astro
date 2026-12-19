@@ -1,0 +1,60 @@
+---
+import Confidence from '@/components/Confidence.astro';
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { marketFor } from '@/data/market';
+import { dateFormatter, dateKey } from '@/components/market/format';
+import { manifest } from './legends';
+interface Props { t: T; locale: Locale; count?: number }
+const { t, locale, count = 3 } = Astro.props;
+// Same "today" and the same timeline as the Market page: the next dated items after today.
+const today = new Date().toISOString().slice(0, 10);
+const date = dateFormatter(locale.code);
+const next = [...marketFor(locale.code).timeline]
+  .filter((e) => dateKey(e.date) > today)
+  .sort((a, b) => dateKey(a.date).localeCompare(dateKey(b.date)))
+  .slice(0, count);
+const model = String(manifest().model ?? '');
+---
+<section class="ahead card" aria-labelledby="ahead-title">
+  <p class="label-mono">{t('story.ahead.kicker')}</p>
+  <h3 id="ahead-title">{t('story.ahead.title')}</h3>
+  <ol class="ahead-line">
+    <li class="now">
+      <span class="dot" aria-hidden="true"></span>
+      <p class="when">{t('market.today')}</p>
+      <p class="what"><time datetime={today}>{date(today)}</time><br />{t('story.ahead.model', { model })}</p>
+    </li>
+    {next.map((e) => (
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <time class="when" datetime={e.date}>{date(e.date)}</time>
+        <p class="title">{e.title}</p>
+        <p class="what">{e.detail}</p>
+        <Confidence t={t} level={e.confidence} />
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .ahead { padding: var(--s-6); }
+  .ahead > p { color: var(--text-2); margin: 0 0 var(--s-2); }
+  .ahead h3 { font-size: var(--fs-h3); margin-bottom: var(--s-5); }
+  .ahead-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 0.8fr) repeat(3, minmax(0, 1fr)); gap: var(--s-5); position: relative; }
+  .ahead-line::before { content: ""; position: absolute; top: 6px; inset-inline: 0; height: 1px; background: var(--line-2); }
+  .ahead-line li { position: relative; display: grid; align-content: start; justify-items: start; gap: var(--s-2); padding-top: var(--s-5); }
+  .ahead-line p { margin: 0; }
+  .dot { position: absolute; top: 0; inset-inline-start: 0; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg-2); }
+  .now .dot { background: var(--accent); width: 15px; height: 15px; top: -1px; }
+  .when { font-family: var(--mono); font-size: var(--fs-small); color: var(--accent); }
+  .now .when { color: var(--text); }
+  .title { font-weight: 600; color: var(--text); }
+  .what { font-size: var(--fs-small); color: var(--text-2); }
+  @media (max-width: 860px) {
+    .ahead { padding: var(--s-5); }
+    .ahead-line { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); padding-inline-start: var(--s-5); }
+    .ahead-line::before { top: 0; bottom: 0; inset-inline: 6px auto; width: 1px; height: auto; }
+    .ahead-line li { padding-top: 0; }
+    .dot { inset-inline-start: calc(-1 * var(--s-5)); top: 4px; }
+  }
+</style>

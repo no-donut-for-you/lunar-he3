@@ -1,0 +1,215 @@
+---
+id: story
+title: "Hélio-3 na Lua: a história em nove passos"
+lang: pt-BR
+status: draft
+updated: 2026-12-19
+# view.layer: he3 | tio2 | basemap | illumination. view.zoom: 1 (whole globe) to 2.4 (closest).
+# lat/lon are camera targets in degrees, east positive.
+chapters:
+  - id: sun-to-soil
+    title: "Do Sol para o solo"
+    view: { layer: basemap, lat: 0, lon: 0, zoom: 1 }
+    figure:
+      value: "cerca de 1 em 2.400"
+      label: "Átomos de hélio-3 para cada átomo de hélio-4 no vento solar (valores publicados: de 1 em 2.200 a 1 em 2.700)"
+      sources: [S3, S50, S1]
+    key:
+      short: "1 em 2.400"
+      kind: measured
+      format: "1 em {n}"
+      rangeCaption: "Valores publicados, medidos por naves espaciais"
+      range: { low: 2200, central: 2400, high: 2700, min: 2000, max: 2800 }
+    body: >
+      O Sol sopra para o espaço um fluxo tênue de partículas, chamado vento
+      solar. O ar e o campo magnético da Terra mantêm esse vento longe do nosso
+      chão. A Lua não tem nenhum dos dois, então as partículas batem direto na
+      superfície e ficam presas na poeira, um pouco de cada vez, por bilhões de
+      anos. A maioria é hidrogênio. Alguns por cento são hélio, e uma parcela
+      minúscula desse hélio é a forma leve e rara, o hélio-3.
+
+  - id: why-titanium
+    title: "Por que o titânio importa"
+    view: { layer: tio2, lat: 8.5, lon: 31.4, zoom: 2 }
+    figure:
+      value: "de 10 a 100 vezes"
+      label: "O quanto o mineral ilmenita retém hélio melhor que os outros minerais comuns da Lua"
+      sources: [S25, S2]
+    key:
+      short: "10 a 100 vezes"
+      kind: measured
+    map: { site: tranquillitatis, layer: tio2 }
+    body: >
+      Nem toda poeira lunar guarda hélio do mesmo jeito. Um mineral escuro e
+      rico em titânio, chamado ilmenita, retém o gás muito melhor que os
+      outros. Por isso os solos formados de lava rica em titânio tendem a ter
+      mais hélio-3. Satélites conseguem mapear o titânio da órbita, o que nos
+      permite estimar o hélio-3 em lugares que ninguém visitou. Mesmo assim, o
+      hélio-3 é raríssimo: cerca de 4 partes por bilhão numa amostra de solo
+      típica.
+
+  - id: old-soil
+    title: "Solo antigo guarda mais"
+    view: { layer: basemap, lat: 9.6, lon: -20.1, zoom: 2.2 }
+    figure:
+      value: "de 2 a 3 m"
+      label: "Profundidade ao longo da qual os testemunhos de sondagem das Apollo mostram mais ou menos a mesma quantidade de gás do vento solar"
+      sources: [S1, S2]
+    key:
+      short: "2 a 3 m"
+      kind: measured
+    map: { at: "9.6,-20.1", layer: basemap, label: "cratera Copérnico" }
+    body: >
+      Quanto mais tempo um trecho de solo passou exposto ao vento solar, mais
+      hélio ele acumulou. Os cientistas chamam isso de maturidade. Crateras
+      jovens, como a Copérnico aqui, lançam rocha nova, que parece clara porque
+      ficou pouco tempo exposta. Pequenos meteoritos não param de revolver a
+      camada de cima, o que mistura o hélio pelos primeiros metros.
+
+  - id: best-spots
+    title: "Onde estão os melhores pontos"
+    view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
+    figure:
+      value: "cerca de 10 a 11 ppb"
+      label: "Mediana da nossa estimativa central nas planícies mais ricas em titânio (Mar da Tranquilidade, oeste do Oceano das Tempestades); alguns pontos passam de 18 ppb, acima de qualquer amostra, e a faixa em cada ponto é mais larga. O único solo medido no oeste do Oceano das Tempestades, o da Chang'e-5, deu 3,7 ppb num estudo e 11,2 ppb em outro"
+      sources: [M1, S1, S5, S23, S32, S49, S46]
+    key:
+      short: "10 a 11 ppb"
+      kind: modelled
+      ref: "site:Apollo 11"
+      format: "{n} ppb"
+      rangeCaption: "No local da Apollo 11: nossa faixa e o solo medido lá"
+      measured: "Solo da Apollo 11"
+    map: { site: procellarum }
+    body: >
+      Junte titânio e vento solar e duas planícies escuras se destacam no lado
+      visível: o Mar da Tranquilidade, onde a Apollo 11 pousou, e o enorme
+      Oceano das Tempestades. No nosso modelo, o lado oculto recebe mais vento
+      solar, porque o lado visível fica à sombra da cauda magnética da Terra
+      por alguns dias a cada mês. Mas o único solo do lado oculto medido até
+      agora, o da Chang'e-6, sugere que o hélio dali acompanha o mineral
+      ilmenita, então isso não está confirmado. E o lado oculto tem poucas planícies ricas em titânio: suas terras altas
+      ficam em cerca de 1,6 ppb.
+
+  - id: how-much
+    title: "Quanto existe"
+    view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
+    figure:
+      value: "cerca de 50 a 100 kg por km²"
+      label: "Hélio-3 nos 3 m superiores do solo mais rico, com 10 a 20 ppb (da nossa mediana nas melhores planícies às maiores estimativas publicadas)"
+      sources: [M1, S1, S5, S23, S25, E1]
+    key:
+      kind: modelled
+      ref: inventory
+      format: "{n} t"
+      unit: "t"
+      caption: "hélio-3 nos 3 m superiores, Lua inteira, estimativa central"
+      marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
+    map: { site: tranquillitatis }
+    body: >
+      Nossa estimativa central é de cerca de 423 mil toneladas de hélio-3 nos
+      3 metros superiores, numa faixa de cerca de 67 mil a 1,32 milhão de
+      toneladas. Cerca de 61% disso fica em solo pobre em titânio, sobretudo
+      nas terras altas, onde a estimativa depende de um ajuste com só 9
+      locais. As estimativas publicadas para a Lua inteira vão de cerca de
+      650 mil a cerca de 2,5 milhões de toneladas. A diferença é grande
+      principalmente porque os estudos supõem profundidades e densidades de
+      solo diferentes, e quantidades diferentes de hélio nas terras altas. De
+      todo modo, ele está muito espalhado. Mesmo nos melhores lugares, um
+      quilômetro quadrado de terreno, escavado a 3 metros de profundidade,
+      guarda só uns 50 a 100 quilos de hélio-3.
+
+  - id: getting-it-out
+    title: "Como seria a extração"
+    view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
+    figure:
+      value: "cerca de 130 toneladas"
+      label: "Solo a escavar para 1 grama de hélio-3 com 11 ppb, nossa mediana nas melhores planícies, com recuperação realista (cerca de 72 toneladas com 20 ppb)"
+      sources: [M1, S22, S34, E1]
+    key:
+      short: "130 t por grama"
+      kind: modelled
+    map: { site: tranquillitatis }
+    body: >
+      O hélio-3 não fica em bolsões que se possam perfurar. Seria preciso
+      recolher o solo solto, peneirar a poeira mais fina e aquecê-la a cerca
+      de 700 °C. Isso libera de 80 a 90% do hélio-3 preso. Depois é preciso
+      separá-lo de quantidades muito maiores de hidrogênio e de hélio comum. A
+      parte difícil é a escala: as máquinas teriam de escavar e aquecer
+      quantidades enormes de solo para um rendimento muito pequeno.
+
+  - id: who-wants-it
+    title: "Quem quer e por quê"
+    view: { layer: basemap, lat: 15, lon: -20, zoom: 1.2 }
+    figure:
+      value: "até 10.000 litros por ano"
+      label: "Hélio-3 que a fabricante de sistemas de resfriamento Bluefors aceitou comprar da Interlune, de 2028 a 2037 (cerca de 1,35 kg)"
+      sources: [S10, S9, S48]
+    key:
+      short: "até 10.000 L por ano"
+      kind: claimed
+    map: { site: procellarum }
+    body: >
+      Hoje a demanda não vem de usinas de energia. Vem de refrigeradores ultrafrios usados em computadores quânticos e laboratórios de física, e de detectores de radiação. Na Terra, o hélio-3 vem principalmente do lento decaimento do trítio, e só alguns milhares de litros ficam disponíveis por ano. Por isso alguns compradores já assinaram contratos de hélio-3 da Lua, antes que alguém tenha coletado qualquer quantidade. A vendedora diz que as primeiras entregas podem ser de hélio-3 separado do hélio na Terra.
+
+  - id: fusion-power
+    title: "Ele poderia abastecer a Terra?"
+    view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
+    figure:
+      value: "cerca de 500 km² por ano"
+      label: "Solo rico a escavar, a 3 m de profundidade, para gerar 10% da eletricidade mundial prevista para 2040"
+      sources: [S1, E1]
+    key:
+      short: "500 km² por ano"
+      kind: modelled
+    map: { site: procellarum }
+    body: >
+      Em teoria, o hélio-3 poderia alimentar um tipo de fusão que gera pouco
+      lixo radioativo. Um grama poderia liberar tanto calor quanto a queima de
+      cerca de 24 toneladas de carvão. Mas nenhum reator produziu energia com
+      ele até hoje, e esse combustível precisa estar cerca de três vezes mais
+      quente que nos principais experimentos de fusão atuais. Fornecer um
+      décimo da eletricidade do mundo exigiria escavar centenas de quilômetros
+      quadrados por ano.
+
+  - id: unknowns
+    title: "O que ainda não sabemos"
+    view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
+    figure:
+      value: "9 locais"
+      label: "Locais de pouso com hélio-3 medido, usados para ajustar nosso mapa, todos no lado visível"
+      sources: [M1, S23, S32, S46, S49]
+    key:
+      short: "9 locais"
+      kind: measured
+      ref: "site:Chang'e-5"
+      format: "{n} ppb"
+      rangeCaption: "Na Chang'e-5, um local que não foi usado para ajustar o mapa: nossa faixa e dois solos medidos"
+      measured: "Li 2023"
+      marks: [{ value: 11.2, kind: measured, label: "Zhang 2024" }]
+    map: { site: shackleton, layer: illumination }
+    body: >
+      Nosso mapa é uma estimativa ajustada com solo de apenas 9 lugares. Num lugar que não entrou no ajuste, espere um erro de cerca de 3,3 ppb. As amostras chinesas que deixamos fora do ajuste dão um resultado misto. Na Chang'e-6 o mapa marca cerca de 2,2 vezes o valor medido, sobretudo porque o titânio visto da órbita é maior que o do solo. Na Chang'e-5 dois estudos discordam (3,7 e 11,2 ppb), e os 8,3 ppb do mapa ficam entre eles. Os pontos mais ricos do mapa nunca tiveram amostras coletadas. Parte do hélio pode ter escapado das amostras no caminho para a Terra, então os valores reais podem ser maiores. Ninguém sabe quanto hélio os polos, muito frios, retêm, por isso o mapa os marca como "sem respaldo de dados". E ninguém mostrou ainda que minerar o hélio-3 pode dar lucro.
+---
+
+# Fontes
+
+A lista `sources` de cada capítulo cobre o número em destaque e todos os números do texto.
+
+- **M1** Modelo Helunar LHA-1.1. Veja "Como o mapa é feito" para a fórmula, os dados de entrada, a calibração em 9 locais e a faixa. Medianas: Mar da Tranquilidade 11,3 ppb, oeste do Oceano das Tempestades 10,3 ppb, terras altas do lado oculto 1,6 ppb; total global nos 3 m superiores, com 1.660 kg/m³, de cerca de 423.000 t na central, 67.000 t na baixa e 1.320.000 t na alta; cerca de 61% do total central em células de baixo titânio (sobretudo terras altas), dependente do intercepto do ajuste em 9 locais (de 241.000 a 685.000 t dentro da sua faixa de validação deixando um de fora); cerca de 1% acima de 70° de latitude, onde o mapa não afirma nada (sem essa parte, a central fica em cerca de 419.000 t). Só alguns pontos pequenos passam de 18 ppb, o maior valor medido em solo bruto.
+- **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 a 167. https://doi.org/10.1177/0309133314567585. Usado para: perfil constante de 2 a 3 m nos testemunhos de sondagem; cerca de 0,10 g/m² nos mares mais ricos (2 × 10⁸ kg em 2 milhões de km² a 3 m); 500 km² por ano para 10% da eletricidade mundial projetada para 2040 (40.000 TWh) com 50% de eficiência; razão He/H do vento solar de cerca de 0,04; possível perda nas amostras de até 40%.
+- **S2** Fegley, B. e Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. Em *Resources of Near-Earth Space*, University of Arizona Press. Citado via S1. Média de 4,2 ± 3,4 ppb em solos das Apollo e Luna (Ding et al. 2023 dão uma média de 3,59 ppb nas Apollo).
+- **S3** Coplan, Ogilvie, Bochsler e Geiss. The relative abundance of ³He⁺⁺ in the solar wind. Dados da sonda ISEE-3, de 1978 a 1981: razão ³He/⁴He do vento solar de cerca de 4,3 × 10⁻⁴, de acordo com as medições das folhas das Apollo. Relatório técnico da NASA: https://ntrs.nasa.gov/citations/19840005043. Os dados da Ulysses dão cerca de 3,75 × 10⁻⁴; o solo da Chang'e-5 dá 4,02 × 10⁻⁴ (S32 na metodologia).
+- **S5** Fa, W. e Jin, Y.-Q. (2007). Quantitative estimation of helium-3 spatial distribution in the lunar regolith layer. *Icarus* 190, 15 a 23. https://doi.org/10.1016/j.icarus.2007.03.014. Mais de 20 ppb no Mar da Tranquilidade e no Oceano das Tempestades; total global de cerca de 6,5 × 10⁸ kg.
+- **S9** Programa de Isótopos do Departamento de Energia dos EUA. Supply and demand of helium-3. https://www.isotopes.gov/Supply-and-Demand-of-Helium-3 ("milhares de litros" disponibilizados por ano, do decaimento do trítio).
+- **S10** Comunicado de imprensa da Bluefors (2025-09-16). Bluefors to source helium-3 from the Moon with Interlune. https://bluefors.com/news/bluefors-to-source-helium-3-from-the-moon-with-interlune-to-power-next-phase-of-quantum-industry-growth/. 10.000 litros são cerca de 1,35 kg, a 7.430 litros por kg.
+- **S22** Olson, A. D. S. (2021). Lunar helium-3: mining concepts, extraction research, and potential ISRU synergies. NASA KSC, AIAA ASCEND 2021. https://ntrs.nasa.gov/citations/20210022801. 1 g de ³He a partir de 75 t mineradas com 20 ppb (Wisconsin Mark III); liberação conforme a temperatura.
+- **S34** Sviatoslavsky, I. N. (1992). Lunar He-3 mining: improvements on the design of the UW Mark II lunar miner. WCSAR-TR-AR3-9201-2, University of Wisconsin. https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/wcsar9201-2.pdf. De 80 a 90% do ³He liberado a 700 °C (Gibson 1971).
+- **S50** Heber, V. S. et al. (2009). Noble gas composition of the solar wind as collected by the Genesis mission. *Geochimica et Cosmochimica Acta* 73, 7414 a 7432. https://doi.org/10.1016/j.gca.2009.09.013. Razão ³He/⁴He do vento solar de (4,64 ± 0,09) × 10⁻⁴, cerca de 1 em 2.200.
+- **S23** Slyuta, E. N., Abdrakhimov, A. M. e Galimov, E. M. (2007). LPSC XXXVIII, resumo 2175. https://www.lpi.usra.edu/meetings/lpsc2007/pdf/2175.pdf. Valores de hélio-3 por local para Apollo 11, 12, 14, 15, 16, 17 e Luna 16, 20, 24; total global de cerca de 2,47 milhões de t.
+- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. Solo da Chang'e-5: 3,74 ppb de ³He, onde o mapa marca 8,3 ppb.
+- **S49** Zhang, X., Su, F., Avice, G., Stuart, F. M. et al. (2024). *Earth and Planetary Science Letters* 637, 118725. https://doi.org/10.1016/j.epsl.2024.118725. Um segundo solo da Chang'e-5, medido do mesmo jeito numa porção diferente coletada com a pá: 11,2 ppb de ³He.
+- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 a 892. https://doi.org/10.1038/s41561-026-02042-w. Solo da Chang'e-6: 4,42 ppb de ³He, onde o mapa marca 9,9 ppb (cerca de 2,2 vezes). Com o TiO₂ medido no solo, o mapa daria 4,8 ppb; o hélio dali acompanha a ilmenita, não um vento solar a mais no lado oculto.
+- **S48** GeekWire (2026). Interlune helium-3 Cold Capture. https://www.geekwire.com/2026/interlune-helium-3-cold-capture-moon/. Reportagem: as primeiras remessas de hélio-3 da Interlune devem vir de hélio da Terra.
+- **S25** Ding, C. et al. (2023). *IEEE JSTARS* 16, 2764 a 2776. https://doi.org/10.1109/JSTARS.2023.3253499. A ilmenita retém de 10 a 100 vezes mais hélio que piroxênio, olivina ou plagioclásio; de 0,083 a 0,114 g/m² no local da Chang'e-3.
+- **E1** Nossa conta, a partir da revisão de engenharia: solo a escavar = 1 g ÷ (C × 10⁻⁹ × 0,69), em que 0,69 é a recuperação total (90% do hélio fica com a poeira fina, 85% é liberado a 700 °C, 90% é capturado). Isso dá cerca de 130 t com 11 ppb e 72 t com 20 ppb, coerente com S22. Hélio-3 por km² até 3 m = C × 10⁻⁹ × 1.660 kg/m³ × 3 m × 10⁶ m², cerca de 5 kg por ppb: cerca de 50 kg com 10 ppb, 100 kg com 20 ppb. Um grama de ³He libera cerca de 163 MWh de calor na fusão D-³He (18,35 MeV por reação); o carvão, com cerca de 24 MJ/kg, dá o mesmo calor com cerca de 24 t. "Cerca de três vezes mais quente": a fusão D-T funciona melhor perto de 20 keV, a D-³He perto de 60 keV (NASA, https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf).

@@ -1,0 +1,54 @@
+---
+import Cite from '@/components/Cite.astro';
+import Confidence from '@/components/Confidence.astro';
+import NumberKind from '@/components/ui/NumberKind.astro';
+import RangeBar from '@/components/ui/RangeBar.astro';
+import type { T } from '@/i18n/t';
+interface Props {
+  t: T; current: { low: number; high: number; note: string; confidence?: string };
+  asOf: string; fmt: (n: number) => string; range: (a: string, b: string) => string; refs: Array<{ id: string; n: number }>;
+}
+const { t, current: c, asOf, fmt, range, refs } = Astro.props;
+const MAX = 4000;
+const ticks = [0, 1000, 2000, 3000, 4000];
+const pct = (v: number) => (v / MAX) * 100;
+const text = range(fmt(c.low), fmt(c.high));
+---
+<article class="price card" aria-labelledby="price-now">
+  <div class="p-top">
+    <h3 id="price-now" class="label-mono">{t('market.priceNow')}</h3>
+    <span class="p-tags"><NumberKind t={t} kind="claimed" /><Confidence t={t} level={c.confidence} /></span>
+  </div>
+  <p class="num-big p-big">{text}</p>
+  <p class="p-unit">{t('market.perLiter')} · {t('market.pc.noOfficial')}<Cite refs={refs} /> · {asOf}</p>
+  <div class="p-scale">
+    {/* No central figure is published, so the central tick is hidden: only the reported range is drawn. */}
+    <RangeBar low={c.low} central={(c.low + c.high) / 2} high={c.high} min={0} max={MAX} label={t('market.pc.scale', { range: text, max: fmt(MAX) })} />
+    <div class="p-ticks" aria-hidden="true">
+      {ticks.map((v, i) => <span class:list={{ minor: i % 2 === 1 }} style={`inset-inline-start:${pct(v)}%`}>{fmt(v)}</span>)}
+    </div>
+  </div>
+  <details class="p-why">
+    <summary>{t('market.pc.why')}</summary>
+    <p>{c.note}</p>
+  </details>
+</article>
+<style>
+  .price { padding: var(--s-5) var(--s-6); display: grid; gap: var(--s-2); align-content: start; }
+  .p-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2); }
+  .p-top h3 { margin: 0; color: var(--text-2); font-weight: 400; }
+  .p-tags { display: inline-flex; gap: 6px; }
+  .p-big { font-size: clamp(2.25rem, 1.8rem + 1.2vw, 2.875rem); margin: var(--s-2) 0 0; }
+  .p-unit { margin: 0; color: var(--text-2); font-size: var(--fs-small); }
+  .p-scale { margin-top: var(--s-4); container-type: inline-size; }
+  .p-scale :global(.central) { display: none; }
+  .p-ticks { position: relative; height: 18px; margin-top: 8px; font-family: var(--mono); font-size: var(--fs-label); color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .p-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+  .p-ticks span:first-child { transform: none; }
+  .p-ticks span:last-child { transform: translateX(-100%); }
+  /* Narrow cards: keep 0, middle and max only, so labels never touch. */
+  @container (max-width: 380px) { .p-ticks .minor { display: none; } }
+  .p-why { margin-top: var(--s-2); font-size: var(--fs-small); color: var(--text-2); }
+  .p-why summary { justify-content: flex-start; min-height: 44px; color: var(--info); width: fit-content; }
+  .p-why p { margin: 0; max-width: 70ch; }
+</style>

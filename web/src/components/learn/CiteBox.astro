@@ -1,0 +1,38 @@
+---
+import type { T } from '@/i18n/t';
+interface Props { t: T; text: string; heading?: string; accessed?: string; id?: string }
+const { t, text, heading = t('learn.cite.title'), accessed, id = 'cite' } = Astro.props;
+---
+<aside class="cite card" aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>{heading}</h2>
+  <p class="text" data-cite data-accessed={accessed}>{text}</p>
+  <div class="row">
+    <button type="button" class="btn" data-copy>{t('learn.cite.copy')}</button>
+    <span class="status" role="status" data-copied={t('learn.cite.copied')}></span>
+  </div>
+  <slot />
+</aside>
+<script>
+  const today = new Date().toISOString().slice(0, 10);
+  for (const box of document.querySelectorAll<HTMLElement>('.cite')) {
+    const el = box.querySelector<HTMLElement>('[data-cite]');
+    const built = el?.dataset.accessed;
+    // The access date is the reader's day, not the build day.
+    if (el && built && built !== today) el.textContent = (el.textContent ?? '').replace(built, today);
+    const btn = box.querySelector<HTMLButtonElement>('[data-copy]');
+    const status = box.querySelector<HTMLElement>('.status');
+    btn?.addEventListener('click', async () => {
+      const text = el?.textContent?.trim() ?? '';
+      try { await navigator.clipboard.writeText(text); if (status) status.textContent = status.dataset.copied ?? ''; }
+      catch { if (el) getSelection()?.selectAllChildren(el); }
+      setTimeout(() => { if (status) status.textContent = ''; }, 2400);
+    });
+  }
+</script>
+<style>
+  .cite { margin-top: var(--s-8); padding: var(--s-5); }
+  h2 { font-size: var(--fs-h3); margin: 0 0 var(--s-3) !important; }
+  .text { font-family: var(--mono); font-size: var(--fs-small); color: var(--text-2); background: var(--bg-3); border-radius: var(--r-sm); padding: var(--s-3) var(--s-4); margin: 0 0 var(--s-4); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .row { display: flex; align-items: center; gap: var(--s-3); }
+  .status { color: var(--ok); font-size: var(--fs-small); }
+</style>

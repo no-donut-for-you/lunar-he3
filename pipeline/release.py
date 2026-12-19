@@ -1,0 +1,101 @@
+"""Data release: 0.25 deg Float32 GeoTIFFs, Int16 grids, docs, checksums and one zip."""
+import hashlib
+import json
+import shutil
+import zipfile
+from string import Template
+from pathlib import Path
+from osgeo import gdal
+from . import he3_model
+from .catalog import HE3, LAYERS
+from .config import DATA, GRIDS, WORK
+from .sources import SOURCES
+
+gdal.UseExceptions()
+PUBLIC = ["he3", "he3_low", "he3_high", "he3_quality", "tio2", "feo", "omat", "elevation", "slope",
+          "temp_max", "temp_min", "illumination", "psr"]
+DOCS = Path(__file__).parent / "release_docs"
+CRS = "IAU_2015:30100"
+DATE = "2026-12-19"
+LICENCE = {"wac": "NASA PDS, public domain", "lola": "NASA PDS, public domain",
+           "tio2": "NASA PDS, public domain", "lp": "NASA PDS, public domain",
+           "illum": "NASA PDS (LOLA extras), public domain",
+           "diviner": "derived from NASA PDS data by the Diviner team, free use with credit",
+           "mi": "JAXA SELENE data: free use incl. commercial with credit (c) JAXA/SELENE; "
+                 "derived maps distributed by USGS Astrogeology",
+           HE3: "CC BY 4.0 (this release)"}
+
+
+def geotiff(name, out):
+    meta = LAYERS[name]
+    ds = gdal.Translate(str(out), str(WORK / f"{name}_grid.tif"), outputSRS=CRS, outputType=gdal.GDT_Float32,
+                        creationOptions=["COMPRESS=DEFLATE", "PREDICTOR=3", "TILED=YES"])
+    band = ds.GetRasterBand(1)
+    band.SetNoDataValue(float("nan"))
+    band.SetDescription(meta["title"])
+    band.SetUnitType(meta["units"])
+    band.SetMetadata({"units": meta["units"], "layer": name, "note": meta.get("note") or ""})
+    ds.SetMetadata({"TIFFTAG_SOFTWARE": f"Helunar pipeline {he3_model.VERSION}",
+                    "model": he3_model.VERSION, "licence": LICENCE[meta["source"]]})
+    ds = None
+
+
+def fmt_fit(f):
+    return f"R2 {f['r2']}, RMSE {f['rmse']} ppb" + (f", leave-one-out RMSE {f['looRmse']} ppb" if "looRmse" in f else "")
+
+
+def docs(manifest, out):
+    he3 = manifest["layers"]["he3"]
+    model, fit = manifest["he3Model"], he3["fit"]
+    used = {}
+    for name in PUBLIC:
+        used.setdefault(LAYERS[name]["source"], []).append(name)
+    sources = []
+    for key, names in used.items():
+        s = SOURCES.get(key, {"title": model["central"], "credit": model["credit"], "citation": "this release"})
+        sources.append(f"| {', '.join(names)} | {s['title']} | {s['credit']}; {s.get('citation', '')} | {LICENCE[key]} |")
+    lp = SOURCES["lp"]
+    sources.append(f"| (He-3 TiO2 input below detection and above 70 deg) | {lp['title']} | {lp['credit']}; "
+                   f"{lp['citation']} | {LICENCE['lp']} |")
+    files = [f"| `{n}.tif` | {LAYERS[n]['title']} ({LAYERS[n]['units']}) |" for n in PUBLIC]
+    inv = he3["inventory"]
+    t, sens = inv["tonnesTop3m"], inv["interceptSensitivity"]
+    sites = {v["name"]: v for v in he3["validation"] if v["independent"]}
+    ce5, ce6 = sites["Chang'e-5"], sites["Chang'e-6"]
+    cf = lambda v: (f"{v['counterfactual']['modelled']} ppb ({v['counterfactual']['ratio']}x, "
+                    f"{round(100 * v['counterfactual']['shareOfMissFromTio2'])}% of the miss)")
+    values = dict(
+        version=he3_model.VERSION, date=DATE, files="\n".join(files), sources="\n".join(sources),
+        central=model["central"].split(": ", 1)[1], alt_b=model["alternatives"]["B_tio2only"],
+        alt_c=model["alternatives"]["C_ding2023"], widen=he3["rangeWidenPpb"],
+        fit_a=fmt_fit(fit["A"]), fit_b=fmt_fit(fit["B"]), fit_c=fmt_fit(fit["C_ding2023"]),
+        tonnes=f"{inv['globalTonnesTop3m']:,}", tonnes_low=f"{t['low']:,}", tonnes_high=f"{t['high']:,}",
+        tonnes_no_polar=f"{inv['centralExcludingAbove70Tonnes']:,}",
+        share_polar=f"{100 * inv['shareAbove70']:.0f}%", share_highland=f"{100 * inv['shareHighland']:.0f}%",
+        sens_low=f"{sens['tonnesTop3m'][0]:,}", sens_high=f"{sens['tonnesTop3m'][1]:,}",
+        a_lo=sens["interceptLooRange"][0], a_hi=sens["interceptLooRange"][1],
+        ce5_high=ce5["measuredHigh"], ce5_map=ce5["modelled"], ce5_cf=cf(ce5), ce6_cf=cf(ce6), tailf=f"{he3_model.F_TAIL:.3f}", shield=f"{he3_model.SHIELD:.2f}",
+        nearside=f"{float(he3_model.fluence(0, 0)):.2f}",
+        medians=", ".join(f"{k} {v} ppb" for k, v in inv["medianPpb"].items()))
+    for doc in ("README.md", "CHANGELOG.md", "CITATION.cff"):
+        (out / doc).write_text(Template((DOCS / doc).read_text()).substitute(values))
+
+
+def run():
+    out = DATA / "release" / f"lha-{he3_model.VERSION.split('-')[1].lower()}"
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "grids").mkdir(parents=True)
+    for name in PUBLIC:
+        geotiff(name, out / f"{name}.tif")
+        shutil.copy2(GRIDS / f"{name}.i16", out / "grids")
+    shutil.copy2(GRIDS / "manifest.json", out / "grids")
+    docs(json.loads((GRIDS / "manifest.json").read_text()), out)
+    files = sorted(p for p in out.rglob("*") if p.is_file())
+    sums = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out)}" for p in files]
+    (out / "SHA256SUMS").write_text("\n".join(sums) + "\n")
+    zpath = out / f"helunar-{out.name}.zip"
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(p for p in out.rglob("*") if p.is_file() and p != zpath):
+            z.write(p, f"{out.name}/{p.relative_to(out)}")
+    print(f"{zpath} {hashlib.sha256(zpath.read_bytes()).hexdigest()}")

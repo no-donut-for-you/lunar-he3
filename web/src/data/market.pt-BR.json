@@ -1,0 +1,414 @@
+{
+  "price": {
+    "current": {
+      "note": "Nenhum preço oficial é publicado. Fontes do setor falam em cerca de 1.900 a 2.600 dólares por litro (PostQuantum, 1.900 a 2.600, maio de 2026; Pulsar Helium, 2.000 a 2.500, citando vendas do DOE em 2024 e 2025), e o Edelgas Group, em cerca de 2.500. A Interlune, empresa que planeja vendê-lo, dá um valor próprio de 20 milhões de dólares por quilograma, cerca de 2.700 dólares por litro; esse valor não entra na nossa faixa."
+    }
+  },
+  "history": {
+    "0": {
+      "note": "Leilões do governo. Os preços ficaram estáveis."
+    },
+    "1": {
+      "note": "Vendas racionadas. 450 para usuários federais e comerciais, 600 para grau médico."
+    },
+    "2": {
+      "note": "Vendas racionadas. 365 para usuários federais e comerciais, 485 para uso médico."
+    },
+    "3": {
+      "period": "2010 (mercado livre)",
+      "note": "Durante a escassez, alguns compradores pagaram mais de 2.000 dólares por litro fora do sistema de racionamento."
+    },
+    "4": {
+      "note": "Vendas racionadas. 600 federal, 720 médico, 1.000 comercial."
+    },
+    "5": {
+      "note": "Informado por fontes do setor. Nenhuma tabela oficial de preços encontrada."
+    }
+  },
+  "supply": {
+    "us-tritium": {
+      "name": "Estoque de trítio dos EUA (Savannah River Site)",
+      "note": "O hélio-3 se forma quando o trítio armazenado decai. Ele é coletado em Savannah River e vendido pelo DOE Isotope Program. O número de 8.000 litros é uma estimativa de 2011. Hoje o DOE diz apenas que milhares de litros são liberados por ano. Uma estimativa mais recente de empresas (Pulsar Helium e Lunar Helium-3 Mining, outubro de 2026) põe a produção dos EUA em cerca de 1 a 2 kg (cerca de 7.400 a 14.900 litros) por ano, com menos de 5 kg em estoque."
+    },
+    "us-stockpile": {
+      "name": "Estoque do governo dos EUA",
+      "note": "Cerca de 235.000 litros no pico de 2001. Cerca de 50.000 litros em 2010. Não há número público atual."
+    },
+    "russia": {
+      "name": "Rússia (estoque de trítio)",
+      "note": "Os EUA importaram cerca de 25.000 litros por ano de 2004 a 2008. A Rússia cortou as exportações em 2008."
+    },
+    "opg-darlington": {
+      "name": "Canadá: usina nuclear de Darlington (Laurentis Energy Partners, Ontario Power Generation)",
+      "note": "O trítio retirado da água dos reatores CANDU decai em hélio-3. A extração estava prevista para começar no fim de 2021 (Laurentis, setembro de 2021), e a Air Liquide assinou em dezembro de 2021 um contrato de longo prazo para purificá-lo e vendê-lo. A produção anual não é publicada."
+    },
+    "interlune-cold-capture": {
+      "name": "Interlune Cold Capture (hélio-3 do hélio do gás natural dos EUA)",
+      "note": "Produziu hélio-3 com 99% de pureza num teste. A Interlune diz que poderia produzir até 2,5 kg (cerca de 18.600 litros) por ano se o método fosse usado em larga escala. É uma afirmação da empresa, não a produção atual."
+    },
+    "pulsar-topaz": {
+      "name": "Poço Topaz da Pulsar Helium (Minnesota)",
+      "note": "Dois laboratórios federais mediram cerca de 11 a 12 partes por bilhão de hélio-3 no gás. Ainda não há produção."
+    },
+    "natural-gas-potential": {
+      "name": "Gás natural dos EUA (potencial)",
+      "note": "Uma estimativa de 2011 do que o gás nacional poderia render. Não há produção nessa escala."
+    }
+  },
+  "demand": {
+    "quantum": {
+      "use": "Refrigeradores de diluição para computadores quânticos e laboratórios de física",
+      "note": "Esses refrigeradores resfriam chips a menos de 0,01 grau acima do zero absoluto. Cada um contém hoje cerca de 5 a 40 litros. Máquinas maiores podem precisar de centenas ou milhares de litros. Os refrigeradores reaproveitam o gás, então a demanda acompanha as novas instalações. A Maybell diz que seu projeto ColdCloud precisa de até 80% menos hélio-3 por qubit (afirmação da empresa, março de 2026), o que pode frear a demanda."
+    },
+    "neutron-detection": {
+      "use": "Detectores de nêutrons (portais de fronteira, ciência, poços de petróleo)",
+      "note": "Foi isso que provocou a escassez de 2008. Cada portal de monitoramento de fronteira usava cerca de 50 litros. A maioria dos detectores novos usa boro ou lítio no lugar."
+    },
+    "lung-mri": {
+      "use": "Ressonância magnética do pulmão",
+      "note": "O xenônio-129 é o principal substituto do hélio-3 nos exames de pulmão."
+    },
+    "fusion": {
+      "use": "Combustível de fusão (deutério com hélio-3)",
+      "note": "A Helion planeja usá-lo no futuro, mas pretende produzir o próprio hélio-3 a partir de deutério em suas máquinas, então seus planos não são demanda por hélio-3 da Lua. Nenhuma máquina funcionou com esse combustível até hoje."
+    },
+    "federal": {
+      "use": "Programas federais dos EUA",
+      "note": "O DOE prevê uma demanda federal abaixo de 6.000 litros por ano. Em outubro de 2026, o DOE declarou o hélio um material crítico; a designação vale para o hélio em geral, não especificamente para o hélio-3."
+    }
+  },
+  "contracts": {
+    "doe-interlune": {
+      "volume": "3 litros de hélio-3 da Lua",
+      "period": "Entrega até abril de 2029",
+      "note": "Preço fixado perto do preço de mercado na data da assinatura. A Interlune a chama de primeira compra governamental de um recurso do espaço; a NASA já tinha concordado, em 2020, em comprar pequenas quantidades de solo lunar de quatro empresas, por 1 a 15.000 dólares cada."
+    },
+    "maybell-interlune": {
+      "volume": "Milhares de litros por ano",
+      "note": "A Interlune diz que as primeiras entregas podem ser de hélio-3 separado do hélio na Terra (Cold Capture), e não de hélio-3 da Lua."
+    },
+    "bluefors-interlune": {
+      "volume": "Até 10.000 litros por ano",
+      "value": "Mais de 300 milhões de dólares (segundo a imprensa, não confirmado pelas empresas)",
+      "note": "A Interlune diz que as primeiras entregas podem ser de hélio-3 separado do hélio na Terra (Cold Capture), e não de hélio-3 da Lua."
+    },
+    "nasa-interlune-payload": {
+      "volume": "Uma carga útil para extrair hélio-3 do solo lunar",
+      "period": "18 meses, voo em 2028",
+      "value": "6,9 milhões de dólares"
+    },
+    "afwerx-interlune": {
+      "buyer": "Força Aérea dos EUA (AFWERX)",
+      "volume": "Ampliar a separação de hélio-3 na Terra",
+      "value": "1,25 milhão de dólares (segundo a imprensa)"
+    },
+    "magnapetra-ispace": {
+      "volume": "Levar o instrumento MSOLO, da NASA, para medir hélio-3 na Lua",
+      "period": "Passou da Missão 3 para a Missão 4 ou posterior (Missão 4 prevista para 2029)",
+      "value": "Cerca de 22 milhões de dólares"
+    },
+    "airliquide-laurentis": {
+      "volume": "Hélio-3 do trítio de Darlington",
+      "period": "Longo prazo"
+    },
+    "pulsar-lh3m": {
+      "volume": "Avaliar a recuperação de hélio-3 do gás do poço Topaz",
+      "period": "Primeiro uma análise de gabinete, depois um possível piloto",
+      "note": "Um acordo de avaliação, não uma compra. A meta é hélio-3 com pelo menos 95% de pureza."
+    }
+  },
+  "companies": {
+    "interlune": {
+      "country": "EUA",
+      "role": "Planeja coletar hélio-3 na Lua. Também separa hélio-3 na Terra.",
+      "note": "Fundada em 2020. Comandada por Rob Meyerson, ex-presidente da Blue Origin. O astronauta Harrison Schmitt, da Apollo 17, é consultor. Informa 23 milhões de dólares em capital de risco e quase 500 milhões de dólares em contratos de compra assinados."
+    },
+    "bluefors": {
+      "country": "Finlândia",
+      "role": "Fabrica refrigeradores de diluição. Compradora de hélio-3 lunar.",
+      "note": "Aceitou comprar da Interlune até 10.000 litros por ano. As primeiras entregas podem vir de hélio da Terra, não da Lua."
+    },
+    "maybell": {
+      "country": "EUA",
+      "role": "Fabrica refrigeradores de diluição. Compradora de hélio-3 lunar.",
+      "note": "Primeira cliente comercial da Interlune. As primeiras entregas podem vir de hélio da Terra, não da Lua."
+    },
+    "quantum-design-nanoscience": {
+      "name": "Oxford Instruments NanoScience (hoje parte da Quantum Design)",
+      "country": "Reino Unido (controladora nos EUA)",
+      "role": "Fabrica refrigeradores de diluição.",
+      "note": "A Quantum Design concluiu a compra em janeiro de 2026 (negócio de 60 milhões de libras anunciado em junho de 2025)."
+    },
+    "vermeer": {
+      "country": "EUA",
+      "role": "Constrói a escavadeira lunar da Interlune.",
+      "note": "O protótipo em tamanho real foi projetado para escavar 100 toneladas de solo por hora. É uma meta de projeto, não um ritmo testado."
+    },
+    "astrolab": {
+      "country": "EUA",
+      "role": "Constrói o rover FLIP, que leva a câmera de hélio-3 da Interlune.",
+      "note": "O FLIP viaja no módulo de pouso Griffin-1, da Astrobotic."
+    },
+    "astrobotic": {
+      "country": "EUA",
+      "role": "Constrói o módulo de pouso Griffin.",
+      "note": "A Griffin-1 está prevista para não antes de janeiro de 2027, num Falcon Heavy."
+    },
+    "magna-petra": {
+      "country": "EUA",
+      "role": "Startup que planeja medir e extrair hélio-3 lunar.",
+      "note": "Trabalha com a ispace e com o Centro Espacial Kennedy da NASA. Seu instrumento de hélio-3 passou para a Missão 4 ou posterior da ispace."
+    },
+    "ispace": {
+      "country": "Japão",
+      "role": "Empresa de módulos de pouso lunares. Vai levar o instrumento de hélio-3 da Magna Petra na Missão 4 ou posterior.",
+      "note": "A NASA e a ispace encerraram, de comum acordo, em julho de 2026, a ordem de serviço CLPS com a Draper (CP-12)."
+    },
+    "laurentis": {
+      "country": "Canadá",
+      "role": "Coleta hélio-3 do trítio armazenado de reatores.",
+      "note": "A Air Liquide distribui o gás."
+    },
+    "pulsar": {
+      "country": "EUA / Canadá",
+      "role": "Exploradora de hélio com um poço rico em hélio-3 em Minnesota.",
+      "note": "Assinou um acordo de avaliação com a Lunar Helium-3 Mining em outubro de 2026 (primeiro uma análise de gabinete, depois um possível piloto; meta de pelo menos 95% de pureza)."
+    },
+    "helion": {
+      "country": "EUA",
+      "role": "Empresa de fusão que quer usar hélio-3 como combustível.",
+      "note": "Constrói uma usina de 50 MW para a Microsoft. Diz que as primeiras operações serão em 2028, e a potência total, depois. Ainda não funcionou com combustível de hélio-3. Pretende produzir o próprio hélio-3 a partir de deutério em suas máquinas."
+    },
+    "cas-nimte": {
+      "name": "Academia Chinesa de Ciências (NIMTE)",
+      "country": "China",
+      "role": "Estuda o hélio-3 nas amostras lunares da Chang'e-5.",
+      "note": "Encontrou hélio-3 preso em bolhas minúsculas no solo lunar. A China não anunciou nenhum programa de mineração de hélio-3."
+    }
+  },
+  "missions": {
+    "change5": {
+      "target": "Oceano das Tempestades, perto do monte Rümker",
+      "he3Relevance": "Seu solo tem dois valores publicados de hélio-3 que discordam: 3,7 ppb (Li et al. 2023) e 11,2 ppb (Zhang et al. 2024), de porções diferentes medidas do mesmo jeito. Também se encontrou hélio-3 em bolhas minúsculas nos seus grãos."
+    },
+    "peregrine1": {
+      "target": "Sinus Viscositatis, perto dos domos de Gruithuisen",
+      "he3Relevance": "Nenhuma. Um vazamento de combustível a deteve antes do pouso."
+    },
+    "im1": {
+      "target": "Perto da cratera Malapert A, região polar sul",
+      "he3Relevance": "Nenhuma direta. Pousou, mas tombou."
+    },
+    "change6": {
+      "target": "Bacia Apollo, lado oculto",
+      "he3Relevance": "Primeiras amostras do lado oculto. Seu solo tem cerca de 4,4 ppb de hélio-3 (Zhang et al. 2026), e o hélio acompanha a ilmenita, o mineral de titânio."
+    },
+    "blueghost1": {
+      "target": "Monte Latreille, Mar das Crises",
+      "he3Relevance": "Nenhuma direta. Primeiro pouso do CLPS totalmente bem-sucedido."
+    },
+    "im2": {
+      "target": "Monte Mouton, região polar sul",
+      "he3Relevance": "Levava uma broca e um espectrômetro de massa para os gases do solo. Tombou no pouso."
+    },
+    "artemis2": {
+      "target": "Sobrevoo tripulado da Lua",
+      "he3Relevance": "Nenhuma. Sem pouso."
+    },
+    "griffin1": {
+      "name": "Griffin Mission One (com o rover FLIP)",
+      "target": "Perto da cratera Nobile, região polar sul",
+      "he3Relevance": "Leva a câmera da Interlune, o primeiro instrumento feito para estimar o hélio-3 a partir de imagens tiradas na superfície. Ela lê titânio e idade do solo, as mesmas pistas do nosso mapa, e pousa perto do polo sul, onde o mapa não afirma nada.",
+      "dateNote": "Não antes de janeiro de 2027 (NASA e Voyager, fim de 2026). Metas anteriores: fim de 2026, julho de 2026."
+    },
+    "change7": {
+      "target": "Borda da cratera Shackleton, polo sul",
+      "he3Relevance": "Vai fazer o levantamento de recursos como gelo de água perto do polo."
+    },
+    "bluemoon-mk1": {
+      "target": "Crista que liga à cratera Shackleton, polo sul",
+      "he3Relevance": "Nenhuma direta. Adiada depois que o foguete New Glenn explodiu na plataforma em maio de 2026."
+    },
+    "im3": {
+      "he3Relevance": "Nenhuma direta."
+    },
+    "artemis3": {
+      "target": "Voo de teste na órbita da Terra",
+      "he3Relevance": "Nenhuma. Mudou em fevereiro de 2026 para um teste de acoplamento na órbita da Terra, sem pouso."
+    },
+    "ispace-m3": {
+      "name": "ispace Missão 4 ou posterior (MSOLO para a Magna Petra)",
+      "target": "Não anunciado",
+      "he3Relevance": "Leva um espectrômetro de massa da NASA capaz de medir hélio-3. Estava previsto para a Missão 3 (agora em 2028) e passou para a Missão 4 ou posterior."
+    },
+    "interlune-payload": {
+      "name": "Carga útil de extração de hélio-3 da Interlune",
+      "target": "Não anunciado (a Interlune prefere locais perto do equador)",
+      "he3Relevance": "Vai escavar solo, aquecê-lo para liberar os gases e medir o hélio-3 obtido."
+    },
+    "artemis4": {
+      "target": "Região polar sul (local não escolhido)",
+      "he3Relevance": "Primeiro pouso tripulado desde as Apollo. Pode trazer amostras polares."
+    },
+    "change8": {
+      "target": "Região polar sul",
+      "he3Relevance": "Vai testar o uso do solo lunar como recurso."
+    },
+    "ilrs": {
+      "name": "Estação Internacional de Pesquisa Lunar (fase básica)",
+      "agency": "China, Rússia e parceiros",
+      "target": "Região polar sul",
+      "he3Relevance": "Uma base de longo prazo que poderia apoiar trabalhos com recursos."
+    }
+  },
+  "timeline": {
+    "1967-10-10#0": {
+      "title": "Tratado do Espaço Exterior entra em vigor",
+      "detail": "Nenhum país pode reivindicar a Lua. Os países respondem por suas empresas no espaço."
+    },
+    "2001#1": {
+      "title": "Estoque de hélio-3 dos EUA chega ao pico",
+      "detail": "O estoque chegou a cerca de 235.000 litros."
+    },
+    "2008#2": {
+      "title": "Começa a escassez de hélio-3",
+      "detail": "A demanda por detectores de nêutrons de fronteira subiu para cerca de 70.000 a 80.000 litros por ano. A Rússia cortou as exportações."
+    },
+    "2009-09#3": {
+      "title": "EUA encerram os leilões de hélio-3",
+      "detail": "Um comitê da Casa Branca começou o racionamento. O preço foi fixado em 450 dólares por litro."
+    },
+    "2010#4": {
+      "title": "Pico da escassez",
+      "detail": "O estoque caiu para cerca de 50.000 litros. Alguns compradores pagaram mais de 2.000 dólares por litro."
+    },
+    "2015-11-25#5": {
+      "title": "Lei dos EUA sobre recursos espaciais",
+      "detail": "Cidadãos dos EUA podem ser donos de recursos que coletarem no espaço e vendê-los."
+    },
+    "2020#6": {
+      "title": "Fundação da Interlune",
+      "detail": "Uma empresa de Seattle criada para coletar hélio-3 na Lua."
+    },
+    "2020-10-13#7": {
+      "title": "Assinatura dos Acordos Artemis",
+      "detail": "Oito países concordaram com regras para atividades na Lua, incluindo o uso de recursos."
+    },
+    "2021-12#8": {
+      "title": "Canadá começa a produzir hélio-3",
+      "detail": "A Laurentis planejava começar a extração em Darlington até o fim de 2021, e a Air Liquide assinou para vendê-lo."
+    },
+    "2024-03-13#9": {
+      "title": "Interlune sai do sigilo",
+      "detail": "Ela anunciou 18 milhões de dólares em investimento semente."
+    },
+    "2024-06-25#10": {
+      "title": "Chang'e-6 traz amostras do lado oculto",
+      "detail": "A China trouxe o primeiro solo do lado oculto da Lua, cerca de 1,9 kg."
+    },
+    "2024-12-10#11": {
+      "title": "ispace e Magna Petra se unem",
+      "detail": "As duas concordaram em trabalhar em missões para encontrar e coletar hélio-3 lunar."
+    },
+    "2025-03-02#12": {
+      "title": "Blue Ghost pousa na Lua",
+      "detail": "O primeiro pouso comercial da NASA totalmente bem-sucedido."
+    },
+    "2025-05#13": {
+      "title": "Apresentado o protótipo de escavadeira lunar",
+      "detail": "A Interlune e a Vermeer mostraram uma escavadeira em tamanho real projetada para processar 100 toneladas de solo por hora."
+    },
+    "2025-05-07#14": {
+      "title": "DOE e Maybell aceitam comprar hélio-3 lunar",
+      "detail": "O DOE vai comprar 3 litros até abril de 2029. A Maybell vai comprar milhares de litros por ano de 2029 a 2035."
+    },
+    "2025-08-05#15": {
+      "title": "Câmera de hélio-3 ganha uma carona",
+      "detail": "A câmera da Interlune vai voar no rover FLIP, da Astrolab, a bordo do Griffin-1."
+    },
+    "2025-09-16#16": {
+      "title": "Contrato da Bluefors",
+      "detail": "A Bluefors aceitou comprar até 10.000 litros por ano de 2028 a 2037. A imprensa estima o valor em mais de 300 milhões de dólares."
+    },
+    "2025-10-03#17": {
+      "title": "Instrumento de hélio-3 reservado na ispace",
+      "detail": "A Magna Petra vai pagar cerca de 22 milhões de dólares à ispace para levar um instrumento da NASA que mede hélio-3."
+    },
+    "2025-11-19#18": {
+      "title": "Contrato da Força Aérea para hélio-3 terrestre",
+      "detail": "A Interlune obteve um contrato de 1,25 milhão de dólares para ampliar seu método de separar hélio-3 do hélio comum."
+    },
+    "2026-01-19#19": {
+      "title": "Hélio-3 encontrado em gás de Minnesota",
+      "detail": "Dois laboratórios federais dos EUA confirmaram cerca de 11 a 12 partes por bilhão de hélio-3 no poço da Pulsar Helium."
+    },
+    "2026-01-28#20": {
+      "title": "Rodada SAFE da Interlune",
+      "detail": "A Interlune registrou um SAFE de 5 milhões de dólares em janeiro de 2026, com 500.000 dólares vendidos a seis investidores no registro. Um novo registro na SEC, de 15 de setembro, mostra um SAFE de 5 milhões de dólares comprado por um único investidor, com a primeira venda em 31 de agosto."
+    },
+    "2026-02-27#21": {
+      "title": "Artemis III muda",
+      "detail": "A NASA transformou a Artemis III num teste na órbita da Terra. O primeiro pouso tripulado passou para a Artemis IV, em 2028."
+    },
+    "2026-03-13#22": {
+      "title": "Maybell apresenta o ColdCloud",
+      "detail": "A Maybell diz que seu novo projeto de resfriamento precisa de até 80% menos hélio-3 por qubit. É uma afirmação da empresa."
+    },
+    "2026-04#23": {
+      "title": "Artemis II dá a volta na Lua",
+      "detail": "Quatro astronautas passaram pela Lua e voltaram."
+    },
+    "2026-05-04#24": {
+      "title": "NASA financia teste de extração de hélio-3",
+      "detail": "A NASA deu 6,9 milhões de dólares à Interlune para uma carga útil que vai tentar tirar hélio-3 do solo lunar em 2028."
+    },
+    "2026-05-28#25": {
+      "title": "New Glenn explode na plataforma",
+      "detail": "A explosão adiou o módulo de pouso Blue Moon, da Blue Origin, para 2027."
+    },
+    "2026-07-09#26": {
+      "title": "Fim da ordem de serviço da ispace com a Draper",
+      "detail": "A ordem de serviço CLPS CP-12 da NASA com a Draper e a ispace-U.S. foi encerrada de comum acordo (anunciado em 15 de julho)."
+    },
+    "2026-07-20#27": {
+      "title": "Hélio-3 puro obtido de hélio dos EUA",
+      "detail": "A Interlune produziu na Terra hélio-3 com 99% de pureza. Ela diz ter quase 500 milhões de dólares em contratos de compra assinados."
+    },
+    "2026-07-24#28": {
+      "title": "Bolhas de hélio-3 no solo da Chang'e-5",
+      "detail": "Cientistas chineses relataram hélio-3 preso em bolhas minúsculas no solo lunar."
+    },
+    "2026-08-12#29": {
+      "title": "Instrumento da Magna Petra sai da Missão 3 da ispace",
+      "detail": "A ispace disse que o instrumento de hélio-3 vai voar na Missão 4 ou posterior, prevista para 2029. A Missão 3 agora está prevista para 2028."
+    },
+    "2026-08-23#30": {
+      "title": "Chang'e-7 adiada",
+      "detail": "A China perdeu sua janela de lançamento de 2026. A missão ao polo sul passou para 2027."
+    },
+    "2026-10-14#31": {
+      "title": "Pulsar Helium e Lunar Helium-3 Mining assinam acordo",
+      "detail": "Um acordo de avaliação para recuperar hélio-3 do gás do poço Topaz: primeiro uma análise de gabinete, depois um possível piloto."
+    },
+    "2026-10-21#32": {
+      "title": "DOE declara o hélio um material crítico",
+      "detail": "A designação vale para o hélio em geral, não especificamente para o hélio-3."
+    },
+    "2026-12-13#33": {
+      "title": "Acordos Artemis chegam a 79 países",
+      "detail": "O Cazaquistão assinou. 20 países aderiram em 2026, um recorde."
+    },
+    "2027-01#34": {
+      "title": "Lançamento da Griffin-1 (não antes de janeiro de 2027)",
+      "detail": "Vai levar a primeira câmera feita para procurar hélio-3 na Lua. Pousa perto do polo sul, onde nosso mapa não afirma nada."
+    },
+    "2028#35": {
+      "title": "Teste de extração da Interlune e Artemis IV (previstos)",
+      "detail": "A Interlune planeja sua primeira extração de hélio-3 na Lua. A NASA planeja o primeiro pouso tripulado desde 1972. As entregas à Bluefors podem começar, possivelmente com hélio-3 da Terra (Cold Capture)."
+    },
+    "2029-04#36": {
+      "title": "Prazo de entrega de hélio-3 ao DOE",
+      "detail": "A Interlune precisa entregar 3 litros de hélio-3 lunar ao DOE até esta data."
+    }
+  }
+}

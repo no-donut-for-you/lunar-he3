@@ -1,0 +1,31 @@
+---
+import type { T } from '@/i18n/t';
+interface Props { t: T }
+const { t } = Astro.props;
+const py = `import rasterio
+
+with rasterio.open("he3.tif") as src:
+    he3 = src.read(1)                    # ppb, NaN = no data
+    row, col = src.index(23.47, 0.67)    # lon, lat (Apollo 11)
+    print(he3[row, col])`;
+const check = 'shasum -a 256 -c SHA256SUMS';
+---
+<h2 id="read">{t('downloads.readTitle')}</h2>
+<p>{t('downloads.grid')}</p>
+<h3>{t('downloads.python')}</h3>
+<pre class="code"><code>{py}</code></pre>
+<h3>QGIS</h3>
+<ol>
+  <li>{t('downloads.qgis1')}</li>
+  <li>{t('downloads.qgis2')} <code>+proj=longlat +R=1737400 +no_defs</code></li>
+  <li>{t('downloads.qgis3')}</li>
+  <li>{t('downloads.qgis4')}</li>
+</ol>
+<h3>{t('downloads.verifyTitle')}</h3>
+<p>{t('downloads.verify')}</p>
+<pre class="code"><code>{check}</code></pre>
+<style>
+  .code { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); overflow-x: auto; font-family: var(--mono); font-size: var(--fs-small); line-height: 1.55; }
+  .code code { background: none; padding: 0; border: 0; }
+  code { font-family: var(--mono); font-size: 0.92em; overflow-wrap: anywhere; }
+</style>

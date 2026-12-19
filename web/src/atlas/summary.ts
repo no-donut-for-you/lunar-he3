@@ -1,0 +1,38 @@
+import { regionStats } from './grid';
+import { readPlace } from './reading';
+import { sureOf, type Sure } from './sure';
+import type { Grids } from './useAtlasData';
+import type { Manifest, Point, Sample, Site } from './types';
+
+export interface PlaceSummary {
+  point: Point; site: Site | null; values: Record<string, number | null>;
+  he3: number | null; low: number | null; high: number | null; slope: number | null; sure: Sure;
+}
+
+/**
+ * The numbers one place shows everywhere (report, bottom sheet, compare column): He-3 central, low and high
+ * (area means for a named place, the cell for a free point), slope the same way, and how sure the map is.
+ */
+export function summarize(manifest: Manifest | null, grids: Grids, p: Point, site: Site | null, radiusKm: number, samples: Sample[]): PlaceSummary {
+  const values = readPlace(manifest, grids, p, site?.radiusKm ?? null);
+  const sl = manifest?.layers.slope, g = grids.slope;
+  const slope = site && sl && g ? regionStats(sl, g, p, site.radiusKm)?.mean ?? null : values.slope ?? null;
+  const sure = sureOf(p, site?.radiusKm ?? radiusKm, values.he3_quality ?? null, samples);
+  return { point: p, site, values, he3: values.he3 ?? null, low: values.he3_low ?? null, high: values.he3_high ?? null, slope, sure };
+}
+
+/** Pairs of compared places whose He-3 ranges overlap: which one is richer is then not certain. */
+export function overlaps(items: Array<{ low: number | null; high: number | null }>): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  items.forEach((a, i) => items.forEach((b, j) => {
+    if (j > i && a.low != null && a.high != null && b.low != null && b.high != null && a.low <= b.high && b.low <= a.high) out.push([i, j]);
+  }));
+  return out;
+}
+
+/** Index of the largest central value, or -1 when fewer than two places have one. */
+export function largest(items: Array<{ he3: number | null }>): number {
+  const withV = items.filter((i) => i.he3 != null);
+  if (withV.length < 2) return -1;
+  return items.reduce((best, x, i) => ((x.he3 ?? -1) > (items[best].he3 ?? -1) ? i : best), 0);
+}

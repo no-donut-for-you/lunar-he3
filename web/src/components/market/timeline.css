@@ -1,0 +1,69 @@
+/* Market timeline. Narrow first: one vertical list (future, TODAY, past). Wide: a grid spaced by order, see Timeline.astro. */
+.tl { padding: var(--s-6); }
+@media (max-width: 700px) { .tl { padding: var(--s-5); } }
+.tl-remind[disabled] { cursor: not-allowed; color: var(--text-2); border-color: var(--line-2); opacity: 1; }
+.tl-soon { margin-inline-start: 6px; padding: 1px 6px; border-radius: 6px; background: var(--bg-3); color: var(--text-2); text-transform: none; }
+.tl-narrow-head { color: var(--text-2); margin: 0 0 var(--s-3); }
+.tl-grid, .tl-list { list-style: none; margin: 0; padding: 0; }
+.tl-ev { --dot: var(--text-2); position: relative; padding: 0 0 var(--s-5) 30px; }
+.tl-ev.c-verified { --dot: var(--ok); }
+.tl-ev.c-secondary { --dot: var(--info); }
+.tl-ev.c-uncertain { --dot: var(--accent); }
+/* rail and dot */
+.tl-ev::before { content: ""; position: absolute; inset-inline-start: 6px; top: 0; bottom: 0; border-inline-start: 1px solid var(--line-2); }
+.tl-ev.future::before { border-inline-start: 1px dashed rgba(242, 181, 68, 0.6); }
+.tl-stem::after { content: ""; position: absolute; inset-inline-start: 0; top: 4px; width: 13px; height: 13px; box-sizing: border-box; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 3px var(--bg-2); }
+.tl-ev.future .tl-stem::after { background: var(--bg-2); border: 2px solid var(--dot); }
+.tl-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
+.tl-tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+/* cites wrap as normal lines here, so numbers never sit on top of each other */
+.tl-ev .tl-tags .cite { line-height: 1.5; display: inline-flex; flex-wrap: wrap; }
+.tl-ev .tl-tags .cite a { margin-block: 0; min-height: 24px; }
+.tl-top time { font-family: var(--mono); font-size: var(--fs-small); color: var(--text-2); }
+.tl-ev.future .tl-top time { color: var(--accent); }
+.tl-ev.future.c-verified .tl-top time { color: var(--ok); }
+.tl-lab h3 { font-size: var(--fs-ui); margin: 4px 0 2px; line-height: 1.35; }
+.tl-lab p { margin: 0; font-size: var(--fs-small); color: var(--text-2); }
+.tl-today { position: relative; display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-5); }
+.tl-today::after { content: ""; flex: 1; height: 2px; background: var(--accent); }
+.tl-pill { padding: 4px 10px; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
+.tl-hint { display: none; }
+.gold { color: var(--accent); }
+.tl-earlier { margin-top: var(--s-4); border-top: 1px solid var(--line); padding-top: var(--s-2); }
+.tl-earlier summary { min-height: 44px; justify-content: flex-start; color: var(--info); width: fit-content; font-size: var(--fs-ui); }
+.tl-earlier .tl-list { margin-top: var(--s-4); }
+.tl-list .tl-ev:last-child, .tl-grid .tl-ev:last-child { padding-bottom: 0; }
+
+@media (min-width: 1024px) {
+  .tl-narrow-head, .tl-pill-date { display: none; }
+  .tl-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: auto auto 30px auto auto auto; row-gap: var(--s-3); margin-top: var(--s-6); }
+  /* axis: solid for the past, dashed amber for the future; both are grid items of the list */
+  .tl-grid::before, .tl-grid::after { content: ""; grid-row: 3; align-self: center; height: 2px; }
+  .tl-grid::before { grid-column: 1 / var(--today); background: var(--line-2); }
+  .tl-grid::after { grid-column: var(--next) / -1; background: repeating-linear-gradient(to right, var(--accent) 0 6px, transparent 6px 12px); }
+  .tl-grid .tl-ev { display: contents; }
+  .tl-grid .tl-ev::before { content: none; }
+  .tl-grid .tl-stem { position: relative; grid-column: var(--c); border-inline-start: 1px solid var(--line-2); }
+  .tl-grid .future .tl-stem { border-inline-start: 1px dashed rgba(242, 181, 68, 0.6); }
+  .tl-grid .past.far .tl-stem { grid-row: 1 / 4; }
+  .tl-grid .past.near .tl-stem { grid-row: 2 / 4; }
+  .tl-grid .future.near .tl-stem { grid-row: 3 / 5; }
+  .tl-grid .future.far .tl-stem { grid-row: 3 / 6; }
+  .tl-grid .tl-stem::after { inset-inline-start: -7px; top: auto; bottom: 8px; }
+  .tl-grid .future .tl-stem::after { top: 8px; bottom: auto; }
+  /* labels: solid background above the stems, so no line runs through text */
+  .tl-grid .tl-lab { position: relative; z-index: 1; grid-column: var(--c) / span 2; padding: 2px var(--s-4) 4px 12px; background: var(--bg-2); border-inline-start: 1px solid var(--line-2); align-self: start; }
+  .tl-grid .future .tl-lab { border-inline-start: 1px dashed rgba(242, 181, 68, 0.6); }
+  .tl-grid .past.far .tl-lab { grid-row: 1; }
+  .tl-grid .past.near .tl-lab { grid-row: 2; }
+  .tl-grid .future.near .tl-lab { grid-row: 4; }
+  .tl-grid .future.far .tl-lab { grid-row: 5; }
+  .tl-grid .tl-top { flex-wrap: wrap; justify-content: flex-start; }
+  .tl-grid .tl-today { display: contents; }
+  .tl-grid .tl-today::after { content: none; }
+  .tl-grid .tl-pill { grid-row: 3; grid-column: var(--today); justify-self: center; align-self: center; z-index: 2; }
+  /* the two direction labels sit at the outer ends of each half, away from TODAY and off the axis */
+  .tl-grid .tl-hint { display: contents; }
+  .tl-grid .tl-hint-past { grid-row: 4; grid-column: 1 / var(--today); justify-self: start; margin-top: var(--s-2); color: var(--text-2); }
+  .tl-grid .tl-hint-future { grid-row: 6; grid-column: var(--next) / -1; justify-self: end; margin-top: var(--s-2); }
+}

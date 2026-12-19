@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+public/tiles
+public/grids
+public/images
+public/cesium
+public/downloads

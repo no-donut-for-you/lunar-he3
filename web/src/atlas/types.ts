@@ -1,0 +1,58 @@
+export type LayerId = 'he3' | 'tio2' | 'omat' | 'elevation' | 'slope' | 'temperature' | 'illumination' | 'basemap';
+
+export interface ColorStop { value: number; color: string }
+
+/** One entry of /grids/manifest.json (written by the pipeline). */
+export interface GridLayer {
+  id: string;
+  file: string;
+  width: number;
+  height: number;
+  scale: number;
+  offset: number;
+  nodata: number;
+  units: string;
+  min: number;
+  max: number;
+  stops?: ColorStop[];
+  tiles?: string;
+  maxZoom?: number;
+  credit?: string;
+  sourceTitle?: string;
+  placeholder?: boolean;
+  /** He-3 layer only: soil samples with a measured value (calibration sites and independent checks). */
+  samples?: Sample[];
+}
+
+export interface Manifest {
+  version: string;
+  generated?: string;
+  layers: Record<string, GridLayer>;
+}
+
+export interface Point { lat: number; lon: number }
+
+export interface Site extends Point {
+  id: string;
+  kind: 'mare' | 'highland' | 'polar' | 'landing';
+  radiusKm: number;
+}
+
+export interface Mission extends Point {
+  id: string;
+  name: string;
+  agency: string;
+  year: string;
+  status: 'landed' | 'planned' | 'crashed';
+}
+
+export interface Stats { mean: number; min: number; max: number; p10: number; p90: number; count: number }
+
+/** He-3 area mean of a named place, computed at build time from the LHA-1.1 grids (atlas/build/placeStats.ts). */
+export interface PlaceValue { id: string; he3: number | null; low: number | null; high: number | null }
+
+/** A soil sample with a measured He-3 value (manifest he3.validation). Chang'e-5 carries its measured span. */
+export interface Sample extends Point { name: string; measured: number; measuredLow?: number; measuredHigh?: number }
+
+/** Build-time facts for the atlas: place values, the soil median of the map and the model date. */
+export interface AtlasFacts { places: PlaceValue[]; median: number | null; generated: string | null; gridsHref: string; gridsBytes: number | null }

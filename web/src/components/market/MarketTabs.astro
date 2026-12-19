@@ -1,0 +1,38 @@
+---
+/** Anchor tabs for the market page: sticky pills on desktop, a scrolling chip row on phones. Plain links, so they work without JS. */
+interface Props { label: string; items: Array<{ id: string; label: string }> }
+const { label, items } = Astro.props;
+---
+<nav class="m-tabs" aria-label={label}>
+  <ul>
+    {items.map((x, i) => <li><a href={`#${x.id}`} class:list={{ on: i === 0 }}>{x.label}</a></li>)}
+  </ul>
+</nav>
+<script>
+  // Highlight the tab of the section in view. Only classes change, so nothing moves.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.m-tabs a')];
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const seen = new Map<string, boolean>();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) seen.set(e.target.id, e.isIntersecting);
+    const first = links.find((a) => seen.get(a.hash.slice(1)));
+    if (!first) return;
+    for (const a of links) a.classList.toggle('on', a === first);
+    const row = first.closest('ul');
+    if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = first.offsetLeft - row.offsetLeft - 16;
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  for (const id of byId.keys()) { const el = document.getElementById(id); if (el) io.observe(el); }
+</script>
+<style>
+  .m-tabs { position: sticky; top: var(--header-h); z-index: 20; margin-block: 0 var(--s-5); padding-block: var(--s-2); background: rgba(6, 7, 10, 0.88); box-shadow: 0 0 0 100vmax rgba(6, 7, 10, 0.88); clip-path: inset(0 -100vmax); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+  ul { list-style: none; margin: 0; padding: 4px; display: inline-flex; gap: 2px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--bg-2); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  ul::-webkit-scrollbar { display: none; }
+  a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-pill); white-space: nowrap; color: var(--text-2); text-decoration: none; font-size: var(--fs-ui); }
+  a:hover { color: var(--text); }
+  a.on { background: var(--bg-3); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); }
+  @media (max-width: 700px) {
+    ul { display: flex; border: 0; background: none; padding: 0; gap: var(--s-2); }
+    a { font-family: var(--mono); font-size: var(--fs-small); background: var(--bg-3); }
+    a.on { background: rgba(242, 181, 68, 0.16); color: var(--accent-2); box-shadow: inset 0 0 0 1px rgba(242, 181, 68, 0.5); }
+  }
+</style>

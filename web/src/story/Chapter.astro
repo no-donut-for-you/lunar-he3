@@ -1,0 +1,38 @@
+---
+import KeyFigure from './KeyFigure.astro';
+import type { T } from '@/i18n/t';
+import { minutes, pad2, type StoryChapter } from './page';
+interface Props { t: T; c: StoryChapter; total: number; prev?: StoryChapter; next?: StoryChapter; known: Set<string>; methodHref: string }
+const { t, c, total, prev, next, known, methodHref } = Astro.props;
+const why = c.key?.range && c.key.kind === 'modelled';
+---
+<li data-chapter={c.n} id={`chapter-${c.n}`} class="chapter" data-title={c.title}>
+  <p class="label-mono ch-kicker">
+    <span class="gold">{t('story.chapterOf', { n: pad2(c.n), total: pad2(total) })}</span>
+    <span aria-hidden="true"> · </span><span>{t('story.minRead', { n: minutes(c.secs) })}</span>
+  </p>
+  <h2 class="display ch-title">{c.title}</h2>
+  <p class="ch-body">{c.body}</p>
+  {c.key && <KeyFigure t={t} kf={c.key} sources={c.sources} known={known} />}
+  {why && (
+    <aside class="why">
+      <p class="why-t">{t('story.why.title')}</p>
+      <p>{t('story.why.body')}</p>
+      <a class="link-arrow" href={`${methodHref}#uncertainty`}>{t('learn.method')}</a>
+    </aside>
+  )}
+  <a class="map-card" href={c.map.href}>
+    <span class="map-moon" aria-hidden="true"></span>
+    <span class="map-text"><strong>{t('story.map.title')}</strong><span>{c.map.text}</span></span>
+    <span class="map-go" aria-hidden="true">→</span>
+  </a>
+  <div class="ch-foot">
+    {prev ? <a class="ch-prev" href={`#chapter-${prev.n}`} rel="prev"><span class="sr-only">{t('story.prevChapter')}: </span>{pad2(prev.n)} · {prev.title}</a> : <span />}
+    {next ? (
+      <span class="ch-next-wrap">
+        <span class="ch-next-l" aria-hidden="true">{t('story.nextChapter')}</span>
+        <a class="btn btn-primary btn-arrow" href={`#chapter-${next.n}`} rel="next"><span class="sr-only">{t('story.nextChapter')}: </span>{pad2(next.n)} · {next.title}</a>
+      </span>
+    ) : <a class="btn btn-primary btn-arrow" href="#story-end">{t('story.toEnd')}</a>}
+  </div>
+</li>

@@ -1,0 +1,42 @@
+---
+import type { Locale } from '@/i18n/config';
+import { translator } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import Logo from './Logo.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = translator(locale);
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="about">
+      <a class="brand" href={href(locale, '')}><Logo size={32} /><span>Helunar</span></a>
+      <p>{t('footer.mission')}</p>
+      <p class="muted">{t('footer.license')}</p>
+    </div>
+    <nav aria-label={t('footer.explore')}>
+      <div class="kicker">{t('footer.explore')}</div>
+      <a href={href(locale, 'atlas')}>{t('nav.atlas')}</a>
+      <a href={href(locale, 'market')}>{t('nav.market')}</a>
+      <a href={href(locale, 'learn')}>{t('nav.learn')}</a>
+      <a href={href(locale, 'learn/faq')}>{t('learn.faq')}</a>
+      <a href={href(locale, 'learn/data')}>{t('learn.dataPage')}</a>
+    </nav>
+    <nav aria-label={t('footer.sources')}>
+      <div class="kicker">{t('footer.sources')}</div>
+      <a href={href(locale, 'learn/method')}>{t('learn.method')}</a>
+      <a href={href(locale, 'learn/about')}>{t('learn.about')}</a>
+      <p class="muted">{t('footer.credits')}</p>
+    </nav>
+  </div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--line); margin-top: var(--s-9); padding-block: var(--s-8) var(--s-9); font-size: var(--fs-small); color: var(--text-2); }
+  .grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--s-7); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 1rem; text-decoration: none; margin-bottom: var(--s-4); }
+  .about p { max-width: 42ch; }
+  nav { display: flex; flex-direction: column; gap: var(--s-2); align-items: flex-start; }
+  nav a { text-decoration: none; } nav a:hover { color: var(--text); }
+  nav p { margin-top: var(--s-2); }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+</style>

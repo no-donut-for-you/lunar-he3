@@ -1,0 +1,36 @@
+---
+import type { T } from '@/i18n/t';
+import { fmtBytes, type ReleaseFile } from './release';
+interface Props { t: T; lang: string; files: ReleaseFile[] }
+const { t, lang, files } = Astro.props;
+---
+<ol class="files card">
+  {files.map((f) => (
+    <li>
+      <div class="name">
+        {f.url ? <a href={f.url} download>{f.name}</a> : <span>{f.name}</span>}
+        {f.title && <span class="what">{f.name.endsWith('.tif') ? t(`downloads.file.${f.name.slice(0, -4)}`) : f.title}</span>}
+      </div>
+      <dl>
+        {f.bytes != null && <div><dt>{t('downloads.size')}</dt><dd>{fmtBytes(f.bytes, lang)}</dd></div>}
+        {f.units && <div><dt>{t('downloads.units')}</dt><dd>{f.units}</dd></div>}
+        <div><dt>{t('downloads.licence')}</dt><dd>{f.licence ?? t('downloads.ownLicence')}</dd></div>
+        {f.credit && <div class="wide"><dt>{t('downloads.credit')}</dt><dd>{f.credit}</dd></div>}
+        {f.sha256 && <div class="wide"><dt>SHA-256</dt><dd class="sha">{f.sha256}</dd></div>}
+      </dl>
+    </li>
+  ))}
+</ol>
+<style>
+  .files { list-style: none; margin: var(--s-4) 0 var(--s-6); padding: 0; overflow: hidden; font-size: var(--fs-small); }
+  .files li { padding: var(--s-4) var(--s-5); margin: 0; }
+  .files li + li { border-top: 1px solid var(--line); }
+  .name a, .name > span:first-child { font-family: var(--mono); font-weight: 600; font-size: var(--fs-ui); }
+  .what { display: block; color: var(--muted); }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2) var(--s-5); margin: var(--s-3) 0 0; }
+  .wide { grid-column: 1 / -1; }
+  dt { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+  dd { margin: 2px 0 0; color: var(--text-2); overflow-wrap: anywhere; }
+  .sha { font-family: var(--mono); font-size: 0.78rem; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr 1fr; } }
+</style>

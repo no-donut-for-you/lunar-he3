@@ -1,0 +1,38 @@
+---
+/** "The short version" in three numbers: the model's clues, the sites it is tuned on, its typical error. */
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { calibrationFacts } from './calibration';
+interface Props { t: T; locale: Locale }
+const { t, locale } = Astro.props;
+const f = calibrationFacts();
+const n1 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 });
+const items = [
+  { value: t('method.short.clues', { n: 2 }), body: t('method.short.cluesBody') },
+  { value: t('method.short.sites', { n: f.n }), body: t('method.short.sitesBody') },
+  { value: t('method.short.error', { n: n1.format(f.loo) }), body: t('method.short.errorBody', { lat: f.maxLat }) },
+];
+---
+<div class="short card" data-short-done="">
+  <span class="done label-mono">✓ {t('learn.state.read')}</span>
+  <ul>
+    {items.map((i) => <li><span class="v">{i.value}</span><span class="b">{i.body}</span></li>)}
+  </ul>
+</div>
+<style>
+  .short { position: relative; margin: var(--s-4) 0 var(--s-6); padding: var(--s-5) var(--s-6); border-color: rgba(242, 181, 68, 0.45); background: linear-gradient(180deg, rgba(242, 181, 68, 0.06), transparent 70%), var(--bg-2); }
+  .done { position: absolute; top: var(--s-4); inset-inline-end: var(--s-4); padding: 4px 10px; border-radius: var(--r-pill); color: var(--ok); background: rgba(127, 209, 168, 0.12); text-transform: none; letter-spacing: 0.02em; visibility: hidden; }
+  .short[data-short-done='true'] .done { visibility: visible; }
+  ul { padding-inline-end: 4.5rem !important; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  li { display: grid; gap: var(--s-2); align-content: start; margin: 0; padding-inline: var(--s-5); }
+  li:first-child { padding-inline-start: 0; }
+  li + li { border-inline-start: 1px solid var(--line-2); }
+  .v { font-family: var(--mono); font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem); color: var(--text); line-height: 1.15; }
+  .b { color: var(--text-2); font-size: var(--fs-ui); line-height: 1.45; }
+  @media (max-width: 720px) {
+    .short { padding: var(--s-7) var(--s-5) var(--s-5); }
+    ul { grid-template-columns: 1fr; gap: var(--s-4); padding-inline-end: 0 !important; }
+    li { padding: 0; }
+    li + li { border-inline-start: 0; border-top: 1px solid var(--line); padding-top: var(--s-4); }
+  }
+</style>

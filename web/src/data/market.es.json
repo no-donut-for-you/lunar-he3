@@ -1,0 +1,422 @@
+{
+  "supply": {
+    "us-tritium": {
+      "name": "Reserva de tritio de EE. UU. (Savannah River Site)",
+      "note": "El helio-3 se forma cuando decae el tritio almacenado. Se recoge en Savannah River y lo vende el DOE Isotope Program. La cifra de 8000 litros es una estimación de 2011. Hoy el DOE solo dice que cada año se liberan miles de litros. Una estimación más reciente de empresas (Pulsar Helium y Lunar Helium-3 Mining, octubre de 2026) sitúa la producción de EE. UU. en alrededor de 1 a 2 kg (unos 7400 a 14.900 litros) al año, con menos de 5 kg en reserva."
+    },
+    "us-stockpile": {
+      "name": "Reserva del gobierno de EE. UU.",
+      "note": "Unos 235.000 litros en el máximo de 2001. Unos 50.000 litros en 2010. No hay una cifra pública actual."
+    },
+    "russia": {
+      "name": "Rusia (reserva de tritio)",
+      "note": "EE. UU. importó unos 25.000 litros al año de 2004 a 2008. Rusia recortó las exportaciones en 2008."
+    },
+    "opg-darlington": {
+      "name": "Canadá: central nuclear de Darlington (Laurentis Energy Partners, Ontario Power Generation)",
+      "note": "El tritio extraído del agua de los reactores CANDU decae en helio-3. La extracción estaba prevista para empezar a finales de 2021 (Laurentis, septiembre de 2021), y Air Liquide firmó en diciembre de 2021 un acuerdo a largo plazo para purificarlo y venderlo. No se publica la producción anual."
+    },
+    "interlune-cold-capture": {
+      "name": "Cold Capture de Interlune (helio-3 a partir del helio del gas natural de EE. UU.)",
+      "note": "Produjo helio-3 con una pureza del 99 % en una prueba. Interlune dice que podría producir hasta 2,5 kg (unos 18.600 litros) al año si se usara a gran escala. Es una afirmación de la empresa, no una producción actual."
+    },
+    "pulsar-topaz": {
+      "name": "Pozo Topaz de Pulsar Helium (Minnesota)",
+      "note": "Dos laboratorios federales midieron unas 11 a 12 partes por mil millones de helio-3 en el gas. Todavía no hay producción."
+    },
+    "natural-gas-potential": {
+      "name": "Gas natural de EE. UU. (potencial)",
+      "note": "Una estimación de 2011 de lo que podría rendir el gas nacional. No se produce a esa escala."
+    }
+  },
+  "demand": {
+    "quantum": {
+      "use": "Refrigeradores de dilución para computadoras cuánticas y laboratorios de física",
+      "note": "Estos refrigeradores enfrían chips a menos de 0,01 grados por encima del cero absoluto. Cada uno contiene hoy unos 5 a 40 litros. Las máquinas más grandes podrían necesitar cientos o miles de litros. Los refrigeradores reutilizan su gas, así que la demanda sigue a las nuevas instalaciones. Maybell dice que su diseño ColdCloud necesita hasta un 80 % menos de helio-3 por cúbit (afirmación de la empresa, marzo de 2026), lo que podría frenar la demanda."
+    },
+    "neutron-detection": {
+      "use": "Detectores de neutrones (pórticos fronterizos, ciencia, pozos petroleros)",
+      "note": "Esto provocó la escasez de 2008. Cada pórtico de control fronterizo usaba unos 50 litros. La mayoría de los detectores nuevos usan ahora boro o litio."
+    },
+    "lung-mri": {
+      "use": "Resonancia magnética de pulmón",
+      "note": "El xenón-129 es el principal sustituto del helio-3 en los estudios de pulmón."
+    },
+    "fusion": {
+      "use": "Combustible de fusión (deuterio más helio-3)",
+      "note": "Helion planea usarlo en el futuro, pero quiere producir su propio helio-3 a partir de deuterio en sus máquinas, así que sus planes no son demanda de helio-3 lunar. Ninguna máquina ha funcionado todavía con este combustible."
+    },
+    "federal": {
+      "use": "Programas federales de EE. UU.",
+      "note": "El DOE prevé una demanda federal inferior a 6000 litros al año. En octubre de 2026 el DOE declaró el helio material crítico; la designación abarca el helio en general, no el helio-3 en particular."
+    }
+  },
+  "contracts": {
+    "doe-interlune": {
+      "buyer": "Programa de Isótopos del Departamento de Energía de EE. UU.",
+      "volume": "3 litros de helio-3 de la Luna",
+      "period": "Entrega antes de abril de 2029",
+      "note": "Precio fijado cerca del precio de mercado en la fecha de la firma. Interlune la llama la primera compra gubernamental de un recurso del espacio; la NASA ya había acordado en 2020 comprar pequeñas cantidades de suelo lunar a cuatro empresas por 1 a 15.000 dólares cada una."
+    },
+    "maybell-interlune": {
+      "volume": "Miles de litros al año",
+      "period": "2029 a 2035",
+      "note": "Interlune dice que sus primeras entregas podrían ser helio-3 separado de helio terrestre (Cold Capture), no helio-3 de la Luna."
+    },
+    "bluefors-interlune": {
+      "volume": "Hasta 10.000 litros al año",
+      "period": "2028 a 2037",
+      "value": "Más de 300 millones de USD (según la prensa, sin confirmar por las empresas)",
+      "note": "Interlune dice que sus primeras entregas podrían ser helio-3 separado de helio terrestre (Cold Capture), no helio-3 de la Luna."
+    },
+    "nasa-interlune-payload": {
+      "volume": "Una carga útil para extraer helio-3 del suelo lunar",
+      "period": "18 meses, vuelo en 2028",
+      "value": "6,9 millones de USD"
+    },
+    "afwerx-interlune": {
+      "buyer": "Fuerza Aérea de EE. UU. (AFWERX)",
+      "volume": "Ampliar la separación de helio-3 en la Tierra",
+      "value": "1,25 millones de USD (según la prensa)"
+    },
+    "magnapetra-ispace": {
+      "volume": "Llevar el instrumento MSOLO de la NASA para medir helio-3 en la Luna",
+      "period": "Pasó de la Misión 3 a la Misión 4 o posterior (Misión 4 prevista para 2029)",
+      "value": "Unos 22 millones de USD"
+    },
+    "airliquide-laurentis": {
+      "volume": "Helio-3 del tritio de Darlington",
+      "period": "Largo plazo"
+    },
+    "pulsar-lh3m": {
+      "volume": "Evaluar la recuperación de helio-3 del gas del pozo Topaz",
+      "period": "Primero un estudio de gabinete, luego un posible piloto",
+      "note": "Un acuerdo de evaluación, no una compra. El objetivo es helio-3 con al menos un 95 % de pureza."
+    }
+  },
+  "companies": {
+    "interlune": {
+      "country": "EE. UU.",
+      "role": "Planea extraer helio-3 de la Luna. También separa helio-3 en la Tierra.",
+      "note": "Fundada en 2020. La dirige Rob Meyerson, expresidente de Blue Origin. El astronauta del Apolo 17 Harrison Schmitt es asesor. Declara 23 millones de USD de capital de riesgo y casi 500 millones de USD en acuerdos de compra firmados."
+    },
+    "bluefors": {
+      "country": "Finlandia",
+      "role": "Fabrica refrigeradores de dilución. Compradora de helio-3 lunar.",
+      "note": "Acordó comprar a Interlune hasta 10.000 litros al año. Las primeras entregas podrían venir de helio terrestre, no de la Luna."
+    },
+    "maybell": {
+      "country": "EE. UU.",
+      "role": "Fabrica refrigeradores de dilución. Compradora de helio-3 lunar.",
+      "note": "Primer cliente comercial de Interlune. Las primeras entregas podrían venir de helio terrestre, no de la Luna."
+    },
+    "quantum-design-nanoscience": {
+      "name": "Oxford Instruments NanoScience (ahora parte de Quantum Design)",
+      "country": "Reino Unido (propietario en EE. UU.)",
+      "role": "Fabrica refrigeradores de dilución.",
+      "note": "Quantum Design completó la compra en enero de 2026 (una operación de 60 millones de libras anunciada en junio de 2025)."
+    },
+    "vermeer": {
+      "country": "EE. UU.",
+      "role": "Construye la excavadora lunar de Interlune.",
+      "note": "El prototipo a escala real está diseñado para excavar 100 toneladas de suelo por hora. Es un objetivo de diseño, no un ritmo probado."
+    },
+    "astrolab": {
+      "country": "EE. UU.",
+      "role": "Construye el róver FLIP, que lleva la cámara de helio-3 de Interlune.",
+      "note": "FLIP viaja en el módulo de aterrizaje Griffin-1 de Astrobotic."
+    },
+    "astrobotic": {
+      "country": "EE. UU.",
+      "role": "Construye el módulo de aterrizaje Griffin.",
+      "note": "Griffin-1 está previsto no antes de enero de 2027 en un Falcon Heavy."
+    },
+    "magna-petra": {
+      "country": "EE. UU.",
+      "role": "Empresa emergente que planea medir y extraer helio-3 lunar.",
+      "note": "Trabaja con ispace y con el Centro Espacial Kennedy de la NASA. Su instrumento de helio-3 pasó a la Misión 4 o posterior de ispace."
+    },
+    "ispace": {
+      "country": "Japón",
+      "role": "Empresa de módulos de aterrizaje lunares. Llevará el instrumento de helio-3 de Magna Petra en la Misión 4 o posterior.",
+      "note": "La NASA e ispace dieron por terminada de mutuo acuerdo, en julio de 2026, su orden de trabajo CLPS con Draper (CP-12)."
+    },
+    "laurentis": {
+      "country": "Canadá",
+      "role": "Recoge helio-3 del tritio almacenado de los reactores.",
+      "note": "Air Liquide distribuye el gas."
+    },
+    "pulsar": {
+      "country": "EE. UU. / Canadá",
+      "role": "Exploradora de helio con un pozo rico en helio-3 en Minnesota.",
+      "note": "Firmó un acuerdo de evaluación con Lunar Helium-3 Mining en octubre de 2026 (primero un estudio de gabinete, luego un posible piloto; objetivo de al menos un 95 % de pureza)."
+    },
+    "helion": {
+      "country": "EE. UU.",
+      "role": "Empresa de fusión que quiere usar helio-3 como combustible.",
+      "note": "Construye una planta de 50 MW para Microsoft. Dice que empezará a operar en 2028 y que alcanzará la potencia completa más adelante. Todavía no ha funcionado con combustible de helio-3. Planea producir su propio helio-3 a partir de deuterio en sus máquinas."
+    },
+    "cas-nimte": {
+      "name": "Academia China de Ciencias (NIMTE)",
+      "country": "China",
+      "role": "Estudia el helio-3 en las muestras lunares del Chang'e-5.",
+      "note": "Encontró helio-3 atrapado en burbujas diminutas en el suelo lunar. China no ha anunciado ningún programa de minería de helio-3."
+    }
+  },
+  "missions": {
+    "change5": {
+      "agency": "CNSA (China)",
+      "target": "Oceanus Procellarum, cerca de Mons Rümker",
+      "he3Relevance": "Su suelo tiene dos valores publicados de helio-3 que no coinciden: 3,7 ppb (Li et al. 2023) y 11,2 ppb (Zhang et al. 2024), de porciones distintas medidas del mismo modo. También se encontró helio-3 en burbujas diminutas en sus granos."
+    },
+    "peregrine1": {
+      "target": "Sinus Viscositatis, cerca de los domos de Gruithuisen",
+      "he3Relevance": "Ninguna. Una fuga de combustible la detuvo antes del alunizaje."
+    },
+    "im1": {
+      "target": "Cerca de Malapert A, región polar sur",
+      "he3Relevance": "Ninguna directa. Alunizó, pero se volcó."
+    },
+    "change6": {
+      "agency": "CNSA (China)",
+      "target": "Cuenca Apolo, cara oculta",
+      "he3Relevance": "Primeras muestras de la cara oculta. Su suelo tiene unos 4,4 ppb de helio-3 (Zhang et al. 2026), y su helio sigue a la ilmenita, el mineral de titanio."
+    },
+    "blueghost1": {
+      "target": "Mons Latreille, Mare Crisium",
+      "he3Relevance": "Ninguna directa. Primer alunizaje del programa CLPS plenamente exitoso."
+    },
+    "im2": {
+      "target": "Mons Mouton, región polar sur",
+      "he3Relevance": "Llevaba un taladro y un espectrómetro de masas para los gases del suelo. Se volcó al alunizar."
+    },
+    "artemis2": {
+      "target": "Sobrevuelo tripulado de la Luna",
+      "he3Relevance": "Ninguna. Sin alunizaje."
+    },
+    "griffin1": {
+      "name": "Griffin Mission One (con el róver FLIP)",
+      "target": "Cerca del cráter Nobile, región polar sur",
+      "he3Relevance": "Lleva la cámara de Interlune, el primer instrumento hecho para estimar el helio-3 a partir de imágenes tomadas en la superficie. Lee titanio y edad del suelo, las mismas pistas que usa nuestro mapa, y aluniza cerca del polo sur, donde el mapa no afirma nada.",
+      "dateNote": "No antes de enero de 2027 (NASA y Voyager, finales de 2026). Objetivos anteriores: finales de 2026, julio de 2026."
+    },
+    "change7": {
+      "agency": "CNSA (China)",
+      "target": "Borde del cráter Shackleton, polo sur",
+      "he3Relevance": "Explorará recursos como el hielo de agua cerca del polo."
+    },
+    "bluemoon-mk1": {
+      "target": "Cresta de conexión de Shackleton, polo sur",
+      "he3Relevance": "Ninguna directa. Retrasada después de que el cohete New Glenn explotara en su plataforma en mayo de 2026."
+    },
+    "im3": {
+      "he3Relevance": "Ninguna directa."
+    },
+    "artemis3": {
+      "target": "Vuelo de prueba en órbita terrestre",
+      "he3Relevance": "Ninguna. En febrero de 2026 pasó a ser una prueba de acoplamiento en órbita terrestre, sin alunizaje."
+    },
+    "ispace-m3": {
+      "name": "ispace Misión 4 o posterior (MSOLO para Magna Petra)",
+      "target": "No anunciado",
+      "he3Relevance": "Lleva un espectrómetro de masas de la NASA capaz de medir helio-3. Estaba previsto para la Misión 3 (ahora en 2028) y pasó a la Misión 4 o posterior."
+    },
+    "interlune-payload": {
+      "name": "Carga útil de extracción de helio-3 de Interlune",
+      "target": "No anunciado (Interlune prefiere lugares cerca del ecuador)",
+      "he3Relevance": "Excavará suelo, lo calentará para liberar los gases y medirá el helio-3 que obtenga."
+    },
+    "artemis4": {
+      "target": "Región polar sur (lugar no elegido)",
+      "he3Relevance": "Primer alunizaje tripulado desde el Apolo. Podría traer muestras polares."
+    },
+    "change8": {
+      "agency": "CNSA (China)",
+      "target": "Región polar sur",
+      "he3Relevance": "Probará el uso del suelo lunar como recurso."
+    },
+    "ilrs": {
+      "name": "Estación Internacional de Investigación Lunar (básica)",
+      "agency": "China, Rusia y socios",
+      "target": "Región polar sur",
+      "he3Relevance": "Una base a largo plazo que podría apoyar el trabajo con recursos."
+    }
+  },
+  "timeline": {
+    "1967-10-10#0": {
+      "title": "Entra en vigor el Tratado del Espacio Ultraterrestre",
+      "detail": "Ningún país puede reclamar la Luna. Los países son responsables de sus empresas en el espacio."
+    },
+    "2001#1": {
+      "title": "La reserva de helio-3 de EE. UU. llega a su máximo",
+      "detail": "La reserva alcanzó unos 235.000 litros."
+    },
+    "2008#2": {
+      "title": "Empieza la escasez de helio-3",
+      "detail": "La demanda para detectores de neutrones en las fronteras creció a unos 70.000 a 80.000 litros al año. Rusia recortó las exportaciones."
+    },
+    "2009-09#3": {
+      "title": "EE. UU. pone fin a las subastas de helio-3",
+      "detail": "Un comité de la Casa Blanca empezó a racionarlo. El precio se fijó en 450 dólares por litro."
+    },
+    "2010#4": {
+      "title": "Pico de la escasez",
+      "detail": "La reserva bajó a unos 50.000 litros. Algunos compradores pagaron más de 2000 dólares por litro."
+    },
+    "2015-11-25#5": {
+      "title": "Ley de EE. UU. sobre recursos espaciales",
+      "detail": "Los ciudadanos de EE. UU. pueden poseer y vender los recursos que recolecten en el espacio."
+    },
+    "2020#6": {
+      "title": "Se funda Interlune",
+      "detail": "Una empresa de Seattle creada para extraer helio-3 de la Luna."
+    },
+    "2020-10-13#7": {
+      "title": "Se firman los Acuerdos de Artemis",
+      "detail": "Ocho países acordaron reglas para el trabajo en la Luna, incluido el uso de recursos."
+    },
+    "2021-12#8": {
+      "title": "Canadá empieza a producir helio-3",
+      "detail": "Laurentis planeaba empezar la extracción en Darlington a finales de 2021, y Air Liquide firmó para venderlo."
+    },
+    "2024-03-13#9": {
+      "title": "Interlune sale del sigilo",
+      "detail": "Anunció 18 millones de dólares de financiamiento semilla."
+    },
+    "2024-06-25#10": {
+      "title": "El Chang'e-6 trae muestras de la cara oculta",
+      "detail": "China trajo el primer suelo de la cara oculta de la Luna, unos 1,9 kg."
+    },
+    "2024-12-10#11": {
+      "title": "ispace y Magna Petra se asocian",
+      "detail": "Acordaron trabajar en misiones para encontrar y recolectar helio-3 lunar."
+    },
+    "2025-03-02#12": {
+      "title": "Blue Ghost aluniza",
+      "detail": "El primer alunizaje comercial de la NASA plenamente exitoso."
+    },
+    "2025-05#13": {
+      "title": "Presentan un prototipo de excavadora lunar",
+      "detail": "Interlune y Vermeer mostraron una excavadora a escala real diseñada para procesar 100 toneladas de suelo por hora."
+    },
+    "2025-05-07#14": {
+      "title": "El DOE y Maybell acuerdan comprar helio-3 lunar",
+      "detail": "El DOE comprará 3 litros antes de abril de 2029. Maybell comprará miles de litros al año de 2029 a 2035."
+    },
+    "2025-08-05#15": {
+      "title": "La cámara de helio-3 consigue transporte",
+      "detail": "La cámara de Interlune volará en el róver FLIP de Astrolab a bordo del Griffin-1."
+    },
+    "2025-09-16#16": {
+      "title": "Acuerdo con Bluefors",
+      "detail": "Bluefors acordó comprar hasta 10.000 litros al año de 2028 a 2037. Según la prensa, vale más de 300 millones de dólares."
+    },
+    "2025-10-03#17": {
+      "title": "Un instrumento de helio-3 reserva lugar con ispace",
+      "detail": "Magna Petra pagará a ispace unos 22 millones de dólares por llevar un instrumento de la NASA que mide helio-3."
+    },
+    "2025-11-19#18": {
+      "title": "Contrato de la Fuerza Aérea para helio-3 terrestre",
+      "detail": "Interlune obtuvo un contrato de 1,25 millones de dólares para ampliar su método de separar helio-3 del helio común."
+    },
+    "2026-01-19#19": {
+      "title": "Hallan helio-3 en gas de Minnesota",
+      "detail": "Dos laboratorios federales de EE. UU. confirmaron unas 11 a 12 partes por mil millones de helio-3 en el pozo de Pulsar Helium."
+    },
+    "2026-01-28#20": {
+      "title": "Ronda SAFE de Interlune",
+      "detail": "Interlune registró un SAFE de 5 millones de dólares en enero de 2026, con 500.000 dólares vendidos a seis inversores al registrarlo. Un nuevo registro ante la SEC, del 15 de septiembre, muestra un SAFE de 5 millones de dólares comprado por un solo inversor, con la primera venta el 31 de agosto."
+    },
+    "2026-02-27#21": {
+      "title": "Cambia Artemis III",
+      "detail": "La NASA convirtió Artemis III en una prueba en órbita terrestre. El primer alunizaje tripulado pasó a Artemis IV, en 2028."
+    },
+    "2026-03-13#22": {
+      "title": "Maybell presenta ColdCloud",
+      "detail": "Maybell dice que su nuevo diseño de refrigeración necesita hasta un 80 % menos de helio-3 por cúbit. Es una afirmación de la empresa."
+    },
+    "2026-04#23": {
+      "title": "Artemis II vuela alrededor de la Luna",
+      "detail": "Cuatro astronautas pasaron junto a la Luna y regresaron."
+    },
+    "2026-05-04#24": {
+      "title": "La NASA financia una prueba de extracción de helio-3",
+      "detail": "La NASA dio a Interlune 6,9 millones de dólares para una carga útil que intentará extraer helio-3 del suelo lunar en 2028."
+    },
+    "2026-05-28#25": {
+      "title": "New Glenn explota en la plataforma",
+      "detail": "La explosión retrasó a 2027 el módulo de aterrizaje Blue Moon de Blue Origin."
+    },
+    "2026-07-09#26": {
+      "title": "Termina la orden de trabajo de ispace con Draper",
+      "detail": "La orden de trabajo CLPS CP-12 de la NASA con Draper e ispace-U.S. se dio por terminada de mutuo acuerdo (anunciado el 15 de julio)."
+    },
+    "2026-07-20#27": {
+      "title": "Helio-3 puro a partir de helio de EE. UU.",
+      "detail": "Interlune produjo en la Tierra helio-3 con una pureza del 99 %. Dice tener casi 500 millones de dólares en acuerdos de compra firmados."
+    },
+    "2026-07-24#28": {
+      "title": "Burbujas de helio-3 en el suelo del Chang'e-5",
+      "detail": "Científicos chinos informaron de helio-3 atrapado en burbujas diminutas en el suelo lunar."
+    },
+    "2026-08-12#29": {
+      "title": "El instrumento de Magna Petra sale de la Misión 3 de ispace",
+      "detail": "ispace dijo que el instrumento de helio-3 volará en la Misión 4 o posterior, prevista para 2029. La Misión 3 está prevista ahora para 2028."
+    },
+    "2026-08-23#30": {
+      "title": "Se retrasa el Chang'e-7",
+      "detail": "China no aprovechó su ventana de lanzamiento de 2026. La misión al polo sur pasó a 2027."
+    },
+    "2026-10-14#31": {
+      "title": "Pulsar Helium y Lunar Helium-3 Mining firman un acuerdo",
+      "detail": "Un acuerdo de evaluación para recuperar helio-3 del gas del pozo Topaz: primero un estudio de gabinete, luego un posible piloto."
+    },
+    "2026-10-21#32": {
+      "title": "El DOE declara el helio material crítico",
+      "detail": "La designación abarca el helio en general, no el helio-3 en particular."
+    },
+    "2026-12-13#33": {
+      "title": "Los Acuerdos de Artemis llegan a 79 países",
+      "detail": "Firmó Kazajistán. En 2026 se sumaron 20 países, un récord."
+    },
+    "2027-01#34": {
+      "title": "Lanzamiento de Griffin-1 (no antes de enero de 2027)",
+      "detail": "Llevará la primera cámara hecha para buscar helio-3 en la Luna. Aluniza cerca del polo sur, donde nuestro mapa no afirma nada."
+    },
+    "2028#35": {
+      "title": "Prueba de extracción de Interlune y Artemis IV (previstos)",
+      "detail": "Interlune planea su primera extracción de helio-3 en la Luna. La NASA planea el primer alunizaje tripulado desde 1972. Podrían empezar las entregas a Bluefors, quizá con helio-3 de la Tierra (Cold Capture)."
+    },
+    "2029-04#36": {
+      "title": "Plazo de entrega de helio-3 al DOE",
+      "detail": "Interlune debe entregar al DOE 3 litros de helio-3 lunar antes de esta fecha."
+    }
+  },
+  "history": {
+    "0": {
+      "note": "Subastas del gobierno. Los precios se mantuvieron estables."
+    },
+    "1": {
+      "note": "Ventas racionadas. 450 para usuarios federales y comerciales, 600 para grado médico."
+    },
+    "2": {
+      "note": "Ventas racionadas. 365 para usuarios federales y comerciales, 485 para uso médico."
+    },
+    "3": {
+      "period": "2010, mercado abierto",
+      "note": "Durante la escasez, algunos compradores pagaron más de 2000 dólares por litro fuera del sistema racionado."
+    },
+    "4": {
+      "note": "Ventas racionadas. 600 federal, 720 médico, 1000 comercial."
+    },
+    "5": {
+      "note": "Según fuentes de la industria. No se encontró ninguna lista oficial de precios."
+    }
+  },
+  "price": {
+    "current": {
+      "label": "estimación",
+      "note": "No se publica ningún precio oficial. Fuentes del sector hablan de unos 1900 a 2600 dólares por litro (PostQuantum, 1900 a 2600, mayo de 2026; Pulsar Helium, 2000 a 2500, citando ventas del DOE en 2024 y 2025), y el Edelgas Group, de unos 2500. Interlune, una empresa que planea venderlo, da una cifra propia de 20 millones de dólares por kilogramo, unos 2700 dólares por litro; esa cifra no forma parte de nuestro rango."
+    }
+  }
+}

@@ -1,0 +1,172 @@
+---
+id: story
+title: "月球上的氦-3：九步读懂"
+lang: zh-Hans
+status: draft
+updated: 2026-12-19
+# view.layer: he3 | tio2 | basemap | illumination. view.zoom: 1 (whole globe) to 2.4 (closest).
+# lat/lon are camera targets in degrees, east positive.
+chapters:
+  - id: sun-to-soil
+    title: "从太阳到月壤"
+    view: { layer: basemap, lat: 0, lon: 0, zoom: 1 }
+    figure:
+      value: "约2,400分之一"
+      label: "太阳风中氦-3原子与氦-4原子的数量之比（已发表数值：2,200分之一至2,700分之一）"
+      sources: [S3, S50, S1]
+    key:
+      short: "2,400分之一"
+      kind: measured
+      format: "{n}分之一"
+      rangeCaption: "航天器测得的已发表数值"
+      range: { low: 2200, central: 2400, high: 2700, min: 2000, max: 2800 }
+    body: >
+      太阳向太空吹出一股稀薄的粒子流，称为太阳风。地球的大气和磁场使它无法到达地面。月球既没有大气，也没有全球磁场，因此这些粒子直接撞击月面，一点一点地嵌入月尘之中，持续了数十亿年。其中大部分是氢，有百分之几是氦，而这些氦中只有极小一部分是稀有的轻质氦，也就是氦-3。
+
+  - id: why-titanium
+    title: "为什么钛很重要"
+    view: { layer: tio2, lat: 8.5, lon: 31.4, zoom: 2 }
+    figure:
+      value: "10至100倍"
+      label: "钛铁矿保留氦的能力相对于月球其他常见矿物的倍数"
+      sources: [S25, S2]
+    key:
+      short: "10至100倍"
+      kind: measured
+    map: { site: tranquillitatis, layer: tio2 }
+    body: >
+      并非所有月尘都同样善于保留氦。一种名为钛铁矿的富钛暗色矿物，保留氦的能力远胜于其他矿物。因此，由富钛熔岩形成的月壤往往含氦-3最多。卫星可以从轨道上测绘钛的分布，让我们能够估算无人到访之处的氦-3含量。即便如此，氦-3仍然极为稀少：在一份普通月壤样品中约为十亿分之四。
+
+  - id: old-soil
+    title: "越古老的月壤，含量越高"
+    view: { layer: basemap, lat: 9.6, lon: -20.1, zoom: 2.2 }
+    figure:
+      value: "2至3米"
+      label: "阿波罗钻探岩芯显示太阳风气体含量大致不变的深度范围"
+      sources: [S1, S2]
+    key:
+      short: "2至3米"
+      kind: measured
+    map: { at: "9.6,-20.1", layer: basemap, label: "哥白尼撞击坑" }
+    body: >
+      一片月壤暴露在太阳风下的时间越长，积累的氦就越多。科学家称之为成熟度。年轻的撞击坑，例如这里的哥白尼撞击坑，会抛出新鲜岩石；这些岩石暴露时间不长，所以看起来很明亮。小陨石不断翻搅表层，把氦向下混合到最初几米的深度。
+
+  - id: best-spots
+    title: "最佳地点在哪里"
+    view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
+    figure:
+      value: "约10至11 ppb"
+      label: "在最富钛的平原（静海、风暴洋西部）上我们中心估算值的中位数；少数地点超过18 ppb，高于任何样品，而且每个点的范围更宽。风暴洋西部唯一实测过的月壤来自嫦娥五号，一项研究测得3.7 ppb，另一项测得11.2 ppb"
+      sources: [M1, S1, S5, S23, S32, S49, S46]
+    key:
+      short: "10至11 ppb"
+      kind: modelled
+      ref: "site:Apollo 11"
+      format: "{n} ppb"
+      rangeCaption: "阿波罗11号着陆点：我们的范围，以及在那里测得的月壤"
+      measured: "阿波罗11号月壤"
+    map: { site: procellarum }
+    body: >
+      把钛和光照叠加起来，月球正面有两片暗色平原格外突出：阿波罗11号着陆的静海，以及广阔的风暴洋。在我们的模型中，月球背面接收的太阳风更多，因为每月有几天正面会被地球磁尾遮挡。但迄今唯一实测过的背面月壤来自嫦娥六号，它表明那里的氦取决于钛铁矿这种矿物，所以这一点尚未得到证实。而且月球背面富钛平原很少：那里的高地估算值约为1.6 ppb。
+
+  - id: how-much
+    title: "总量有多少"
+    view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
+    figure:
+      value: "每平方千米约50至100千克"
+      label: "最富集月壤表层3米内的氦-3，按10至20 ppb计（从我们在最佳平原上的中位数，到已发表的最高估算值）"
+      sources: [M1, S1, S5, S23, S25, E1]
+    key:
+      kind: modelled
+      ref: inventory
+      format: "{n}吨"
+      unit: "吨"
+      caption: "全月表层3米内的氦-3，中心估算值"
+      marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
+    map: { site: tranquillitatis }
+    body: >
+      我们的中心估算是表层3米内约423,000吨氦-3，范围约为67,000至1,320,000吨。其中约61%位于低钛月壤（以高地为主），那里的估算只依赖基于9个地点的拟合。已发表的全月估算值从约65万吨到约250万吨不等。差距如此之大，主要是因为各项研究假设的月壤深度和密度不同，对高地氦含量的假设也不同。无论如何，它都分布得极为稀薄。即使在最佳地点，一平方千米的土地挖到3米深，也只含约50至100千克氦-3。
+
+  - id: getting-it-out
+    title: "如何把它取出来"
+    view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
+    figure:
+      value: "约130吨"
+      label: "按11 ppb（我们在最佳平原上的中位数）和实际回收率计算，获得1克氦-3需挖掘的月壤（按20 ppb计约72吨）"
+      sources: [M1, S22, S34, E1]
+    key:
+      short: "每克130吨"
+      kind: modelled
+    map: { site: tranquillitatis }
+    body: >
+      氦-3并不是聚集在可以钻取的矿囊里。需要铲起松散的月壤，筛出最细的尘粒，再加热到约700 °C。这样可以释放出其中80%至90%的氦-3。然后还要把它与数量多得多的氢和普通氦分离开。难点在于规模：机器必须挖掘并加热海量月壤，才能得到极少的产出。
+
+  - id: who-wants-it
+    title: "谁需要它，为什么"
+    view: { layer: basemap, lat: 15, lon: -20, zoom: 1.2 }
+    figure:
+      value: "每年最多10,000升"
+      label: "制冷设备制造商Bluefors同意从Interlune购买的氦-3，2028年至2037年（约1.35千克）"
+      sources: [S10, S9, S48]
+    key:
+      short: "每年最多10,000升"
+      kind: claimed
+    map: { site: procellarum }
+    body: >
+      目前的需求并非来自发电厂，而是来自量子计算机和物理实验室使用的超低温制冷机，以及辐射探测器。在地球上，氦-3主要来自氚的缓慢衰变，每年只有数千升可供使用。因此，在还没有任何人采集到月球氦-3之前，已有几家买方签约购买。卖方表示，它最初交付的可能是在地球上从氦中分离出的氦-3。
+
+  - id: fusion-power
+    title: "它能为地球供电吗？"
+    view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
+    figure:
+      value: "每年约500平方千米"
+      label: "为满足2040年全球预期用电量的10%，每年需挖掘3米深的富集月壤面积"
+      sources: [S1, E1]
+    key:
+      short: "每年500平方千米"
+      kind: modelled
+    map: { site: procellarum }
+    body: >
+      理论上，氦-3可以作为一种核聚变的燃料，这种聚变产生的放射性废物很少。一克氦-3释放的热量约相当于燃烧24吨煤。但至今还没有任何反应堆用它发出电来，而且它需要的燃料温度约为当今领先聚变实验的三倍。要供应全球十分之一的电力，就意味着每年要挖掘数百平方千米的土地。
+
+  - id: unknowns
+    title: "我们仍不知道的事"
+    view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
+    figure:
+      value: "9个地点"
+      label: "我们的地图用来标定的、实测过氦-3的着陆点，全部位于月球正面"
+      sources: [M1, S23, S32, S46, S49]
+    key:
+      short: "9个地点"
+      kind: measured
+      ref: "site:Chang'e-5"
+      format: "{n} ppb"
+      rangeCaption: "嫦娥五号着陆点（地图未用它校准）：我们的范围，以及两份实测月壤"
+      measured: "Li 2023"
+      marks: [{ value: 11.2, kind: measured, label: "Zhang 2024" }]
+    map: { site: shackleton, layer: illumination }
+    body: >
+      我们的地图是一项估算，仅用9个地点的月壤进行标定。在未用于标定的地点，预计偏差约为3.3 ppb。没有用于标定的中国样品给出的检验结果有好有坏。在嫦娥六号，地图给出的数值约为实测值的2.2倍，主要是因为从轨道上看到的钛高于月壤中的实际含量。在嫦娥五号，两项研究结果不一致（3.7和11.2 ppb），地图的8.3 ppb介于两者之间。图上最富集的地点从未被采样。部分氦可能在运回地球途中从样品中逸失，因此真实值可能更高。没有人知道极寒的极区能保留多少氦，所以地图把那里标为“未受约束”。而且至今还没有人证明开采它能够盈利。
+---
+
+# 资料来源
+
+每章的 `sources` 列表涵盖该章的数据卡片及正文中的每个数字。
+
+- **M1** Helunar模型LHA-1.1。公式、输入数据、基于9个地点的标定以及范围，见“地图如何制作”。中位数：静海11.3 ppb，风暴洋西部10.3 ppb，月球背面高地1.6 ppb；按1,660 kg/m³计，表层3米内全球总量中心约423,000吨，下限67,000吨，上限1,320,000吨；中心总量中约61%位于低钛（以高地为主）网格单元，取决于基于9个地点的拟合截距（截距在留一法范围内变动时为241,000至685,000吨）；约1%位于纬度70°以上，地图对那里不作判断（去掉这部分，中心值约419,000吨）。只有少数小片区域超过18 ppb，即实测的最高全样月壤值。
+- **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 to 167. https://doi.org/10.1177/0309133314567585. 用于：钻探岩芯中2至3米深度内含量恒定的剖面；最富集月海约0.10 g/m²（按3米深度，200万平方千米上共2 × 10⁸ kg）；按50%效率计，满足2040年预测全球用电量（40,000 TWh）的10%每年需500平方千米；太阳风He/H约0.04；样品可能损失高达40%。
+- **S2** Fegley, B. and Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. In *Resources of Near-Earth Space*, University of Arizona Press. 经S1转引。阿波罗和月球号月壤平均4.2 ± 3.4 ppb（Ding et al. 2023给出的阿波罗平均值为3.59 ppb）。
+- **S3** Coplan, Ogilvie, Bochsler and Geiss. The relative abundance of ³He⁺⁺ in the solar wind。ISEE-3航天器1978年至1981年的数据：太阳风³He/⁴He约为4.3 × 10⁻⁴，与阿波罗箔片测量结果一致。NASA技术报告：<https://ntrs.nasa.gov/citations/19840005043>。Ulysses数据给出约3.75 × 10⁻⁴；嫦娥五号月壤给出4.02 × 10⁻⁴（方法说明中的S32）。
+- **S5** Fa, W. and Jin, Y.-Q. (2007). Quantitative estimation of helium-3 spatial distribution in the lunar regolith layer. *Icarus* 190, 15 to 23. https://doi.org/10.1016/j.icarus.2007.03.014. 静海和风暴洋超过20 ppb；全球总量约6.5 × 10⁸ kg。
+- **S9** 美国能源部同位素计划。Supply and demand of helium-3. <https://www.isotopes.gov/Supply-and-Demand-of-Helium-3>（每年由氚衰变提供“数千升”）。
+- **S10** Bluefors新闻稿（2025-09-16）。Bluefors to source helium-3 from the Moon with Interlune. <https://bluefors.com/news/bluefors-to-source-helium-3-from-the-moon-with-interlune-to-power-next-phase-of-quantum-industry-growth/>。按每千克7,430升计，10,000升约为1.35千克。
+- **S22** Olson, A. D. S. (2021). Lunar helium-3: mining concepts, extraction research, and potential ISRU synergies. NASA KSC, AIAA ASCEND 2021. https://ntrs.nasa.gov/citations/20210022801. 按20 ppb开采75吨得1克³He（威斯康星大学Mark III）；释放量随温度变化。
+- **S34** Sviatoslavsky, I. N. (1992). Lunar He-3 mining: improvements on the design of the UW Mark II lunar miner. WCSAR-TR-AR3-9201-2, University of Wisconsin. https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/wcsar9201-2.pdf. 700 °C时释放80%至90%的³He（Gibson 1971）。
+- **S50** Heber, V. S. et al. (2009). Noble gas composition of the solar wind as collected by the Genesis mission. *Geochimica et Cosmochimica Acta* 73, 7414 to 7432. https://doi.org/10.1016/j.gca.2009.09.013. 太阳风³He/⁴He为(4.64 ± 0.09) × 10⁻⁴，约2,200分之一。
+- **S23** Slyuta, E. N., Abdrakhimov, A. M. and Galimov, E. M. (2007). LPSC XXXVIII, abstract 2175. https://www.lpi.usra.edu/meetings/lpsc2007/pdf/2175.pdf. 阿波罗11、12、14、15、16、17号及月球16、20、24号着陆点的氦-3数值；全球总量约247万吨。
+- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. 嫦娥五号月壤：³He为3.74 ppb，地图在该处为8.3 ppb。
+- **S49** Zhang, X., Su, F., Avice, G., Stuart, F. M. et al. (2024). *Earth and Planetary Science Letters* 637, 118725. https://doi.org/10.1016/j.epsl.2024.118725. 另一份嫦娥五号月壤，用同样方法测量、取自不同铲样：³He为11.2 ppb。
+- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 to 892. https://doi.org/10.1038/s41561-026-02042-w. 嫦娥六号月壤：³He为4.42 ppb，地图在该处为9.9 ppb（约2.2倍）。若采用月壤实测的TiO₂，地图将读到4.8 ppb；其氦取决于钛铁矿，而非背面额外的太阳风。
+- **S48** GeekWire (2026). Interlune helium-3 Cold Capture. https://www.geekwire.com/2026/interlune-helium-3-cold-capture-moon/. 据报道，Interlune最初的氦-3发货可能来自地球上的氦。
+- **S25** Ding, C. et al. (2023). *IEEE JSTARS* 16, 2764 to 2776. https://doi.org/10.1109/JSTARS.2023.3253499. 钛铁矿保留的氦是辉石、橄榄石或斜长石的10至100倍；嫦娥三号着陆区为0.083至0.114 g/m²。
+- **E1** 我们根据工程评审所做的计算：需挖掘月壤 = 1 g ÷ (C × 10⁻⁹ × 0.69)，其中0.69为总回收率（90%的氦随细尘保留，700 °C时释放85%，捕集90%）。由此得出11 ppb时约130吨、20 ppb时72吨，与S22一致。3米深度内每平方千米的氦-3 = C × 10⁻⁹ × 1,660 kg/m³ × 3 m × 10⁶ m²，每ppb约5千克：10 ppb时约50千克，20 ppb时约100千克。1克³He在D-³He聚变中释放约163 MWh热量（每次反应18.35 MeV）；按煤约24 MJ/kg计，约24吨煤产生同样的热量。“约三倍高温”：D-T聚变在约20 keV时效果最佳，D-³He约为60 keV（NASA，<https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf>）。

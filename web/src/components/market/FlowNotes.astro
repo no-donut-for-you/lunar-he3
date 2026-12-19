@@ -1,0 +1,43 @@
+---
+import Cite from '@/components/Cite.astro';
+import Confidence from '@/components/Confidence.astro';
+import type { T } from '@/i18n/t';
+import type { marketFor } from '@/data/market';
+/** Every source of supply and every use, with its note, behind one disclosure under the bars. */
+interface Props { t: T; m: ReturnType<typeof marketFor>; cite: (ids?: string[]) => Array<{ id: string; n: number }> }
+const { t, m, cite } = Astro.props;
+const ARROW: Record<string, string> = { up: '↑', down: '↓', flat: '→' };
+const lists = [
+  { id: 'supply', title: t('market.supply'), items: m.supply.map((s) => ({ id: s.id, name: s.name, note: s.note, confidence: s.confidence, sources: s.sources, trend: '' })) },
+  { id: 'demand', title: t('market.demand'), items: m.demand.map((d) => ({ id: d.id, name: d.use, note: d.note, confidence: d.confidence, sources: d.sources, trend: d.trend })) },
+];
+---
+<details class="notes">
+  <summary>{t('market.flows.more', { n: m.supply.length + m.demand.length })}</summary>
+  <div class="cols">
+    {lists.map((l) => (
+      <div>
+        <h3 class="label-mono">{l.title}</h3>
+        <ul>
+          {l.items.map((x) => (
+            <li>
+              <p class="n"><strong>{x.name}</strong> {x.trend && <span class="trend"><span aria-hidden="true">{ARROW[x.trend]}</span> {t(`market.trend.${x.trend}`)}</span>} <Confidence t={t} level={x.confidence} /></p>
+              <p>{x.note}<Cite refs={cite(x.sources)} /></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</details>
+<style>
+  .notes { margin-top: var(--s-4); border-top: 1px solid var(--line); padding-top: var(--s-2); }
+  summary { min-height: 44px; justify-content: flex-start; color: var(--info); width: fit-content; font-size: var(--fs-ui); }
+  .cols { display: grid; gap: var(--s-5); margin-top: var(--s-3); }
+  h3 { color: var(--text-2); font-weight: 400; margin: 0 0 var(--s-2); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+  li { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+  p { margin: 0; font-size: var(--fs-small); color: var(--text-2); }
+  .n { color: var(--text); margin-bottom: 2px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .trend { font-size: var(--fs-label); color: var(--text-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 0 6px; }
+</style>

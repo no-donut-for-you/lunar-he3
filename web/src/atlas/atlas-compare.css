@@ -1,0 +1,64 @@
+/* Compare drawer and the no-WebGL atlas. */
+.sheet.compare { position: absolute; bottom: 0; inset-inline-start: var(--side-w); inset-inline-end: 0; max-height: 62%; padding: 20px 32px 24px; background: var(--bg); border-top: 1px solid var(--line-2); box-shadow: var(--shadow-2); animation: sheet-up var(--t-med) var(--ease-out); }
+.cmp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+.cmp-head .label-mono { margin: 0; }
+.cmp-title { font-size: 1.25rem; margin: 4px 0 0; font-weight: 600; }
+.cmp-warn { color: var(--accent); font-size: var(--fs-small); margin: 6px 0 0; }
+.cmp-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.cmp-actions .link { min-height: 44px; padding: 0 8px; }
+.cmp-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cmp-col { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 18px; background: var(--bg-2); display: grid; gap: 8px; align-content: start; }
+.cmp-col.top { border-color: rgba(242, 181, 68, 0.6); }
+.cmp-col-head { display: flex; align-items: center; gap: 8px; }
+.cmp-name { flex: 1; min-width: 0; min-height: 36px; text-align: start; background: none; border: 0; padding: 0; color: var(--text); font-weight: 600; font-size: 1rem; cursor: pointer; }
+.cmp-name:hover { color: var(--accent-2); }
+.gold-chip { color: var(--accent); border-color: rgba(242, 181, 68, 0.5); font-family: var(--mono); font-weight: 500; }
+.x { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--text-2); cursor: pointer; font-size: 1.1rem; }
+.x:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.cmp-kind { margin: -6px 0 0; color: var(--text-2); font-size: var(--fs-small); }
+.cmp-table { margin: 6px 0 0; }
+.cmp-table div { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-small); padding: 3px 0; }
+.cmp-table dt { color: var(--text-2); }
+.cmp-table dd { margin: 0; text-align: end; }
+.cmp-table dd.ok { color: var(--ok); }
+@media (pointer: coarse) { .x, .cmp-name { min-height: 48px; min-width: 48px; } }
+@media (max-width: 900px) {
+  .sheet.compare { inset-inline: 0; max-height: 78dvh; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .cmp-head { flex-direction: column; position: relative; }
+  .cmp-actions .icon-btn { position: absolute; top: 0; inset-inline-end: 0; }
+  .cmp-head > div:first-child { padding-inline-end: 56px; }
+  .cmp-actions { justify-content: flex-start; }
+  .cmp-cols { grid-template-columns: 1fr; }
+}
+
+.atlas.nogl-on .map { display: none; }
+main:has(.nogl-on) .atlas-poster { display: none; }
+.nogl { position: absolute; inset: 0; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr); gap: 40px; padding: 28px 40px 40px; align-content: start; }
+.nogl-banner { display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 1px solid rgba(143, 184, 255, 0.35); background: rgba(143, 184, 255, 0.06); border-radius: var(--r-md); padding: 14px 18px; margin-bottom: 20px; font-size: var(--fs-ui); }
+.nogl-banner p { margin: 0; color: var(--text-2); }
+.nogl-banner strong { color: var(--text); }
+.nogl-banner a { color: var(--info); white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+.still { position: relative; margin: 0; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--bg-2); }
+.still-disc { position: relative; width: min(100%, 64dvh); aspect-ratio: 1; margin: 0 auto; }
+.still-disc img { width: 100%; height: 100%; display: block; }
+.still-label { position: absolute; translate: -6px -50%; padding: 3px 8px 3px 18px; border-radius: 8px; background: rgba(6, 7, 10, 0.85); border: 1px solid var(--line-2); font-size: var(--fs-small); white-space: nowrap; pointer-events: none; }
+.still-label::before { content: ""; position: absolute; inset-inline-start: 6px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--text); }
+.still-legend { width: min(300px, 100%); margin-top: 16px; }
+.still figcaption { position: absolute; inset-inline-end: 24px; bottom: 24px; border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: 4px 10px; color: var(--text-2); }
+.nogl-list .label-mono { color: var(--text-2); margin: 0; }
+.nogl-h { font-size: 1.25rem; font-weight: 600; margin: 6px 0 16px; }
+.nogl-list ol { list-style: none; margin: 0; padding: 0; }
+.nogl-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 110px 78px; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); text-align: start; cursor: pointer; }
+.nogl-row:hover .nogl-name span:first-child { color: var(--accent-2); }
+.nogl-name { display: flex; flex-direction: column; min-width: 0; font-weight: 550; }
+.nogl-name .muted { font-size: var(--fs-small); font-weight: 400; color: var(--text-2); }
+.nogl-row .muted { color: var(--text-2); }
+.nogl-v { text-align: end; font-family: var(--mono); }
+.nogl-dl { width: 100%; margin-top: 20px; min-height: 48px; }
+@media (max-width: 900px) {
+  .nogl { grid-template-columns: 1fr; padding: 16px; gap: 24px; }
+  .nogl-banner { flex-direction: column; align-items: flex-start; }
+  .still { padding: 12px; }
+  .still figcaption { position: static; display: inline-block; margin-top: 12px; }
+  .nogl-row { grid-template-columns: 24px minmax(0, 1fr) 64px 64px; gap: 8px; }
+}

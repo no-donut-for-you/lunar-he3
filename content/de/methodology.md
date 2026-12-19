@@ -1,0 +1,353 @@
+---
+id: methodology
+title: "So entsteht die Karte"
+lang: de
+status: draft
+updated: 2026-12-19
+model: "LHA-1.1"
+---
+
+# So entsteht die Karte
+
+## Kurz gesagt
+
+Niemand hat Helium-3 auf dem ganzen Mond gemessen. Laborwerte von 9 Landestellen der Apollo- und Luna-Missionen dienen dazu, die Karte abzustimmen, alle auf der Seite, die der Erde zugewandt ist. Auch Böden von Chang'e-5 und Chang'e-6 wurden gemessen, ihre Werte stecken aber noch nicht in unserer Anpassung. Überall sonst schätzen wir.
+
+Unser Modell LHA-1.1 nutzt zwei Hinweise. Der erste ist Titan, aus der Umlaufbahn kartiert: Böden, die reich am Titanmineral Ilmenit sind, halten Helium am besten. Der zweite ist, wie viel Sonnenwind ein Ort abbekommt. In unserem Modell erhält die Mitte der Vorderseite etwa 65 % dessen, was die Rückseite bekommt, weil der Magnetschweif der Erde sie jeden Monat einige Tage lang abschirmt. Die Proben können das nicht bestätigen, und der bisher einzige gemessene Boden der Rückseite (Chang'e-6) deutet darauf hin, dass Helium dem Ilmenit folgt, nicht dem zusätzlichen Sonnenwind.
+
+An einem Ort, auf den das Modell nicht abgestimmt wurde, ist mit einem Fehler von etwa 3,3 ppb zu rechnen. Bei Chang'e-6, dessen Boden gemessen, aber nicht in die Anpassung aufgenommen wurde, zeigt die Karte etwa das 2,2-Fache des Messwerts. Für Chang'e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb), und die 8,3 ppb der Karte liegen dazwischen. Die gezeigte Spanne ist so gebaut, dass sie die 9 Kalibrierorte abdeckt; dass sie es tut, ist daher kein Test. Oberhalb von 70° Breite treffen wir keine Aussage.
+
+## Technische Beschreibung
+
+### 1. Was kartiert wird
+
+| Größe | Symbol | Einheit |
+|---|---|---|
+| ³He-Konzentration im durchmischten oberen Regolith | C | ppb nach Masse (ng/g) |
+| Unteres und oberes Ende der Spanne | C_low, C_high | ppb nach Masse |
+| Qualitätscode (welche Titanquelle, eingegrenzt oder nicht) | Q | 0, 1, 2 |
+| ³He pro Fläche bis 3 m Tiefe | I | g/m² (1 g/m² = 1 t/km²) |
+| Inventar einer Region | M = Σ I · A_cell | Tonnen |
+
+### 2. Modell LHA-1.1
+
+LHA-1 folgt dem Aufbau von Fa und Jin (2007) [S5] und Johnson et al. (1999) [S7]: ³He steigt linear mit TiO₂ und skaliert mit der Fluenz des Sonnenwinds, die ein Ort erhält. Die ursprünglichen Koeffizienten von Fa und Jin sind nicht frei verfügbar, daher passt LHA-1 eigene Koeffizienten an offene, veröffentlichte Werte der Landestellen an [S23]. Version 1.1 passt sie an das TiO₂ an, das die Karte selbst an jedem Probenort liest, sodass die folgenden Statistiken die Karte so beschreiben, wie sie veröffentlicht ist.
+
+**Schritt 1. Titan, T (Gew.-%).** Eine Mischung aus LROC WAC TiO₂ [S26], gemittelt auf 16 Pixel pro Grad, und TiO₂ aus dem Gammaspektrometer von Lunar Prospector (Prettyman et al. 2006) [S28]. Unter 2 Gew.-% liefert das WAC-Produkt nur einen Platzhalter (seine Hersteller geben an, dass Schwankungen unterhalb dieser Nachweisgrenze nicht der tatsächlichen Häufigkeit entsprechen), daher verwendet die Mischung ab 2,5 Gew.-% nur WAC, bis 1,5 Gew.-% nur Lunar Prospector und dazwischen eine lineare Mischung, deren Gewicht leicht geglättet ist, damit keine Naht sichtbar wird. Zwischen 68° und 70° Breite geht sie in Lunar Prospector über, das oberhalb von 70° allein verwendet wird. Untergrenze 0,3 Gew.-%. Jede Zelle trägt einen Qualitätscode: 0 = überwiegend WAC, 1 = überwiegend Lunar Prospector (WAC nahe oder unter der Nachweisgrenze), 2 = oberhalb von 70° Breite.
+
+**Schritt 2. Normierte Fluenz des Sonnenwinds, Fn (0 bis 1).** Es sei λ die Breite und p der Winkelabstand in Länge vom Meridian des subterrestrischen Punkts, also des Punkts, über dem die Erde im Zenit steht (0 bis π, im Bogenmaß). Nach Fa und Jin (2007), ausgeschrieben bei Shukla et al. (2020, Gl. 4) [S5, S24], ist der Anteil des nach Sonnenwinkel gewichteten Flusses einer Lunation, der nicht im Magnetschweif verloren geht, g(p)/2:
+
+```
+g(p) = 2 + sin(p - fπ) - sin(p + fπ)    if p <= π(0.5 - f)
+g(p) = 1 + sin(p - fπ)                  if π(0.5 - f) < p <= π(0.5 + f)
+g(p) = 2                                if p > π(0.5 + f)
+Fn   = cos(λ) · (2 - s · (2 - g(p))) / 2
+```
+
+- f = 4,5 / 29,53 = 0,152: Der Mond verbringt in jeder Lunation rund um Vollmond etwa 4,5 Tage im Magnetschweif der Erde (Hapgood 2007) [S44]. Veröffentlichte Durchquerungszeiten reichen von etwa 4 bis 6 Tagen (die NASA nennt etwa sechs [S8]); 4,5 Tage ist der Wert von Hapgood, und Shukla et al. (2020) testen f von 0,14 bis 0,27 [S24].
+- s = 0,77: der Anteil des Flusses, den der Schweif abblockt, während der Mond darin steht (unsere eigene Herleitung, kein Wert von Hapgood). Im Schweif trifft der Mond noch etwa 25 der rund 108 Stunden auf die Plasmaschicht (Hapgood 2007 nennt 10 bis 40 Stunden pro Monat) [S44].
+- Die entfallenden Tage sind jene, an denen die Sonne hoch über der Mitte der Vorderseite steht, daher fallen sie in einer nach Sonnenwinkel gewichteten Summe stark ins Gewicht. Das Ergebnis ist Fn = 0,65 in der Mitte der Vorderseite und 1,00 am Äquator der Rückseite.
+
+Die Proben können diese Abschirmung nicht eingrenzen. Eine Neuanpassung mit s von 0 (keine Abschirmung) bis 1 (volle Abschirmung) ergibt Leave-one-out-Fehler von 2,68 bis 3,67 ppb, am besten ganz ohne Abschirmung. Wir behalten s = 0,77, weil die Physik des Magnetschweifs eine gewisse Abschirmung verlangt und weil die Version ohne Fluenz (B) Teil der Spanne ist. Der Boden von Chang'e-6 ist ein zweiter Hinweis gegen die zusätzliche Fluenz auf der Rückseite: Zhang et al. (2026) finden dort etwa 2,5-mal weniger Helium als in Boden von Chang'e-5 aus demselben Labor, passend zum Ilmenit (etwa 2,8-mal weniger) und nicht zum zusätzlichen Sonnenwind, den das Modell der Rückseite gibt (Abschnitt 12) [S46, S49].
+
+**Schritt 3. Konzentration (Zentralwert, Kalibrierung A).**
+
+```
+C = (0.641 + 1.300 · T) · Fn / 0.649
+```
+
+0,649 ist das mittlere Fn der sechs Apollo-Landestellen, sodass die Klammer die Konzentration bei einer Exposition wie im Apollo-Mittel angibt.
+
+**Schritt 4. Zwei alternative Versionen für die Spanne.**
+
+| Version | Formel | Grundlage |
+|---|---|---|
+| A, LHA-1.1 (zentral) | (0.641 + 1.300·T) · Fn / 0.649 | Angepasst an 9 Werte von Landestellen mit dem TiO₂ der Karte [S23] |
+| B, nur TiO₂ | 0.825 + 1.430·T | Dieselben 9 Orte, ohne Fluenzterm |
+| C, Ding et al. 2023 | 1.379 + 1.072·T | Veröffentlichte Anpassung an Böden von Apollo 12, 14, 15, 16, 17, R² = 0,81 [S25] |
+
+**Schritt 5. Spanne.** In jeder Zelle:
+
+```
+w      = 3.34 ppb + 1 ppb × L   (L = Anteil von Lunar Prospector an der TiO₂-Mischung, 0 bis 1)
+C_low  = max(0, min(A, B, C) - w)
+C_high = max(A, B, C) + w
+```
+
+3,34 ppb ist die Wurzel des mittleren quadratischen Leave-one-out-Fehlers von Kalibrierung A an den 9 Orten (Abschnitt 5). Das zusätzliche ppb, voll dort, wo nur Lunar Prospector verwendet wird, spiegelt das grobe Titan von Lunar Prospector wider (etwa 60 km).
+
+**Schritt 6. Reife.** Fa und Jin (2007) und Johnson et al. (1999) berücksichtigen die Reife des Bodens. Uns stand kein veröffentlichter Koeffizient zur Verfügung, daher lässt LHA-1.1 die Reife weg. Die Karte der optischen Reife (OMAT) wird nur als Kontext in einer eigenen Ebene gezeigt.
+
+**Schritt 7. Markierungen.**
+- Werte über 18 ppb sind als Extrapolation markiert. Der höchste Wert für Gesamtboden, den wir gefunden haben, ist 17,9 ppb (eine Analyse des Apollo-11-Bodens 10084) [S22]. Die Werte werden nicht abgeschnitten. Nur wenige kleine Stellen liegen über 18 ppb (etwa 0,002 % der kartierten Fläche). Die höchste liegt bei etwa 22 ppb, nahe 6° N, 9° W. WAC-Titanwerte über 15 Gew.-% polwärts von 60° werden als Artefakte verworfen, weil die Hersteller der Titankarte davor warnen, Anomalien in hohen Breiten zu trauen.
+- Oberhalb von 70° Breite (Qualität 2) zeigt der Atlas das Modell als nicht eingegrenzt. Dort gibt es keine Proben, die WAC-Titankarte endet bei 70°, und niemand weiß, ob sehr kalter polarer Boden zusätzliches Helium hält (Abschnitt 8).
+
+### 3. Eingangsdaten
+
+Das Analyseraster hat 0,25° (1440 × 720 Zellen), einfach zylindrisch, auf der IAU-Mondkugel mit 1737,4 km Radius, Länge positiv nach Osten von −180° bis 180°. Eine Zelle ist am Äquator etwa 7,6 km breit. Die Anzeigekarten verwenden dasselbe Modell mit 16 Pixeln pro Grad (etwa 1,9 km).
+
+| Eingangsgröße | Datensatz | Ursprüngliche Auflösung und Abdeckung | Nachweis |
+|---|---|---|---|
+| TiO₂ in Gew.-% (allein ab 2,5 Gew.-%, gemischt von 1,5 bis 2,5 Gew.-%) | LROC WAC TiO₂ (Sato et al. 2017) [S26]. https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_TIO2/ | 400 m, 70° S bis 70° N. Werte über 15 Gew.-% kennzeichnen die Hersteller als unzuverlässig | NASA/GSFC/Arizona State University |
+| TiO₂ in Gew.-% (allein bis 1,5 Gew.-% und oberhalb von 70°, gemischt von 1,5 bis 2,5 Gew.-%) | TiO₂ aus dem Gammaspektrometer von Lunar Prospector (Prettyman et al. 2006) [S28]. https://pds-geosciences.wustl.edu/missions/lunarp/reduced_special.html | 2° (etwa 60 km), global | NASA/LANL Lunar Prospector GRS team |
+| FeO und Reife (Kontextebenen) | Kaguya Multiband Imager FeO und optische Reife (Lemelin et al.) [S27]. https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_MI_mineral_maps/4ppd/ | 0,25°, 50° S bis 50° N | JAXA/SELENE; bereitgestellt von USGS Astrogeology |
+| Basiskarte | LROC WAC global mosaic, 64 Pixel pro Grad [S30] | etwa 474 m, global | NASA/GSFC/Arizona State University |
+| Höhe, Hangneigung | LOLA gridded data record LDEM_64 [S29] | etwa 474 m, global | NASA/GSFC LOLA Science Team |
+| Sonnenlicht, Dauerschatten | Karten der mittleren Beleuchtung und der dauerhaft beschatteten Regionen aus LOLA (Mazarico et al. 2011) [S31]. https://imbrium.mit.edu/EXTRAS/ILLUMINATION/ | Quelle 240 m, gemittelt auf etwa 950 m, polwärts von 65° | NASA/GSFC |
+| Temperatur | Bolometrisches Maximum und Minimum von Diviner (Williams et al. 2017) [S45] | 0,5°, global | NASA/GSFC/UCLA |
+| Kalibrierwerte | ³He-Werte der Landestellen (Abschnitt 5) | Punkt | siehe Abschnitt 5 |
+
+### 4. Von der Konzentration zum Inventar
+
+Bohrkerne von Apollo zeigen implantierte Gase in den oberen 2 bis 3 m auf annähernd gleichem Niveau, weil kleine Einschläge den Boden ständig umwälzen [S1, S2]. Auch alle veröffentlichten Abbauentwürfe arbeiten bis 3 m [S22, S34]. Für das Inventar verwendet der Atlas:
+
+```
+I [g/m²] = C [ppb] × 1e-9 × ρ × d
+ρ = 1,660 kg/m³ (Carrier et al. 1991, via Crawford 2015) [S33, S1]
+d = 3 m
+```
+
+Das ergibt etwa 5 mg/m² pro ppb (5 kg pro km² pro ppb). Beim Median des Mare Tranquillitatis (11,3 ppb) sind das etwa 56 kg pro km²; bei 20 ppb, den höchsten veröffentlichten Modellschätzungen [S1, S5], etwa 100 kg pro km².
+
+**Ergebnisse (LHA-1.1, oberste 3 m).**
+
+| Gebiet | Median ³He (ppb) | Gemessener Boden im Gebiet (ppb) |
+|---|---|---|
+| Mare Tranquillitatis | 11,3 | Apollo 11: 15,1 [S23] |
+| Westlicher Oceanus Procellarum | 10,3 | Chang'e-5: 3,7 und 11,2, zwei Studien [S32, S49] |
+| Hochland der Rückseite | 1,6 | keiner |
+
+Globale Gesamtmenge bis 3 m, summiert aus der niedrigen, zentralen und hohen Ebene: etwa 67.000 t (niedrig), 423.000 t (zentral) und 1.320.000 t (hoch). Zum Vergleich: Fa und Jin (2007) geben etwa 650.000 t an [S5].
+
+- Etwa 61 % der zentralen Gesamtmenge liegen in titanarmen Zellen (Qualität 1, meist Hochland). Dort beruht der Wert vor allem auf dem Achsenabschnitt einer Anpassung an 9 Orte. Verschiebt man den Achsenabschnitt über seine Leave-one-out-Spanne, ergeben sich 241.000 bis 685.000 t.
+- Etwa 1 % liegt oberhalb von 70° Breite, wo der Atlas keine Aussage trifft. Ohne diesen Anteil beträgt die zentrale Gesamtmenge etwa 419.000 t.
+
+Entscheidungen, die die Gesamtmenge verändern:
+- Eine tiefenabhängige Dichte (Profil nach Carrier) ergibt 5440 kg pro m² Säule bis 3 m statt 4980, etwa 9 % mehr [S33].
+- Der gesamte Regolith ist dicker als 3 m: etwa 4 bis 8 m auf den Maria (4,4 bis 8,1 m) und etwa 10 m im Hochland [S23], oder etwa 4 m und 6 m in einer kraterbasierten Karte von 2026 [S39]. Die volle Tiefe mitzuzählen würde die Gesamtmengen erhöhen, vor allem im Hochland.
+
+Deshalb unterscheiden sich veröffentlichte globale Gesamtmengen etwa um das Vierfache (Abschnitt 7). Der Atlas gibt Gesamtmengen nur bis 3 m an und sagt das auch.
+
+### 5. Kalibrierung und Validierung
+
+**Daten.** Für jede Landestelle von Apollo und Luna verwenden wir den "repräsentativsten" ³He-Wert für Gesamtboden, den Slyuta et al. (2007) zusammengestellt haben [S23]. Slyuta et al. geben diese als Werte für stark gebundenes (implantiertes) ³He an; es ist ihre Auswahl aus früheren Laborstudien, keine neuen Messungen. Das Titan ist der Wert, den die Karte in der Zelle mit der jeweiligen Landestelle liest.
+
+**Karte im Vergleich mit den 9 Orten (LHA-1.1, wie veröffentlicht).**
+
+| Ort | Gemessenes ³He (ppb) | Karte zentral (ppb) | Spanne der Karte (ppb) | TiO₂ der Karte (Gew.-%) | Innerhalb der Spanne? |
+|---|---|---|---|---|---|
+| Apollo 11 | 15,1 | 11,1 | 6,3 bis 15,2 | 7,7 | ja, ganz am oberen Rand |
+| Apollo 12 | 7,1 | 3,7 | 0,3 bis 7,4 | 2,2 | ja |
+| Apollo 14 | 5,7 | 5,2 | 0,7 bis 10,1 | 3,5 | ja |
+| Apollo 15 | 4,4 | 2,9 | 0 bis 7,9 | 2,0 | ja |
+| Apollo 16 | 1,4 | 1,5 | 0 bis 6,4 | 0,6 | ja |
+| Apollo 17 | 8,0 | 8,9 | 4,6 bis 13,4 | 6,3 | ja |
+| Luna 16 | 7,9 | 10,9 | 4,8 bis 14,3 | 6,3 | ja |
+| Luna 20 | 3,1 | 4,0 | 0 bis 8,3 | 2,0 | ja |
+| Luna 24 | 3,4 | 6,4 | 1,7 bis 9,8 | 3,4 | ja |
+
+Apollo 11: Slyutas 15,1 ppb liegen über dem Mittel von 11 Analysen des Gesamtbodens 10084 (11,8 ppb, Spanne 9,2 bis 17,9) [S22]. Gemessen an 11,8 läge die Karte näher.
+
+**Anpassungsstatistik (9 Orte, TiO₂ der Karte).**
+
+| Version | R² | RMSE | Leave-one-out-RMSE |
+|---|---|---|---|
+| A, LHA-1.1 (zentral) | 0,61 | 2,37 ppb | 3,34 ppb |
+| B, nur TiO₂ | 0,74 | 1,94 ppb | 2,76 ppb |
+| C, Ding 2023 (hier nicht angepasst) | 0,65 | 2,26 ppb | |
+
+**Was das konkret bedeutet.**
+- An einem Ort, auf den das Modell nicht abgestimmt wurde, beträgt der Fehler etwa 3,3 ppb (Leave-one-out-Fehler). Deshalb wird die Spanne um 3,34 ppb erweitert.
+- Die Karte liegt an den 9 Orten im Mittel um etwa 2,4 ppb daneben. Bei Apollo 11 ist sie zu niedrig (um 4,0 ppb; der Messwert liegt innerhalb der gezeigten Spanne, ganz an ihrem oberen Rand) und bei Luna 24 zu hoch (etwa das 1,9-Fache des Messwerts).
+- Am unabhängigen Ort Chang'e-6 zeigt die Karte etwa das 2,2-Fache des Messwerts. Für Chang'e-5 widersprechen sich zwei veröffentlichte Messungen, und die Karte liegt dazwischen (Abschnitt 12).
+- Die Anpassung beruht auf 9 Punkten. Neun Punkte können ein Modell mit so vielen Entscheidungen nicht festlegen.
+- An diesen Orten passt das Modell mit Fluenzterm (A) nicht besser als Titan allein (B). Wir behalten A als zentrale Karte, weil die Physik einen Fluenzterm verlangt, und behalten B in der Spanne, weil die Proben ihn nicht bestätigen.
+- Alle 9 Orte liegen auf der Vorderseite, in niedrigen bis mittleren Breiten und meist auf Maria. Nichts kalibriert die Rückseite oder die Pole.
+- Die Karte vergleicht einen Mittelwert über eine Zelle von 7,6 km mit wenigen Gramm von einer einzigen Stelle.
+- Werte für Gesamtboden verdecken starke Effekte der Korngröße. Das meiste Helium steckt in Körnern feiner als 100 µm. In einem Boden von Apollo 17 fällt ³He von 8,8 ppb in der feinsten Fraktion auf 1,0 ppb in groben Körnern [S24].
+- Proben könnten bei Entnahme und Lagerung Helium verloren haben, vielleicht bis zu 40 % [S1]. Dann wären alle Werte und die Kalibrierung zu niedrig.
+
+**Nicht in der Anpassung.** Böden von Chang'e-5 (Oceanus Procellarum, 2020) und Chang'e-6 (Rückseite, 2024) werden nicht zur Abstimmung der Karte verwendet. Sie dienen als unabhängige Prüfung (Abschnitt 12) [S32, S46, S49]. Nähme man sie in die Anpassung auf, entstünde eine neue Modellversion.
+
+### 6. Auflösung
+
+- Analyseraster: 0,25° (etwa 7,6 km am Äquator).
+- Anzeigekarten: 16 Pixel pro Grad (etwa 1,9 km), aus derselben Formel.
+- Die tatsächliche Detailschärfe ist gröber als die Pixel: Wo das Titan von Lunar Prospector stammt (Qualität 1 und 2), liegt sie bei etwa 60 km, und ein an 9 Orten angepasstes Modell kann lokale Unterschiede nicht auflösen. Lesen Sie die Karte im Maßstab einer Lavaebene, nicht eines Kraters.
+
+### 7. Unsicherheit
+
+- Die gezeigte Spanne ist die Streuung der Versionen A, B und C in jeder Zelle, auf jeder Seite um 3,34 ppb erweitert, plus bis zu 1 ppb, wo das Titan von Lunar Prospector stammt (Abschnitt 2, Schritt 5). Sie ist eine Modellstreuung, kein formales Konfidenzintervall.
+- Die Spanne ist so gebaut, dass sie die 9 Kalibrierorte abdeckt: Sie wird um deren eigenen Leave-one-out-Fehler erweitert. Dass alle 9 darin liegen, Apollo 11 ganz am oberen Rand, ist daher zu erwarten und kein Test. Am unabhängigen Ort Chang'e-6 liegt der Messwert unterhalb der Spanne. Bei Chang'e-5 liegt der niedrigere der beiden veröffentlichten Werte darunter und der höhere darin (Abschnitt 12).
+- Nicht enthalten sind Fehler in den Titankarten, die Abschirmung durch den Magnetschweif (Abschnitt 2, Schritt 2) und ein möglicher Verlust bei der Probenhandhabung (0 % bis +40 %). Als grobe Einschätzung, nicht als berechnetes Intervall, könnten Werte in den Maria um etwa die Hälfte und Werte im Hochland um den Faktor zwei oder mehr danebenliegen.
+- Veröffentlichte globale Gesamtmengen reichen etwa über das Vierfache, vor allem wegen unterschiedlicher Annahmen zu Tiefe und Dichte: etwa 650.000 bis 660.000 t (Fa und Jin 2007 und 2010) [S5, S6], etwa 1 Million t (Wittenberg et al. 1986) [S4] und etwa 2,5 Millionen t (Slyuta et al. 2007, davon 87 % in mächtigem Hochlandboden, gerechnet mit 4,4 bis 10,1 m Regolith bei 1900 bis 2000 kg/m³) [S23]. Unsere zentralen 423.000 t (niedrig 67.000 t, hoch 1.320.000 t) zählen nur die obersten 3 m und sind nicht direkt mit Gesamtmengen über die volle Tiefe vergleichbar.
+
+### 8. Grenzen
+
+1. **Die Pole sind unbekannt.** Das Modell sagt niedrige polare Werte voraus, weil polare Böden wenig Titan enthalten und den Sonnenwind unter flachem Winkel erhalten. Einige Autoren argumentieren, dass sehr kalter polarer Boden doppelt so viel Helium oder mehr halten könnte (bis etwa 44 ppb in einer theoretischen Schätzung) [S23]; Crawford (2015) hält fest, dass dies "is not currently known", also derzeit nicht bekannt ist [S1]. Der Atlas zeigt oberhalb von 70° "nicht eingegrenzt".
+2. **Die besten Stellen sind nicht beprobt.** Die höchsten Zentralwerte liegen an Orten ohne Proben.
+3. **Titan steht für Ilmenit.** Glasiger, titanreicher Boden hält Helium schlecht: Das orange Glas von Apollo 17 hat 8,6 Gew.-% TiO₂, aber nur 1,1 ppb in seiner feinsten Fraktion [S24]. Untersuchungen an Chang'e-5 fanden Helium in Bläschen in den glasigen Rändern von Ilmenitkörnern [S13].
+4. **Das Titan im Hochland ist grob.** Unter 2 Gew.-% stammt das Titan von Lunar Prospector mit etwa 60 km Auflösung, daher sind Werte im Hochland geglättete Mittelwerte.
+5. **Kein Reifeterm.** Frisches Auswurfmaterial von Kratern enthält wahrscheinlich weniger Helium, als die Karte zeigt.
+6. **Konzentration ist keine Reserve.** Die Karte zeigt, was im Boden sein könnte, nicht, was gewonnen oder verkauft werden könnte. Die Szenariowerkzeuge (Abschnitte 9 und 10) sind Szenarien unter Annahmen.
+7. **Das Bild ist statisch.** Das Modell simuliert keinen Heliumverlust über die Zeit.
+
+### 9. Prospektionswert
+
+Der Prospektionswert ordnet Orte unter genannten Annahmen auf einer Skala von 0 bis 100. Er ist keine Ressourcenschätzung; eine klassifizierte mineralische Ressource erfordert Probennahme vor Ort. Alle Gewichte sind veränderbar, und der Link speichert sie, damit sich eine geteilte Karte reproduzieren lässt.
+
+**Nicht validiert.** Der Wert ordnet Orte unter den Annahmen des Modells. Keine Messung hat diese Rangfolge geprüft, und bei Chang'e-6 zeigte die Karte etwa das 2,2-Fache des gemessenen ³He (Abschnitt 12). Die Analysezellen von 0,25° (etwa 7,6 km) dienen nur der Erkundung.
+
+**Ausschlussgrenzen.** Ein Ort erhält keinen Wert, wenn eines davon zutrifft (sofern die Ebene verfügbar ist): weniger als 20 % des Kreises sind bearbeitbar (Hangneigung höchstens 10°; wo dieser Anteil fehlt, mittlere Hangneigung über 15°), Gestein bedeckt mehr als 10 % der Oberfläche, Regolith dünner als 1 m. Außerdem gibt es keinen Wert, wo ³He nicht geschätzt wird (oberhalb von 70° Breite): Die übrigen Faktoren können den Gehalt nicht ersetzen.
+
+**Faktoren.** Jeder Faktor wird mit einer begrenzten linearen Rampe zu einer Zahl von 0 bis 1, `s = clamp((x - x0) / (x1 - x0), 0, 1)`.
+
+| Faktor | Eingang | Wert 0 bei | Wert 1 bei | Standardgewicht | Warum |
+|---|---|---|---|---|---|
+| Gehalt | zentrales ³He von LHA-1.1 (ppb) | 3 ppb | 18 ppb | 35 | Der Ertrag steigt im Gleichschritt mit dem Gehalt; 18 ppb ist der höchste gemessene Gesamtboden, Werte darüber sind Extrapolation |
+| Abbaubare Tiefe | min(Regolithdicke, 3 m) | 1 m | 3 m | 15 | Entwürfe graben bis 3 m [S22, S34] |
+| Gelände | der niedrigere aus Bearbeitbarkeitswert (Anteil des Kreises mit Hangneigung höchstens 10°: 30 % ergibt 0, 90 % ergibt 1) und Gesteinswert (0,5 % ergibt 1, 5 % ergibt 0) | | | 20 | Ein reicher, aber rauer Ort ist kein Prospekt; der niedrigere Wert verhindert, dass ein ebener, aber steiniger Ort gut abschneidet |
+| Gemessene Probe in der Nähe | Qualität des ³He-Eingangs (Kameratitan 1, Lunar Prospector 0,5, oberhalb von 70° 0) × Entfernung zum nächsten Ort mit gemessenem ³He (1 innerhalb von 100 km, fallend auf 0,3 bei 1500 km und darüber) | | | 10 | Orte fern von jedem gemessenen Boden oder mit grobem Titan werden abgewertet; der Faktor steigt nicht mit dem Gehalt |
+| Erdkontakt | Länge vom subterrestrischen Punkt: innerhalb von 80° ergibt 1, 80° bis 100° ergibt 0,5, darüber hinaus 0 | | | 10 | Direkter Funkkontakt zur Erde erspart einen Relaissatelliten |
+| Sonnenlicht | mittleres Sonnenlicht, nur oberhalb von 60° Breite verwendet | 40 % | 90 % | 5 | Nahe dem Äquator liegt das Sonnenlicht überall bei etwa 50 %, es unterscheidet Orte also nicht |
+
+**Noch nicht berücksichtigt.** Für diese Eingangsgrößen gibt es in LHA-1.1 noch keine globale Ebene. Der Ortsbericht führt sie daher als „Noch nicht berücksichtigt“, und die zugehörigen Ausschlussgrenzen greifen nicht:
+
+- Abbaubare Tiefe (keine Ebene der Regolithdicke)
+- Gestein, Teil von Gelände (keine Ebene der Gesteinsbedeckung; Gelände nutzt nur den bearbeitbaren Anteil)
+- Sonnenlicht unterhalb von 60° Breite (so vorgesehen, siehe Tabelle)
+
+Abseits der Pole bleiben von den Gewichten der Voreinstellung Ausgewogen daher Gehalt 35, Gelände 20, Gemessene Probe in der Nähe 10 und Erdkontakt 10, umgerechnet 47 %, 27 %, 13 % und 13 %.
+
+**Zusammenführung.** `Score = 100 × Σ(wᵢ · sᵢ) / Σwᵢ`, über die Faktoren, deren Eingangsebene an diesem Ort existiert. Fehlt eine Ebene, fällt dieser Faktor weg, die Gewichte werden neu skaliert, und der Standortbericht nennt den fehlenden Faktor.
+
+**Voreinstellungen.**
+
+| Voreinstellung | Gehalt | Tiefe | Gelände | Gemessene Probe in der Nähe | Erdkontakt | Sonnenlicht |
+|---|---|---|---|---|---|---|
+| Ausgewogen (Standard) | 35 | 15 | 20 | 10 | 10 | 5 |
+| Nur Gehalt | 100 | 0 | 0 | 0 | 0 | 0 |
+| Sichere Landung | 25 | 10 | 40 | 10 | 10 | 0 |
+| Abbau am Äquator | 40 | 20 | 25 | 0 | 15 | 0 |
+
+Vorbild ist das multikriterielle Verfahren, mit dem Landeregionen für Artemis III eingestuft wurden (Peña-Asensio et al. 2025) [S37]. Wir haben kein veröffentlichtes Verfahren gefunden, das den ³He-Gehalt mit technischen Faktoren verbindet.
+
+### 10. Abbauszenario
+
+Der Rechner beantwortet die Frage "Was würde eine Maschine hier unter diesen Annahmen fördern?". Er ist ein Szenario, keine Reserve und niemals eine Prognose.
+
+**Standardwerte.**
+
+| Eingang | Standard | Quelle |
+|---|---|---|
+| Gehalt C | Zentralwert von LHA-1 am Ort | Abschnitt 2 |
+| Grabtiefe d | 3 m | Wisconsin-Abbaugeräte Mark II und III [S34, S35] |
+| Schüttdichte ρ | 1,66 t/m³ | [S33]; passt zum Graben des Mark II (1258 t/h ÷ (11 m × 3 m × 23 m/h)) [S34] |
+| Abbaurate R | 100 t/h | Entwurfsziel des Baggers von Interlune, nicht nachgewiesen [S40] |
+| Stunden pro Jahr H | 3942 h (nur bei Tageslicht, Sonnenwärme) | [S22, S35] |
+| Sieben auf Feinkorn | an: behält 45 % der Masse und 90 % des ³He | [S22, S34] |
+| Heiztemperatur | 700 °C | [S22, S34] |
+| Freisetzungsanteil | aus der Kurve unten; 0,85 bei 700 °C | [S22, S43] |
+| Auffangen und Isotopentrennung | 0,90 | Annahme, so gewählt, dass die Kette den Ertrag des Mark II nachbildet |
+| Wärmerückgewinnung | 85 % | [S22, S34] |
+| Wärmekapazität | 0,78 kJ/(kg·K) | abgeleitet aus dem Wisconsin-Erhitzer (82 MW für 157 kg/s, um 670 K erhitzt) [S22] |
+| Strom | 0,28 kWh pro abgebauter Tonne | abgeleitet aus Mark III (350 kW für 1258 t/h) [S35] |
+| Liter pro kg | 7430 L/kg | molare Masse 3,016 g/mol, 22,414 L/mol |
+
+**Freisetzungskurve** (kumulativ freigesetztes ³He, gerade Linien zwischen den Punkten): 0 bei 20 °C, 0,50 bei 500 °C, 0,70 bei 600 °C (interpoliert, nicht gemessen), 0,85 bei 700 °C, 0,95 bei 800 °C, 0,96 bei 900 °C. Gemessene Punkte: etwa 50 % bis 500 °C und etwa 95 % bis 800 °C für den Apollo-11-Boden 10084 (Pepin et al. 1970) [S42] sowie 80 % bis 90 % bei 700 °C (Gibson 1971) [S43].
+
+**Formeln.**
+
+```
+dug      = n × R × H                                 tonnes per year
+area     = dug / (ρ × d × 10⁶)                       km² per year
+heated   = dug × 0.45                                tonnes per year (sieving on)
+η        = 0.90 × release(T) × 0.90                  overall recovery (0.69 at 700 °C)
+He3      = dug × 1000 × C × 10⁻⁹ × η                 kg per year
+liters   = He3 × 7,430
+heat     = heated × 1000 × 0.78 × (T - 30) × (1 - 0.85) / 3.6×10⁶   MWh (thermal) per year
+power    = heat / H                                  MW while running
+electric = dug × 0.28 / 1000                         MWh per year
+gas_i    = He3 × k_i
+```
+
+Nebenprodukte k (freigesetzte kg pro kg ³He, ein auf 700 °C erhitzter Apollo-11-Boden, nur als Anhaltspunkt) [S22]: Wasserstoff 6100; Helium-4 3100; Wasser 3300; Kohlenmonoxid 1900; Kohlendioxid 1700; Methan 1600; Stickstoff 500.
+
+**Konsistenz.** Mit den Eingangswerten des Mark II (1258 t/h, 3942 h, 10 ppb) ergibt der Rechner etwa 34 kg pro Jahr, etwa 1 km² pro Jahr und etwa 48 GWh Wärme, nahe an den veröffentlichten 33 kg pro Jahr [S34, S35]. Das ist eine Kalibrierung, kein unabhängiger Test: Der Auffangfaktor wurde so gewählt, dass er dazu passt.
+
+**Was eine Maschine mit 100 t/h liefert** (nur bei Tageslicht, Standardwerte): etwa 2,7 kg pro Jahr bei 10 ppb und 5,4 kg pro Jahr bei 20 ppb. Zum Vergleich: 10.000 Liter pro Jahr, der größte angekündigte Kauf, sind etwa 1,35 kg.
+
+**Nicht enthalten.** Start- und Transportkosten, Verschleiß und Reparatur der Maschinen, Betrieb in der Nacht, Mondstaub sowie Energie und Kosten für den Transport des Produkts zur Erde. Mechanische Freisetzung (Zerkleinern oder Rühren statt Erhitzen) ist nicht modelliert: Sie funktionierte im Labor an mit Helium beladenem Simulat, wurde aber an echtem Mondboden nicht gezeigt [S22].
+
+### 11. Reproduzierbarkeit
+
+- Der Modellcode liegt in der offenen Pipeline (`pipeline/he3_model.py`), und jedes veröffentlichte Raster trägt die Modellkennung (LHA-1.1) und seine Eingangsdaten in seinem Manifest.
+- Jede Änderung an Koeffizienten, Eingangsdaten oder Kalibriertabelle erhält eine neue Modellversion und einen datierten Vermerk, was sich geändert hat und warum.
+
+### 12. Was diese Karte ändern würde
+
+**Unabhängige Prüfungen.** Zwei Mondböden wurden aus der Anpassung herausgehalten und dienen als Test. Ihr ³He ergibt sich aus den veröffentlichten ⁴He-Mengen und ³He/⁴He-Verhältnissen.
+
+| Ort | Gemessenes ³He (ppb) | Zentralwert der Karte (ppb) | Spanne der Karte (ppb) | In der Spanne? |
+|---|---|---|---|---|
+| Chang'e-5 (2020, Oceanus Procellarum), Li et al. 2023 | 3,74 (2,53 bis 4,56) | 8,3 | 5,0 bis 13,9 | nein |
+| Chang'e-5, Zhang et al. 2024 | 11,2 (etwa 10,1 bis 12,3) | 8,3 | 5,0 bis 13,9 | ja |
+| Chang'e-6 (2024, Rückseite), Zhang et al. 2026 | 4,42 (2,69 bis 5,99) | 9,9 | 4,6 bis 13,2 | nein |
+
+Bei Chang'e-6 zeigt die Karte etwa das 2,2-Fache des Messwerts, außerhalb der gezeigten Spanne [S46]. Bei Chang'e-5 widersprechen sich die beiden veröffentlichten Messungen etwa um das Dreifache: 3,7 ppb (Li et al. 2023) und 11,2 ppb (Zhang et al. 2024), beide am Gesamtboden auf dieselbe Weise gemessen, an verschiedenen Schaufelproben [S32, S49]. Die 8,3 ppb der Karte liegen dazwischen, Chang'e-5 bestätigt die Karte also weder noch widerlegt es sie, bis eine dritte Messung die Frage klärt.
+
+**Wie viel der Abweichung auf das Titan entfällt.** Wir haben die Karte an jedem Ort neu berechnet, mit dem im zurückgebrachten Boden gemessenen TiO₂ statt des Werts aus der Umlaufbahn, bei gleicher Fluenz und gleicher Regel für die Spanne [S51, S52]. Bei Chang'e-5 (Karte 6,8 Gew.-%, Boden 5,0 Gew.-%) läge die Karte bei 6,3 ppb: Das Titan erklärt etwa 45 % der Abweichung gegenüber Li et al. 2023, der Rest ist wahrscheinlich eine schwächere Heliumrückhaltung in jungem, wenig entwickeltem Boden. Bei Chang'e-6 (Karte 6,1 Gew.-%, Boden 2,7 Gew.-%, verdünnt durch Auswurfmaterial von außerhalb des Mare) läge sie bei 4,8 ppb, nahe den gemessenen 4,42: Das Titan erklärt etwa 93 % der Abweichung.
+
+**Sonnenwind auf der Rückseite.** Zhang et al. (2026) finden im Boden von Chang'e-6 etwa 2,5-mal weniger Helium als in Boden von Chang'e-5 aus demselben Labor, bei etwa 2,8-mal weniger Ilmenit, und folgern, dass Helium dem Ilmenit folgt. Unser Fluenzterm gibt dem Ort von Chang'e-6 etwa das 1,3-Fache des Sonnenwinds von Chang'e-5 und entfernt das vorhergesagte Verhältnis damit vom gemessenen. Ein einziges Ortspaar entscheidet das nicht, aber es spricht gegen die zusätzliche Fluenz auf der Rückseite in Version A (und für Version B, die keine hat) [S46, S49]. LHA-1.1 setzt das noch nicht um.
+
+Die Bodenreife (Kaguya OMAT) als zweiter Hinweis half nicht: Als linearer Term erhöhte sie den Leave-one-out-Fehler von 3,34 auf 4,30 ppb. Hohe Werte auf jungen Lavaebenen sollten Sie mit diesem Wissen lesen.
+
+**Was sie als Nächstes ändern könnte.**
+
+- Instrumente auf Landern, die Boden erhitzen und das freigesetzte Gas messen. Das Massenspektrometer MSOLO der NASA, von Magna Petra auf einem Lander von ispace gebucht (jetzt Mission 4 oder später, geplant für 2029), und die von der NASA finanzierte Extraktionsnutzlast von Interlune, geplant auf einem kommerziellen Lander im Jahr 2028 [S47, S53]. Daten aus erhitztem Boden würden auch die Freisetzungskurve und den Auffangfaktor prüfen (Abschnitt 10).
+- Laborwerte für Helium-3 aus zurückgebrachten Proben: weiterer Boden von Chang'e-5 und Chang'e-6 sowie künftige Probenrückführungsmissionen. Chang'e-7 und Chang'e-8 bringen keinen Boden zurück.
+
+Was die Karte nicht prüfen wird: Griffin-1 (frühestens Januar 2027) landet nahe dem Südpol, im Gebiet oberhalb von 70°, für das die Karte keine Aussage trifft. Und Kameras, ob in der Umlaufbahn oder auf einem Rover wie dem von Interlune auf Griffin-1, lesen Titan und Bodenreife, also die Hinweise, die das Modell selbst nutzt. Ihre Schätzungen können eine Karte aus denselben Hinweisen nicht überprüfen [S47].
+
+Jede neue Messung wird mit der veröffentlichten Karte verglichen, und jede Änderung am Modell ergibt eine neue Version (Abschnitt 11).
+
+## Quellen
+
+- **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 bis 167. https://doi.org/10.1177/0309133314567585 (Preprint https://arxiv.org/abs/1410.6865)
+- **S2** Fegley, B. and Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. In *Resources of Near-Earth Space*, University of Arizona Press. Zitiert nach S1.
+- **S4** Wittenberg, L. J., Santarius, J. F. and Kulcinski, G. L. (1986). Lunar source of ³He for commercial fusion power. *Fusion Technology* 10, 167 bis 178. https://doi.org/10.13182/FST86-A24972
+- **S5** Fa, W. and Jin, Y.-Q. (2007). Quantitative estimation of helium-3 spatial distribution in the lunar regolith layer. *Icarus* 190, 15 bis 23. https://doi.org/10.1016/j.icarus.2007.03.014
+- **S6** Fa, W. and Jin, Y.-Q. (2010). Global inventory of helium-3 in lunar regolith estimated by multi-channel microwave radiometer on Chang'E-1. *Chinese Science Bulletin* 55, 4005 bis 4009. https://doi.org/10.1007/s11434-010-4198-9
+- **S7** Johnson, J. R., Swindle, T. D. and Lucey, P. G. (1999). Estimated solar wind-implanted helium-3 distribution on the Moon. *Geophysical Research Letters* 26(3), 385 bis 388. https://doi.org/10.1029/1998GL900305
+- **S44** Hapgood, M. A. (2007). Modelling long-term trends in lunar exposure to the Earth's plasmasheet. *Annales Geophysicae* 25, 2037 bis 2044. https://doi.org/10.5194/angeo-25-2037-2007
+- **S45** Williams, J.-P., Paige, D. A., Greenhagen, B. T. and Sefton-Nash, E. (2017). The global surface temperatures of the Moon as measured by the Diviner Lunar Radiometer Experiment. *Icarus* 283, 300 bis 325. https://doi.org/10.1016/j.icarus.2016.08.012
+- **S8** NASA Science (2008). The Moon and the magnetotail ("takes about six days to cross", also etwa sechs Tage für die Durchquerung; das Modell nutzt die 4,5 Tage von Hapgood, Schritt 2). https://science.nasa.gov/science-news/science-at-nasa/2008/17apr_magnetotail
+- **S12** NASA JPL, PIA00302, Nearside of Earth's Moon as seen by Clementine (Maria bedecken etwa 16 % der Oberfläche). https://www.jpl.nasa.gov/images/pia00302-nearside-of-earths-moon-as-seen-by-the-clementine-spacecraft
+- **S13** Li et al. (2022). Taking advantage of glass: capturing and retaining the helium gas on the Moon. *Materials Futures* 1, 035101. https://doi.org/10.1088/2752-5724/ac74af. Heliumbläschen in Ilmenit von Chang'e-5. Pressebericht: Chinesische Akademie der Wissenschaften (2026-07-24), https://english.cas.cn/newsroom/cas-in-media/202607/t20260729_1179339.shtml
+- **S14** Liefervertrag von Maybell Quantum mit Interlune. The Quantum Insider, 2025-05-08. https://thequantuminsider.com/2025/05/08/maybell-quantum-secures-helium-3-supply-from-interlune-for-scalable-cryogenics/. Entmischungskryostaten enthalten jeweils etwa 5 bis 40 Liter (PostQuantum, 2026-05-23), https://postquantum.com/building-quantum-computers/quantum-cryogenic-infrastructure-helium3/
+- **S22** Olson, A. D. S. (2021). Lunar helium-3: mining concepts, extraction research, and potential ISRU synergies. AIAA ASCEND 2021, NASA KSC. https://ntrs.nasa.gov/citations/20210022801 (zitiert Hintenberger et al. 1970 für Boden 10084 und Pepin et al. 1970 für die Freisetzung in Abhängigkeit von der Temperatur)
+- **S23** Slyuta, E. N., Abdrakhimov, A. M. and Galimov, E. M. (2007). The estimation of helium-3 probable reserves in lunar regolith. LPSC XXXVIII, abstract 2175. https://www.lpi.usra.edu/meetings/lpsc2007/pdf/2175.pdf
+- **S24** Shukla, S., Tolpekin, V., Kumar, S. and Stein, A. (2020). *Remote Sensing* 12, 3350. https://doi.org/10.3390/rs12203350
+- **S25** Ding, C. et al. (2023). *IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing* 16, 2764 bis 2776. https://doi.org/10.1109/JSTARS.2023.3253499
+- **S26** Sato, H. et al. (2017). Lunar mare TiO₂ abundances estimated from UV/Vis reflectance. *Icarus* 296, 216 bis 238. https://doi.org/10.1016/j.icarus.2017.06.013
+- **S27** Lemelin, M. et al. (2016). Kaguya Multiband Imager mineral maps (FeO, optical maturity), 4 Pixel pro Grad. LPSC 47, Abstract 2994. Bereitgestellt von USGS Astrogeology: https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_MI_mineral_maps/index.html. Begleitartikel: Lemelin, M. et al. (2019), *Planetary and Space Science* 165, 230 bis 243, https://doi.org/10.1016/j.pss.2018.10.003
+- **S28** Prettyman, T. H. et al. (2006). Elemental composition of the lunar surface: analysis of gamma ray spectroscopy data from Lunar Prospector. *Journal of Geophysical Research* 111, E12007. https://doi.org/10.1029/2005JE002656. Daten: PDS Geosciences Node (GIS-Umwandlung durch den USGS), https://pds-geosciences.wustl.edu/missions/lunarp/reduced_special.html
+- **S29** Smith, D. E. et al. (2010). LOLA gridded data records, LRO-L-LOLA-4-GDR-V1.0. PDS Geosciences Node. https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/
+- **S30** Speyerer, E. J. et al. (2011). LROC WAC global morphology mosaic. PDS Imaging Node. https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/BDR/WAC_GLOBAL/
+- **S31** Mazarico, E. et al. (2011). Illumination conditions of the lunar polar regions using LOLA topography. *Icarus* 211, 1066 bis 1081. https://doi.org/10.1016/j.icarus.2010.10.030. Daten: https://pgda.gsfc.nasa.gov/products/69
+- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). Weak influence of the secondary surface processes on the regolith of Chang'E-5 landing site. *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. ³He/⁴He von (4,02 ± 0,11) × 10⁻⁴; ³He im Gesamtboden 3,74 ppb (2,53 bis 4,56) aus drei Gesamtbodenproben, eigene Rechnung nach den Supplementary Data 1.
+- **S33** Carrier, W. D., Olhoeft, G. R. and Mendell, W. (1991). Physical properties of the lunar surface. In *Lunar Sourcebook*, Cambridge University Press.
+- **S34** Sviatoslavsky, I. N. (1992). Lunar He-3 mining: improvements on the design of the UW Mark II lunar miner. WCSAR-TR-AR3-9201-2, University of Wisconsin. https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/wcsar9201-2.pdf
+- **S35** Gajda, M. E. (2006). A lunar volatiles miner. M.S. thesis, UWFDM-1304, University of Wisconsin. https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/fdm1304.pdf
+- **S37** Peña-Asensio, E., Neira-Acosta, A.-S. and Sánchez-Lozano, J. M. (2025). Evaluating potential landing sites for the Artemis III mission using a multi-criteria decision making approach. *Acta Astronautica* 226, 469 bis 478. https://doi.org/10.1016/j.actaastro.2024.10.049 (Preprint https://arxiv.org/abs/2406.19863)
+- **S39** Rajšić, A. et al. (2026). New constraints on the spatial and temporal evolution of the lunar surface regolith. *Planetary Science Journal* 7, 166. https://doi.org/10.3847/PSJ/ae7a6f. Code und Daten: https://github.com/mattjsquared/lunar-surface-regolith
+- **S40** Prototyp eines Baggers in voller Größe von Interlune und Vermeer, ausgelegt für 100 t Regolith pro Stunde (Unternehmensangabe, 2025). https://www.equipmentworld.com/technology/article/15746296/vermeer-helps-build-interlune-lunar-excavator-to-harvest-helium3
+- **S42** Pepin, R. O. et al. (1970). Rare gases in Apollo 11 lunar material. Zitiert nach S22.
+- **S43** Gibson, E. K. (1971). Zitiert nach S34.
+- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). Deeper solar wind penetration on the Moon's farside from noble gas records. *Nature Geoscience* 19, 887 bis 892. https://doi.org/10.1038/s41561-026-02042-w. Regolith von Chang'e-6: ³He 4,42 ppb (2,69 bis 5,99), eigene Rechnung aus den veröffentlichten ⁴He- und ³He/⁴He-Werten. ⁴He von Chang'e-6 etwa 2,5-mal und Ilmenit etwa 2,8-mal niedriger als bei Chang'e-5.
+- **S47** Instrumente von Interlune: Multispektralkamera auf dem FLIP-Rover von Astrolab, an Bord von Griffin-1 von Astrobotic (Astrolab, 2025-08-05), https://www.astrolab.space/2025/08/05/interlune-to-fly-multispectral-camera-on-astrolab-flip-rover-to-measure-helium-3-on-the-moon/ ; von der NASA finanzierte Nutzlast auf einem kommerziellen Lander im Jahr 2028 (Interlune, 2026-05-04), https://www.interlune.space/press-release/interlune-awarded-6-9-million-contract-from-nasa-for-lunar-resource-development. Griffin-1: frühestens Januar 2027 (NASA und Voyager, Ende 2026, über Wikipedia, gelesen 2026-12-19; das letzte Update von Astrobotic, 2025-10-24, nannte ein Startfenster im Juli 2026), https://en.wikipedia.org/wiki/Griffin_Mission_One
+- **S49** Zhang, X., Su, F., Avice, G., Stuart, F. M. et al. (2024). Presence of non-solar derived krypton and xenon unveiled by Chang'e-5 lunar soils. *Earth and Planetary Science Letters* 637, 118725. https://doi.org/10.1016/j.epsl.2024.118725. Neun Teilproben von geschaufeltem Boden von Chang'e-5: ³He 11,2 ppb, eigene Rechnung aus ⁴He (19,85 ± 2,1) × 10⁻² cm³ STP/g und ³He/⁴He (4,20 ± 0,02) × 10⁻⁴.
+- **S50** Heber, V. S. et al. (2009). Noble gas composition of the solar wind as collected by the Genesis mission. *Geochimica et Cosmochimica Acta* 73, 7414 bis 7432. https://doi.org/10.1016/j.gca.2009.09.013. ³He/⁴He im Sonnenwind (4,64 ± 0,09) × 10⁻⁴.
+- **S51** Li, C. et al. (2022). *National Science Review* 9, nwab188. https://doi.org/10.1093/nsr/nwab188. TiO₂ im Gesamtboden von Chang'e-5 etwa 5,0 Gew.-% (RFA, Tabelle 1).
+- **S52** Li, C. et al. (2024). *National Science Review* 11, nwae328. https://doi.org/10.1093/nsr/nwae328. Geschaufelte Böden von Chang'e-6 mit 2,7 Gew.-% TiO₂ (Tabelle 2); örtlicher Basalt 5,08 Gew.-%.
+- **S53** Telefonkonferenz von ispace zum ersten Quartal des Geschäftsjahres 2026 (2026-08-12): Die Nutzlast von Magna Petra wurde von Mission 3 (jetzt 2028) auf Mission 4 oder später (2029) verschoben. https://stockanalysis.com/quote/tyo/9348/transcripts/669940-q1-26-27/

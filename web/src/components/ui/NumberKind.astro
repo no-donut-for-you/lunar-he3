@@ -1,0 +1,7 @@
+---
+import type { T } from '@/i18n/t';
+/** Kind of number (copy-rules §4): measured (lab result), modelled (our map or a published model), claimed (company or press). */
+interface Props { t: T; kind: 'measured' | 'modelled' | 'claimed' }
+const { t, kind } = Astro.props;
+---
+<span class={`kind kind-${kind}`} title={t(`kind.hint.${kind}`)}>{t(`kind.${kind}`)}</span>

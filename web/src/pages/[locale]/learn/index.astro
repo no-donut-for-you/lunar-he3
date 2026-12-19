@@ -1,0 +1,54 @@
+---
+import Base from '@/layouts/Base.astro';
+import HubCards from '@/components/learn/HubCards.astro';
+import CalibrationChart from '@/components/learn/CalibrationChart.astro';
+import MostAsked from '@/components/learn/MostAsked.astro';
+import NextStep from '@/components/ui/NextStep.astro';
+import { hubCards } from '@/components/learn/hub';
+import { calibrationFacts } from '@/components/learn/calibration';
+import { splitEm } from '@/story/page';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+import { translator } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import { getDoc } from '@/i18n/docs';
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const t = translator(locale);
+const cards = await hubCards(t, locale);
+const TOP = ['what-is-it', 'how-much', 'how-sure', 'worth-mining', 'price', 'where-best'];
+const qs = (await getDoc(locale, 'faq'))?.data.questions ?? [];
+const top = [...TOP.map((id) => qs.find((q) => q.id === id)).filter((q) => !!q), ...qs].filter((q, i, a) => a.indexOf(q) === i).slice(0, 6);
+const f = calibrationFacts();
+const n1 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 });
+const [pre, em, post] = splitEm(t('learn.heading'), t('learn.headingEm'));
+---
+<Base locale={locale} title={t('learn.title')} description={t('learn.intro')}>
+  <div class="wrap hub">
+    <header class="head">
+      <p class="label-mono kick">{t('learn.kicker')}</p>
+      <h1 class="display">{pre}{em && <em>{em}</em>}{post}</h1>
+      <p class="lead">{t('learn.intro')}</p>
+    </header>
+    <HubCards t={t} cards={cards} label={t('learn.stepsLabel')} />
+    <div class="pair">
+      <CalibrationChart t={t} locale={locale} id="cal" title={t('learn.chart.title')}>
+        <p class="plain"><strong>{t('learn.chart.plainLabel')}</strong> {t('learn.chart.plain', { loo: n1.format(f.loo), ratio: n1.format(f.ratio) })}</p>
+      </CalibrationChart>
+      <MostAsked t={t} locale={locale} questions={top} total={qs.length} />
+    </div>
+    <p class="gloss"><a href={href(locale, 'learn/glossary')}>{t('learn.glossary')}</a><span>{t('learn.glossaryLead')}</span></p>
+    <NextStep kicker={t('nextStep')} title={t('learn.next.method.title')} body={t('learn.next.method.body')} href={href(locale, 'learn/method')} cta={t('learn.next.method.cta')} />
+  </div>
+</Base>
+<style>
+  .hub { padding-bottom: var(--s-9); }
+  .head { padding-block: var(--s-8) var(--s-7); max-width: 64rem; }
+  .kick { margin: 0 0 var(--s-4); color: var(--accent); }
+  h1 { font-size: clamp(2.75rem, 1.6rem + 4.4vw, 5.25rem); margin: 0; }
+  .lead { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); color: var(--text-2); margin: var(--s-5) 0 0; max-width: 54ch; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--s-4); margin-top: var(--s-4); align-items: start; }
+  .gloss { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); margin: var(--s-7) 0 var(--s-6); color: var(--text-2); }
+  .gloss a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; color: var(--info); }
+  @media (max-width: 1000px) { .pair { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .head { padding-block: var(--s-6) var(--s-5); } }
+</style>

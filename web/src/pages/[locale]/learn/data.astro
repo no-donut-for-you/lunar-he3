@@ -1,0 +1,79 @@
+---
+import Base from '@/layouts/Base.astro';
+import LearnHead from '@/components/learn/LearnHead.astro';
+import CiteBox from '@/components/learn/CiteBox.astro';
+import Files from '@/components/data/Files.astro';
+import HowToRead from '@/components/data/HowToRead.astro';
+import Changelog from '@/components/data/Changelog.astro';
+import { fmtBytes, loadRelease } from '@/components/data/release';
+import { parseCff } from '@/components/data/cff';
+import { datasetLd } from '@/components/data/jsonld';
+import { localDate } from '@/components/learn/cite';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+import { translator } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import ReadMark from '@/components/learn/ReadMark.astro';
+import NextStep from '@/components/ui/NextStep.astro';
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const t = translator(locale);
+const r = loadRelease();
+const cff = parseCff(r.citation);
+const id = cff.version ?? r.id.toUpperCase();
+const date = cff.date ?? r.date ?? '';
+const url = new URL(href(locale, 'learn/data'), 'https://helunar.com').toString();
+const citation = t('downloads.citeText', { authors: cff.authors.join(', ') || 'Helunar contributors', year: date.slice(0, 4) || '2026', title: cff.title ?? 'Helunar lunar helium-3 atlas', version: id, url });
+const ld = datasetLd(r, cff, { name: `${cff.title ?? 'Helunar lunar helium-3 atlas'} ${id}`, description: t('downloads.ldDescription'), url, citation });
+const meta = date ? t('downloads.meta', { id, date: localDate(date, locale) }) : t('downloads.release', { id });
+---
+<Base locale={locale} title={t('downloads.title')} description={t('downloads.lead')}>
+  <div class="wrap">
+    <LearnHead locale={locale} t={t} title={t('downloads.title')} lead={t('downloads.lead')} chip={meta} />
+    <article class="prose data">
+      <section class="release card">
+        <h2>{t('downloads.release', { id })}</h2>
+        {r.zip?.url ? (
+          <>
+            <p>{t('downloads.zipLead')}</p>
+            <a class="btn btn-primary" href={r.zip.url} download>{t('downloads.zip', { size: fmtBytes(r.zip.bytes, locale.code) })}</a>
+            {r.zip.sha256 && <p class="sha">SHA-256 {r.zip.sha256}</p>}
+          </>
+        ) : <p>{t('downloads.missing', { id })}</p>}
+        <p class="api"><strong>{t('downloads.apiTitle')}</strong> {t('downloads.api')}</p>
+      </section>
+      <h2 id="files">{t('downloads.files')}</h2>
+      <p>{t('downloads.filesLead')}</p>
+      <Files t={t} lang={locale.code} files={r.tiffs} />
+      {r.sumsUrl && <p><a href={r.sumsUrl} download>{t('downloads.sums')}</a></p>}
+      <HowToRead t={t} />
+      <CiteBox t={t} text={citation} heading={t('downloads.citeTitle')} id="data-cite">
+        {r.citation && (
+          <details class="cff">
+            <summary>CITATION.cff</summary>
+            <pre>{r.citation.trim()}</pre>
+          </details>
+        )}
+      </CiteBox>
+      <h2 id="changes">{t('downloads.changelog')}</h2>
+      {locale.code !== 'en' && <p class="muted">{t('downloads.changelogEnglish')}</p>}
+      {r.changelog ? <Changelog md={r.changelog} /> : <p>{t('downloads.changelogMissing')}</p>}
+      <ReadMark page="data" />
+    </article>
+    <div class="end"><NextStep kicker={t('nextStep')} title={t('learn.next.atlas.title')} body={t('learn.next.atlas.body')} href={href(locale, 'atlas')} cta={t('learn.next.atlas.cta')} /></div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Base>
+<style>
+  .data { max-width: 76ch; }
+  .data :global(h2) { font-size: var(--fs-h2); }
+  .end { max-width: 76ch; margin: var(--s-8) 0 var(--s-9); }
+  .data :global(h2) { scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
+  .release { padding: var(--s-5) var(--s-6); border-color: rgba(242, 181, 68, 0.45); background: linear-gradient(180deg, rgba(242, 181, 68, 0.06), transparent 70%), var(--bg-2); }
+  .release h2 { margin-top: 0; font-size: var(--fs-h2); }
+  .release .btn-primary { color: var(--accent-ink); text-decoration: none; }
+  .sha { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; margin-top: var(--s-3); }
+  .api { border-top: 1px solid var(--line); padding-top: var(--s-4); margin-top: var(--s-5); color: var(--text-2); }
+  .cff { margin-top: var(--s-4); font-size: var(--fs-small); }
+  .cff summary { cursor: pointer; color: var(--text-2); font-family: var(--mono); }
+  .cff pre { background: var(--bg-3); border-radius: var(--r-sm); padding: var(--s-3) var(--s-4); overflow-x: auto; font-family: var(--mono); font-size: 0.8rem; }
+</style>

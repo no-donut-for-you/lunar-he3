@@ -1,0 +1,862 @@
+{
+  "meta": {
+    "siteName": "Helunar",
+    "tagline": "달의 헬륨-3 지도",
+    "description": "달 어디에 헬륨-3가 있을지, 얼마나 있을지, 누가 원하는지 살펴보세요. 공개 데이터와 쉬운 말로, 모르는 것은 모른다고 말합니다."
+  },
+  "nav": {
+    "home": "이야기",
+    "atlas": "지도",
+    "market": "시장",
+    "learn": "알아보기",
+    "language": "언어",
+    "skip": "본문으로 건너뛰기",
+    "path": "Helunar 둘러보기 순서",
+    "verb": {
+      "story": "이해하기",
+      "atlas": "탐색하기",
+      "market": "따라가기",
+      "learn": "확인하기"
+    },
+    "desc": {
+      "story": "9개 장으로 이해하는 헬륨-3",
+      "atlas": "지도를 살펴보고 원하는 곳을 누르세요",
+      "market": "가격, 계약, 지켜볼 일정",
+      "learn": "얼마나 확실한지, 데이터와 방법"
+    },
+    "done": "(완료)",
+    "here": "현재 위치",
+    "modelHint": "모델 버전과 공개일. 데이터와 다운로드 열기.",
+    "menu": "메뉴",
+    "close": "메뉴 닫기",
+    "yourPath": "둘러보기 순서",
+    "stepOf": "{total}단계 중 {n}단계.",
+    "nextIs": "다음: {name}.",
+    "links": {
+      "faq": "자주 묻는 질문",
+      "data": "데이터와 다운로드",
+      "about": "소개와 출처"
+    }
+  },
+  "home": {
+    "kicker": "달의 헬륨-3 지도",
+    "title": "태양은 40억 년 동안 달에 희귀한 동위원소를 채워 왔습니다.",
+    "lead": "헬륨-3는 지구에는 거의 없습니다. 지금은 양자컴퓨터를 냉각하는 데 쓰이고, 언젠가는 핵융합 연료가 될지도 모릅니다. 달에서는 아주 적은 양이 흙 속에 섞여 수백만 제곱킬로미터에 걸쳐 퍼져 있습니다. 헬륨-3가 어디에 있을 가능성이 높은지, 얼마나 있을지, 왜 사람들이 원하는지 소개합니다.",
+    "start": "이야기 시작하기",
+    "end": "이제 직접 살펴보세요",
+    "endLead": "로켓 없이도 이 경쟁에 나선 누구나 쓸 수 있도록 버전을 매겨 공개하는 헬륨-3 참고 자료입니다. 탐사 결과가 나올 때마다 갱신합니다. 달의 아무 곳이나 눌러 무엇이 있는지 확인하세요.",
+    "legend": {
+      "he3": "헬륨-3, ppb",
+      "tio2": "이산화티타늄, wt%",
+      "sun": "평균 일조, 시간 비율 %",
+      "estimated": "측정값이 아닌 추정값",
+      "orbit": "궤도에서 측정",
+      "poles": "궤도에서 측정, 극지방만"
+    },
+    "progress": "이야기 단원",
+    "ogTitle": "달은 헬륨-3를 어디에 품고 있을까",
+    "sources": "출처",
+    "sourcesTitle": "이야기의 출처",
+    "inMethod": "방법 페이지 출처에도 있습니다",
+    "titleEm": "40억 년",
+    "openData": "오픈 데이터 · CC BY 4.0",
+    "skip": "지도로 바로 가기",
+    "duration": "약 {min}분, {n}개 장",
+    "three": {
+      "title": "세 개의 숫자로",
+      "lead": "Helunar의 모든 숫자에는 범위와 출처가 함께 있어 직접 판단할 수 있습니다.",
+      "he3Value": "약 {n}톤",
+      "he3Label": "달 표층 3 m에 있는 헬륨-3",
+      "he3Range": "범위 {low}에서 {high}톤",
+      "ppbValue": "{low}에서 {high} ppb",
+      "ppbLabel": "가장 풍부한 어두운 평원, 우리 추정의 중앙값",
+      "ppbRange": "검증하지 않은 곳에서는 약 {n} ppb 차이",
+      "priceLabel": "오늘 지구에서 기체 1리터당, 업계 보고",
+      "priceNote": "공식 가격은 발표되지 않습니다"
+    },
+    "nextChapter": "다음: {n}장, {title}",
+    "endEm": "직접"
+  },
+  "atlas": {
+    "title": "지도",
+    "layers": "지도",
+    "loading": "달을 불러오는 중",
+    "tapHint": "달의 아무 곳이나 누르세요",
+    "search": "장소 찾기",
+    "missions": "탐사 임무",
+    "close": "닫기",
+    "layer": {
+      "he3": "헬륨-3",
+      "tio2": "티타늄",
+      "elevation": "고도",
+      "temperature": "온도",
+      "illumination": "일조",
+      "basemap": "사진",
+      "slope": "경사",
+      "omat": "토양 성숙도"
+    },
+    "layerHint": {
+      "he3": "표층 흙의 헬륨-3 추정값, 질량 기준 10억분율(ppb)",
+      "tio2": "흙 속의 이산화티타늄. 티타늄이 많을수록 대개 헬륨-3도 많습니다",
+      "elevation": "달 평균 반지름 기준 높이",
+      "temperature": "표면의 낮 최고 온도와 밤 최저 온도의 중간값",
+      "illumination": "극지방 부근에서 햇빛을 받는 시간의 비율",
+      "basemap": "NASA 달 정찰 궤도선(LRO)의 사진 모자이크",
+      "slope": "지면의 기울기. 착륙선과 굴착 장비에는 약 15° 미만의 평탄한 땅이 필요합니다",
+      "omat": "토양이 표면에 얼마나 오래 있었는지 보여 줍니다. 새롭고 밝은 토양은 헬륨-3을 덜 모았습니다"
+    },
+    "source": "출처",
+    "sourceModel": "Helunar 추정값 (모델 {model})",
+    "he3Inputs": "NASA LRO 카메라 지도(Sato et al. 2017)와 Lunar Prospector 감마선 데이터(Prettyman et al. 2006, NASA PDS)의 티타늄 값, 아폴로와 루나 흙 시료로 보정(Slyuta 2007)",
+    "sourceMore": "어떻게 알 수 있을까",
+    "overflow": "{max} ppb를 넘는 값은 가장 높은 흙 시료보다 높아 외삽입니다.",
+    "heading": "달 헬륨-3 지도",
+    "metaDescription": "달의 헬륨-3 공개 지도를 살펴보세요. 추정 농도, 티타늄, 경사, 일조, 착륙 지점을 모든 수치의 출처와 함께 보여 줍니다.",
+    "noscript": "인터랙티브 지구본에는 JavaScript가 필요합니다. 지도는 데이터 페이지에서도 내려받을 수 있습니다.",
+    "loadingData": "지도 값을 불러오는 중",
+    "whatToSee": "볼 항목",
+    "layerWhy": {
+      "he3": "Helunar 추정치, ppb(10억분율)",
+      "tio2": "가장 중요한 단서: 일메나이트가 헬륨을 가장 잘 붙잡습니다",
+      "omat": "오래된 토양일수록 태양풍을 더 많이 모았습니다",
+      "elevation": "LOLA 레이저로 잰 고도",
+      "slope": "평평한 땅이 파기 쉽습니다",
+      "illumination": "기계의 전력, 극지방만",
+      "basemap": "LRO 카메라 모자이크"
+    },
+    "missionsWhy": "착륙 지점과 연도",
+    "views": "달의 면",
+    "view": {
+      "near": "앞면",
+      "far": "뒷면",
+      "north": "북극",
+      "south": "남극"
+    },
+    "searchPh": "장소, 임무 또는 좌표 검색",
+    "goTo": "이 좌표로 이동",
+    "guide": {
+      "kicker": "시작하기",
+      "count": "{total}단계 중 {n}단계 완료",
+      "title": "세 단계로 헬륨-3이 많은 곳을 찾습니다",
+      "layer": "볼 항목을 고릅니다",
+      "layerOn": "{layer}이(가) 켜져 있습니다. 이유를 보려면 티타늄을 눌러 보십시오.",
+      "place": "달의 한 곳을 누릅니다",
+      "placeSub": "또는 아래 추천 장소를 고릅니다",
+      "compare": "최대 3곳을 비교합니다",
+      "compareSub": "범위와 함께 나란히 봅니다",
+      "skip": "안내 건너뛰기",
+      "how": "지도 읽는 법",
+      "ticked": "완료"
+    },
+    "startPlace": "장소에서 시작하기",
+    "hover": "커서 위치",
+    "hoverPolar": "위도 70° 위로는 추정하지 않습니다",
+    "clickReport": "클릭하면 보고서",
+    "medianSoil": "{v} 달 전체 지도 중앙값",
+    "poleNote": "위도 {lat}° 위: 추정하지 않습니다.",
+    "whole": "달 전체",
+    "nextRichest": "다음으로 많은 곳: {name}",
+    "nogl": {
+      "title": "이 브라우저에서는 3D 지도가 꺼져 있습니다.",
+      "body": "WebGL이 꺼져 있습니다. 그래도 정지 지도, 모든 장소 보고서, 데이터는 볼 수 있습니다.",
+      "how": "켜는 방법",
+      "alt": "사진 모자이크 위에 Helunar 헬륨-3 추정치를 겹친 달 앞면의 정지 지도",
+      "caption": "정지 이미지 · 앞면",
+      "kicker": "장소, 많은 순",
+      "listTitle": "장소를 열면 전체 보고서를 볼 수 있습니다",
+      "download": "그리드 내려받기",
+      "downloadSize": "그리드 내려받기 ({size})"
+    }
+  },
+  "inspect": {
+    "here": "선택한 지점",
+    "tio2": "이산화티타늄",
+    "elevation": "고도",
+    "temperature": "온도",
+    "sunlight": "일조",
+    "terrain": "지형",
+    "mare": "어두운 평원 (바다)",
+    "highlands": "밝은 고지대",
+    "compare": "비교에 추가",
+    "inCompare": "비교 중",
+    "noData": "이곳에는 데이터가 없습니다",
+    "range": "{low}에서 {high}",
+    "polarNote": "극지방 부근에는 모델을 확인할 시료가 없습니다. 추위 때문에 이곳에 헬륨-3가 더 많이 남아 있다고 보는 과학자도 있지만, 측정한 사람은 없습니다.",
+    "landingSite": "착륙 지점",
+    "percentile": "달의 {p}%보다 많음",
+    "dayNight": "낮 / 밤",
+    "dayNightValue": "{day} / {night}",
+    "slope": "경사",
+    "notEstimated": "위도 70° 이상에서는 헬륨-3을 추정하지 않습니다. 극지방의 토양 시료가 없어 모델을 검증할 수 없기 때문입니다."
+  },
+  "report": {
+    "inPlace": "부존 헬륨-3",
+    "recoverable": "설계안 기준 회수 가능량",
+    "efficiency": "기계가 회수할 수 있는 비율",
+    "regolith": "헬륨-3 1 kg에 필요한 흙",
+    "valueNote": "이 장소의 가치가 아닙니다. 달의 헬륨-3는 아직 아무도 채취하지 않았고, 대량으로 나오면 가격도 달라집니다.",
+    "conditions": "환경 조건",
+    "missions": "주변 탐사 임무",
+    "copied": "링크를 복사했습니다",
+    "download": "CSV 내려받기",
+    "method": "어떻게 알 수 있을까",
+    "uncertainty": "발표된 전체 추정값은 약 네 배까지 차이가 납니다. 이 사이트는 범위로 보여 줍니다.",
+    "area": "영역: 원의 반지름",
+    "recoverableNote": "1990년대 위스콘신 대학교 채굴기 설계의 가정이며, 달에서 시험한 적은 없습니다. 매장량이 아닙니다.",
+    "price": "현재 지구에서의 가격",
+    "priceValue": "리터당 {low}에서 {high} 미국 달러 (kg당 {lowKg}에서 {highKg} 백만 미국 달러)",
+    "perKm2": "km²당 (원 전체를 3 m 깊이까지 파는 경우)",
+    "avgPlace": "헬륨-3, 이 장소의 평균",
+    "atPoint": "이 지점의 헬륨-3",
+    "top": "달 상위 {p}%",
+    "rangeLabel": "중앙 {c} ppb, 범위 {low}에서 {high} ppb",
+    "howSure": "확실성",
+    "howSureLead": "확실성:",
+    "level": {
+      "medium": "보통",
+      "low": "낮음",
+      "veryLow": "매우 낮음",
+      "none": "추정 없음"
+    },
+    "how": {
+      "cam": {
+        "inside": "티타늄이 궤도에서 뚜렷하게 보이고, 이 장소 안에 실측한 토양 시료가 있습니다.",
+        "near": "티타늄이 궤도에서 뚜렷하게 보입니다. 가장 가까운 실측 토양인 {name}은(는) {km} km 떨어져 있습니다.",
+        "far": "티타늄은 궤도에서 뚜렷하게 보이지만, 근처에 실측한 토양이 없습니다."
+      },
+      "lp": {
+        "inside": "이곳의 티타늄은 궤도 카메라로 재기에는 너무 적어 더 거친 지도를 씁니다. 이 장소 안에 실측한 토양 시료가 있습니다.",
+        "near": "이곳의 티타늄은 궤도 카메라로 재기에는 너무 적어 더 거친 지도를 씁니다. 가장 가까운 실측 토양인 {name}은(는) {km} km 떨어져 있습니다.",
+        "far": "이곳의 티타늄은 궤도 카메라로 재기에는 너무 적어 더 거친 지도를 쓰며, 근처에 실측한 토양이 없습니다."
+      }
+    },
+    "and": "{a}와(과) {b}",
+    "copyLink": "링크 복사",
+    "ofMax": "{n}/{max}",
+    "more": "전체 보고서",
+    "swipe": "전체 보고서와 연표 열기",
+    "amounts": "지역 안의 양",
+    "mini": {
+      "km2": "km²당, 표층 3 m",
+      "gram": "1그램에 필요한 토양",
+      "slope": {
+        "flat": "경사, 평평함",
+        "gentle": "경사, 완만함",
+        "steep": "경사, 가파름"
+      },
+      "near": "앞면",
+      "far": "뒷면",
+      "nearSub": "지구를 향합니다",
+      "farSub": "지구를 향하지 않습니다"
+    },
+    "tl": {
+      "title": "이 장소의 연표",
+      "landed": "{name} 이곳에 착륙",
+      "crashed": "{name} 이곳에 추락",
+      "planned": "{name} 이곳에 착륙 계획",
+      "soil": "지구로 가져온 토양: 실측 {v} ppb",
+      "lro": "LRO 지도 제작 시작",
+      "lroSub": "궤도에서 본 티타늄, Helunar 지도에 사용",
+      "model": "Helunar {model}",
+      "modelSub": "중앙 {c} ppb, 범위 {low}에서 {high}"
+    }
+  },
+  "compare": {
+    "title": "장소 비교",
+    "empty": "지도에서 장소를 3곳까지 추가해 여기서 비교하세요.",
+    "remove": "빼기",
+    "clear": "모두 지우기",
+    "open": "비교 ({n})",
+    "emptyOne": "각 장소의 정보 창에서 3곳까지 추가해 비교하세요.",
+    "step": "3단계 · 비교",
+    "side": "{n}곳 나란히 보기",
+    "overlap": "{a}와(과) {b}의 범위가 겹치므로 어느 곳이 더 많은지 확실하지 않습니다.",
+    "highest": "중앙값 최대",
+    "share": "이 비교 공유",
+    "csv": "CSV",
+    "none": "근처에 없음",
+    "row": {
+      "km2": "km²당",
+      "gram": "1그램당 토양",
+      "slope": "경사",
+      "measured": "근처 실측"
+    }
+  },
+  "market": {
+    "title": "헬륨-3 시장",
+    "lead": "누가 만들고, 누가 사고, 얼마인지 정리했습니다. 모든 숫자에 출처가 있고, 출처의 날짜나 저희가 확인한 날짜를 함께 적었습니다.",
+    "updated": "{date} 업데이트",
+    "priceNow": "현재 가격",
+    "priceHistory": "가격 추이",
+    "supply": "현재 공급처",
+    "demand": "용도",
+    "contracts": "계약",
+    "companies": "기업",
+    "missions": "주목할 탐사 임무",
+    "timeline": "연표",
+    "sources": "출처",
+    "confidence": {
+      "verified": "확인됨",
+      "secondary": "보도됨",
+      "uncertain": "미확인"
+    },
+    "perLiter": "기체 1리터당",
+    "litersYear": "L/년",
+    "trend": {
+      "up": "증가",
+      "down": "감소",
+      "flat": "유지"
+    },
+    "deal": {
+      "buyer": "구매자",
+      "seller": "판매자",
+      "what": "내용",
+      "signed": "체결"
+    },
+    "external": "다른 사이트로 이동",
+    "more": "더 보기",
+    "today": "오늘",
+    "confidenceHint": {
+      "secondary": "언론이나 2차 자료의 보도이며, 당사자가 확인하지 않았습니다",
+      "uncertain": "확인되지 않음: 추정, 계획 또는 검증되지 않은 단일 출처",
+      "verified": "당사자 또는 공식 문서로 확인됨"
+    },
+    "chart": {
+      "official": "공식 판매 (미국 에너지부)",
+      "reported": "보도된 시장 가격",
+      "estimate": "미확인 (업계 보고)",
+      "today": "오늘",
+      "axis": "기체 1리터당 미국 달러, 로그 척도. 막대에 마우스를 올리거나 초점을 맞추면 자세히 볼 수 있습니다.",
+      "table": "표로 보기",
+      "period": "기간",
+      "price": "리터당 가격",
+      "note": "비고"
+    },
+    "accessed": "{date} 확인",
+    "since": {
+      "title": "지난 방문 이후"
+    },
+    "tabs": {
+      "label": "이 페이지의 내용",
+      "overview": "개요",
+      "flows": "공급과 수요",
+      "sources": "출처 ({n})"
+    },
+    "pc": {
+      "noOfficial": "공식 가격은 발표되지 않습니다",
+      "scale": "보도된 가격 범위는 리터당 {range}입니다 (0부터 {max}까지의 눈금)",
+      "why": "이 범위의 근거",
+      "asOf": "{date}까지의 출처"
+    },
+    "stat": {
+      "supply": "지구에서 알려진 공급",
+      "liters": "{n} L",
+      "supplyNote": "미국 삼중수소 붕괴로 연간 생기는 양 ({year}년 추정)",
+      "demand": "체결된 수요",
+      "upTo": "최대 {n} L",
+      "demandNote": "{year}년부터 연간, 구매자 1곳 ({buyer}), {date} 체결",
+      "delivered": "달에서 가져온 양",
+      "deliveredNote": "지금까지의 양입니다. 첫 인도 기한은 {date}입니다."
+    },
+    "legend": "라벨 읽는 법",
+    "tl": {
+      "title": "첫 계약부터 첫 인도까지",
+      "remind": "각 날짜 전에 알림 받기",
+      "soon": "준비 중",
+      "order": "앞으로 볼 일, 그다음 지난 일",
+      "happened": "지난 일",
+      "watch": "앞으로 볼 일",
+      "earlier": "이전 사건 ({n}건, {year}년부터)"
+    },
+    "flows": {
+      "title": "연간 헬륨-3 리터 수 (수치가 있는 경우)",
+      "supply": "공급",
+      "demand": "수요",
+      "deal": "{buyer}와 {seller}의 계약",
+      "note": "빗금 막대는 주장이나 잠재량이며, 현재 생산량이 아닙니다. 냉각기는 기체를 다시 쓰므로 수요는 새로 만드는 대수에 따라 달라집니다.",
+      "more": "모든 공급처와 용도, 메모 포함 ({n})"
+    },
+    "bar": {
+      "estimate": "{year}년 추정",
+      "potential": "{year}년 추정, 생산되지 않음",
+      "claim": "기업 주장, 규모를 키울 경우",
+      "below": "상한",
+      "upTo": "최대, {from}년부터"
+    },
+    "history": {
+      "title": "현재 가격은 {year}년 이전의 {n}배가 넘습니다",
+      "gap": "{from}년부터 {to}년까지는 발표된 가격이 없습니다",
+      "lead": "각 막대는 해당 기간에 발표된 최저 가격과 최고 가격을 잇습니다. 눈금은 로그 척도입니다."
+    },
+    "deals": {
+      "title": "체결된 계약 {n}건"
+    },
+    "sourcesTitle": "출처 {n}건",
+    "co": {
+      "kicker": "참여하는 곳",
+      "title": "기업과 연구 기관 {n}곳",
+      "filter": "역할로 거르기",
+      "all": "전체",
+      "shown": "{n}곳 표시"
+    },
+    "role": {
+      "seller": "판매자",
+      "buyer": "구매자",
+      "explorer": "탐사",
+      "lander": "착륙선",
+      "fusion": "핵융합",
+      "supplier": "공급자",
+      "equipment": "장비"
+    },
+    "next": {
+      "title": "지도는 얼마나 확실할까요? 과학을 확인해 보세요.",
+      "body": "{n}곳의 보정 지점, 공식, 모든 데이터 파일을 볼 수 있습니다."
+    }
+  },
+  "learn": {
+    "title": "알아보기",
+    "method": "지도를 만드는 방법",
+    "glossary": "용어집",
+    "faq": "자주 묻는 질문",
+    "about": "소개와 출처",
+    "forScientists": "과학자를 위한 설명",
+    "sources": "출처",
+    "methodLead": "지도에 들어가는 자료, 공식, 그리고 얼마나 확실한지 설명합니다.",
+    "glossaryLead": "이 사이트의 모든 용어를 쉬운 한 문장으로 풀었습니다.",
+    "faqLead": "사람들이 가장 많이 묻는 질문에 솔직하게 답합니다.",
+    "aboutLead": "Helunar를 만드는 사람들, 데이터 출처, 라이선스와 인용 방법입니다.",
+    "onThisPage": "이 페이지의 내용",
+    "cite": {
+      "title": "이 페이지 인용하기",
+      "copy": "인용문 복사",
+      "copied": "복사했습니다",
+      "method": "Helunar contributors ({year}). {work}, model {model}.",
+      "work": "Helunar lunar helium-3 atlas"
+    },
+    "data": {
+      "title": "모든 숫자 뒤의 데이터",
+      "lead": "지도의 모든 레이어는 아래 공개 데이터 중 하나에서 나옵니다. 모델 {model}, 격자 생성일 {date}.",
+      "provider": "제공 기관",
+      "resolution": "해상도와 범위",
+      "license": "라이선스",
+      "reference": "참고 문헌"
+    },
+    "az": "글자로 이동",
+    "linkTo": "{term} 링크",
+    "heading": "어떻게 알고, 얼마나 확실한가.",
+    "intro": "달 전체의 헬륨-3를 측정한 사람은 없습니다. 이 페이지들은 지도를 어떻게 추정하는지, 각 숫자가 어디서 왔는지 설명하므로 직접 판단할 수 있습니다. 순서대로 읽어도 되고, 원하는 곳으로 바로 가도 됩니다.",
+    "mostAsked": "가장 많이 묻는 질문",
+    "dataPage": "데이터와 다운로드",
+    "kicker": "4단계 · 과학 확인",
+    "headingEm": "얼마나 확실한가",
+    "stepsLabel": "단계별로 알아보기",
+    "trail": "현재 위치",
+    "cards": {
+      "faqTitle": "쉬운 답",
+      "faq": "가장 많이 묻는 질문 {n}개",
+      "methodTitle": "지도를 만드는 방법",
+      "method": "먼저 요약, 그다음 공식",
+      "dataTitle": "데이터와 다운로드",
+      "data": "그리드 {n}개, 체크섬, 인용 방법",
+      "aboutTitle": "소개와 출처",
+      "about": "Helunar를 만드는 사람과 사용하는 데이터"
+    },
+    "state": {
+      "read": "읽음",
+      "next": "다음 추천"
+    },
+    "time": {
+      "method": "요약 {short}분 · 전체 {full}분"
+    },
+    "fullAnswer": "전체 답변",
+    "allN": "질문 {n}개 모두 보기",
+    "mistake": {
+      "title": "오류를 찾으셨습니까?",
+      "body": "수정과 새 데이터를 환영합니다. 모든 변경은 모델 버전과 함께 기록됩니다.",
+      "link": "변경 기록 보기"
+    },
+    "chart": {
+      "kicker": "얼마나 확실한지, 그림 한 장으로",
+      "title": "지금까지 측정된 모든 토양과 지도의 비교",
+      "unit": "헬륨-3, 단위 ppb (10억분율, 질량 기준)",
+      "check": "검증",
+      "apollo": "아폴로 {n}호",
+      "luna": "루나 {n}호",
+      "change5": "창어 5호",
+      "change6": "창어 6호",
+      "legend": {
+        "measured": "측정된 토양",
+        "central": "지도 중앙값",
+        "range": "지도 범위",
+        "independent": "독립 검증, 보정에 쓰지 않음"
+      },
+      "table": "숫자 보기",
+      "col": {
+        "site": "지점",
+        "measured": "측정값 (ppb)",
+        "central": "지도 중앙값 (ppb)",
+        "range": "지도 범위 (ppb)",
+        "used": "지도 보정에 사용"
+      },
+      "yes": "예",
+      "no": "아니요, 독립 검증",
+      "two": "{a} ({sa}), {b} ({sb})",
+      "plainLabel": "쉽게 말하면:",
+      "plain": "지도를 보정하지 않은 곳에서는 약 {loo} ppb 정도 차이가 난다고 보시면 됩니다. 창어 6호에서는 측정값의 약 {ratio}배를 보이고, 창어 5호에서는 두 연구의 값이 서로 다르며 지도는 그 사이에 있습니다."
+    },
+    "next": {
+      "method": {
+        "title": "지도가 어떻게 만들어지는지 보기",
+        "body": "먼저 요약, 그다음 모든 입력 자료, 공식, 검증을 봅니다.",
+        "cta": "방법 읽기"
+      },
+      "data": {
+        "title": "숫자를 직접 확인하십시오",
+        "body": "모든 그리드를 체크섬과 인용 정보와 함께 내려받을 수 있습니다.",
+        "cta": "데이터로 가기"
+      },
+      "atlas": {
+        "title": "이제 한 곳을 살펴보십시오",
+        "body": "아틀라스를 열고 아무 지점이나 눌러 범위를 확인하십시오.",
+        "cta": "아틀라스 열기"
+      }
+    }
+  },
+  "footer": {
+    "data": "데이터: NASA, USGS, JAXA, ISRO 및 발표된 연구. 측정값이 아닌 추정값입니다.",
+    "open": "공개 데이터, 공개 방법.",
+    "cite": "인용하기",
+    "mission": "달의 헬륨-3를 다루는 공개 지도: 어디에 있을지, 얼마나 있을지, 얻으려면 무엇이 필요한지.",
+    "explore": "둘러보기",
+    "sources": "데이터와 출처",
+    "license": "데이터 CC BY 4.0 · 모델 LHA-1.1",
+    "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO 및 발표된 연구."
+  },
+  "units": {
+    "ppb": "ppb",
+    "wtPct": "wt%",
+    "m": "m",
+    "km": "km",
+    "kg": "kg",
+    "t": "t",
+    "celsius": "°C",
+    "pct": "%"
+  },
+  "sites": {
+    "tranquillitatis": {
+      "name": "고요의 바다",
+      "iau": "Mare Tranquillitatis",
+      "blurb": "티타늄이 풍부한 어두운 용암 평원으로, 헬륨-3 후보지 중 손꼽히는 곳입니다. 아폴로 11호가 이 바다의 가장자리에 착륙했습니다."
+    },
+    "procellarum": {
+      "name": "폭풍의 대양",
+      "iau": "Oceanus Procellarum",
+      "blurb": "달에서 가장 넓은 어두운 평원입니다. 일부 지역은 티타늄이 풍부하고 오래되어, 두 가지 모두 헬륨-3에 유리합니다."
+    },
+    "imbrium": {
+      "name": "비의 바다",
+      "iau": "Mare Imbrium",
+      "blurb": "용암으로 채워진 거대한 충돌 분지입니다. 티타늄이 풍부한 용암류도 있고 그렇지 않은 용암류도 있습니다."
+    },
+    "serenitatis": {
+      "name": "평온의 바다",
+      "iau": "Mare Serenitatis",
+      "blurb": "고요의 바다 옆에 있는 둥근 용암 평원으로, 중심부는 티타늄이 적습니다."
+    },
+    "crisium": {
+      "name": "위난의 바다",
+      "iau": "Mare Crisium",
+      "blurb": "동쪽 가장자리에 홀로 떨어진 용암 평원입니다. 루나 24호와 블루 고스트 1호가 이곳에 착륙했습니다."
+    },
+    "fecunditatis": {
+      "name": "풍요의 바다",
+      "iau": "Mare Fecunditatis",
+      "blurb": "1970년 루나 16호가 흙을 채취한 용암 평원입니다."
+    },
+    "apollo11": {
+      "name": "아폴로 11호 착륙 지점",
+      "iau": "Statio Tranquillitatis",
+      "blurb": "사람이 처음으로 달 위를 걸은 곳입니다. 이곳의 흙은 지금까지 측정된 것 중 헬륨-3가 가장 많은 축에 듭니다."
+    },
+    "apollo17": {
+      "name": "아폴로 17호 계곡",
+      "iau": "Taurus-Littrow",
+      "blurb": "아폴로의 마지막 착륙지입니다. 훗날 달 헬륨-3를 널리 알린 지질학자 해리슨 슈미트가 이곳에서 흙 시료를 채취했습니다."
+    },
+    "rumker": {
+      "name": "창어 5호 착륙 지점",
+      "iau": "Mons Rümker region",
+      "blurb": "2020년 중국이 흙을 채취한 젊은 용암 지대입니다. 이 흙을 측정한 두 연구는 헬륨-3를 3.7 ppb와 11.2 ppb로 보고했습니다."
+    },
+    "aristarchus": {
+      "name": "아리스타르코스 고원",
+      "iau": "Aristarchus",
+      "blurb": "달에서 가장 밝은 곳 중 하나로, 화산 지대 위의 젊은 크레이터입니다. 지도에는 약 7.4 ppb로 나오지만 실제보다 높을 가능성이 큽니다. 이곳 티타늄의 상당 부분은 헬륨을 잘 붙잡지 못하는 화산 유리에 들어 있고, 밝고 신선한 분출물은 헬륨을 모을 시간이 거의 없었습니다. 티타늄 지도는 이를 구별하지 못합니다."
+    },
+    "tycho": {
+      "name": "티코 크레이터",
+      "iau": "Tycho",
+      "blurb": "고지대에 있는 젊고 밝은 크레이터입니다. 티타늄이 적고 흙이 신선해 헬륨-3가 적습니다. 좋은 비교 대상입니다."
+    },
+    "vonkarman": {
+      "name": "폰 카르만 크레이터",
+      "iau": "Von Kármán",
+      "blurb": "달 뒷면에 있으며, 2019년 창어 4호가 뒷면 최초로 착륙한 곳입니다."
+    },
+    "spa": {
+      "name": "남극-에이킨 분지",
+      "iau": "South Pole-Aitken",
+      "blurb": "달 뒷면에 있는, 달에서 가장 오래되고 가장 큰 분지입니다. 티타늄은 적지만 춥습니다."
+    },
+    "shackleton": {
+      "name": "섀클턴 크레이터",
+      "iau": "Shackleton",
+      "blurb": "남극에 있습니다. 가장자리는 대부분의 시간 동안 햇빛을 받고, 바닥은 거의 받지 못합니다. 아르테미스와 창어 7호의 목표지입니다."
+    },
+    "peary": {
+      "name": "피어리 크레이터",
+      "iau": "Peary",
+      "blurb": "북극 부근에 있으며, 가장자리가 오랜 기간 햇빛을 받습니다."
+    }
+  },
+  "places": {
+    "kind": {
+      "mare": "어두운 평원",
+      "highland": "고지대",
+      "polar": "극지방",
+      "landing": "착륙 지점"
+    }
+  },
+  "about": {
+    "title": "Helunar 소개",
+    "what": "Helunar는 달의 헬륨-3를 다루는 공개 지도입니다. 발표된 과학 연구와 공개된 탐사 데이터를 지도와 쉬운 답으로 바꿔, 호기심 많은 사람과 전문가 모두에게 제공합니다.",
+    "why": "헬륨-3는 실제 시장이 되어 가고 있지만, 어디에 있는지에 관한 지식은 여러 논문에 흩어져 있습니다. Helunar는 로켓 없이도 이 경쟁에 나선 누구나 쓸 수 있도록 버전을 매겨 공개하는 헬륨-3 참고 자료이며, 탐사 결과가 나올 때마다 갱신합니다. 모든 출처를 밝히고, 모든 추정값을 범위로 제시합니다.",
+    "credits": "데이터 출처",
+    "creditsLead": "Helunar는 아래 팀들의 성과 위에 서 있습니다. 데이터는 공개되어 있으며, 이를 사용하면서 생긴 오류는 Helunar의 책임입니다.",
+    "license": "라이선스",
+    "licenseBody": "Helunar의 지도와 파생 데이터는 CC BY 4.0에 따라 자유롭게 사용할 수 있습니다. \"Helunar\"와 원래 데이터 출처를 밝혀 주세요.",
+    "cite": "인용 방법",
+    "contact": "연락처",
+    "contactBody": "오류 제보, 데이터 제공, 연구 협력을 환영합니다.",
+    "who": "누가 만드나요",
+    "whoBody": "Helunar는 독립적인 오픈 프로젝트입니다. 우주 기관, 대학, 기업이 운영하지 않습니다. 방법과 데이터가 공개되어 있어 누구나 모든 숫자를 확인할 수 있습니다.",
+    "changes": "변경 기록",
+    "changesBody": "모델 LHA-1.1(2026년 12월 19일)은 지도 자체의 티타늄 데이터로 보정했습니다. 궤도 티타늄 지도가 낮은 값을 보지 못하는 곳에는 Lunar Prospector를 쓰고, 모델이 아무것도 주장하지 않는 위도 70° 이상은 지도에서 가립니다. 같은 날 공개한 LHA-1.0이 첫 버전입니다.",
+    "changesLink": "전체 변경 기록과 다운로드",
+    "contactSoon": "연락처는 출시 때 공개합니다."
+  },
+  "pro": {
+    "title": "전문가용",
+    "lead": "밝힌 가정에 따른 순위와 채굴 시나리오입니다. 자원량 추정이 아닙니다. 이 장소들에서 시료를 채취한 사람은 아직 없습니다.",
+    "score": "유망도 점수",
+    "scoreOf": "100점 중 {n}점",
+    "blocked": "필수 조건 미달",
+    "preset": "가중치",
+    "presets": {
+      "balanced": "균형",
+      "grade": "품위만",
+      "lander": "안전 착륙",
+      "harvester": "적도 채취기"
+    },
+    "factor": {
+      "grade": "헬륨-3 품위",
+      "depth": "굴착 가능 깊이",
+      "terrain": "평탄함, 적은 암석",
+      "confidence": "가까운 실측 시료",
+      "comms": "지구 직접 가시",
+      "power": "전력용 햇빛"
+    },
+    "gate": {
+      "slope": "경사 15° 초과",
+      "rocks": "암석 10% 초과",
+      "regolith": "흙 1 m 미만"
+    },
+    "missing": "아직 포함되지 않음: {list}.",
+    "scenario": "채굴 시나리오",
+    "scenarioNote": "예측이 아니라 가정에 따른 시나리오입니다.",
+    "in": {
+      "ppb": "품위",
+      "rate": "설비 처리량",
+      "units": "기계 수",
+      "hours": "연간 가동 시간",
+      "depth": "깊이",
+      "temp": "가열 온도",
+      "sieve": "먼저 고운 입자만 체로 거르기"
+    },
+    "out": {
+      "he3": "연간 헬륨-3",
+      "liters": "기체 {n} L",
+      "dug": "연간 굴착 흙",
+      "area": "연간 면적",
+      "heat": "연간 필요 열",
+      "power": "가동 중 가열기 출력",
+      "electric": "연간 전력",
+      "value": "현재 가격 기준 연간 가치",
+      "byproducts": "연간 함께 나오는 기체",
+      "for1kg": "연간 1 kg에 필요한 기계 수",
+      "eff": "전체 회수율"
+    },
+    "how": "계산 방법",
+    "howBody": "굴착 흙 = 기계 수 × 처리량 × 시간. 헬륨-3 = 흙 × 품위 × 회수율이며, 회수율 = 남긴 미세 입자 비율 × 가열 온도에서의 방출률 × 포집률(0.9)입니다. 열 = 가열한 흙 × 0.78 kJ/kg·K × 온도 상승 × (1 − 열 회수율 0.85). 기본 설비: 100 t/h (Interlune이 밝힌 목표). 검증: 1990년대 위스콘신 Mark II 채굴기(1,258 t/h, 10 ppb)로 계산하면 연간 약 34 kg입니다.",
+    "gas": {
+      "H2": "수소",
+      "He4": "헬륨-4",
+      "H2O": "물",
+      "CO": "일산화탄소",
+      "CO2": "이산화탄소",
+      "CH4": "메탄",
+      "N2": "질소"
+    },
+    "weight": "가중치 {n}%",
+    "level": {
+      "low": "낮음",
+      "fair": "보통",
+      "good": "좋음",
+      "strong": "매우 좋음"
+    },
+    "machine": "기계",
+    "process": "공정",
+    "notValidated": "검증되지 않았습니다. 맞춤에서 제외한 창어 6호에서 지도 값은 실측 헬륨-3의 약 2.2배였습니다. 창어 5호는 발표된 두 측정값(3.7 ppb, 11.2 ppb)이 서로 다르며, 지도 값(8.3 ppb)은 그 사이에 있습니다.",
+    "unconstrained": "이곳(위도 70° 이상)에는 헬륨-3 추정값이 없어 헬륨-3 유망도 점수도 없습니다."
+  },
+  "downloads": {
+    "title": "데이터와 다운로드",
+    "lead": "지도 뒤의 모든 격자를 CC BY 4.0으로 자유롭게 쓸 수 있습니다. 내려받은 파일을 확인할 수 있도록 체크섬도 함께 제공합니다.",
+    "meta": "릴리스 {id} · {date}",
+    "release": "릴리스 {id}",
+    "zipLead": "모든 GeoTIFF, 압축 격자, 매니페스트, 인용 파일, 변경 기록을 담은 zip 파일 하나입니다.",
+    "zip": "모두 내려받기 ({size})",
+    "missing": "{id} 파일을 준비하고 있습니다. 공개되는 대로 여기에 표시합니다.",
+    "apiTitle": "아직 API는 없습니다.",
+    "api": "격자가 곧 API입니다. 지도에 보이는 모든 값은 몇 줄의 코드로 이 파일에서 읽을 수 있습니다.",
+    "files": "파일",
+    "filesLead": "각 GeoTIFF는 셀당 0.25°로 달 전체를 덮습니다. 크기는 개별 파일 기준이며 zip에는 모두 들어 있습니다.",
+    "size": "크기",
+    "units": "단위",
+    "licence": "라이선스",
+    "ownLicence": "CC BY 4.0, 출처 Helunar",
+    "credit": "출처",
+    "sums": "전체 체크섬 (SHA256SUMS)",
+    "readTitle": "읽는 방법",
+    "grid": "각 GeoTIFF는 0.25° 셀 1440 × 720개로, 경도는 서경 180°에서 동경 180°(동쪽이 양수), 위도는 북위 90°에서 남위 90°까지입니다. 값은 Float32이고 빈 셀은 NaN입니다. 좌표는 달의 좌표입니다(IAU_2015:30100, 반지름 1737.4 km의 구).",
+    "python": "Python (rasterio)",
+    "qgis1": "QGIS를 열고 .tif 파일을 지도로 끌어다 놓습니다.",
+    "qgis2": "QGIS가 좌표계를 물으면 IAU_2015:30100(Moon 2015)을 고르거나 다음 사용자 좌표계를 만듭니다.",
+    "qgis3": "이 레이어를 지구 레이어와 섞지 마십시오. 좌표가 달 위에 있습니다.",
+    "qgis4": "객체 식별 도구로 셀을 클릭하면 값을 읽을 수 있습니다.",
+    "verifyTitle": "다운로드 확인",
+    "verify": "파일이 있는 폴더에서 이 명령을 실행하면 각 파일을 SHA-256 체크섬과 비교합니다.",
+    "citeTitle": "데이터 인용 방법",
+    "citeText": "{authors} ({year}). {title}, model {version}.",
+    "changelog": "변경 기록",
+    "changelogEnglish": "변경 기록은 영어로 작성되어 있습니다.",
+    "changelogMissing": "변경 기록은 릴리스와 함께 여기에 표시됩니다.",
+    "file": {
+      "he3": "헬륨-3, 중앙 추정값 (LHA-1.1)",
+      "he3_low": "헬륨-3, 범위 하한",
+      "he3_high": "헬륨-3, 범위 상한",
+      "he3_quality": "헬륨-3 입력 품질 (0 카메라 티타늄, 1 Lunar Prospector 티타늄, 2 위도 70° 이상)",
+      "tio2": "이산화티타늄",
+      "feo": "산화철",
+      "omat": "토양 성숙도 (광학 성숙도 지수)",
+      "elevation": "달 평균 반지름 기준 높이",
+      "slope": "경사",
+      "temp_max": "낮 최고 온도",
+      "temp_min": "밤 최저 온도",
+      "illumination": "햇빛을 받는 시간의 비율 (극지방)",
+      "psr": "영구 음영 지역 (극지방)"
+    },
+    "ldDescription": "달 토양의 헬륨-3 공개 추정값(모델 LHA-1.1). 범위 하한과 상한, 입력 품질, 사용한 티타늄, 철, 성숙도, 높이, 경사, 온도, 일조 레이어를 0.25° 전 지구 GeoTIFF 격자와 체크섬으로 제공합니다."
+  },
+  "kind": {
+    "measured": "실측",
+    "modelled": "모델 추정",
+    "claimed": "발표",
+    "hint": {
+      "measured": "지구로 가져온 토양 시료의 실험실 결과",
+      "modelled": "우리 지도 또는 발표된 모델의 추정값(범위 포함)",
+      "claimed": "기업, 기관 또는 언론의 발표로, 독립적으로 확인되지 않았습니다"
+    }
+  },
+  "range": {
+    "low": "하한",
+    "central": "중앙",
+    "high": "상한"
+  },
+  "nextStep": "다음 단계",
+  "story": {
+    "chapterOf": "{n}장 / {total}",
+    "minRead": "{n}분 분량",
+    "railTitle": "이야기 · {n}개 장",
+    "minLeft": "{n}분 남음",
+    "keyFigure": "핵심 숫자",
+    "rangeTitle": "우리 범위와 다른 연구의 발표값",
+    "legend": {
+      "central": "중앙",
+      "range": "우리 범위",
+      "span": "발표값 범위",
+      "published": "발표된 연구",
+      "measured": "측정된 토양"
+    },
+    "why": {
+      "title": "왜 숫자 하나가 아니라 범위일까요?",
+      "body": "달 전체에서 헬륨-3을 측정한 사람은 없습니다. 어디서나 낮은 추정, 중앙 추정, 높은 추정을 보여 주므로 추측을 사실로 읽을 일이 없습니다."
+    },
+    "map": {
+      "title": "지도에서 보기",
+      "place": "지도에서 {place} 열기",
+      "whole": "지도에서 달 전체 열기"
+    },
+    "prevChapter": "이전 장",
+    "nextChapter": "다음 장",
+    "chip": "이야기 {n}/{total}",
+    "readProgress": "읽기 진행률",
+    "toEnd": "다음에 갈 곳",
+    "end": {
+      "done": "이야기 완료 · {total}개 중 {n}개",
+      "know": "이제 알게 된 것",
+      "kicker": "4단계 중 1단계 완료",
+      "step": "{n}단계",
+      "recommended": "추천",
+      "atlasTitle": "지도 살펴보기",
+      "atlasBody": "달의 아무 곳이나 누르면 추정값, 그 범위, 근처에서 측정된 값을 볼 수 있습니다.",
+      "atlasCta": "{place}에서 시작",
+      "marketTitle": "시장 따라가기",
+      "marketBody": "가격, 구매자, 계약, 지켜볼 날짜. 모든 숫자에 출처와 날짜가 있습니다.",
+      "marketCta": "가격과 주요 일정",
+      "learnTitle": "과학 확인하기",
+      "learnBody": "공식, {n}곳의 보정 지점, 데이터 파일로 직접 판단할 수 있습니다."
+    },
+    "ahead": {
+      "kicker": "앞으로 일어날 일",
+      "title": "이 지도를 바꿀 수 있는 다음 날짜",
+      "model": "모델 {model}"
+    }
+  },
+  "method": {
+    "model": "모델 {model}",
+    "updated": "{date} 업데이트",
+    "reading": "읽기 진행",
+    "minLeft": "{n}분 남음",
+    "mode": {
+      "label": "자세한 정도",
+      "plain": "쉽게",
+      "technical": "기술적으로"
+    },
+    "short": {
+      "clues": "단서 {n}개",
+      "cluesBody": "궤도에서 본 티타늄과 그곳이 받는 태양풍의 양",
+      "sites": "지점 {n}곳",
+      "sitesBody": "보정에 쓴 아폴로와 루나 토양, 모두 앞면에 있습니다",
+      "error": "약 {n} ppb",
+      "errorBody": "보정에 쓰지 않은 곳의 전형적인 오차입니다. 위도 {lat}° 이상은 주장하지 않습니다"
+    },
+    "chart": {
+      "fit": "R² {r2} · 하나 빼기 교차 검증 오차 {loo} ppb"
+    },
+    "toTechnical": "기술적 설명 읽기",
+    "sectionNav": "이전 절과 다음 절",
+    "prev": "이전 절",
+    "next": "다음 절"
+  }
+}

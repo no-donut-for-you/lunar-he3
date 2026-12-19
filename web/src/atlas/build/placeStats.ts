@@ -1,0 +1,58 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { normalizeManifest, regionStats } from '../grid';
+import { HE3_MAX_LAT } from '../reading';
+import type { GridLayer, Manifest, PlaceValue, Site } from '../types';
+
+/** Build-time reads of the LHA-1.1 grids (Node only): the same area means the browser computes, without its 6 MB download. */
+const DIR = join(process.cwd(), 'public', 'grids');
+let cache: { manifest: Manifest; grids: Record<string, Int16Array> } | null = null;
+
+function load() {
+  if (cache) return cache;
+  const manifest = normalizeManifest(JSON.parse(readFileSync(join(DIR, 'manifest.json'), 'utf8')));
+  const grids: Record<string, Int16Array> = {};
+  for (const id of ['he3', 'he3_low', 'he3_high']) {
+    const l = manifest.layers[id];
+    if (!l?.file) continue;
+    const b = readFileSync(join(DIR, l.file));
+    grids[id] = new Int16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+  }
+  cache = { manifest, grids };
+  return cache;
+}
+
+/** He-3 central, low and high as area means over each named place (polar cells left out, as on the map). */
+export function placeValues(sites: Site[]): PlaceValue[] {
+  const { manifest, grids } = load();
+  const mean = (id: string, s: Site) => {
+    const l = manifest.layers[id], g = grids[id];
+    return l && g ? regionStats(l, g, s, s.radiusKm, HE3_MAX_LAT)?.mean ?? null : null;
+  };
+  return sites.map((s) => ({ id: s.id, he3: mean('he3', s), low: mean('he3_low', s), high: mean('he3_high', s) }));
+}
+
+/** Area-weighted median of the He-3 map below 70 degrees: what a typical patch of soil reads. */
+export function soilMedian(): number | null {
+  const { manifest, grids } = load();
+  const l: GridLayer | undefined = manifest.layers.he3, g = grids.he3;
+  if (!l || !g) return null;
+  const bins = new Float64Array(4096);
+  let total = 0;
+  for (let row = 0; row < l.height; row++) {
+    const lat = 90 - (row + 0.5) * (180 / l.height);
+    if (Math.abs(lat) > HE3_MAX_LAT) continue;
+    const w = Math.cos((lat * Math.PI) / 180);
+    for (let col = 0; col < l.width; col++) {
+      const raw = g[row * l.width + col];
+      if (raw === l.nodata) continue;
+      bins[Math.max(0, Math.min(4095, Math.round((raw * l.scale + l.offset) * 100)))] += w;
+      total += w;
+    }
+  }
+  let acc = 0;
+  for (let i = 0; i < bins.length; i++) { acc += bins[i]; if (acc >= total / 2) return i / 100; }
+  return null;
+}
+
+export const modelDate = (): string | null => load().manifest.generated ?? null;

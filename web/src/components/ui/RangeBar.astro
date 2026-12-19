@@ -1,0 +1,19 @@
+---
+import { rangeGeometry, type Mark } from './range';
+import './range.css';
+interface Props {
+  low: number; central: number; high: number; min?: number; max?: number; marks?: Mark[];
+  lowLabel?: string; centralLabel?: string; highLabel?: string; label: string; compact?: boolean; showLegend?: boolean;
+}
+const p = Astro.props;
+const g = rangeGeometry(p);
+---
+<div class:list={['rangebar', { compact: p.compact }]} role="img" aria-label={p.label}>
+  <div class="track">
+    <span class="band" style={`inset-inline-start:${g.band.left}%;width:${g.band.width}%`}></span>
+    {g.marks.map((m) => <span class={`mark ${m.kind}`} style={`inset-inline-start:${m.at}%`} title={m.label}></span>)}
+    <span class="central" style={`inset-inline-start:${g.central}%`}></span>
+  </div>
+  {(p.lowLabel || p.highLabel) && <div class="ends" aria-hidden="true"><span>{p.lowLabel}</span>{p.centralLabel && <span class="c">{p.centralLabel}</span>}<span>{p.highLabel}</span></div>}
+  {p.showLegend && g.marks.some((m) => m.label) && <div class="marks-legend" aria-hidden="true">{g.marks.filter((m) => m.label).map((m) => <span class={m.kind}>{m.label}</span>)}</div>}
+</div>

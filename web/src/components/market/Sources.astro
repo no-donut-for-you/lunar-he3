@@ -1,0 +1,27 @@
+---
+import type { T } from '@/i18n/t';
+import SectionHead from './SectionHead.astro';
+interface Src { id: string; title: string; publisher: string; url: string; date: string | null; accessed?: string }
+interface Props { t: T; items: Src[]; date: (d: string | null) => string }
+const { t, items, date } = Astro.props;
+---
+<section id="sources" aria-labelledby="sources-title">
+  <SectionHead kicker={t('market.sources')} title={t('market.sourcesTitle', { n: items.length })} id="sources-title" />
+  <ol class="sources">
+    {items.map((s) => (
+      <li id={`src-${s.id}`}>
+        <a href={s.url} rel="noopener nofollow">{s.title}</a>
+        <span>{s.publisher}{s.date ? `, ${date(s.date)}` : s.accessed ? `, ${t('market.accessed', { date: date(s.accessed) })}` : ''}</span>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .sources { margin: 0; padding-inline-start: 2.2em; font-size: var(--fs-small); color: var(--muted); columns: 2 360px; column-gap: var(--s-7); }
+  li { padding: var(--s-2) var(--s-2); margin-inline-start: calc(-1 * var(--s-2)); border-radius: var(--r-sm); break-inside: avoid; scroll-margin-top: calc(var(--header-h) + var(--s-6)); transition: background var(--t-slow); }
+  li::marker { font-variant-numeric: tabular-nums; color: var(--info); }
+  li:target { background: var(--accent-soft); }
+  a { color: var(--text); text-decoration-color: var(--line-2); overflow-wrap: anywhere; }
+  a:hover { text-decoration-color: currentColor; }
+  span { display: block; }
+</style>

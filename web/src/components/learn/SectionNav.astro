@@ -1,0 +1,20 @@
+---
+/** Previous and next section at the end of a method section. */
+import type { T } from '@/i18n/t';
+import type { MethodSection } from './methodSections';
+interface Props { t: T; prev?: MethodSection; next?: MethodSection }
+const { t, prev, next } = Astro.props;
+const label = (s: MethodSection) => (s.num ? `${s.num.padStart(2, '0')} · ${s.title}` : s.title);
+---
+<nav class="sec-nav" aria-label={t('method.sectionNav')}>
+  {prev ? <a class="prev" href={`#${prev.id}`}><span class="sr-only">{t('method.prev')}: </span>{label(prev)}</a> : <span></span>}
+  {next && <a class="btn btn-primary btn-arrow next" href={`#${next.id}`}><span class="sr-only">{t('method.next')}: </span>{label(next)}</a>}
+</nav>
+<style>
+  .sec-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-6) 0 var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+  .prev { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 48px; color: var(--text-2); text-decoration: none; font-weight: 500; }
+  .prev::before { content: "‹"; font-size: 1.3em; color: var(--muted); }
+  [dir='rtl'] .prev::before { content: "›"; }
+  .prev:hover { color: var(--text); }
+  .next { min-height: 48px; text-decoration: none; color: var(--accent-ink) !important; max-width: 100%; text-align: start; }
+</style>

@@ -1,0 +1,61 @@
+---
+import NumberKind from '@/components/ui/NumberKind.astro';
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { marketFor } from '@/data/market';
+import { inventory, looPpb, roundTonnes } from './data';
+interface Props { t: T; locale: Locale }
+const { t, locale } = Astro.props;
+const num = new Intl.NumberFormat(locale.code);
+const dec = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 });
+const money = new Intl.NumberFormat(locale.code, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const inv = inventory();
+const tonnes = inv?.tonnesTop3m;
+// The two richest plains (Mare Tranquillitatis, western Oceanus Procellarum): their medians bound "10 to 11 ppb".
+const plains = Object.values(inv?.medianPpb ?? {}).sort((a, b) => b - a).slice(0, 2);
+const price = marketFor(locale.code).price.current;
+const items = [
+  tonnes && {
+    kind: 'modelled' as const, value: t('home.three.he3Value', { n: num.format(roundTonnes(tonnes.central)) }),
+    label: t('home.three.he3Label'), note: t('home.three.he3Range', { low: num.format(roundTonnes(tonnes.low)), high: num.format(roundTonnes(tonnes.high)) }),
+  },
+  plains.length === 2 && {
+    kind: 'modelled' as const, value: t('home.three.ppbValue', { low: num.format(Math.round(plains[1])), high: num.format(Math.round(plains[0])) }),
+    label: t('home.three.ppbLabel'), note: t('home.three.ppbRange', { n: dec.format(looPpb()) }),
+  },
+  {
+    kind: 'claimed' as const, value: t('inspect.range', { low: money.format(price.low), high: money.format(price.high) }),
+    label: t('home.three.priceLabel'), note: t('home.three.priceNote'),
+  },
+].filter((x) => !!x);
+---
+<section class="three card" aria-labelledby="three-title">
+  <div class="three-intro">
+    <h2 id="three-title" class="label-mono">{t('home.three.title')}</h2>
+    <p>{t('home.three.lead')}</p>
+    <p class="three-kinds"><NumberKind t={t} kind="measured" /> <NumberKind t={t} kind="claimed" /> <NumberKind t={t} kind="modelled" /></p>
+  </div>
+  {items.map((x) => (
+    <div class="three-item">
+      <NumberKind t={t} kind={x.kind} />
+      <p class="num-big">{x.value}</p>
+      <p class="three-label">{x.label}</p>
+      <p class="three-note">{x.note}</p>
+    </div>
+  ))}
+</section>
+<style>
+  .three { display: grid; grid-template-columns: minmax(0, 0.85fr) repeat(3, minmax(0, 1fr)); overflow: hidden; }
+  .three > * { padding: var(--s-5) var(--s-5) var(--s-6); }
+  .three > * + * { border-inline-start: 1px solid var(--line); }
+  .three p { margin: 0; }
+  .three h2 { color: var(--text-2); margin: 0 0 var(--s-3); font-weight: 500; }
+  .three-intro > p { color: var(--text-2); font-size: var(--fs-small); }
+  .three-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s-4) !important; }
+  .three-item { display: grid; align-content: start; justify-items: start; gap: var(--s-2); }
+  .three-item .num-big { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); margin-top: var(--s-2); }
+  .three-label { color: var(--text-2); font-size: var(--fs-small); }
+  .three-note { font-family: var(--mono); font-size: var(--fs-label); color: var(--text-2); }
+  @media (max-width: 1100px) { .three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three > :nth-child(3) { border-inline-start: 0; } .three > :nth-child(n + 3) { border-top: 1px solid var(--line); } }
+  @media (max-width: 600px) { .three { grid-template-columns: minmax(0, 1fr); } .three > * + * { border-inline-start: 0; border-top: 1px solid var(--line); } }
+</style>

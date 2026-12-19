@@ -1,0 +1,185 @@
+import {
+  Cartesian2, Cartesian3, Cartographic, Color, ConstantProperty, Ellipsoid, Entity, GeographicTilingScheme,
+  HorizontalOrigin, ImageryLayer, LabelStyle, Math as CMath, NearFarScalar, Rectangle, ScreenSpaceEventHandler,
+  ScreenSpaceEventType, UrlTemplateImageryProvider, VerticalOrigin, Viewer,
+} from 'cesium';
+// Cesium's widget CSS is fetched with the globe, so it never blocks the atlas page's first paint.
+import widgetsCss from 'cesium/Build/Cesium/Widgets/widgets.css?url';
+import type { Mission, Point } from './types';
+import { MOON_RADIUS_KM } from './geo';
+
+Ellipsoid.default = Ellipsoid.MOON;
+const MOON = Ellipsoid.MOON;
+const PICK = Color.WHITE;
+const INFO = Color.fromCssColorString('#8fb8ff');
+const INK = Color.fromCssColorString('#06070a');
+
+/** Adds Cesium's stylesheet once; resolves when it has loaded (or failed: the globe still works without it). */
+export function loadWidgetsCss(): Promise<void> {
+  if (document.querySelector('link[data-cesium]')) return Promise.resolve();
+  return new Promise((resolve) => {
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: widgetsCss });
+    link.dataset.cesium = '';
+    link.onload = link.onerror = () => resolve();
+    document.head.append(link);
+  });
+}
+
+export interface TileSource { url: string; maxZoom: number; credit?: string }
+
+function layerFrom(src: TileSource, alpha = 1): ImageryLayer {
+  const provider = new UrlTemplateImageryProvider({
+    url: src.url,
+    tilingScheme: new GeographicTilingScheme({ ellipsoid: MOON }),
+    maximumLevel: src.maxZoom,
+    rectangle: Rectangle.MAX_VALUE,
+    credit: src.credit,
+  });
+  provider.errorEvent.addEventListener(() => { /* missing tiles at the poles or edges are expected */ });
+  return new ImageryLayer(provider, { alpha });
+}
+
+export class Globe {
+  readonly viewer: Viewer;
+  private overlay: ImageryLayer | null = null;
+  private pickEntity: Entity | null = null;
+  private missionEntities: Entity[] = [];
+  private handler: ScreenSpaceEventHandler;
+
+  constructor(container: HTMLElement, base: TileSource, onPick: (p: Point) => void) {
+    this.viewer = new Viewer(container, {
+      ellipsoid: MOON,
+      baseLayer: layerFrom(base),
+      baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false, navigationHelpButton: false,
+      animation: false, timeline: false, fullscreenButton: false, infoBox: false, selectionIndicator: false,
+      skyAtmosphere: false, requestRenderMode: true, maximumRenderTimeChange: Infinity,
+    });
+    const { scene } = this.viewer;
+    scene.globe.showGroundAtmosphere = false;
+    scene.globe.enableLighting = false;
+    scene.globe.baseColor = Color.fromCssColorString('#2a2a2e');
+    if (scene.sun) scene.sun.show = false;
+    if (scene.moon) scene.moon.show = false;
+    scene.fog.enabled = false;
+    scene.screenSpaceCameraController.minimumZoomDistance = 20_000;
+    scene.screenSpaceCameraController.maximumZoomDistance = 20_000_000;
+    (this.viewer.cesiumWidget.creditContainer as HTMLElement).style.display = 'none';
+
+    if (import.meta.env.DEV) (window as unknown as { __helunar: Globe }).__helunar = this;
+    this.handler = new ScreenSpaceEventHandler(scene.canvas);
+    this.handler.setInputAction((e: { position: Cartesian2 }) => {
+      const p = this.pick(e.position);
+      if (p) onPick(p);
+    }, ScreenSpaceEventType.LEFT_CLICK);
+  }
+
+  pick(pos: Cartesian2): Point | null {
+    const c = this.viewer.camera.pickEllipsoid(pos, MOON);
+    if (!c) return null;
+    const g = Cartographic.fromCartesian(c, MOON);
+    return { lat: CMath.toDegrees(g.latitude), lon: CMath.toDegrees(g.longitude) };
+  }
+
+  setOverlay(src: TileSource | null, alpha = 0.85) {
+    const layers = this.viewer.imageryLayers;
+    if (this.overlay) layers.remove(this.overlay, true);
+    this.overlay = null;
+    if (src) { this.overlay = layerFrom(src, alpha); layers.add(this.overlay); }
+    this.viewer.scene.requestRender();
+  }
+
+  /** Flies to a point; heightKm is the camera height above the surface. */
+  /** Resolves once the first view's tiles are on screen (or after 5 s), so the poster can hand over without a grey flash. */
+  whenPainted(): Promise<void> {
+    const g = this.viewer.scene.globe;
+    return new Promise((resolve) => {
+      const done = () => { off(); clearTimeout(timer); resolve(); };
+      const off = g.tileLoadProgressEvent.addEventListener((queued: number) => { if (queued === 0 && g.tilesLoaded) requestAnimationFrame(() => requestAnimationFrame(done)); });
+      const timer = setTimeout(done, 5000);
+      this.viewer.scene.requestRender();
+    });
+  }
+
+  flyTo(p: Point, heightKm = 1500, duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1.6) {
+    this.viewer.camera.flyTo({ destination: Cartesian3.fromDegrees(p.lon, p.lat, heightKm * 1000, MOON), duration });
+  }
+
+  setView(p: Point, heightKm = 6000) {
+    this.viewer.camera.setView({ destination: Cartesian3.fromDegrees(p.lon, p.lat, heightKm * 1000, MOON) });
+  }
+
+  zoom(factor: number) {
+    const cam = this.viewer.camera;
+    const h = MOON.cartesianToCartographic(cam.position)?.height ?? 5e6;
+    if (factor > 1) cam.zoomOut(h * (factor - 1)); else cam.zoomIn(h * (1 - factor));
+    this.viewer.scene.requestRender();
+  }
+
+  rotate(dLonDeg: number, dLatDeg: number) {
+    const cam = this.viewer.camera;
+    cam.rotateRight(CMath.toRadians(dLonDeg));
+    cam.rotateUp(CMath.toRadians(dLatDeg));
+    this.viewer.scene.requestRender();
+  }
+
+  /** The surface point under client coordinates (hover readout). */
+  pointAt(clientX: number, clientY: number): Point | null {
+    const r = this.viewer.scene.canvas.getBoundingClientRect();
+    return this.pick(new Cartesian2(clientX - r.left, clientY - r.top));
+  }
+
+  /** Center of the screen on the surface, used for keyboard inspect. */
+  centerPoint(): Point | null {
+    const canvas = this.viewer.scene.canvas;
+    return this.pick(new Cartesian2(canvas.clientWidth / 2, canvas.clientHeight / 2));
+  }
+
+  setPick(p: Point | null, radiusKm: number) {
+    const ents = this.viewer.entities;
+    if (this.pickEntity) ents.remove(this.pickEntity);
+    this.pickEntity = null;
+    if (p) {
+      const radius = Math.min(radiusKm, MOON_RADIUS_KM) * 1000;
+      this.pickEntity = ents.add({
+        position: Cartesian3.fromDegrees(p.lon, p.lat, 0, MOON),
+        point: { pixelSize: 10, color: PICK, outlineColor: INK, outlineWidth: 2.5 },
+        ellipse: { semiMajorAxis: radius, semiMinorAxis: radius, material: PICK.withAlpha(0.06), outline: true, outlineColor: PICK.withAlpha(0.85), height: 0 },
+      });
+    }
+    this.viewer.scene.requestRender();
+  }
+
+  setMissions(missions: Mission[], visible: boolean, onPick: (m: Mission) => void) {
+    const ents = this.viewer.entities;
+    this.missionEntities.forEach((e) => ents.remove(e));
+    this.missionEntities = [];
+    if (!visible) { this.viewer.scene.requestRender(); return; }
+    for (const m of missions) {
+      const color = m.status === 'planned' ? INFO.withAlpha(0.6) : INFO;
+      const e = ents.add({
+        id: `mission-${m.id}`,
+        position: Cartesian3.fromDegrees(m.lon, m.lat, 0, MOON),
+        point: { pixelSize: 7, color, outlineColor: INK, outlineWidth: 1.5 },
+        label: {
+          text: m.name, font: '500 13px "Inter Variable", system-ui, sans-serif', fillColor: Color.WHITE, outlineColor: INK, outlineWidth: 3,
+          style: LabelStyle.FILL_AND_OUTLINE, horizontalOrigin: HorizontalOrigin.LEFT, verticalOrigin: VerticalOrigin.CENTER,
+          pixelOffset: new Cartesian2(8, 0), translucencyByDistance: new NearFarScalar(1.5e6, 1, 6e6, 0),
+        },
+      });
+      e.description = new ConstantProperty(m.id);
+      this.missionEntities.push(e);
+    }
+    this.handler.setInputAction((e: { position: Cartesian2 }) => {
+      const picked = this.viewer.scene.pick(e.position);
+      const id = picked?.id?.id as string | undefined;
+      const m = id?.startsWith('mission-') ? missions.find((x) => `mission-${x.id}` === id) : undefined;
+      if (m) onPick(m);
+    }, ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
+    this.viewer.scene.requestRender();
+  }
+
+  destroy() {
+    this.handler.destroy();
+    this.viewer.destroy();
+  }
+}

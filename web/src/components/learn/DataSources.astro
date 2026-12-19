@@ -1,0 +1,50 @@
+---
+import type { T } from '@/i18n/t';
+import { manifest, type Source } from '@/story/legends';
+interface Props { t: T }
+const { t } = Astro.props;
+const m = manifest();
+const seen = new Map<string, Source & { layers: string[] }>();
+for (const l of Object.values(m.layers ?? {})) {
+  const s = l.source;
+  if (!s?.licence) continue;
+  const row = seen.get(s.title) ?? { ...s, layers: [] };
+  if (l.title) row.layers.push(l.title);
+  seen.set(s.title, row);
+}
+const rows = [...seen.values()];
+const doi = (c = '') => c.match(/doi:\s*(\S+)/i)?.[1]?.replace(/[.,;]$/, '');
+---
+<section class="data card" aria-labelledby="data-title">
+  <div class="head">
+    <h4 id="data-title">{t('learn.data.title')}</h4>
+    <p>{t('learn.data.lead', { model: m.model ?? '', date: m.generated ?? '' })}</p>
+  </div>
+  <ol class="rows">
+    {rows.map((r) => (
+      <li>
+        <div class="name">{r.title}<span>{r.layers.join(' · ')}</span></div>
+        <dl>
+          <div><dt>{t('learn.data.provider')}</dt><dd>{r.credit}</dd></div>
+          <div><dt>{t('learn.data.resolution')}</dt><dd>{r.resolution}</dd></div>
+          <div><dt>{t('learn.data.license')}</dt><dd>{r.licence}</dd></div>
+          <div><dt>{t('learn.data.reference')}</dt><dd>{doi(r.citation) ? <a href={`https://doi.org/${doi(r.citation)}`} rel="noopener">{r.citation}</a> : r.citation}</dd></div>
+        </dl>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .data { margin: var(--s-5) 0 var(--s-6); overflow: hidden; font-size: var(--fs-small); border-color: var(--line-2); }
+  .head { padding: var(--s-5) var(--s-5) var(--s-3); }
+  h4 { margin: 0 0 var(--s-1); font-size: var(--fs-h3); font-weight: 600; }
+  .head p { margin: 0; color: var(--text-2); }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { padding: var(--s-4) var(--s-5); border-top: 1px solid var(--line); margin: 0; }
+  .name { color: var(--text); font-weight: 600; font-size: var(--fs-ui); }
+  .name span { display: block; font-weight: 400; color: var(--muted); font-size: var(--fs-small); }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-5); margin: var(--s-3) 0 0; }
+  dt { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+  dd { margin: 2px 0 0; color: var(--text-2); overflow-wrap: anywhere; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,87 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { createGlobe, type Globe, type View } from './ortho';
+import { createCpuGlobe } from './cpu';
+import Legend, { type LegendSpec } from './Legend';
+import './story.css';
+
+export interface StoryView { layer?: string; lat?: number; lon?: number; zoom?: number }
+interface Props { views: StoryView[]; images: Record<string, string>; label: string; legends: Record<string, LegendSpec> }
+
+const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+const MIX: Record<string, number> = { he3: 0.92, tio2: 0.72, illumination: 0.85 };
+
+/** Sticky globe that follows the chapter in view (event "story:chapter" from progress.ts), with a legend for overlays. */
+export default function StoryGlobe({ views, images, label, legends }: Props) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [layer, setLayer] = useState('basemap');
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    // Start the GPU work in its own task, after hydration, so neither task blocks the main thread for long.
+    let stop = () => {};
+    const id = setTimeout(() => { stop = start() ?? stop; }, 0);
+    return () => { clearTimeout(id); stop(); };
+  }, []);
+
+  function start() {
+    const c = canvas.current;
+    if (!c) return;
+    let globe: Globe;
+    try { globe = createGlobe(c) ?? createCpuGlobe(c); } catch { globe = createCpuGlobe(c); }
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const v0 = views[0] ?? {};
+    let cur: View = { lat: v0.lat ?? 8, lon: v0.lon ?? 10, zoom: v0.zoom ?? 1, layer: 'basemap', mix: 0 };
+    let anim = 0, alive = true, idx = -1;
+    const render = () => globe.draw(cur);
+    // Phones get the 1024 px textures: the disc is under ~1100 device pixels, so 2048 only costs bytes.
+    const small = c.clientWidth * devicePixelRatio < 1100;
+    const src = (l: string) => (small ? images[l].replace('_2048', '_1024') : images[l]);
+    const load = (l: string) => (images[l] ? globe.load(l, src(l)).then(() => true, () => false) : Promise.resolve(false));
+
+    const goTo = async (v: StoryView) => {
+      const want = v.layer && images[v.layer] ? v.layer : 'basemap';
+      const layerOk = want === 'basemap' || (await load(want));
+      if (!alive) return;
+      const to: View = { lat: v.lat ?? cur.lat, lon: v.lon ?? cur.lon, zoom: Math.min(1.06, v.zoom ?? 1), layer: layerOk ? want : 'basemap', mix: layerOk && want !== 'basemap' ? MIX[want] ?? 0.8 : 0 };
+      setLayer(to.layer);
+      const from = { ...cur };
+      let dLon = to.lon - from.lon; if (dLon > 180) dLon -= 360; if (dLon < -180) dLon += 360;
+      cancelAnimationFrame(anim);
+      const t0 = performance.now(), dur = reduce ? 0 : 1100;
+      const swap = from.layer !== to.layer && from.mix > 0 && to.mix > 0;
+      const step = (now: number) => {
+        const k = dur ? ease(Math.min(1, (now - t0) / dur)) : 1;
+        const lay = swap ? (k < 0.5 ? from.layer : to.layer) : to.mix > 0 ? to.layer : from.layer;
+        const mix = swap ? (k < 0.5 ? from.mix * (1 - 2 * k) : to.mix * (2 * k - 1)) : from.mix + (to.mix - from.mix) * k;
+        cur = { lat: from.lat + (to.lat - from.lat) * k, lon: from.lon + dLon * k, zoom: from.zoom + (to.zoom - from.zoom) * k, layer: lay, mix };
+        render();
+        if (k < 1) anim = requestAnimationFrame(step); else cur = to;
+      };
+      anim = requestAnimationFrame(step);
+    };
+
+    // On phones the globe sits in the hero only, so it keeps the hero view.
+    const phone = matchMedia('(max-width: 860px)');
+    const activate = (i: number) => {
+      if (i === idx || !views[i] || (phone.matches && i > 0)) return;
+      idx = i;
+      goTo(views[i]);
+    };
+    const onChapter = (e: Event) => activate((e as CustomEvent<number>).detail);
+    globe.resize();
+    load('basemap').then(() => { if (!alive) return; render(); setReady(true); activate(Number(document.getElementById('story')?.dataset.active ?? 0)); });
+    document.addEventListener('story:chapter', onChapter);
+    const ro = new ResizeObserver(() => { globe.resize(); render(); });
+    ro.observe(c);
+    return () => { alive = false; document.removeEventListener('story:chapter', onChapter); ro.disconnect(); cancelAnimationFrame(anim); };
+  }
+
+  return (
+    <div class="sg">
+      <div class="sg-stage">
+        <canvas ref={canvas} class={`story-globe${ready ? ' ready' : ''}`} role="img" aria-label={label} />
+        <Legend spec={legends[layer]} />
+      </div>
+    </div>
+  );
+}

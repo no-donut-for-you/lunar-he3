@@ -1,0 +1,226 @@
+---
+id: story
+title: "Helium-3 on the Moon: the story in nine steps"
+lang: en
+status: draft
+updated: 2026-12-19
+# view.layer: he3 | tio2 | basemap | illumination. view.zoom: 1 (whole globe) to 2.4 (closest).
+# lat/lon are camera targets in degrees, east positive.
+chapters:
+  - id: sun-to-soil
+    title: "From the Sun to the soil"
+    view: { layer: basemap, lat: 0, lon: 0, zoom: 1 }
+    figure:
+      value: "about 1 in 2,400"
+      label: "Helium-3 atoms for each helium-4 atom in the solar wind (published values: 1 in 2,200 to 1 in 2,700)"
+      sources: [S3, S50, S1]
+    key:
+      short: "1 in 2,400"
+      kind: measured
+      format: "1 in {n}"
+      rangeCaption: "Published values, measured by spacecraft"
+      range: { low: 2200, central: 2400, high: 2700, min: 2000, max: 2800 }
+    body: >
+      The Sun blows a thin stream of particles into space, called the solar wind.
+      Earth's air and magnetic field keep it away from our ground. The Moon has
+      neither, so the particles hit its surface directly and get stuck in the dust,
+      a little at a time, for billions of years. Most are hydrogen. A few percent
+      are helium, and a tiny share of that helium is the rare light form,
+      helium-3.
+
+  - id: why-titanium
+    title: "Why titanium matters"
+    view: { layer: tio2, lat: 8.5, lon: 31.4, zoom: 2 }
+    figure:
+      value: "10 to 100 times"
+      label: "How much better the mineral ilmenite holds helium than other common Moon minerals"
+      sources: [S25, S2]
+    key:
+      short: "10 to 100×"
+      kind: measured
+    map: { site: tranquillitatis, layer: tio2 }
+    body: >
+      Not all Moon dust holds helium equally well. A dark, titanium-rich mineral
+      called ilmenite keeps it far better than the others. So soils made from
+      titanium-rich lava tend to hold the most helium-3. Satellites can map
+      titanium from orbit, which lets us estimate helium-3 in places no one has
+      visited. Even so, helium-3 is very rare: about 4 parts per billion in an
+      average soil sample.
+
+  - id: old-soil
+    title: "Old soil holds more"
+    view: { layer: basemap, lat: 9.6, lon: -20.1, zoom: 2.2 }
+    figure:
+      value: "2 to 3 m"
+      label: "Depth over which Apollo drill cores show roughly the same amount of solar wind gas"
+      sources: [S1, S2]
+    key:
+      short: "2 to 3 m"
+      kind: measured
+    map: { at: "9.6,-20.1", layer: basemap, label: "Copernicus crater" }
+    body: >
+      The longer a patch of soil has sat in the solar wind, the more helium it
+      has collected. Scientists call this maturity. Young craters, like
+      Copernicus here, throw out fresh rock that looks bright because it has not
+      been exposed for long. Small meteorites keep stirring the top layer, which
+      mixes the helium down through the first few meters.
+
+  - id: best-spots
+    title: "Where the best spots are"
+    view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
+    figure:
+      value: "about 10 to 11 ppb"
+      label: "Median of our central estimate on the richest titanium plains (Mare Tranquillitatis, western Oceanus Procellarum); a few spots exceed 18 ppb, beyond any sample, and the range at each point is wider. The one soil measured in western Procellarum, Chang'e-5, gave 3.7 ppb in one study and 11.2 ppb in another"
+      sources: [M1, S1, S5, S23, S32, S49, S46]
+    key:
+      short: "10 to 11 ppb"
+      kind: modelled
+      ref: "site:Apollo 11"
+      format: "{n} ppb"
+      rangeCaption: "At the Apollo 11 site: our range, and the soil measured there"
+      measured: "Apollo 11 soil"
+    map: { site: procellarum }
+    body: >
+      Put titanium and solar wind together and two dark plains stand out on the
+      near side: Mare Tranquillitatis, where Apollo 11 landed, and the huge
+      Oceanus Procellarum. The far side gets more solar wind in our model,
+      because the near side is shaded by Earth's magnetic tail for a few days
+      each month. But the one far-side soil measured so far, from Chang'e-6,
+      suggests that its helium follows the mineral ilmenite instead, so this
+      is not confirmed. And the far side has
+      few titanium-rich plains: its highlands come out at about 1.6 ppb.
+
+  - id: how-much
+    title: "How much is there"
+    view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
+    figure:
+      value: "about 50 to 100 kg per km²"
+      label: "Helium-3 in the top 3 m of the richest soil, at 10 to 20 ppb (our median on the best plains to the highest published estimates)"
+      sources: [M1, S1, S5, S23, S25, E1]
+    key:
+      kind: modelled
+      ref: inventory
+      format: "{n} t"
+      unit: "t"
+      caption: "helium-3 in the top 3 m, whole Moon, central estimate"
+      marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
+    map: { site: tranquillitatis }
+    body: >
+      Our central estimate is about 423,000 tonnes of helium-3 in the top 3
+      meters, within a range of about 67,000 to 1,320,000 tonnes. About 61% of
+      it sits in low-titanium soil, mostly highlands, where the estimate rests
+      on a fit to only 9 sites. Published estimates for the whole Moon range from about 650,000 to
+      about 2.5 million tonnes. The spread is large mainly because
+      studies assume different soil depths and densities, and different helium
+      amounts in the highlands. Either way, it is spread very thin. Even in the
+      best places, a square kilometer of land, dug 3 meters deep, holds only
+      about 50 to 100 kilograms of helium-3.
+
+  - id: getting-it-out
+    title: "How you would get it out"
+    view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
+    figure:
+      value: "about 130 tonnes"
+      label: "Soil to dig for 1 gram of helium-3 at 11 ppb, our median on the best plains, with realistic recovery (about 72 tonnes at 20 ppb)"
+      sources: [M1, S22, S34, E1]
+    key:
+      short: "130 t per gram"
+      kind: modelled
+    map: { site: tranquillitatis }
+    body: >
+      Helium-3 does not sit in pockets you can drill. You would scoop up loose
+      soil, sieve out the finest dust, and heat it to about 700 °C. That frees
+      80 to 90% of the trapped helium-3. Then you separate it from far larger
+      amounts of hydrogen and ordinary helium. The hard part is scale: machines
+      would have to dig and heat huge amounts of soil for a very small yield.
+
+  - id: who-wants-it
+    title: "Who wants it and why"
+    view: { layer: basemap, lat: 15, lon: -20, zoom: 1.2 }
+    figure:
+      value: "up to 10,000 liters a year"
+      label: "Helium-3 that cooling maker Bluefors agreed to buy from Interlune, 2028 to 2037 (about 1.35 kg)"
+      sources: [S10, S9, S48]
+    key:
+      short: "up to 10,000 L a year"
+      kind: claimed
+    map: { site: procellarum }
+    body: >
+      Today the demand is not for power plants. It comes from super-cold
+      refrigerators used in quantum computers and physics labs, and from
+      radiation detectors. On Earth, helium-3 comes mostly from the slow decay
+      of tritium, and only thousands of liters become available each year. So a
+      few buyers have signed deals for helium-3 from the Moon, before anyone has
+      collected any. The seller says its first deliveries may be helium-3
+      separated from helium on Earth.
+
+  - id: fusion-power
+    title: "Could it power the Earth?"
+    view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
+    figure:
+      value: "about 500 km² a year"
+      label: "Rich soil to dig, 3 m deep, to make 10% of the world's expected electricity in 2040"
+      sources: [S1, E1]
+    key:
+      short: "500 km² a year"
+      kind: modelled
+    map: { site: procellarum }
+    body: >
+      In theory, helium-3 could fuel a kind of fusion that makes little
+      radioactive waste. One gram could release as much heat as burning about
+      24 tonnes of coal. But no reactor has produced power from it yet, and it
+      needs fuel about three times hotter than today's leading fusion
+      experiments. Supplying a tenth of the world's electricity would mean
+      digging up hundreds of square kilometers every year.
+
+  - id: unknowns
+    title: "What we still don't know"
+    view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
+    figure:
+      value: "9 sites"
+      label: "Landing sites with measured helium-3 that our map is tuned to, all on the near side"
+      sources: [M1, S23, S32, S46, S49]
+    key:
+      short: "9 sites"
+      kind: measured
+      ref: "site:Chang'e-5"
+      format: "{n} ppb"
+      rangeCaption: "At Chang'e-5, a site the map was not tuned on: our range, and two measured soils"
+      measured: "Li 2023"
+      marks: [{ value: 11.2, kind: measured, label: "Zhang 2024" }]
+    map: { site: shackleton, layer: illumination }
+    body: >
+      Our map is an estimate tuned on soil from just 9 places. At a place it
+      was not tuned on, expect it to be off by about 3.3 ppb. Chinese samples
+      we kept out of the tuning are a mixed check. At Chang'e-6 the map reads
+      about 2.2 times the measured value, mostly because the titanium seen
+      from orbit is higher than in the soil. At Chang'e-5 two studies
+      disagree (3.7 and 11.2 ppb), and the map's 8.3 ppb lies between them.
+      The richest spots on it have
+      never been sampled. Some helium may have leaked from samples on
+      the way to Earth, so real values could be higher. Nobody knows how much
+      helium the very cold poles keep, so the map marks them "not constrained".
+      And no one has yet shown that mining it can pay.
+---
+
+# Sources
+
+Each chapter's `sources` list covers its figure and every number in its body.
+
+- **M1** Helunar model LHA-1.1. See "How the map is made" for the formula, inputs, calibration on 9 sites and the range. Medians: Mare Tranquillitatis 11.3 ppb, western Oceanus Procellarum 10.3 ppb, far-side highlands 1.6 ppb; global total in the top 3 m at 1,660 kg/m³ about 423,000 t central, 67,000 t low and 1,320,000 t high; about 61% of the central total in low-titanium (mostly highland) cells, resting on the 9-site fit intercept (241,000 to 685,000 t across its leave-one-out range); about 1% above 70° latitude, where the map makes no claim (central without it about 419,000 t). Only a few small spots exceed 18 ppb, the highest bulk-soil value measured.
+- **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 to 167. https://doi.org/10.1177/0309133314567585. Used for: 2 to 3 m constant-depth profile in drill cores; about 0.10 g/m² for the richest maria (2 × 10⁸ kg over 2 million km² at 3 m); 500 km² a year for 10% of projected 2040 world electricity (40,000 TWh) at 50% efficiency; solar wind He/H about 0.04; possible sample loss up to 40%.
+- **S2** Fegley, B. and Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. In *Resources of Near-Earth Space*, University of Arizona Press. Cited through S1. Average 4.2 ± 3.4 ppb in Apollo and Luna soils (Ding et al. 2023 give an Apollo average of 3.59 ppb).
+- **S3** Coplan, Ogilvie, Bochsler and Geiss. The relative abundance of ³He⁺⁺ in the solar wind. ISEE-3 spacecraft data, 1978 to 1981: solar wind ³He/⁴He about 4.3 × 10⁻⁴, in agreement with the Apollo foil measurements. NASA technical report: https://ntrs.nasa.gov/citations/19840005043. Ulysses data give about 3.75 × 10⁻⁴; Chang'e-5 soil gives 4.02 × 10⁻⁴ (S32 in the methodology).
+- **S5** Fa, W. and Jin, Y.-Q. (2007). Quantitative estimation of helium-3 spatial distribution in the lunar regolith layer. *Icarus* 190, 15 to 23. https://doi.org/10.1016/j.icarus.2007.03.014. More than 20 ppb in Mare Tranquillitatis and Oceanus Procellarum; global total about 6.5 × 10⁸ kg.
+- **S9** US Department of Energy Isotope Program. Supply and demand of helium-3. https://www.isotopes.gov/Supply-and-Demand-of-Helium-3 ("thousands of liters" made available a year, from tritium decay).
+- **S10** Bluefors press release (2025-09-16). Bluefors to source helium-3 from the Moon with Interlune. https://bluefors.com/news/bluefors-to-source-helium-3-from-the-moon-with-interlune-to-power-next-phase-of-quantum-industry-growth/. 10,000 liters is about 1.35 kg at 7,430 liters per kg.
+- **S22** Olson, A. D. S. (2021). Lunar helium-3: mining concepts, extraction research, and potential ISRU synergies. NASA KSC, AIAA ASCEND 2021. https://ntrs.nasa.gov/citations/20210022801. 1 g of ³He from 75 t mined at 20 ppb (Wisconsin Mark III); release with temperature.
+- **S34** Sviatoslavsky, I. N. (1992). Lunar He-3 mining: improvements on the design of the UW Mark II lunar miner. WCSAR-TR-AR3-9201-2, University of Wisconsin. https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/wcsar9201-2.pdf. 80 to 90% of ³He released at 700 °C (Gibson 1971).
+- **S50** Heber, V. S. et al. (2009). Noble gas composition of the solar wind as collected by the Genesis mission. *Geochimica et Cosmochimica Acta* 73, 7414 to 7432. https://doi.org/10.1016/j.gca.2009.09.013. Solar wind ³He/⁴He (4.64 ± 0.09) × 10⁻⁴, about 1 in 2,200.
+- **S23** Slyuta, E. N., Abdrakhimov, A. M. and Galimov, E. M. (2007). LPSC XXXVIII, abstract 2175. https://www.lpi.usra.edu/meetings/lpsc2007/pdf/2175.pdf. Site helium-3 values for Apollo 11, 12, 14, 15, 16, 17 and Luna 16, 20, 24; global total about 2.47 million t.
+- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. Chang'e-5 soil: 3.74 ppb of ³He, where the map reads 8.3 ppb.
+- **S49** Zhang, X., Su, F., Avice, G., Stuart, F. M. et al. (2024). *Earth and Planetary Science Letters* 637, 118725. https://doi.org/10.1016/j.epsl.2024.118725. A second Chang'e-5 soil, measured the same way on a different scoop: 11.2 ppb of ³He.
+- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 to 892. https://doi.org/10.1038/s41561-026-02042-w. Chang'e-6 soil: 4.42 ppb of ³He, where the map reads 9.9 ppb (about 2.2 times). With the TiO₂ measured in the soil the map would read 4.8 ppb; its helium follows ilmenite, not extra far-side solar wind.
+- **S48** GeekWire (2026). Interlune's Cold Capture: first helium-3 shipments likely to come from helium on Earth. https://www.geekwire.com/2026/interlune-helium-3-cold-capture-moon/
+- **S25** Ding, C. et al. (2023). *IEEE JSTARS* 16, 2764 to 2776. https://doi.org/10.1109/JSTARS.2023.3253499. Ilmenite retains 10 to 100 times more helium than pyroxene, olivine or plagioclase; 0.083 to 0.114 g/m² at the Chang'e-3 site.
+- **E1** Our arithmetic, from the engineering review: soil to dig = 1 g ÷ (C × 10⁻⁹ × 0.69), with 0.69 the overall recovery (90% of the helium kept with the fine dust, 85% released at 700 °C, 90% captured). That gives about 130 t at 11 ppb and 72 t at 20 ppb, consistent with S22. Helium-3 per km² to 3 m = C × 10⁻⁹ × 1,660 kg/m³ × 3 m × 10⁶ m², about 5 kg per ppb: about 50 kg at 10 ppb, 100 kg at 20 ppb. One gram of ³He releases about 163 MWh of heat in D-³He fusion (18.35 MeV per reaction); coal at about 24 MJ/kg gives the same heat from about 24 t. "About three times hotter": D-T fusion works best near 20 keV, D-³He near 60 keV (NASA, https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf).

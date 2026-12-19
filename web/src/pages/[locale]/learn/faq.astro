@@ -1,0 +1,63 @@
+---
+import Base from '@/layouts/Base.astro';
+import LearnHead from '@/components/learn/LearnHead.astro';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+import { translator } from '@/i18n/t';
+import { getDoc } from '@/i18n/docs';
+import { splitAnswer } from '@/components/learn/answer';
+import ReadMark from '@/components/learn/ReadMark.astro';
+import NextStep from '@/components/ui/NextStep.astro';
+import { href } from '@/i18n/paths';
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const t = translator(locale);
+const doc = await getDoc(locale, 'faq');
+const qs = doc?.data.questions ?? [];
+const title = doc?.data.title ?? t('learn.faq');
+const notes = doc?.rendered?.html ?? '';
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a.trim() } })) };
+---
+<Base locale={locale} title={title} description={t('learn.faqLead')}>
+  <div class="wrap">
+    <LearnHead locale={locale} t={t} title={title} crumb={t('learn.cards.faqTitle')} lead={t('learn.faqLead')} />
+    <div class="faq">
+      {qs.map((q) => {
+        const [first, rest] = splitAnswer(q.a);
+        return (
+          <details class="qa" id={q.id}>
+            <summary><h2>{q.q}</h2></summary>
+            <div class="answer">
+              <p class="short">{first}</p>
+              {rest && <p>{rest}</p>}
+              {q.sources?.length ? <p class="src">{t('learn.sources')}: {q.sources.join(', ')}</p> : null}
+            </div>
+          </details>
+        );
+      })}
+      <ReadMark page="faq" />
+      {notes && <section class="notes prose" set:html={notes} />}
+    </div>
+    <div class="end"><NextStep kicker={t('nextStep')} title={t('learn.next.method.title')} body={t('learn.next.method.body')} href={href(locale, 'learn/method')} cta={t('learn.next.method.cta')} /></div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script>
+    const open = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el instanceof HTMLDetailsElement) el.open = true; };
+    open(); addEventListener('hashchange', open);
+  </script>
+</Base>
+<style>
+  .faq { max-width: 76ch; display: grid; gap: var(--s-3); }
+  .qa { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-2); scroll-margin-top: calc(var(--header-h) + var(--s-4)); transition: border-color var(--t-fast); }
+  .qa:hover, .qa[open] { border-color: var(--line-2); }
+  .qa summary { min-height: 56px; padding: var(--s-4) var(--s-5); }
+  .qa h2 { font-size: var(--fs-h3); font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  .qa summary:hover h2 { color: var(--accent-2); }
+  .answer { padding: 0 var(--s-6) var(--s-5) var(--s-5); }
+  .answer p { color: var(--text-2); margin: 0 0 var(--s-3); }
+  .answer .short { color: var(--text); font-size: var(--fs-body); }
+  .answer .src { font-size: var(--fs-small); color: var(--muted); }
+  .end { max-width: 76ch; margin: var(--s-8) 0 var(--s-9); }
+  .notes { margin-top: var(--s-7); font-size: var(--fs-small); color: var(--muted); }
+  .notes :global(h1) { font-size: var(--fs-h3); color: var(--text-2); }
+  .notes :global(li) { margin-bottom: var(--s-2); overflow-wrap: anywhere; }
+</style>
