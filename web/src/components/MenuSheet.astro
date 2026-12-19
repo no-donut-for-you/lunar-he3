@@ -16,7 +16,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-label={t('nav.menu')}>
   <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
 </button>
-<dialog class="menu-sheet" data-menu aria-label={t('nav.menu')}>
+<dialog class="menu-sheet" data-menu aria-label={t('nav.menu')} data-done-label={t('nav.done')}>
   <div class="ms-head">
     <span class="brand-sm">Helunar</span>
     <button type="button" class="ms-close" data-menu-close aria-label={t('nav.close')}><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></button>
@@ -28,7 +28,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       <li data-step={s.id} class:list={{ here: s.id === current }}>
         <a href={href(locale, s.page)} aria-current={s.id === current ? 'page' : undefined}>
           <span class="ms-n" aria-hidden="true"><span class="digits">{num(i)}</span><svg class="check" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-          <span class="ms-txt"><strong>{t(`nav.${s.id === 'story' ? 'home' : s.id}`)}</strong><span>{t(`nav.desc.${s.id}`)}</span></span>
+          <span class="ms-txt"><strong>{t(`nav.${s.id === 'story' ? 'home' : s.id}`)}<span class="sr-only" data-done-sr></span></strong><span>{t(`nav.desc.${s.id}`)}</span></span>
           {s.id === current && <span class="ms-tag label-mono">{t('nav.here')}</span>}
         </a>
       </li>
@@ -50,7 +50,13 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   const dlg = document.querySelector<HTMLDialogElement>('[data-menu]');
   document.querySelector('[data-menu-open]')?.addEventListener('click', () => {
     const done = visited();
-    dlg?.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => el.classList.toggle('done', done.includes(el.dataset.step ?? '') && !el.classList.contains('here')));
+    const label = dlg?.dataset.doneLabel ?? '';
+    dlg?.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => {
+      const isDone = done.includes(el.dataset.step ?? '') && !el.classList.contains('here');
+      el.classList.toggle('done', isDone);
+      const sr = el.querySelector<HTMLElement>('[data-done-sr]');
+      if (sr) sr.textContent = isDone ? ` ${label}` : '';
+    });
     dlg?.showModal();
   });
   dlg?.querySelector('[data-menu-close]')?.addEventListener('click', () => dlg.close());

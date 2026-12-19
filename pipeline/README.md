@@ -18,7 +18,7 @@ pipeline/.venv/bin/python -m pipeline grids [layer ...]  # values, COGs, grids, 
 pipeline/.venv/bin/python -m pipeline layers [layer ...] # same plus tiles
 ```
 
-Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finished steps are skipped (output newer than inputs); delete a file in `data/work/` or `data/tiles/<layer>/.done` to redo it. Raw downloads are about 3.0 GB.
+Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finished steps are skipped (output newer than inputs); delete a file in `data/work/` or `data/tiles/<layer>/.done` to redo it. Raw downloads are about 7.0 GB (4.0 GB of them for the operational layers: Diviner rock abundance and LOLA LDEM_128).
 
 ## Code map
 
@@ -30,6 +30,8 @@ Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finis
 | `ramps.py` | colour-blind-safe ramps, gdaldem tables, legend specs |
 | `gdalutil.py` | shared GDAL helpers: degree labelling, global warp, strip processing, COG, colour, tiles |
 | `layers/wac.py`, `lola.py`, `tio2.py`, `mi.py`, `diviner.py`, `illum.py`, `he3.py` | one module per source |
+| `layers/rocks.py`, `fine_slope.py`, `regolith.py` | operational screening layers (research/operational-layers.md) |
+| `cells.py` | block-wise aggregation of 128 ppd sources straight onto the 0.25 deg grid |
 | `he3_model.py`, `calibrate.py`, `inventory.py` | He-3 model LHA-1.1 formulas, site calibration, totals |
 | `grids.py` | Int16 grids and their manifest entries |
 | `build.py` | runs everything and writes the manifest |
@@ -45,6 +47,9 @@ Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finis
 | temp_max, temp_min, temperature | Diviner Tbol `diviner_tbol_max.xyz`, `diviner_tbol_min.xyz`, https://luna1.diviner.ucla.edu/~jpierre/diviner/level4_raster_data/ | NASA/GSFC/UCLA Diviner team; Williams et al. (2017) Icarus 283, 300-325 | 0.5 deg, global | Text table to raster, bilinear to 4 ppd; temperature = (max + min) / 2 (display summary, not a time average); tiles z0-2 |
 | illumination, psr | LOLA `AVGVISIB_65{N,S}_240M_201608` and `LPSR_65{N,S}_240M_201608`, https://imbrium.mit.edu/EXTRAS/ILLUMINATION/IMG/ | NASA/GSFC LOLA team; Mazarico et al. (2011) Icarus 211, 1066-1081 | 240 m polar stereographic, poleward of 65 deg (square images reach ~55 deg at the corners) | Warped to 32 ppd by averaging: illumination = % of time the solar disc is visible, psr = % of the cell in permanent shadow; tiles z0-4. Equirectangular stretches the poles: a polar-stereographic inset is the better view |
 | (He-3 input) | Lunar Prospector GRS elemental abundances, `lpgrs_high1_elem_abundance_2deg.tab`, https://pds-geosciences.wustl.edu/lunar/lp-l-grs-5-elem-abundance-v1/lp_9001/data/ | Prettyman et al. (2006) JGR 111, E12007; NASA PDS Geosciences Node | 2 deg equal-area bins (high-altitude phase, ~150 km footprint), global | TiO2 weight fraction x 100 rasterised to 0.5 deg; used where WAC is below 2 wt% and above 70 deg |
+| rocks | Diviner rock abundance `dgdr_ra_avg_cyl_128_img.img/.lbl`, https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_gdr_l3/cylindrical/img/ | NASA/GSFC/UCLA Diviner team; Bandfield et al. (2011) JGR 116, E00H02, doi:10.1029/2011JE003866 (slope-corrected per Bandfield et al. 2016, label). Public domain, credit requested | 128 ppd (~237 m), 80S-80N | RA = DN x 0.001, clipped to 0..1, x 100; cell = mean of observed pixels (needs >= 25% of the 1,024 pixels); tiles z0-2 |
+| workable5, workable10, slope_median | LOLA GDR `ldem_128.img/.lbl`, same LOLA URL as above | NASA/GSFC LOLA Science Team (Smith et al. 2010). Public domain, credit requested | 128 ppd (~237 m), global, interpolated between tracks | Height = DN x 0.5 m; slope with the same gradients as `lola.py` at 128 ppd; per cell: % of pixels with slope <= 5 and <= 10 deg, median slope; tiles z0-2 |
+| regolith, regolith_nearest | Rajsic et al. (2026) PSJ doi:10.3847/PSJ/ae7a6f; `RegolithData_Literature.xlsx` (54 published estimates), https://github.com/mattjsquared/lunar-surface-regolith/tree/v2.0.0 , plus their 13 crater-group estimates (notebook output, in `regolith.py`) | Code and tables GPL-3.0; cite paper and software v2.0.0 doi:10.5281/zenodo.18829373 | 67 points | IDW, 9 nearest, power 2, chord distance (as the paper); regolith_nearest = great-circle km to the nearest estimate; regolith tiles z0-2, regolith_nearest grid only |
 | he3, he3_low, he3_high, he3_quality | `he3_model.py` (LHA-1.1, research/science-review.md) | Helunar model | 16 ppd | See below; tiles z0-3 for he3 only |
 
 All derived products are labelled EPSG:4326 only for `gdal2tiles` (it needs it for the geodetic profile); the numbers are degrees on the 1737.4 km Moon sphere (IAU_2015:30100). COGs carry `+proj=longlat +R=1737400`.

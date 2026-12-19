@@ -16,7 +16,7 @@ const model = modelInfo();
 const dateShort = new Intl.DateTimeFormat(locale.code, { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${model.date}T00:00:00Z`));
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
-<header class="site-header" data-current={current ?? ''}>
+<header class="site-header" data-current={current ?? ''} data-done-label={t('nav.done')}>
   <a class="brand" href={href(locale, '')} aria-label={t('meta.siteName')}><Logo size={28} /><span>Helunar</span></a>
   <nav aria-label={t('nav.path')}>
     <ol class="path">
@@ -26,7 +26,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
             <span class="n" aria-hidden="true"><span class="digits">{num(i)}</span><svg class="check" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
             <span class="lbl">{t(`nav.${s.id === 'story' ? 'home' : s.id}`)}</span>
             <span class="verb">{t(`nav.verb.${s.id}`)}</span>
-            <span class="sr-only done-sr">{t('nav.done')}</span>
+            <span class="sr-only" data-done-sr></span>
           </a>
         </li>
       ))}
@@ -54,9 +54,14 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   const cur = header?.dataset.current;
   // The story counts as done only at chapter 9 (the story page marks it); other steps count once opened.
   if (cur && cur !== 'story') markVisited(cur);
+  // The "(done)" text exists only once the step is done, so static HTML and screen readers never see a false one.
   const done = visited();
-  document.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => {
-    if (done.includes(el.dataset.step ?? '') && el.dataset.step !== cur) el.classList.add('done');
+  const doneLabel = header?.dataset.doneLabel ?? '';
+  document.querySelectorAll<HTMLElement>('.path [data-step]').forEach((el) => {
+    if (!done.includes(el.dataset.step ?? '') || el.dataset.step === cur) return;
+    el.classList.add('done');
+    const sr = el.querySelector<HTMLElement>('[data-done-sr]');
+    if (sr) sr.textContent = ` ${doneLabel}`;
   });
 </script>
 <style>
@@ -77,8 +82,6 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .path a[aria-current='page']::after { content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: var(--accent); border-radius: 2px; }
   .done .n .digits { display: none; }
   .done .n .check { display: block; }
-  .done-sr { display: none; }
-  .done .done-sr { display: inline; }
   .model-chip { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--line); color: var(--text-2); text-decoration: none; text-transform: none; letter-spacing: 0.02em; }
   .model-chip:hover { color: var(--text); border-color: var(--line-2); }
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(127, 209, 168, 0.15); }

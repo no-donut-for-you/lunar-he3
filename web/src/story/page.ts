@@ -11,13 +11,19 @@ export interface StoryChapter {
 
 const LAYER: Record<string, string> = { 'he3-concentration': 'he3', 'he3-inventory': 'he3', maturity: 'tio2', uncertainty: 'illumination' };
 
+/** The chapter whose globe view the hero shows. */
+export const HERO_CHAPTER = 'best-spots';
+
 /** Globe views and textures: the hero (view 0) and one view per chapter. */
 export function globeSetup(chapters: ChapterIn[], t: T, locale: Locale) {
   const images: Record<string, string> = { basemap: '/images/basemap_2048.webp' };
   for (const l of ['he3', 'tio2', 'illumination']) { const p = layerImage(l); if (p) images[l] = p; }
   const layerOf = (l = '') => { const k = LAYER[l] ?? l; return images[k] ? k : 'basemap'; };
-  const hero = { layer: 'basemap', lat: 6, lon: 12, zoom: 1 };
-  const views = [hero, ...chapters.map((c) => ({ ...c.view, layer: layerOf(c.view?.layer) }))];
+  const views = chapters.map((c) => ({ ...c.view, layer: layerOf(c.view?.layer) }));
+  // The hero opens on the coloured helium-3 globe of "Where the best spots are" (chapter 4), on phones too.
+  const at = chapters.findIndex((c) => c.id === HERO_CHAPTER);
+  const hero = views[at] ?? views.find((v) => v.layer === 'he3') ?? { layer: 'basemap', lat: 6, lon: 12, zoom: 1 };
+  views.unshift(hero);
   const legends = storyLegends(t, (n) => new Intl.NumberFormat(locale.code).format(n));
   return { images, views, legends };
 }

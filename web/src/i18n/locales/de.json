@@ -40,8 +40,8 @@
   },
   "home": {
     "kicker": "Der Helium-3-Atlas des Mondes",
-    "title": "Seit vier Milliarden Jahren füllt die Sonne den Mond mit einem seltenen Isotop.",
-    "lead": "Auf der Erde gibt es Helium-3 fast gar nicht. Heute wird es zum Kühlen von Quantencomputern gebraucht, eines Tages vielleicht als Brennstoff für die Kernfusion. Auf dem Mond steckt es im Staub, in winzigen Mengen, verteilt über Millionen Quadratkilometer. Hier sehen Sie, wo es wahrscheinlich liegt, wie viel es sein könnte und warum Menschen es haben wollen.",
+    "title": "Käufer haben schon für ein Gas unterschrieben, das noch niemand gesammelt hat.",
+    "lead": "Helium-3 gibt es auf der Erde fast nicht. Es kühlt Quantencomputer und könnte eines Tages Brennstoff für die Fusion sein. Auf dem Mond steckt es im Staub, sehr dünn verteilt. Helunar ist eine offene, versionierte Karte davon, mit Fehlerbereichen.",
     "start": "Geschichte starten",
     "end": "Jetzt selbst erkunden",
     "endLead": "Eine offene, versionierte Referenz zu Helium-3, die jeder im Wettlauf ohne eigene Rakete nutzen kann, aktualisiert, sobald Missionen Ergebnisse liefern. Tippen Sie auf eine beliebige Stelle des Mondes, um zu sehen, was dort ist.",
@@ -58,9 +58,8 @@
     "sources": "Quellen",
     "sourcesTitle": "Quellen zur Geschichte",
     "inMethod": "Auch in den Quellen der Methode",
-    "titleEm": "vier Milliarden Jahren",
+    "titleEm": "noch niemand gesammelt hat",
     "openData": "Offene Daten · CC BY 4.0",
-    "skip": "Direkt zum Atlas",
     "duration": "Etwa {min} Minuten, {n} Kapitel",
     "three": {
       "title": "In drei Zahlen",
@@ -75,7 +74,13 @@
       "priceNote": "Ein offizieller Preis wird nicht veröffentlicht"
     },
     "nextChapter": "Weiter: Kapitel {n}, {title}",
-    "endEm": "selbst"
+    "endEm": "selbst",
+    "openAtlas": "Atlas öffnen",
+    "placesTitle": "Mittelwert je Ort",
+    "fact": {
+      "deal": "Helium-3, das Bluefors mit Interlune zu kaufen vereinbart hat, 2028 bis 2037",
+      "soil": "Boden, den man auf den reichsten Ebenen abbauen müsste, bei realistischer Ausbeute"
+    }
   },
   "atlas": {
     "title": "Atlas",
@@ -166,7 +171,9 @@
       "listTitle": "Öffnen Sie einen Ort für den vollen Bericht",
       "download": "Die Grids herunterladen",
       "downloadSize": "Die Grids herunterladen ({size})"
-    }
+    },
+    "lowBand": "Unter {v} ppb: ein schwacher violetter Schimmer. Sehr wenig, keine fehlenden Daten.",
+    "hoverLow": "Unter {v} ppb: sehr wenig, keine fehlenden Daten."
   },
   "inspect": {
     "here": "Gewählter Punkt",
@@ -259,6 +266,18 @@
       "lroSub": "Titan aus dem Orbit, genutzt von unserer Karte",
       "model": "Helunar {model}",
       "modelSub": "Zentral {c} ppb, Spanne {low} bis {high}"
+    },
+    "sampleNear": {
+      "one": "{name}, eine Probe, {km} km entfernt: {v} ppb",
+      "two": "{name}, zwei Studien, {km} km entfernt: {v} ppb"
+    },
+    "sampleIn": {
+      "one": "{name}, eine Probe, in diesem Ort: {v} ppb",
+      "two": "{name}, zwei Studien, in diesem Ort: {v} ppb"
+    },
+    "sampleOut": {
+      "above": "Der Messwert liegt über diesem Bereich. Der Bereich ist die Schätzung der Karte hier; eine Probe ist nur eine Stelle Boden, und die Karte kann sich irren.",
+      "below": "Der Messwert liegt unter diesem Bereich. Der Bereich ist die Schätzung der Karte hier; eine Probe ist nur eine Stelle Boden, und die Karte kann sich irren."
     }
   },
   "compare": {
@@ -361,12 +380,13 @@
     "legend": "So lesen Sie die Kennzeichen",
     "tl": {
       "title": "Von den ersten Verträgen zur ersten Lieferung",
-      "remind": "Vor jedem Termin erinnern",
-      "soon": "bald",
       "order": "Was kommt, danach was geschah",
       "happened": "Was geschah",
       "watch": "Was kommt",
-      "earlier": "Frühere Ereignisse ({n}, seit {year})"
+      "earlier": "Frühere Ereignisse ({n}, seit {year})",
+      "calendar": "Zum Kalender hinzufügen",
+      "feed": "Folgen (RSS)",
+      "eventCal": "Zum Kalender hinzufügen: {title}"
     },
     "flows": {
       "title": "Liter Helium-3 pro Jahr, wo es eine Zahl gibt",
@@ -411,6 +431,17 @@
     "next": {
       "title": "Wie sicher ist die Karte? Prüfen Sie die Wissenschaft.",
       "body": "Die {n} Kalibrierorte, die Formel und alle Datendateien."
+    },
+    "cal": {
+      "name": "Helunar: Termine im Helium-3-Markt",
+      "month": "Datum nur auf den Monat genau bekannt.",
+      "year": "Datum nur auf das Jahr genau bekannt.",
+      "confidence": "Verlässlichkeit: {level}.",
+      "sources": "Quellen:",
+      "page": "Marktseite: {url}"
+    },
+    "feed": {
+      "title": "Helunar: Zeitleiste des Helium-3-Markts"
     }
   },
   "learn": {
@@ -585,7 +616,7 @@
       "blurb": "Die letzte Apollo-Landung. Hier nahm der Geologe Harrison Schmitt Bodenproben, der später für Helium-3 vom Mond warb."
     },
     "rumker": {
-      "name": "Landestelle von Chang'e 5",
+      "name": "Landestelle von Chang'e-5",
       "iau": "Region Mons Rümker",
       "blurb": "Junge Lava, auf der China 2020 Bodenproben nahm. Zwei Studien dieses Bodens maßen 3,7 und 11,2 ppb Helium-3."
     },

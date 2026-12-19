@@ -1,12 +1,13 @@
 import {
   Cartesian2, Cartesian3, Cartographic, Color, ConstantProperty, Ellipsoid, Entity, GeographicTilingScheme,
   HorizontalOrigin, ImageryLayer, LabelStyle, Math as CMath, NearFarScalar, Rectangle, ScreenSpaceEventHandler,
-  ScreenSpaceEventType, UrlTemplateImageryProvider, VerticalOrigin, Viewer,
+  ScreenSpaceEventType, SingleTileImageryProvider, UrlTemplateImageryProvider, VerticalOrigin, Viewer,
 } from 'cesium';
 // Cesium's widget CSS is fetched with the globe, so it never blocks the atlas page's first paint.
 import widgetsCss from 'cesium/Build/Cesium/Widgets/widgets.css?url';
 import type { Mission, Point } from './types';
 import { MOON_RADIUS_KM } from './geo';
+import { OVERLAY_ALPHA, type LowTint } from './layers';
 
 Ellipsoid.default = Ellipsoid.MOON;
 const MOON = Ellipsoid.MOON;
@@ -25,7 +26,7 @@ export function loadWidgetsCss(): Promise<void> {
   });
 }
 
-export interface TileSource { url: string; maxZoom: number; credit?: string }
+export interface TileSource { url: string; maxZoom: number; credit?: string; tint?: LowTint | null }
 
 function layerFrom(src: TileSource, alpha = 1): ImageryLayer {
   const provider = new UrlTemplateImageryProvider({
@@ -39,9 +40,22 @@ function layerFrom(src: TileSource, alpha = 1): ImageryLayer {
   return new ImageryLayer(provider, { alpha });
 }
 
+/** A one-colour layer between the latitudes the model covers (the wash under the He-3 overlay). */
+function tintLayer(t: LowTint): ImageryLayer {
+  const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 });
+  const g = c.getContext('2d');
+  if (g) { g.fillStyle = t.color; g.fillRect(0, 0, 1, 1); }
+  const provider = new SingleTileImageryProvider({
+    url: c.toDataURL(), tileWidth: 1, tileHeight: 1, ellipsoid: MOON,
+    rectangle: Rectangle.fromDegrees(-180, -t.maxLat, 180, t.maxLat),
+  });
+  return new ImageryLayer(provider, { alpha: t.alpha });
+}
+
 export class Globe {
   readonly viewer: Viewer;
   private overlay: ImageryLayer | null = null;
+  private tint: ImageryLayer | null = null;
   private pickEntity: Entity | null = null;
   private missionEntities: Entity[] = [];
   private handler: ScreenSpaceEventHandler;
@@ -80,10 +94,12 @@ export class Globe {
     return { lat: CMath.toDegrees(g.latitude), lon: CMath.toDegrees(g.longitude) };
   }
 
-  setOverlay(src: TileSource | null, alpha = 0.85) {
+  setOverlay(src: TileSource | null, alpha = OVERLAY_ALPHA) {
     const layers = this.viewer.imageryLayers;
     if (this.overlay) layers.remove(this.overlay, true);
-    this.overlay = null;
+    if (this.tint) layers.remove(this.tint, true);
+    this.overlay = this.tint = null;
+    if (src?.tint) { this.tint = tintLayer(src.tint); layers.add(this.tint); }
     if (src) { this.overlay = layerFrom(src, alpha); layers.add(this.overlay); }
     this.viewer.scene.requestRender();
   }

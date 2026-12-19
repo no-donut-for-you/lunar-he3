@@ -1,4 +1,5 @@
 import type { GridLayer, LayerId, Manifest } from './types';
+import { HE3_MAX_LAT } from './reading';
 
 /** Layers shown in the picker, in order. `grid` is the manifest id used for values. */
 export const LAYERS: Array<{ id: LayerId; grid: string | null }> = [
@@ -29,4 +30,25 @@ export function legendGradient(layer: GridLayer): string {
   if (!stops.length) return 'linear-gradient(90deg, #222, #eee)';
   const span = layer.max - layer.min || 1;
   return `linear-gradient(90deg, ${stops.map((s) => `${s.color} ${(((s.value - layer.min) / span) * 100).toFixed(1)}%`).join(', ')})`;
+}
+
+/** #rrggbb as [r, g, b]. */
+export const rgbOf = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+
+/** Overlay opacity on the globe (Cesium) and in the poster, so both match. */
+export const OVERLAY_ALPHA = 0.85;
+
+export interface LowTint { color: string; alpha: number; maxLat: number }
+
+/** Opacity of the low-band wash: the ramp's own opacity there (about 0.1) disappears on the grey Moon, so the wash is stronger. */
+const TINT_ALPHA = 0.4;
+
+/**
+ * The faint wash for the band the tiles leave clear (He-3 below 1.5 ppb): the ramp's first violet stop above the band,
+ * only where the model makes an estimate, so very low soil never looks like missing data.
+ */
+export function lowTint(layer: GridLayer | null): LowTint | null {
+  if (!layer?.lowBand || !layer.stops?.length) return null;
+  const below = layer.lowBand.below;
+  return { color: (layer.stops.find((x) => x.value > below) ?? layer.stops[0]).color, alpha: Math.max(TINT_ALPHA, layer.lowBand.alpha * OVERLAY_ALPHA), maxLat: HE3_MAX_LAT };
 }

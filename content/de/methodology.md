@@ -130,7 +130,7 @@ Deshalb unterscheiden sich veröffentlichte globale Gesamtmengen etwa um das Vie
 
 ### 5. Kalibrierung und Validierung
 
-**Daten.** Für jede Landestelle von Apollo und Luna verwenden wir den "repräsentativsten" ³He-Wert für Gesamtboden, den Slyuta et al. (2007) zusammengestellt haben [S23]. Slyuta et al. geben diese als Werte für stark gebundenes (implantiertes) ³He an; es ist ihre Auswahl aus früheren Laborstudien, keine neuen Messungen. Das Titan ist der Wert, den die Karte in der Zelle mit der jeweiligen Landestelle liest.
+**Daten.** Für jede Landestelle von Apollo und Luna verwenden wir den "repräsentativsten" ³He-Wert für Gesamtboden, den Slyuta et al. (2007) zusammengestellt haben [S23]. Slyuta et al. geben diese als Werte für stark gebundenes (implantiertes) ³He an; es ist ihre Auswahl aus früheren Laborstudien, keine neuen Messungen. Das Titan ist der Mittelwert, den die Karte in den 3 × 3 feinen Zellen (0,0625°, zusammen etwa 6 km breit) um jede Landestelle liest, und die Kartenwerte in dieser Tabelle und in Abschnitt 12 sind das Modell an diesem Punkt. Eine 0,25°-Zelle der herunterladbaren he3.tif deckt eine größere Fläche ab und kann um bis zu etwa 1 ppb abweichen (Apollo 11: 10,8 ppb in seiner Zelle, hier 11,1). Die Mediane der Gebiete in Abschnitt 4 (Mare Tranquillitatis 11,3 ppb) sind ein drittes, noch breiteres Maß.
 
 **Karte im Vergleich mit den 9 Orten (LHA-1.1, wie veröffentlicht).**
 

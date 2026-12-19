@@ -40,8 +40,8 @@
   },
   "home": {
     "kicker": "El atlas del helio-3 de la Luna",
-    "title": "Desde hace cuatro mil millones de años, el Sol llena la Luna de un isótopo escaso.",
-    "lead": "En la Tierra casi no hay helio-3. Hoy se busca para enfriar computadoras cuánticas y quizá algún día sirva de combustible para la fusión. En la Luna está en el polvo, en cantidades diminutas, repartido en millones de kilómetros cuadrados. Aquí verás dónde está probablemente, cuánto podría haber y por qué hay quien lo quiere.",
+    "title": "Ya hay compradores para un gas que nadie ha recogido.",
+    "lead": "El helio-3 casi no existe en la Tierra. Enfría ordenadores cuánticos y algún día podría servir de combustible para la fusión. En la Luna está en el polvo, muy disperso. Helunar es un mapa abierto y versionado de él, con rangos de error.",
     "start": "Empezar la historia",
     "end": "Ahora explóralo tú",
     "endLead": "Una referencia abierta y con versiones sobre el helio-3, que cualquiera en esta carrera puede usar sin cohete, actualizada a medida que las misiones dan resultados. Toca cualquier punto de la Luna para ver qué hay.",
@@ -58,9 +58,8 @@
     "sources": "Fuentes",
     "sourcesTitle": "Fuentes de la historia",
     "inMethod": "También en las fuentes del método",
-    "titleEm": "cuatro mil millones de años",
+    "titleEm": "nadie ha recogido",
     "openData": "Datos abiertos · CC BY 4.0",
-    "skip": "Ir directo al atlas",
     "duration": "Unos {min} minutos, {n} capítulos",
     "three": {
       "title": "En tres números",
@@ -75,7 +74,13 @@
       "priceNote": "No se publica un precio oficial"
     },
     "nextChapter": "Siguiente: capítulo {n}, {title}",
-    "endEm": "tú"
+    "endEm": "tú",
+    "openAtlas": "Abrir el atlas",
+    "placesTitle": "Media de cada lugar",
+    "fact": {
+      "deal": "de helio-3 que Bluefors acordó comprar a Interlune, de 2028 a 2037",
+      "soil": "de suelo que excavar en las llanuras más ricas, con una recuperación realista"
+    }
   },
   "atlas": {
     "title": "Atlas",
@@ -166,7 +171,9 @@
       "listTitle": "Abre cualquier lugar para ver su informe completo",
       "download": "Descargar las cuadrículas",
       "downloadSize": "Descargar las cuadrículas ({size})"
-    }
+    },
+    "lowBand": "Por debajo de {v} ppb: un leve tono violeta. Muy bajo, no faltan datos.",
+    "hoverLow": "Por debajo de {v} ppb: muy bajo, no faltan datos."
   },
   "inspect": {
     "here": "Punto seleccionado",
@@ -259,6 +266,18 @@
       "lroSub": "Titanio desde la órbita, usado por nuestro mapa",
       "model": "Helunar {model}",
       "modelSub": "Central {c} ppb, rango de {low} a {high}"
+    },
+    "sampleNear": {
+      "one": "{name}, una muestra, a {km} km: {v} ppb",
+      "two": "{name}, dos estudios, a {km} km: {v} ppb"
+    },
+    "sampleIn": {
+      "one": "{name}, una muestra, dentro de este lugar: {v} ppb",
+      "two": "{name}, dos estudios, dentro de este lugar: {v} ppb"
+    },
+    "sampleOut": {
+      "above": "El valor medido está por encima de este rango. El rango es la estimación del mapa aquí; una muestra es un solo punto de suelo, y el mapa puede equivocarse.",
+      "below": "El valor medido está por debajo de este rango. El rango es la estimación del mapa aquí; una muestra es un solo punto de suelo, y el mapa puede equivocarse."
     }
   },
   "compare": {
@@ -361,12 +380,13 @@
     "legend": "Cómo leer las etiquetas",
     "tl": {
       "title": "De los primeros acuerdos a la primera entrega",
-      "remind": "Avísame antes de cada fecha",
-      "soon": "pronto",
       "order": "Lo que viene, después lo que ya pasó",
       "happened": "Lo que pasó",
       "watch": "Lo que viene",
-      "earlier": "Eventos anteriores ({n}, desde {year})"
+      "earlier": "Eventos anteriores ({n}, desde {year})",
+      "calendar": "Añadir al calendario",
+      "feed": "Seguir (RSS)",
+      "eventCal": "Añadir al calendario: {title}"
     },
     "flows": {
       "title": "Litros de helio-3 al año, donde hay una cifra",
@@ -411,6 +431,17 @@
     "next": {
       "title": "¿Qué tan seguro es el mapa? Revisa la ciencia.",
       "body": "Los {n} lugares de calibración, la fórmula y todos los archivos de datos."
+    },
+    "cal": {
+      "name": "Helunar: fechas del mercado del helio-3",
+      "month": "Fecha conocida solo hasta el mes.",
+      "year": "Fecha conocida solo hasta el año.",
+      "confidence": "Fiabilidad: {level}.",
+      "sources": "Fuentes:",
+      "page": "Página del mercado: {url}"
+    },
+    "feed": {
+      "title": "Helunar: cronología del mercado del helio-3"
     }
   },
   "learn": {
@@ -585,7 +616,7 @@
       "blurb": "El último alunizaje del programa Apolo. El geólogo Harrison Schmitt, que después promovió el helio-3 lunar, tomó muestras de suelo aquí."
     },
     "rumker": {
-      "name": "Lugar de alunizaje del Chang'e 5",
+      "name": "Lugar de alunizaje del Chang'e-5",
       "iau": "región de Mons Rümker",
       "blurb": "Lava joven donde China recogió suelo en 2020. Dos estudios de ese suelo midieron 3,7 y 11,2 ppb de helio-3."
     },

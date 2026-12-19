@@ -53,3 +53,33 @@ LAYERS = {
                         note="Majority code per cell: 0 = WAC TiO2 >= 2 wt%, 1 = Lunar Prospector TiO2 "
                              "(WAC below detection limit, range +1 ppb), 2 = above 70 deg, unconstrained"),
 }
+
+# Operational layers for site screening (research/operational-layers.md). kind: measured from orbit / modelled.
+OPS = "Screening aid at 7.6 km cells, not a landing-site certification: "
+LAYERS.update({
+    "rocks": dict(kind="measured from orbit", title="Rock abundance (Diviner)", units="% of area", source="rocks",
+                  ramp="inferno", vmin=0, vmax=5, grid=(0.01, 0.0), zmax=2,
+                  note=OPS + "mean share of the surface covered by rocks about 1 m and larger, from nighttime "
+                       "cooling (237 m pixels, 80 S to 80 N); smaller rocks and boulders below a pixel's "
+                       "detection limit are not counted"),
+    "workable10": dict(kind="measured from orbit", title="Ground at most 10° slope (LOLA)", units="% of area",
+                       source="lola128", ramp="cividis", vmin=0, vmax=100, grid=(0.01, 0.0), zmax=2,
+                       note=OPS + "share of 237 m LDEM_128 pixels with slope <= 10 deg (474 m baseline); "
+                            "DEM interpolated between LOLA tracks smooths slopes; unreliable poleward of 85 deg"),
+    "workable5": dict(kind="measured from orbit", title="Ground at most 5° slope (LOLA)", units="% of area",
+                      source="lola128", ramp="cividis", vmin=0, vmax=100, grid=(0.01, 0.0), zmax=2,
+                      note=OPS + "share of 237 m LDEM_128 pixels with slope <= 5 deg (474 m baseline); "
+                           "DEM interpolated between LOLA tracks smooths slopes; unreliable poleward of 85 deg"),
+    "slope_median": dict(kind="measured from orbit", title="Median slope, 237 m pixels (LOLA)", units="deg",
+                         source="lola128", ramp="cividis", vmin=0, vmax=20, grid=(0.01, 0.0), zmax=2,
+                         note="Median of the 1,024 LDEM_128 slope pixels in each cell; unreliable poleward of 85 deg"),
+    "regolith": dict(kind="modelled", title="Regolith thickness (interpolated)", units="m", source="regolith",
+                     ramp="viridis", vmin=2, vmax=10, grid=(0.001, 0.0), zmax=2,
+                     note="Inverse-distance interpolation (9 nearest, power 2) of 67 point estimates (radar, "
+                          "seismic, crater-based); varies over hundreds of km, says nothing about a given km; "
+                          "see regolith_nearest"),
+    "regolith_nearest": dict(kind="modelled", title="Distance to nearest regolith estimate", units="km",
+                             source="regolith", ramp=None, vmin=None, vmax=None, grid=(1.0, 0.0), zmax=None,
+                             note="Great-circle distance from the cell centre to the nearest of the 67 point "
+                                  "estimates behind the regolith layer"),
+})

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { makeT, type Dict } from '@/i18n/client';
 import { makeFormat } from './format';
 import { distanceKm } from './geo';
-import { available, gridFor, tileUrl } from './layers';
+import { available, gridFor, lowTint, tileUrl } from './layers';
 import { nextRichest, richest, siteAt } from './places';
 import { percentileOf, readPoint, readRegion, HE3_MAX_LAT } from './reading';
 import { fractionAtMost } from './grid';
@@ -51,7 +51,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const activeGrid = gridFor(manifest, state.layer);
   useEffect(() => {
     if (!globe.ready) return;
-    globe.setOverlay(state.layer === 'basemap' || !activeGrid?.tiles ? null : { url: tileUrl(activeGrid), maxZoom: activeGrid.maxZoom ?? 6 });
+    globe.setOverlay(state.layer === 'basemap' || !activeGrid?.tiles ? null : { url: tileUrl(activeGrid), maxZoom: activeGrid.maxZoom ?? 6, tint: lowTint(activeGrid) });
   }, [globe.ready, state.layer, activeGrid]);
 
   const values = useMemo(() => new Map(facts.places.map((p) => [p.id, p])), [facts]);
@@ -109,7 +109,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
         )}
         {firstVisit && <Guide t={t} steps={guide.steps} layer={t(`atlas.layer.${state.layer}`)} onSkip={guide.dismiss} howHref={methodHref} />}
         {firstVisit && <Suggest t={t} f={f} sites={sites} values={values} onPick={goSite} />}
-        {hover.hover && <HoverTip t={t} f={f} hover={hover.hover} polar={Math.abs(hover.hover.p.lat) > HE3_MAX_LAT} />}
+        {hover.hover && <HoverTip t={t} f={f} hover={hover.hover} polar={Math.abs(hover.hover.p.lat) > HE3_MAX_LAT} lowBelow={gridFor(manifest, 'he3')?.lowBand?.below} />}
         {!globe.failed && !firstVisit && (
           <MapNav t={t} next={next} compareN={state.compare.length} showWhole={!!state.pick} showCompare={sheet !== 'compare'}
             onWhole={whole} onNext={goSite} onCompare={() => setSheet('compare')} />

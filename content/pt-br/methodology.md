@@ -130,7 +130,7 @@ Escolhas que mudam o total:
 
 ### 5. Calibração e validação
 
-**Dados.** Para cada local das Apollo e Luna, usamos o valor de ³He em solo bruto "mais representativo" compilado por Slyuta et al. (2007) [S23]. Slyuta et al. apresentam esses números como valores de ³He fortemente ligado (implantado); trata-se de uma seleção deles a partir de estudos de laboratório anteriores, não de medições novas. O titânio é o valor que o mapa lê na célula que contém cada local de pouso.
+**Dados.** Para cada local das Apollo e Luna, usamos o valor de ³He em solo bruto "mais representativo" compilado por Slyuta et al. (2007) [S23]. Slyuta et al. apresentam esses números como valores de ³He fortemente ligado (implantado); trata-se de uma seleção deles a partir de estudos de laboratório anteriores, não de medições novas. O titânio é a média que o mapa lê nas 3 × 3 células finas (0,0625°, cerca de 6 km de lado no total) em volta de cada local de pouso, e os valores do mapa nesta tabela e na seção 12 são o modelo nesse ponto. Uma célula de 0,25° do he3.tif para download cobre uma área maior e pode diferir em até cerca de 1 ppb (Apollo 11: 10,8 ppb na sua célula, 11,1 aqui). As medianas por área da seção 4 (Mar da Tranquilidade 11,3 ppb) são uma terceira medida, ainda mais ampla.
 
 **O mapa diante dos 9 locais (LHA-1.1, como publicado).**
 

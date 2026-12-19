@@ -1,23 +1,45 @@
 ---
 import ThreeNumbers from './ThreeNumbers.astro';
+import NumberKind from '@/components/ui/NumberKind.astro';
 import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
 import { href } from '@/i18n/paths';
 import { pad2, splitEm, type StoryChapter } from './page';
+import { heroFacts, heroPlaces } from './hero';
 interface Props { t: T; locale: Locale; chapters: StoryChapter[]; minutes: number }
 const { t, locale, chapters, minutes } = Astro.props;
 const [pre, em, post] = splitEm(t('home.title'), t('home.titleEm'));
 const first = chapters[0];
+const atlas = href(locale, 'atlas');
+const places = heroPlaces(locale.code);
+const facts = heroFacts(chapters);
 ---
 <header data-chapter="0" class="chapter hero">
   <p class="hero-kicker"><span class="label-mono gold">{t('home.kicker')}</span><span class="label-mono hero-chip">{t('home.openData')}</span></p>
   <h1 class="display hero-title">{pre}{em && <em>{em}</em>}{post}</h1>
+  {places.length > 0 && (
+    <div class="hero-places">
+      <p class="hero-places-h"><span class="label-mono">{t('home.placesTitle')}</span> <NumberKind t={t} kind="modelled" /></p>
+      <ul>
+        {places.map((p) => (
+          <li><a href={`${atlas}?site=${p.id}`}><span>{t(`sites.${p.id}.name`)}</span><span class="num">{p.ppb} {t('units.ppb')}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  )}
   <p class="lead">{t('home.lead')}</p>
   <div class="cta">
-    <a class="btn btn-primary btn-arrow" href="#chapter-1">{t('home.start')}</a>
-    <a class="btn" href={href(locale, 'atlas')}>{t('home.skip')}</a>
+    <a class="btn btn-primary btn-arrow" href={atlas}>{t('home.openAtlas')}</a>
+    <a class="btn" href="#chapter-1">{t('home.start')}</a>
     <span class="hero-time">{t('home.duration', { min: minutes, n: chapters.length })}</span>
   </div>
+  {facts.length > 0 && (
+    <ul class="hero-facts">
+      {facts.map((x) => (
+        <li><a href={`#chapter-${x.n}`}><NumberKind t={t} kind={x.kind} /><strong>{x.short}</strong><span>{t(`home.fact.${x.key}`)}</span></a></li>
+      ))}
+    </ul>
+  )}
 </header>
 <div class="hero-foot">
   <nav aria-label={t('home.progress')}>

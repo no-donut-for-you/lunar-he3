@@ -12,17 +12,17 @@ PPD = 64
 SUN_AZ, SUN_ALT = np.radians(315.0), np.radians(45.0)
 
 
-def gradients(a, lat):
+def gradients(a, lat, ppd=PPD):
     """dz/deast and dz/dnorth in m/m on the sphere (x spacing shrinks with cos(lat))."""
-    dy = M_PER_DEG / PPD
+    dy = M_PER_DEG / ppd
     dx = dy * np.maximum(np.cos(np.radians(lat)), 1e-3)[:, None]
     gx = (np.roll(a, -1, axis=1) - np.roll(a, 1, axis=1)) / (2 * dx)
     gy = -np.gradient(a, axis=0) / dy
     return gx, gy
 
 
-def slope(a, lat):
-    gx, gy = gradients(a, lat)
+def slope(a, lat, ppd=PPD):
+    gx, gy = gradients(a, lat, ppd)
     return np.degrees(np.arctan(np.hypot(gx, gy)))
 
 

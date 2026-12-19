@@ -40,8 +40,8 @@
   },
   "home": {
     "kicker": "The helium-3 atlas of the Moon",
-    "title": "The Sun has been filling the Moon with a rare isotope for four billion years.",
-    "lead": "Helium-3 is almost absent on Earth. Today it is in demand for cooling quantum computers, and one day it might fuel fusion. On the Moon it sits in the dust, in tiny amounts, spread over millions of square kilometers. Here is where it probably is, how much there might be, and why people want it.",
+    "title": "Buyers have already signed for a gas nobody has collected.",
+    "lead": "Helium-3 is almost absent on Earth. It cools quantum computers and might one day fuel fusion. On the Moon it sits in the dust, spread very thin. Helunar is an open, versioned map of it, with error ranges.",
     "start": "Start the story",
     "end": "Now explore it yourself",
     "endLead": "An open, versioned helium-3 reference that anyone in the race can use without a rocket, updated as missions report. Tap anywhere on the Moon to see what is there.",
@@ -58,9 +58,8 @@
     "sources": "Sources",
     "sourcesTitle": "Sources for the story",
     "inMethod": "Also in the method sources",
-    "titleEm": "four billion years",
+    "titleEm": "nobody has collected",
     "openData": "Open data · CC BY 4.0",
-    "skip": "Skip to the atlas",
     "duration": "About {min} minutes, {n} chapters",
     "three": {
       "title": "In three numbers",
@@ -75,7 +74,13 @@
       "priceNote": "No official price is published"
     },
     "nextChapter": "Next: chapter {n}, {title}",
-    "endEm": "yourself"
+    "endEm": "yourself",
+    "openAtlas": "Open the atlas",
+    "placesTitle": "Average over each place",
+    "fact": {
+      "deal": "of helium-3 that Bluefors agreed to buy from Interlune, 2028 to 2037",
+      "soil": "of soil to dig on the richest plains, with realistic recovery"
+    }
   },
   "atlas": {
     "title": "Atlas",
@@ -166,7 +171,9 @@
       "listTitle": "Open any place for its full report",
       "download": "Download the grids",
       "downloadSize": "Download the grids ({size})"
-    }
+    },
+    "lowBand": "Below {v} ppb: a faint violet wash. Very low, not missing.",
+    "hoverLow": "Below {v} ppb: very low, not missing."
   },
   "inspect": {
     "here": "Selected point",
@@ -259,6 +266,18 @@
       "lroSub": "Titanium from orbit, used by our map",
       "model": "Helunar {model}",
       "modelSub": "Central {c} ppb, range {low} to {high}"
+    },
+    "sampleNear": {
+      "one": "{name}, one sample, {km} km away: {v} ppb",
+      "two": "{name}, two studies, {km} km away: {v} ppb"
+    },
+    "sampleIn": {
+      "one": "{name}, one sample, inside this place: {v} ppb",
+      "two": "{name}, two studies, inside this place: {v} ppb"
+    },
+    "sampleOut": {
+      "above": "The measured value is above this range. The range is the map's estimate here; a sample is one spot of soil, and the map can be wrong.",
+      "below": "The measured value is below this range. The range is the map's estimate here; a sample is one spot of soil, and the map can be wrong."
     }
   },
   "compare": {
@@ -361,12 +380,13 @@
     "legend": "How to read the labels",
     "tl": {
       "title": "From first deals to first delivery",
-      "remind": "Remind me before each date",
-      "soon": "soon",
       "order": "What to watch, then what happened",
       "happened": "What happened",
       "watch": "What to watch",
-      "earlier": "Earlier events ({n}, since {year})"
+      "earlier": "Earlier events ({n}, since {year})",
+      "calendar": "Add to calendar",
+      "feed": "Follow (RSS)",
+      "eventCal": "Add to calendar: {title}"
     },
     "flows": {
       "title": "Liters of helium-3 a year, where a figure exists",
@@ -411,6 +431,17 @@
     "next": {
       "title": "How sure is the map? Check the science.",
       "body": "The {n} calibration sites, the formula and every data file."
+    },
+    "cal": {
+      "name": "Helunar: helium-3 market dates",
+      "month": "Date known to the month only.",
+      "year": "Date known to the year only.",
+      "confidence": "Confidence: {level}.",
+      "sources": "Sources:",
+      "page": "Market page: {url}"
+    },
+    "feed": {
+      "title": "Helunar: helium-3 market timeline"
     }
   },
   "learn": {
@@ -585,7 +616,7 @@
       "blurb": "The last Apollo landing. Geologist Harrison Schmitt, who later promoted lunar helium-3, sampled the soil here."
     },
     "rumker": {
-      "name": "Chang'e 5 landing site",
+      "name": "Chang'e-5 landing site",
       "iau": "Mons Rümker region",
       "blurb": "Young lava where China collected soil in 2020. Two studies of that soil measured 3.7 and 11.2 ppb of helium-3."
     },

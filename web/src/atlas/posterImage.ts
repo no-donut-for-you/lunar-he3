@@ -1,7 +1,20 @@
 import sharp from 'sharp';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { posterPoint, type Framing } from './poster';
+import { normalizeManifest } from './grid';
+import { OVERLAY_ALPHA, lowTint, rgbOf } from './layers';
+
+/** The faint wash for He-3 below 1.5 ppb, as Cesium draws it: [r, g, b, alpha, max latitude]. */
+function tint(): [number, number, number, number, number] | null {
+  try {
+    const m = normalizeManifest(JSON.parse(readFileSync(join(process.cwd(), 'public/grids/manifest.json'), 'utf8')));
+    const t = lowTint(m.layers.he3 ?? null);
+    if (!t) return null;
+    const [r, g, b] = rgbOf(t.color);
+    return [r, g, b, t.alpha, t.maxLat];
+  } catch { return null; }
+}
 
 interface Tex { d: Buffer; w: number; h: number; c: number }
 const cache = new Map<string, Promise<Tex>>();
@@ -38,10 +51,11 @@ function sample(t: Tex, lat: number, lon: number, out: number[]) {
 
 /**
  * The atlas opening view as a square WebP with a transparent background: basemap with the
- * helium-3 layer over it at the same 0.85 opacity Cesium uses. 2 x 2 supersampling smooths the limb.
+ * low-band wash and the helium-3 layer over it at the same opacity Cesium uses. 2 x 2 supersampling smooths the limb.
  */
 export async function posterWebp(framing: Framing, size: number): Promise<Buffer> {
   const [base, he3] = await Promise.all([tex('basemap'), tex('he3')]);
+  const w = tint();
   const px = Buffer.alloc(size * size * 4);
   const b = [0, 0, 0, 0], h = [0, 0, 0, 0];
   for (let j = 0; j < size; j++) {
@@ -52,7 +66,8 @@ export async function posterWebp(framing: Framing, size: number): Promise<Buffer
         const p = posterPoint(framing, x, y);
         if (!p) continue;
         sample(base, p.lat, p.lon, b); sample(he3, p.lat, p.lon, h);
-        const a = 0.85 * (h[3] / 255);
+        if (w && Math.abs(p.lat) <= w[4]) for (let k = 0; k < 3; k++) b[k] += (w[k] - b[k]) * w[3];
+        const a = OVERLAY_ALPHA * (h[3] / 255);
         r += b[0] * (1 - a) + h[0] * a; g += b[1] * (1 - a) + h[1] * a; bl += b[2] * (1 - a) + h[2] * a; cov++;
       }
       const o = (j * size + i) * 4;

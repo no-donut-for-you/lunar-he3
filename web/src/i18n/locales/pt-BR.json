@@ -40,8 +40,8 @@
   },
   "home": {
     "kicker": "O atlas do hélio-3 da Lua",
-    "title": "Há quatro bilhões de anos o Sol enche a Lua de um isótopo raro.",
-    "lead": "O hélio-3 quase não existe na Terra. Hoje ele é procurado para resfriar computadores quânticos e, um dia, talvez sirva de combustível para a fusão. Na Lua, ele está na poeira, em quantidades mínimas, espalhado por milhões de quilômetros quadrados. Aqui você vê onde ele provavelmente está, quanto pode haver e por que tanta gente o quer.",
+    "title": "Já tem comprador para um gás que ninguém coletou.",
+    "lead": "O hélio-3 quase não existe na Terra. Ele resfria computadores quânticos e um dia pode servir de combustível para a fusão. Na Lua, ele fica na poeira, muito espalhado. O Helunar é um mapa aberto e versionado dele, com faixas de erro.",
     "start": "Começar a história",
     "end": "Agora explore você mesmo",
     "endLead": "Uma referência aberta e versionada sobre o hélio-3, que qualquer um nessa corrida pode usar sem foguete, atualizada conforme as missões trazem resultados. Toque em qualquer ponto da Lua para ver o que há ali.",
@@ -58,9 +58,8 @@
     "sources": "Fontes",
     "sourcesTitle": "Fontes da história",
     "inMethod": "Também nas fontes do método",
-    "titleEm": "quatro bilhões de anos",
+    "titleEm": "ninguém coletou",
     "openData": "Dados abertos · CC BY 4.0",
-    "skip": "Pular para o atlas",
     "duration": "Cerca de {min} minutos, {n} capítulos",
     "three": {
       "title": "Em três números",
@@ -75,7 +74,13 @@
       "priceNote": "Nenhum preço oficial é publicado"
     },
     "nextChapter": "Próximo: capítulo {n}, {title}",
-    "endEm": "você mesmo"
+    "endEm": "você mesmo",
+    "openAtlas": "Abrir o atlas",
+    "placesTitle": "Média de cada lugar",
+    "fact": {
+      "deal": "de hélio-3 que a Bluefors aceitou comprar da Interlune, de 2028 a 2037",
+      "soil": "de solo para cavar nas planícies mais ricas, com recuperação realista"
+    }
   },
   "atlas": {
     "title": "Atlas",
@@ -166,7 +171,9 @@
       "listTitle": "Abra qualquer lugar para ver o relatório completo",
       "download": "Baixar as grades",
       "downloadSize": "Baixar as grades ({size})"
-    }
+    },
+    "lowBand": "Abaixo de {v} ppb: um leve tom violeta. Muito baixo, não falta de dados.",
+    "hoverLow": "Abaixo de {v} ppb: muito baixo, não falta de dados."
   },
   "inspect": {
     "here": "Ponto escolhido",
@@ -259,6 +266,18 @@
       "lroSub": "Titânio visto da órbita, usado no nosso mapa",
       "model": "Helunar {model}",
       "modelSub": "Central {c} ppb, faixa de {low} a {high}"
+    },
+    "sampleNear": {
+      "one": "{name}, uma amostra, a {km} km: {v} ppb",
+      "two": "{name}, dois estudos, a {km} km: {v} ppb"
+    },
+    "sampleIn": {
+      "one": "{name}, uma amostra, dentro deste lugar: {v} ppb",
+      "two": "{name}, dois estudos, dentro deste lugar: {v} ppb"
+    },
+    "sampleOut": {
+      "above": "O valor medido fica acima desta faixa. A faixa é a estimativa do mapa aqui; uma amostra é um único ponto de solo, e o mapa pode errar.",
+      "below": "O valor medido fica abaixo desta faixa. A faixa é a estimativa do mapa aqui; uma amostra é um único ponto de solo, e o mapa pode errar."
     }
   },
   "compare": {
@@ -361,12 +380,13 @@
     "legend": "Como ler os rótulos",
     "tl": {
       "title": "Dos primeiros acordos à primeira entrega",
-      "remind": "Me avise antes de cada data",
-      "soon": "em breve",
       "order": "O que acompanhar, depois o que já aconteceu",
       "happened": "O que aconteceu",
       "watch": "O que acompanhar",
-      "earlier": "Eventos anteriores ({n}, desde {year})"
+      "earlier": "Eventos anteriores ({n}, desde {year})",
+      "calendar": "Adicionar à agenda",
+      "feed": "Seguir (RSS)",
+      "eventCal": "Adicionar à agenda: {title}"
     },
     "flows": {
       "title": "Litros de hélio-3 por ano, onde há um número",
@@ -411,6 +431,17 @@
     "next": {
       "title": "Quão confiável é o mapa? Confira a ciência.",
       "body": "Os {n} locais de calibração, a fórmula e todos os arquivos de dados."
+    },
+    "cal": {
+      "name": "Helunar: datas do mercado de hélio-3",
+      "month": "Data conhecida só até o mês.",
+      "year": "Data conhecida só até o ano.",
+      "confidence": "Confiabilidade: {level}.",
+      "sources": "Fontes:",
+      "page": "Página do mercado: {url}"
+    },
+    "feed": {
+      "title": "Helunar: linha do tempo do mercado de hélio-3"
     }
   },
   "learn": {
@@ -585,7 +616,7 @@
       "blurb": "O último pouso das Apollo. O geólogo Harrison Schmitt, que depois defendeu o hélio-3 lunar, coletou o solo daqui."
     },
     "rumker": {
-      "name": "Local de pouso da Chang'e 5",
+      "name": "Local de pouso da Chang'e-5",
       "iau": "região do Mons Rümker",
       "blurb": "Lava jovem onde a China coletou solo em 2020. Dois estudos desse solo mediram 3,7 e 11,2 ppb de hélio-3."
     },

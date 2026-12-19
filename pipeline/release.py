@@ -16,7 +16,11 @@ PUBLIC = ["he3", "he3_low", "he3_high", "he3_quality", "tio2", "feo", "omat", "e
           "temp_max", "temp_min", "illumination", "psr"]
 DOCS = Path(__file__).parent / "release_docs"
 CRS = "IAU_2015:30100"
-DATE = "2026-12-19"
+# Release id and date of this package. A documentation-only release keeps the model id (he3_model.VERSION),
+# the folder lha-<model> and byte-identical GeoTIFFs and grids; only README, CHANGELOG, CITATION.cff and sums change.
+RELEASE = "LHA-1.1.1"
+DATE = "2026-12-20"
+MODEL_DATE = "2026-12-19"
 LICENCE = {"wac": "NASA PDS, public domain", "lola": "NASA PDS, public domain",
            "tio2": "NASA PDS, public domain", "lp": "NASA PDS, public domain",
            "illum": "NASA PDS (LOLA extras), public domain",
@@ -44,6 +48,13 @@ def fmt_fit(f):
     return f"R2 {f['r2']}, RMSE {f['rmse']} ppb" + (f", leave-one-out RMSE {f['looRmse']} ppb" if "looRmse" in f else "")
 
 
+def cell(tif, lat, lon):
+    """Value of the single 0.25 deg cell containing a point."""
+    ds = gdal.Open(str(tif))
+    a = ds.GetRasterBand(1).ReadAsArray()
+    return float(a[int((90 - lat) / 0.25), int((lon + 180) / 0.25)])
+
+
 def docs(manifest, out):
     he3 = manifest["layers"]["he3"]
     model, fit = manifest["he3Model"], he3["fit"]
@@ -61,11 +72,12 @@ def docs(manifest, out):
     inv = he3["inventory"]
     t, sens = inv["tonnesTop3m"], inv["interceptSensitivity"]
     sites = {v["name"]: v for v in he3["validation"] if v["independent"]}
+    sites_all = {v["name"]: v for v in he3["validation"]}
     ce5, ce6 = sites["Chang'e-5"], sites["Chang'e-6"]
     cf = lambda v: (f"{v['counterfactual']['modelled']} ppb ({v['counterfactual']['ratio']}x, "
                     f"{round(100 * v['counterfactual']['shareOfMissFromTio2'])}% of the miss)")
     values = dict(
-        version=he3_model.VERSION, date=DATE, files="\n".join(files), sources="\n".join(sources),
+        version=he3_model.VERSION, release=RELEASE, date=DATE, model_date=MODEL_DATE, files="\n".join(files), sources="\n".join(sources),
         central=model["central"].split(": ", 1)[1], alt_b=model["alternatives"]["B_tio2only"],
         alt_c=model["alternatives"]["C_ding2023"], widen=he3["rangeWidenPpb"],
         fit_a=fmt_fit(fit["A"]), fit_b=fmt_fit(fit["B"]), fit_c=fmt_fit(fit["C_ding2023"]),
@@ -74,7 +86,10 @@ def docs(manifest, out):
         share_polar=f"{100 * inv['shareAbove70']:.0f}%", share_highland=f"{100 * inv['shareHighland']:.0f}%",
         sens_low=f"{sens['tonnesTop3m'][0]:,}", sens_high=f"{sens['tonnesTop3m'][1]:,}",
         a_lo=sens["interceptLooRange"][0], a_hi=sens["interceptLooRange"][1],
-        ce5_high=ce5["measuredHigh"], ce5_map=ce5["modelled"], ce5_cf=cf(ce5), ce6_cf=cf(ce6), tailf=f"{he3_model.F_TAIL:.3f}", shield=f"{he3_model.SHIELD:.2f}",
+        ce5_low=ce5["measuredLow"], ce5_high=ce5["measuredHigh"], ce5_map=round(ce5["modelled"], 1),
+        ce6=ce6["measured"], ce6_map=round(ce6["modelled"], 1), ce6_ratio=round(ce6["modelled"] / ce6["measured"], 1),
+        a11_map=sites_all["Apollo 11"]["modelled"], a11_cell=f"{cell(out / 'he3.tif', 0.674, 23.473):.2f}",
+        ce5_cf=cf(ce5), ce6_cf=cf(ce6), tailf=f"{he3_model.F_TAIL:.3f}", shield=f"{he3_model.SHIELD:.2f}",
         nearside=f"{float(he3_model.fluence(0, 0)):.2f}",
         medians=", ".join(f"{k} {v} ppb" for k, v in inv["medianPpb"].items()))
     for doc in ("README.md", "CHANGELOG.md", "CITATION.cff"):

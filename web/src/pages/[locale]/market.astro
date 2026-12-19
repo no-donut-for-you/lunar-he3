@@ -18,6 +18,8 @@ import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { translator } from '@/i18n/t';
 import { href } from '@/i18n/paths';
 import { marketFor, sourceIndex } from '@/data/market';
+import { withSlugs } from '@/components/market/subscribe';
+import { feedUrls } from '@/components/market/feeds';
 
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
@@ -34,12 +36,14 @@ const today = new Date().toISOString().slice(0, 10);
 const cur = m.price.current;
 // The price is a claim: show the date of the newest dated source behind it.
 const priceDate = cur.sources.map((id) => m.sources.find((s) => s.id === id)?.date).filter((d): d is string => !!d).sort((a, b) => dateKey(b).localeCompare(dateKey(a)))[0];
+const urls = feedUrls(locale);
 const tabs = [
   { id: 'overview', label: t('market.tabs.overview') }, { id: 'timeline', label: t('market.timeline') }, { id: 'flows', label: t('market.tabs.flows') },
   { id: 'deals', label: t('market.contracts') }, { id: 'companies', label: t('market.companies') }, { id: 'sources', label: t('market.tabs.sources', { n: m.sources.length }) },
 ];
 ---
 <Base locale={locale} title={t('market.title')} description={t('market.lead')}>
+  <link slot="head" rel="alternate" type="application/atom+xml" title={t('market.feed.title')} href={urls.feed} />
   <div class="wrap market">
     <MarketHead t={t} updated={t('market.updated', { date: date(m.updated) })} updatedIso={m.updated} recent={recentPast(m.timeline, today)} date={date} />
     <MarketTabs label={t('market.tabs.label')} items={tabs} />
@@ -50,7 +54,7 @@ const tabs = [
       <StatCards t={t} m={m} num={(n) => num.format(n)} date={date} cite={cite} />
     </section>
 
-    <Timeline t={t} items={m.timeline} date={date} dayMonth={dayMonth} today={today} cite={cite} />
+    <Timeline t={t} items={withSlugs(m.timeline)} urls={urls} date={date} dayMonth={dayMonth} today={today} cite={cite} />
 
     <div class="pair">
       <Flows t={t} m={m} num={(n) => num.format(n)} cite={cite} />

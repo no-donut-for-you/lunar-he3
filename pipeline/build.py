@@ -6,11 +6,11 @@ from .catalog import HE3, LAYERS
 from .config import GRID_H, GRID_NODATA, GRID_PPD, GRID_W, GRIDS
 import numpy as np
 from .gdalutil import colorize, done, images, map_strips, tiles, write_cog
-from .layers import diviner, he3, illum, lola, mi, tio2, wac
+from .layers import diviner, fine_slope, he3, illum, lola, mi, regolith, rocks, tio2, wac
 from .ramps import gdaldem_file, legend
 from .sources import SOURCES
 
-MODULES = [wac, lola, tio2, mi, diviner, illum]
+MODULES = [wac, lola, tio2, mi, diviner, illum, rocks, fine_slope, regolith]
 MANIFEST = GRIDS / "manifest.json"
 
 
@@ -49,6 +49,8 @@ def publish(name, prod, with_tiles=True):
     src = source_info(meta["source"])
     entry = {"title": meta["title"], "units": meta["units"], "note": meta.get("note"),
              "credit": src["credit"], "source": src}
+    if meta.get("kind"):
+        entry["kind"] = meta["kind"]
     value = prod["value"]
     if value:
         entry["cog"] = f"cog/{write_cog(value, name).name}"

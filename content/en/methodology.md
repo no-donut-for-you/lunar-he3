@@ -130,7 +130,7 @@ This is why published global totals differ by about four times (section 7). The 
 
 ### 5. Calibration and validation
 
-**Data.** For each Apollo and Luna site we use the "most representative" bulk-soil ³He value compiled by Slyuta et al. (2007) [S23]. Slyuta et al. give these as values for strongly bound (implanted) ³He; they are their selection from earlier laboratory studies, not new measurements. The titanium is the value the map reads in the cell containing each landing site.
+**Data.** For each Apollo and Luna site we use the "most representative" bulk-soil ³He value compiled by Slyuta et al. (2007) [S23]. Slyuta et al. give these as values for strongly bound (implanted) ³He; they are their selection from earlier laboratory studies, not new measurements. The titanium is the mean the map reads over the 3 × 3 fine cells (0.0625°, about 6 km across in all) around each landing site, and the map values in this table and in section 12 are the model at that point. One 0.25° cell of the downloadable he3.tif covers a wider area and can differ by up to about 1 ppb (Apollo 11: 10.8 ppb in its cell, 11.1 here). The area medians in section 4 (Mare Tranquillitatis 11.3 ppb) are a third, wider measure.
 
 **Map against the 9 sites (LHA-1.1, as published).**
 

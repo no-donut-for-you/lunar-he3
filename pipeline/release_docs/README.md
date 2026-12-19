@@ -1,6 +1,6 @@
-# Helunar lunar helium-3 atlas, data release $version
+# Helunar lunar helium-3 atlas, data release $release
 
-Model $version, released $date. Licence of this compilation: CC BY 4.0 (see CITATION.cff). Source datasets keep their own terms (all allow redistribution with credit, see the table below).
+Release $release, $date: model $version ($model_date), unchanged. This release corrects documentation only; the GeoTIFFs and grids are the same files as in $version (see CHANGELOG.md). Licence of this compilation: CC BY 4.0 (see CITATION.cff). Source datasets keep their own terms (all allow redistribution with credit, see the table below).
 
 ## Files
 
@@ -27,8 +27,10 @@ import rasterio
 with rasterio.open("he3.tif") as src:
     he3 = src.read(1)                      # ppb, NaN = no data
     row, col = src.index(23.47, 0.67)      # lon, lat (Apollo 11)
-    print(he3[row, col], src.tags(1)["units"])
+    print(he3[row, col], src.tags(1)["units"])  # $a11_cell ppb
 ```
+
+This prints the single 0.25 deg cell that contains the landing site ($a11_cell ppb). The site values in `grids/manifest.json` (validation) and in the method page tables are the model at the landing point, with TiO2 averaged over the 3 x 3 cells of the 0.0625 deg titanium composite around it (Apollo 11: $a11_map ppb). A 0.25 deg cell averages a wider area, so the two can differ by up to about 1 ppb at the sites.
 
 Int16 grid with numpy:
 
@@ -53,8 +55,8 @@ QGIS: drag any `.tif` into the map. If QGIS asks for a CRS, choose IAU_2015:3010
 ## Known limits
 
 - Only nine sample sites, all on the near side, are used in the fit. Apollo 11's measured 15.1 ppb lies inside the range shown at that site, at its very top (high end 15.16 ppb). The range is built from the leave-one-out error of these same nine sites, so it is expected to cover them; coverage there is not an independent test.
-- **Map read about 2.2x high at both held-out sites; score not validated.** That ratio uses Li, J. et al. (2023) for Chang'e-5. A second Chang'e-5 bulk-soil study (Zhang, X. et al. 2024, doi:10.1016/j.epsl.2024.118725, another scoop, larger aliquots) reads $ce5_high ppb, so the measured Chang'e-5 value spans 3.74 to $ce5_high ppb and the map's $ce5_map ppb lies inside that span. With the measured soil TiO2 in place of the map's (Chang'e-5 5.0 wt%, Chang'e-6 2.7 wt%) the map would read Chang'e-5 $ce5_cf and Chang'e-6 $ce6_cf, against the Li 2023 and Zhang 2026 values.
-- Independent checks (not fitted): Chang'e-5 bulk soils 3.74 ppb (Li, J. et al. 2023, doi:10.1038/s43247-023-00937-9) and Chang'e-6 regolith 4.42 ppb (Zhang, X.-H. et al. 2026, doi:10.1038/s41561-026-02042-w), both from 4He x 3He/4He. The map gives about 8.3 and 9.9 ppb: about 2.2 times too high and outside the range shown. These held-out sites are the real test of the map. The likely cause is the map TiO2 at these young basalts (6.8 and 6.1 wt%; the soils measure 5.0 and 2.7 wt%) or lower helium retention in young, glass-rich soils, which the nine-site fit cannot see.
+- **Independent checks (not fitted).** Chang'e-6 regolith measures $ce6 ppb (Zhang, X.-H. et al. 2026, doi:10.1038/s41561-026-02042-w); the map gives $ce6_map ppb, about ${ce6_ratio} times too high and outside the range shown. At Chang'e-5 two published bulk-soil measurements disagree: $ce5_low ppb (Li, J. et al. 2023, doi:10.1038/s43247-023-00937-9) and $ce5_high ppb (Zhang, X. et al. 2024, doi:10.1016/j.epsl.2024.118725, another scoop, larger aliquots). The map's $ce5_map ppb lies between them, so Chang'e-5 neither confirms nor rejects the map until a third measurement settles it. All values come from 4He x 3He/4He. These held-out sites are the real test of the map; the prospecting score is not validated.
+- With the measured soil TiO2 in place of the map's (Chang'e-5 5.0 wt%, Chang'e-6 2.7 wt%; the map reads 6.8 and 6.1 wt%) the map would read Chang'e-5 $ce5_cf against Li 2023, and Chang'e-6 $ce6_cf. The rest of the miss is probably lower helium retention in young, glass-rich soils, which the nine-site fit cannot see.
 - Adding soil maturity (Kaguya OMAT) did not help: as a linear term it worsened the leave-one-out error (3.34 to 4.30 ppb); as a heuristic factor it changed it by 0.04 ppb and moved Chang'e-5 down but Chang'e-6 up. The model therefore has no maturity term.
 - The map's TiO2 is a remote-sensing estimate; WAC values above 15 wt% are unreliable, and WAC cannot see below 2 wt% (Lunar Prospector, about 150 km footprint, fills in).
 - Magnetotail shielding is a physical estimate that the samples cannot constrain (they weakly prefer less shielding).

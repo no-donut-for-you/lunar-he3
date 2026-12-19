@@ -76,3 +76,40 @@ SOURCES.update({
         "citation": "Mazarico, E. et al. (2011) Icarus 211, 1066-1081, doi:10.1016/j.icarus.2010.10.030",
     },
 })
+
+# Operational layers for site screening (rocks, regolith, fine slope).
+DIVINER_GDR = ("https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/"
+               "data_derived_gdr_l3/cylindrical/img")
+REGOLITH_REPO = "https://raw.githubusercontent.com/mattjsquared/lunar-surface-regolith/v2.0.0"
+
+SOURCES.update({
+    "rocks": {
+        "title": "LRO Diviner rock abundance, nighttime average, 128 ppd (Bandfield et al. 2011, 2016)",
+        "files": [f"{DIVINER_GDR}/dgdr_ra_avg_cyl_128_img.{e}" for e in ("lbl", "img")],
+        "credit": "NASA/GSFC/UCLA Diviner Lunar Radiometer Experiment team; Bandfield et al. (2011, 2016)",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "128 ppd (~237 m/px), 80S to 80N; most pixels hold one nighttime observation",
+        "citation": "Bandfield, J.L. et al. (2011) JGR 116, E00H02, doi:10.1029/2011JE003866; "
+                    "local-slope correction per Bandfield et al. (2016) as described in the PDS label; "
+                    "LRO-L-DLRE-5-GDR-V1.0 DGDR_RA_AVG_CYL_128, PDS Geosciences Node",
+    },
+    "lola128": {
+        "title": "LRO LOLA Gridded Data Record LDEM_128",
+        "files": [f"{LOLA}/ldem_128.{e}" for e in ("lbl", "img")],
+        "credit": "NASA/GSFC LOLA Science Team",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "128 ppd (~237 m/px), global; pixels between LOLA tracks are interpolated",
+        "citation": "Smith et al. (2010) GRL 37, L18204, doi:10.1029/2010GL043751; "
+                    "LRO-L-LOLA-4-GDR-V1.0 LDEM_128, PDS Geosciences Node",
+    },
+    "regolith": {
+        "title": "Lunar surface regolith thickness, IDW of 67 point estimates (Rajsic et al. 2026)",
+        "files": [f"{REGOLITH_REPO}/reproduce/data/RegolithData_Literature.xlsx"],
+        "credit": "Rajsic, A., Jones, M.J. et al. (2026), Brown University; literature estimates they compiled",
+        "licence": "Code and tables GPL-3.0 (github.com/mattjsquared/lunar-surface-regolith v2.0.0); cite the paper",
+        "resolution": "67 point estimates (54 published + 13 crater-group estimates), inverse-distance "
+                      "weighted (k = 9, p = 2); the field varies over hundreds of km, not km",
+        "citation": "Rajsic, A. et al. (2026) Planet. Sci. J., doi:10.3847/PSJ/ae7a6f; software Jones, M.J. and "
+                    "Rajsic, A. (2026) v2.0.0, doi:10.5281/zenodo.18829373",
+    },
+})

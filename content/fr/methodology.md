@@ -130,7 +130,7 @@ C’est pourquoi les totaux mondiaux publiés varient d’un facteur quatre envi
 
 ### 5. Calage et validation
 
-**Données.** Pour chaque site Apollo et Luna, nous utilisons la valeur de ³He de sol brut « la plus représentative » compilée par Slyuta et al. (2007) [S23]. Slyuta et al. les présentent comme des valeurs de ³He fortement lié (implanté) ; il s’agit de leur sélection parmi des études de laboratoire antérieures, pas de nouvelles mesures. Le titane est la valeur que lit la carte dans la cellule qui contient chaque site d’alunissage.
+**Données.** Pour chaque site Apollo et Luna, nous utilisons la valeur de ³He de sol brut « la plus représentative » compilée par Slyuta et al. (2007) [S23]. Slyuta et al. les présentent comme des valeurs de ³He fortement lié (implanté) ; il s’agit de leur sélection parmi des études de laboratoire antérieures, pas de nouvelles mesures. Le titane est la moyenne que lit la carte sur les 3 × 3 cellules fines (0,0625°, environ 6 km de côté au total) autour de chaque site d’alunissage, et les valeurs de la carte dans ce tableau et à la section 12 sont le modèle en ce point. Une cellule de 0,25° du fichier he3.tif téléchargeable couvre une zone plus large et peut s’en écarter d’environ 1 ppb au plus (Apollo 11 : 10,8 ppb dans sa cellule, 11,1 ici). Les médianes par zone de la section 4 (Mer de la Tranquillité 11,3 ppb) sont une troisième mesure, plus large encore.
 
 **La carte face aux 9 sites (LHA-1.1, telle que publiée).**
 

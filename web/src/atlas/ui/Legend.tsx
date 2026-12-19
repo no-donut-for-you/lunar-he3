@@ -1,6 +1,6 @@
 import type { ClientT } from '@/i18n/client';
 import type { Format } from '../format';
-import { legendGradient } from '../layers';
+import { legendGradient, lowTint } from '../layers';
 import { HE3_MAX_LAT } from '../reading';
 import type { GridLayer, LayerId } from '../types';
 import { Kind } from './Kind';
@@ -34,6 +34,7 @@ export function Legend({ t, f, id, layer, basemapCredit, methodHref, median, mod
           </div>
         </>
       )}
+      {he3 && layer?.lowBand && <LowBand t={t} f={f} layer={layer} />}
       {he3 && <p class="legend-note">{t('atlas.overflow', { max: f.sig(layer?.max ?? 18) })} {t('atlas.poleNote', { lat: HE3_MAX_LAT })}</p>}
       {credit && (
         <p class="legend-source">
@@ -42,5 +43,16 @@ export function Legend({ t, f, id, layer, basemapCredit, methodHref, median, mod
         </p>
       )}
     </div>
+  );
+}
+
+/** "Below 1.5 ppb: a faint violet wash. Very low, not missing." with a swatch of the wash over the grey Moon. */
+function LowBand({ t, f, layer }: { t: ClientT; f: Format; layer: GridLayer }) {
+  const tint = lowTint(layer);
+  return (
+    <p class="legend-low">
+      <span class="legend-swatch" aria-hidden="true" style={tint ? { '--tint': tint.color, '--tint-a': String(tint.alpha) } : undefined} />
+      {t('atlas.lowBand', { v: f.ppb(layer.lowBand?.below ?? 0) })}
+    </p>
   );
 }

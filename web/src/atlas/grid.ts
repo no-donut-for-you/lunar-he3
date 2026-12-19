@@ -9,11 +9,17 @@ const grids = new Map<string, Promise<Int16Array>>();
 interface RawLayer {
   title?: string; units: string; source?: { title?: string; credit?: string; placeholder?: boolean };
   grid?: { file: string; scale: number; offset: number; nodata: number; lat_coverage?: [number, number] };
-  legend?: { min: number; max: number; units: string; stops: Array<{ value: number; color: string }> };
+  legend?: { min: number; max: number; units: string; stops: Array<{ value: number; color: string }>; transparentBelow?: number; alphaRamp?: Array<[number, number]> };
   tiles?: { url: string; maximumLevel: number };
   model?: { id: string; placeholder?: boolean }; validation?: Sample[];
 }
 interface RawManifest { grid: { width: number; height: number }; generated?: string; model?: string; layers: Record<string, RawLayer>; [k: string]: unknown }
+
+/** The band the tiles leave clear (He-3 below 1.5 ppb): its top value and the ramp's opacity there. */
+function lowBandOf(g: RawLayer['legend']): GridLayer['lowBand'] {
+  if (!g?.transparentBelow) return undefined;
+  return { below: Math.round((g.min + g.transparentBelow * (g.max - g.min)) * 100) / 100, alpha: g.alphaRamp?.[0]?.[1] ?? 0.12 };
+}
 
 export function normalizeManifest(raw: RawManifest): Manifest {
   const layers: Manifest['layers'] = {};
@@ -23,7 +29,7 @@ export function normalizeManifest(raw: RawManifest): Manifest {
       scale: l.grid?.scale ?? 1, offset: l.grid?.offset ?? 0, nodata: l.grid?.nodata ?? -32768,
       units: l.legend?.units ?? l.units, min: l.legend?.min ?? 0, max: l.legend?.max ?? 1, stops: l.legend?.stops,
       tiles: l.tiles?.url.replace(/\/\{z\}.*$/, ''), maxZoom: l.tiles?.maximumLevel, credit: l.source?.credit, sourceTitle: l.source?.title,
-      placeholder: !!(l.model?.placeholder ?? l.source?.placeholder), samples: l.validation,
+      placeholder: !!(l.model?.placeholder ?? l.source?.placeholder), samples: l.validation, lowBand: lowBandOf(l.legend),
     };
   }
   return { version: String(raw.model ?? (layers.he3?.placeholder ? 'placeholder' : 'dev')), generated: raw.generated, layers };

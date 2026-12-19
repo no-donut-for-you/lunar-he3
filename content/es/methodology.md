@@ -130,7 +130,7 @@ Por eso los totales globales publicados difieren unas cuatro veces (sección 7).
 
 ### 5. Calibración y validación
 
-**Datos.** Para cada lugar de las misiones Apolo y Luna usamos el valor de ³He en suelo total "más representativo" recopilado por Slyuta et al. (2007) [S23]. Slyuta et al. los presentan como valores de ³He fuertemente ligado (implantado); son su selección de estudios de laboratorio anteriores, no mediciones nuevas. El titanio es el valor que el mapa lee en la celda que contiene cada lugar de alunizaje.
+**Datos.** Para cada lugar de las misiones Apolo y Luna usamos el valor de ³He en suelo total "más representativo" recopilado por Slyuta et al. (2007) [S23]. Slyuta et al. los presentan como valores de ³He fuertemente ligado (implantado); son su selección de estudios de laboratorio anteriores, no mediciones nuevas. El titanio es la media que el mapa lee en las 3 × 3 celdas finas (0,0625°, unos 6 km de lado en total) alrededor de cada lugar de alunizaje, y los valores del mapa en esta tabla y en la sección 12 son el modelo en ese punto. Una celda de 0,25° del he3.tif descargable cubre un área más amplia y puede diferir hasta en 1 ppb aproximadamente (Apolo 11: 10,8 ppb en su celda, 11,1 aquí). Las medianas por área de la sección 4 (Mare Tranquillitatis 11,3 ppb) son una tercera medida, más amplia.
 
 **El mapa frente a los 9 lugares (LHA-1.1, tal como se publica).**
 

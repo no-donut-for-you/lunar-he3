@@ -1,10 +1,9 @@
 import type { ClientT } from '@/i18n/client';
 import type { Format } from '../format';
 import type { PlaceValue, Site } from '../types';
+import { SUGGESTED } from '../places';
 
 const STEPS = ['layer', 'place', 'compare'] as const;
-/** Places offered on the first visit: a rich plain, the largest plain, the first landing and the youngest sample. */
-export const SUGGESTED = ['tranquillitatis', 'procellarum', 'apollo11', 'rumker'];
 
 interface Props { t: ClientT; steps: boolean[]; layer: string; onSkip: () => void; howHref: string }
 

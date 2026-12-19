@@ -22,6 +22,8 @@ export interface GridLayer {
   placeholder?: boolean;
   /** He-3 layer only: soil samples with a measured value (calibration sites and independent checks). */
   samples?: Sample[];
+  /** He-3 layer only: values below `below` are left clear in the tiles; the client washes them with a faint tint at `alpha`. */
+  lowBand?: { below: number; alpha: number };
 }
 
 export interface Manifest {

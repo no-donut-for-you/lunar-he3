@@ -2,6 +2,9 @@ import { distanceKm } from './geo';
 import { HE3_MAX_LAT } from './reading';
 import type { PlaceValue, Point, Site } from './types';
 
+/** Places offered on the first visit (atlas chips and home hero): a rich plain, the largest plain, the first landing and the youngest sample. */
+export const SUGGESTED = ['tranquillitatis', 'procellarum', 'apollo11', 'rumker'];
+
 /** The named place a point falls in (landing sites win over the plains around them). */
 export function siteAt(sites: Site[], p: Point): Site | null {
   let best: Site | null = null;

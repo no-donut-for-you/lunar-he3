@@ -30,7 +30,7 @@ export default function StoryGlobe({ views, images, label, legends }: Props) {
     try { globe = createGlobe(c) ?? createCpuGlobe(c); } catch { globe = createCpuGlobe(c); }
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const v0 = views[0] ?? {};
-    let cur: View = { lat: v0.lat ?? 8, lon: v0.lon ?? 10, zoom: v0.zoom ?? 1, layer: 'basemap', mix: 0 };
+    let cur: View = { lat: v0.lat ?? 8, lon: v0.lon ?? 10, zoom: Math.min(1.06, v0.zoom ?? 1), layer: 'basemap', mix: 0 };
     let anim = 0, alive = true, idx = -1;
     const render = () => globe.draw(cur);
     // Phones get the 1024 px textures: the disc is under ~1100 device pixels, so 2048 only costs bytes.
@@ -69,7 +69,15 @@ export default function StoryGlobe({ views, images, label, legends }: Props) {
     };
     const onChapter = (e: Event) => activate((e as CustomEvent<number>).detail);
     globe.resize();
-    load('basemap').then(() => { if (!alive) return; render(); setReady(true); activate(Number(document.getElementById('story')?.dataset.active ?? 0)); });
+    // The hero view's overlay loads with the basemap, so the globe fades in already coloured (no grey first frame).
+    const l0 = v0.layer && v0.layer !== 'basemap' && images[v0.layer] ? v0.layer : null;
+    // Each texture upload runs in its own idle task, so no single task blocks the main thread for long.
+    const yieldTask = () => new Promise<void>((r) => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 600 }) : setTimeout(r, 0)));
+    load('basemap').then(async () => (l0 ? (await yieldTask(), load(l0)) : false)).then((ok) => {
+      if (!alive) return;
+      if (l0 && ok) { cur = { ...cur, layer: l0, mix: MIX[l0] ?? 0.8 }; setLayer(l0); idx = 0; }
+      render(); setReady(true); activate(Number(document.getElementById('story')?.dataset.active ?? 0));
+    });
     document.addEventListener('story:chapter', onChapter);
     const ro = new ResizeObserver(() => { globe.resize(); render(); });
     ro.observe(c);

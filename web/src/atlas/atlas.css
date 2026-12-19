@@ -74,7 +74,8 @@ body.full .site-header { background: rgba(0, 0, 0, 0.72); }
 .ht-k { font-size: var(--fs-small); color: var(--text-2); }
 .ht-v { font-family: var(--mono); font-size: 1.25rem; }
 .ht-v small { font-size: var(--fs-small); color: var(--text-2); }
-.ht-c, .ht-none { font-size: var(--fs-small); color: var(--text-2); }
+.ht-c, .ht-none, .ht-low { font-size: var(--fs-small); color: var(--text-2); }
+.ht-low { max-width: 240px; }
 .toast { position: absolute; top: 72px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: var(--r-pill); z-index: 20; font-size: var(--fs-small); font-weight: 600; }
 .icon-btn { display: grid; place-items: center; background: rgba(255, 255, 255, 0.04); color: var(--text-2); border: 1px solid var(--line-2); border-radius: 50%; width: 40px; height: 40px; cursor: pointer; flex: none; }
 .icon-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.3); }

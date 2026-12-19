@@ -40,8 +40,8 @@
   },
   "home": {
     "kicker": "L’atlas de l’hélium 3 sur la Lune",
-    "title": "Depuis quatre milliards d’années, le Soleil dépose sur la Lune un isotope rare.",
-    "lead": "L’hélium 3 est presque absent sur Terre. Aujourd’hui, on le recherche pour refroidir les ordinateurs quantiques, et il pourrait un jour servir de combustible à la fusion. Sur la Lune, il se trouve dans la poussière, en quantités infimes, réparti sur des millions de kilomètres carrés. Voici où il se trouve probablement, en quelle quantité, et pourquoi on le convoite.",
+    "title": "Des acheteurs ont déjà signé pour un gaz que personne n’a récolté.",
+    "lead": "L’hélium-3 est presque absent sur Terre. Il refroidit les ordinateurs quantiques et pourrait un jour servir de combustible à la fusion. Sur la Lune, il se trouve dans la poussière, très dispersé. Helunar en est une carte ouverte et versionnée, avec des marges d’erreur.",
     "start": "Lire le récit",
     "end": "À vous d’explorer",
     "endLead": "Une référence ouverte et versionnée sur l’hélium 3, que chacun dans cette course peut utiliser sans fusée, mise à jour à mesure que les missions livrent leurs résultats. Touchez n’importe quel point de la Lune pour voir ce qui s’y trouve.",
@@ -58,9 +58,8 @@
     "sources": "Sources",
     "sourcesTitle": "Sources du récit",
     "inMethod": "Aussi dans les sources de la méthode",
-    "titleEm": "quatre milliards d’années",
+    "titleEm": "personne n’a récolté",
     "openData": "Données ouvertes · CC BY 4.0",
-    "skip": "Aller directement à l’atlas",
     "duration": "Environ {min} minutes, {n} chapitres",
     "three": {
       "title": "En trois chiffres",
@@ -75,7 +74,13 @@
       "priceNote": "Aucun prix officiel n’est publié"
     },
     "nextChapter": "Suivant : chapitre {n}, {title}",
-    "endEm": "explorer"
+    "endEm": "explorer",
+    "openAtlas": "Ouvrir l’atlas",
+    "placesTitle": "Moyenne de chaque lieu",
+    "fact": {
+      "deal": "d’hélium-3 que Bluefors a accepté d’acheter à Interlune, de 2028 à 2037",
+      "soil": "de sol à creuser sur les plaines les plus riches, avec une récupération réaliste"
+    }
   },
   "atlas": {
     "title": "Atlas",
@@ -166,7 +171,9 @@
       "listTitle": "Ouvrez un lieu pour son rapport complet",
       "download": "Télécharger les grilles",
       "downloadSize": "Télécharger les grilles ({size})"
-    }
+    },
+    "lowBand": "Sous {v} ppb : un léger voile violet. Très faible, pas une donnée manquante.",
+    "hoverLow": "Sous {v} ppb : très faible, pas une donnée manquante."
   },
   "inspect": {
     "here": "Point sélectionné",
@@ -259,6 +266,18 @@
       "lroSub": "Le titane vu depuis l'orbite, utilisé par notre carte",
       "model": "Helunar {model}",
       "modelSub": "Central {c} ppb, fourchette de {low} à {high}"
+    },
+    "sampleNear": {
+      "one": "{name}, un échantillon, à {km} km : {v} ppb",
+      "two": "{name}, deux études, à {km} km : {v} ppb"
+    },
+    "sampleIn": {
+      "one": "{name}, un échantillon, dans ce lieu : {v} ppb",
+      "two": "{name}, deux études, dans ce lieu : {v} ppb"
+    },
+    "sampleOut": {
+      "above": "La valeur mesurée est au-dessus de cette plage. La plage est l’estimation de la carte ici ; un échantillon n’est qu’un point de sol, et la carte peut se tromper.",
+      "below": "La valeur mesurée est en dessous de cette plage. La plage est l’estimation de la carte ici ; un échantillon n’est qu’un point de sol, et la carte peut se tromper."
     }
   },
   "compare": {
@@ -361,12 +380,13 @@
     "legend": "Comment lire les étiquettes",
     "tl": {
       "title": "Des premiers accords à la première livraison",
-      "remind": "Me prévenir avant chaque date",
-      "soon": "bientôt",
       "order": "Ce qui vient, puis ce qui s’est passé",
       "happened": "Ce qui s’est passé",
       "watch": "Ce qui vient",
-      "earlier": "Événements antérieurs ({n}, depuis {year})"
+      "earlier": "Événements antérieurs ({n}, depuis {year})",
+      "calendar": "Ajouter au calendrier",
+      "feed": "Suivre (RSS)",
+      "eventCal": "Ajouter au calendrier : {title}"
     },
     "flows": {
       "title": "Litres d’hélium 3 par an, quand un chiffre existe",
@@ -411,6 +431,17 @@
     "next": {
       "title": "Quelle confiance accorder à la carte ? Vérifiez la science.",
       "body": "Les {n} sites de calibration, la formule et tous les fichiers de données."
+    },
+    "cal": {
+      "name": "Helunar : dates du marché de l’hélium 3",
+      "month": "Date connue au mois près seulement.",
+      "year": "Date connue à l’année près seulement.",
+      "confidence": "Fiabilité : {level}.",
+      "sources": "Sources :",
+      "page": "Page du marché : {url}"
+    },
+    "feed": {
+      "title": "Helunar : chronologie du marché de l’hélium 3"
     }
   },
   "learn": {
@@ -585,7 +616,7 @@
       "blurb": "Le dernier alunissage d’Apollo. Le géologue Harrison Schmitt, qui a ensuite promu l’hélium 3 lunaire, y a prélevé le sol."
     },
     "rumker": {
-      "name": "Site d’alunissage de Chang'e 5",
+      "name": "Site d’alunissage de Chang'e-5",
       "iau": "Mons Rümker region",
       "blurb": "Une lave jeune où la Chine a prélevé du sol en 2020. Deux études de ce sol y ont mesuré 3,7 et 11,2 ppb d’hélium 3."
     },

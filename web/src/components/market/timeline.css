@@ -1,8 +1,8 @@
 /* Market timeline. Narrow first: one vertical list (future, TODAY, past). Wide: a grid spaced by order, see Timeline.astro. */
 .tl { padding: var(--s-6); }
 @media (max-width: 700px) { .tl { padding: var(--s-5); } }
-.tl-remind[disabled] { cursor: not-allowed; color: var(--text-2); border-color: var(--line-2); opacity: 1; }
-.tl-soon { margin-inline-start: 6px; padding: 1px 6px; border-radius: 6px; background: var(--bg-3); color: var(--text-2); text-transform: none; }
+.tl-follow { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.tl-cal { display: inline-flex; align-items: center; min-height: 24px; margin-top: 4px; font-size: var(--fs-small); color: var(--info); }
 .tl-narrow-head { color: var(--text-2); margin: 0 0 var(--s-3); }
 .tl-grid, .tl-list { list-style: none; margin: 0; padding: 0; }
 .tl-ev { --dot: var(--text-2); position: relative; padding: 0 0 var(--s-5) 30px; }

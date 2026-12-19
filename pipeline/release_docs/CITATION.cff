@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below, and cite the source datasets listed in README.md."
 type: dataset
 title: "Helunar lunar helium-3 atlas"
-version: "$version"
+version: "$release"
 date-released: "$date"
 license: CC-BY-4.0
 authors:

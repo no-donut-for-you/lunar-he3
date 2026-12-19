@@ -67,6 +67,7 @@ const siteLd = {
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <slot name="head" />
     <Analytics />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />}
   </head>

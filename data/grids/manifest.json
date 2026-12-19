@@ -1340,10 +1340,511 @@
       "he3UnconstrainedAboveLat": 70,
       "rangeWidenPpb": 3.34,
       "lowTiExtraPpb": 1.0
+    },
+    "rocks": {
+      "title": "Rock abundance (Diviner)",
+      "units": "% of area",
+      "note": "Screening aid at 7.6 km cells, not a landing-site certification: mean share of the surface covered by rocks about 1 m and larger, from nighttime cooling (237 m pixels, 80 S to 80 N); smaller rocks and boulders below a pixel's detection limit are not counted",
+      "credit": "NASA/GSFC/UCLA Diviner Lunar Radiometer Experiment team; Bandfield et al. (2011, 2016)",
+      "source": {
+        "title": "LRO Diviner rock abundance, nighttime average, 128 ppd (Bandfield et al. 2011, 2016)",
+        "credit": "NASA/GSFC/UCLA Diviner Lunar Radiometer Experiment team; Bandfield et al. (2011, 2016)",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "128 ppd (~237 m/px), 80S to 80N; most pixels hold one nighttime observation",
+        "citation": "Bandfield, J.L. et al. (2011) JGR 116, E00H02, doi:10.1029/2011JE003866; local-slope correction per Bandfield et al. (2016) as described in the PDS label; LRO-L-DLRE-5-GDR-V1.0 DGDR_RA_AVG_CYL_128, PDS Geosciences Node"
+      },
+      "kind": "measured from orbit",
+      "cog": "cog/rocks.tif",
+      "grid": {
+        "file": "rocks.i16",
+        "bytes": 2073600,
+        "sha256": "80c5ecacad81c8c3",
+        "dtype": "int16",
+        "scale": 0.01,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.0624,
+          "max": 18.9933,
+          "area_weighted_mean": 0.3428,
+          "valid_fraction": 0.8827
+        },
+        "lat_coverage": [
+          [
+            -80.0,
+            80.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 0,
+        "max": 5,
+        "units": "% of area",
+        "ramp": "inferno",
+        "stops": [
+          {
+            "value": 0.0,
+            "color": "#000004"
+          },
+          {
+            "value": 0.555556,
+            "color": "#1b0c41"
+          },
+          {
+            "value": 1.111111,
+            "color": "#4a0c6b"
+          },
+          {
+            "value": 1.666667,
+            "color": "#781c6d"
+          },
+          {
+            "value": 2.222222,
+            "color": "#a52c60"
+          },
+          {
+            "value": 2.777778,
+            "color": "#cf4446"
+          },
+          {
+            "value": 3.333333,
+            "color": "#ed6925"
+          },
+          {
+            "value": 3.888889,
+            "color": "#fb9b06"
+          },
+          {
+            "value": 4.444444,
+            "color": "#f7d13d"
+          },
+          {
+            "value": 5.0,
+            "color": "#fcffa4"
+          }
+        ]
+      },
+      "images": [
+        "images/rocks_2048.webp",
+        "images/rocks_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/rocks/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 2
+      }
+    },
+    "workable10": {
+      "title": "Ground at most 10\u00b0 slope (LOLA)",
+      "units": "% of area",
+      "note": "Screening aid at 7.6 km cells, not a landing-site certification: share of 237 m LDEM_128 pixels with slope <= 10 deg (474 m baseline); DEM interpolated between LOLA tracks smooths slopes; unreliable poleward of 85 deg",
+      "credit": "NASA/GSFC LOLA Science Team",
+      "source": {
+        "title": "LRO LOLA Gridded Data Record LDEM_128",
+        "credit": "NASA/GSFC LOLA Science Team",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "128 ppd (~237 m/px), global; pixels between LOLA tracks are interpolated",
+        "citation": "Smith et al. (2010) GRL 37, L18204, doi:10.1029/2010GL043751; LRO-L-LOLA-4-GDR-V1.0 LDEM_128, PDS Geosciences Node"
+      },
+      "kind": "measured from orbit",
+      "cog": "cog/workable10.tif",
+      "grid": {
+        "file": "workable10.i16",
+        "bytes": 2073600,
+        "sha256": "8c9ba6c37e2f800b",
+        "dtype": "int16",
+        "scale": 0.01,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.0,
+          "max": 100.0,
+          "area_weighted_mean": 72.5414,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 0,
+        "max": 100,
+        "units": "% of area",
+        "ramp": "cividis",
+        "stops": [
+          {
+            "value": 0.0,
+            "color": "#00224e"
+          },
+          {
+            "value": 11.111111,
+            "color": "#123570"
+          },
+          {
+            "value": 22.222222,
+            "color": "#3b496c"
+          },
+          {
+            "value": 33.333333,
+            "color": "#575d6d"
+          },
+          {
+            "value": 44.444444,
+            "color": "#707173"
+          },
+          {
+            "value": 55.555556,
+            "color": "#8a8678"
+          },
+          {
+            "value": 66.666667,
+            "color": "#a59c74"
+          },
+          {
+            "value": 77.777778,
+            "color": "#c3b369"
+          },
+          {
+            "value": 88.888889,
+            "color": "#e1cc55"
+          },
+          {
+            "value": 100.0,
+            "color": "#fee838"
+          }
+        ]
+      },
+      "images": [
+        "images/workable10_2048.webp",
+        "images/workable10_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/workable10/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 2
+      }
+    },
+    "workable5": {
+      "title": "Ground at most 5\u00b0 slope (LOLA)",
+      "units": "% of area",
+      "note": "Screening aid at 7.6 km cells, not a landing-site certification: share of 237 m LDEM_128 pixels with slope <= 5 deg (474 m baseline); DEM interpolated between LOLA tracks smooths slopes; unreliable poleward of 85 deg",
+      "credit": "NASA/GSFC LOLA Science Team",
+      "source": {
+        "title": "LRO LOLA Gridded Data Record LDEM_128",
+        "credit": "NASA/GSFC LOLA Science Team",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "128 ppd (~237 m/px), global; pixels between LOLA tracks are interpolated",
+        "citation": "Smith et al. (2010) GRL 37, L18204, doi:10.1029/2010GL043751; LRO-L-LOLA-4-GDR-V1.0 LDEM_128, PDS Geosciences Node"
+      },
+      "kind": "measured from orbit",
+      "cog": "cog/workable5.tif",
+      "grid": {
+        "file": "workable5.i16",
+        "bytes": 2073600,
+        "sha256": "4ecba5238e700ddf",
+        "dtype": "int16",
+        "scale": 0.01,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.0,
+          "max": 100.0,
+          "area_weighted_mean": 46.6949,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 0,
+        "max": 100,
+        "units": "% of area",
+        "ramp": "cividis",
+        "stops": [
+          {
+            "value": 0.0,
+            "color": "#00224e"
+          },
+          {
+            "value": 11.111111,
+            "color": "#123570"
+          },
+          {
+            "value": 22.222222,
+            "color": "#3b496c"
+          },
+          {
+            "value": 33.333333,
+            "color": "#575d6d"
+          },
+          {
+            "value": 44.444444,
+            "color": "#707173"
+          },
+          {
+            "value": 55.555556,
+            "color": "#8a8678"
+          },
+          {
+            "value": 66.666667,
+            "color": "#a59c74"
+          },
+          {
+            "value": 77.777778,
+            "color": "#c3b369"
+          },
+          {
+            "value": 88.888889,
+            "color": "#e1cc55"
+          },
+          {
+            "value": 100.0,
+            "color": "#fee838"
+          }
+        ]
+      },
+      "images": [
+        "images/workable5_2048.webp",
+        "images/workable5_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/workable5/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 2
+      }
+    },
+    "slope_median": {
+      "title": "Median slope, 237 m pixels (LOLA)",
+      "units": "deg",
+      "note": "Median of the 1,024 LDEM_128 slope pixels in each cell; unreliable poleward of 85 deg",
+      "credit": "NASA/GSFC LOLA Science Team",
+      "source": {
+        "title": "LRO LOLA Gridded Data Record LDEM_128",
+        "credit": "NASA/GSFC LOLA Science Team",
+        "licence": "NASA PDS data, public domain (credit requested)",
+        "resolution": "128 ppd (~237 m/px), global; pixels between LOLA tracks are interpolated",
+        "citation": "Smith et al. (2010) GRL 37, L18204, doi:10.1029/2010GL043751; LRO-L-LOLA-4-GDR-V1.0 LDEM_128, PDS Geosciences Node"
+      },
+      "kind": "measured from orbit",
+      "cog": "cog/slope_median.tif",
+      "grid": {
+        "file": "slope_median.i16",
+        "bytes": 2073600,
+        "sha256": "6268bd6037ba75ce",
+        "dtype": "int16",
+        "scale": 0.01,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.0856,
+          "max": 84.2556,
+          "area_weighted_mean": 6.7578,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 0,
+        "max": 20,
+        "units": "deg",
+        "ramp": "cividis",
+        "stops": [
+          {
+            "value": 0.0,
+            "color": "#00224e"
+          },
+          {
+            "value": 2.222222,
+            "color": "#123570"
+          },
+          {
+            "value": 4.444444,
+            "color": "#3b496c"
+          },
+          {
+            "value": 6.666667,
+            "color": "#575d6d"
+          },
+          {
+            "value": 8.888889,
+            "color": "#707173"
+          },
+          {
+            "value": 11.111111,
+            "color": "#8a8678"
+          },
+          {
+            "value": 13.333333,
+            "color": "#a59c74"
+          },
+          {
+            "value": 15.555556,
+            "color": "#c3b369"
+          },
+          {
+            "value": 17.777778,
+            "color": "#e1cc55"
+          },
+          {
+            "value": 20.0,
+            "color": "#fee838"
+          }
+        ]
+      },
+      "images": [
+        "images/slope_median_2048.webp",
+        "images/slope_median_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/slope_median/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 2
+      }
+    },
+    "regolith": {
+      "title": "Regolith thickness (interpolated)",
+      "units": "m",
+      "note": "Inverse-distance interpolation (9 nearest, power 2) of 67 point estimates (radar, seismic, crater-based); varies over hundreds of km, says nothing about a given km; see regolith_nearest",
+      "credit": "Rajsic, A., Jones, M.J. et al. (2026), Brown University; literature estimates they compiled",
+      "source": {
+        "title": "Lunar surface regolith thickness, IDW of 67 point estimates (Rajsic et al. 2026)",
+        "credit": "Rajsic, A., Jones, M.J. et al. (2026), Brown University; literature estimates they compiled",
+        "licence": "Code and tables GPL-3.0 (github.com/mattjsquared/lunar-surface-regolith v2.0.0); cite the paper",
+        "resolution": "67 point estimates (54 published + 13 crater-group estimates), inverse-distance weighted (k = 9, p = 2); the field varies over hundreds of km, not km",
+        "citation": "Rajsic, A. et al. (2026) Planet. Sci. J., doi:10.3847/PSJ/ae7a6f; software Jones, M.J. and Rajsic, A. (2026) v2.0.0, doi:10.5281/zenodo.18829373"
+      },
+      "kind": "modelled",
+      "cog": "cog/regolith.tif",
+      "grid": {
+        "file": "regolith.i16",
+        "bytes": 2073600,
+        "sha256": "afe75e5322572f2d",
+        "dtype": "int16",
+        "scale": 0.001,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 2.5003,
+          "max": 12.4997,
+          "area_weighted_mean": 5.3944,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      },
+      "legend": {
+        "min": 2,
+        "max": 10,
+        "units": "m",
+        "ramp": "viridis",
+        "stops": [
+          {
+            "value": 2.0,
+            "color": "#440154"
+          },
+          {
+            "value": 2.888889,
+            "color": "#482878"
+          },
+          {
+            "value": 3.777778,
+            "color": "#3e4a89"
+          },
+          {
+            "value": 4.666667,
+            "color": "#31688e"
+          },
+          {
+            "value": 5.555556,
+            "color": "#26828e"
+          },
+          {
+            "value": 6.444444,
+            "color": "#1f9e89"
+          },
+          {
+            "value": 7.333333,
+            "color": "#35b779"
+          },
+          {
+            "value": 8.222222,
+            "color": "#6ece58"
+          },
+          {
+            "value": 9.111111,
+            "color": "#b5de2b"
+          },
+          {
+            "value": 10.0,
+            "color": "#fde725"
+          }
+        ]
+      },
+      "images": [
+        "images/regolith_2048.webp",
+        "images/regolith_1024.webp"
+      ],
+      "tiles": {
+        "url": "tiles/regolith/{z}/{x}/{y}.webp",
+        "minimumLevel": 0,
+        "maximumLevel": 2
+      }
+    },
+    "regolith_nearest": {
+      "title": "Distance to nearest regolith estimate",
+      "units": "km",
+      "note": "Great-circle distance from the cell centre to the nearest of the 67 point estimates behind the regolith layer",
+      "credit": "Rajsic, A., Jones, M.J. et al. (2026), Brown University; literature estimates they compiled",
+      "source": {
+        "title": "Lunar surface regolith thickness, IDW of 67 point estimates (Rajsic et al. 2026)",
+        "credit": "Rajsic, A., Jones, M.J. et al. (2026), Brown University; literature estimates they compiled",
+        "licence": "Code and tables GPL-3.0 (github.com/mattjsquared/lunar-surface-regolith v2.0.0); cite the paper",
+        "resolution": "67 point estimates (54 published + 13 crater-group estimates), inverse-distance weighted (k = 9, p = 2); the field varies over hundreds of km, not km",
+        "citation": "Rajsic, A. et al. (2026) Planet. Sci. J., doi:10.3847/PSJ/ae7a6f; software Jones, M.J. and Rajsic, A. (2026) v2.0.0, doi:10.5281/zenodo.18829373"
+      },
+      "kind": "modelled",
+      "cog": "cog/regolith_nearest.tif",
+      "grid": {
+        "file": "regolith_nearest.i16",
+        "bytes": 2073600,
+        "sha256": "685a618cf030545d",
+        "dtype": "int16",
+        "scale": 1.0,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.6133,
+          "max": 1229.9556,
+          "area_weighted_mean": 426.9361,
+          "valid_fraction": 1.0
+        },
+        "lat_coverage": [
+          [
+            -90.0,
+            90.0
+          ]
+        ]
+      }
     }
   },
   "product": "Helunar",
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "grid": {
     "width": 1440,
     "height": 720,
