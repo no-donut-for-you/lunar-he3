@@ -530,7 +530,8 @@
     "explore": "둘러보기",
     "sources": "데이터와 출처",
     "license": "데이터 CC BY 4.0 · 모델 LHA-1.1",
-    "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO 및 발표된 연구."
+    "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO 및 발표된 연구.",
+    "analytics": "방문 수와 많이 쓰이는 페이지를 알기 위해 Google 애널리틱스를 사용합니다."
   },
   "units": {
     "ppb": "ppb",

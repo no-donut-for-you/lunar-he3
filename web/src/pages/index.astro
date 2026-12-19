@@ -12,6 +12,16 @@ const abs = (path: string) => new URL(`/${path}/`, Astro.site).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{`${t('meta.siteName')} · ${t('meta.tagline')}`}</title>
     <meta name="description" content={t('meta.description')} />
+    <meta property="og:title" content={`${t('meta.siteName')} · ${t('meta.tagline')}`} />
+    <meta property="og:description" content={t('meta.description')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={abs(DEFAULT_LOCALE.path)} />
+    <meta property="og:site_name" content={t('meta.siteName')} />
+    <meta property="og:image" content={new URL(`/og/${DEFAULT_LOCALE.path}.png`, Astro.site).toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={abs(DEFAULT_LOCALE.path)} />
     {LOCALES.map((l) => <link rel="alternate" hreflang={l.code} href={abs(l.path)} />)}
     <link rel="alternate" hreflang="x-default" href={abs(DEFAULT_LOCALE.path)} />

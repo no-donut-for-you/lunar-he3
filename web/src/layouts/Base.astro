@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/inter/opsz.css';
+import Analytics from '@/components/Analytics.astro';
 import '@fontsource/instrument-serif/latin-400.css';
 import serifUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
 import serifItalicUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
@@ -66,6 +67,7 @@ const siteLd = {
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <Analytics />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />}
   </head>
   <body class={fullBleed ? 'full' : ''}>

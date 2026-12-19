@@ -530,7 +530,8 @@
     "explore": "探す",
     "sources": "データとクレジット",
     "license": "データ CC BY 4.0 · モデル LHA-1.1",
-    "credits": "NASA LRO、USGS、JAXA「かぐや」、ISROおよび公表された研究。"
+    "credits": "NASA LRO、USGS、JAXA「かぐや」、ISROおよび公表された研究。",
+    "analytics": "訪問数と、よく使われるページを知るために Google アナリティクスを使用しています。"
   },
   "units": {
     "ppb": "ppb",

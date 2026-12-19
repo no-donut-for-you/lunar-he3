@@ -530,7 +530,8 @@
     "explore": "Explorar",
     "sources": "Dados e créditos",
     "license": "Dados CC BY 4.0 · Modelo LHA-1.1",
-    "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO e pesquisas publicadas."
+    "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO e pesquisas publicadas.",
+    "analytics": "Usamos o Google Analytics para contar visitas e ver quais páginas as pessoas usam."
   },
   "units": {
     "ppb": "ppb",

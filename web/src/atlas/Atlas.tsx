@@ -9,6 +9,7 @@ import { fractionAtMost } from './grid';
 import { WORKABLE_DEG } from './score';
 import { summarize } from './summary';
 import { placeTimeline } from './timeline';
+import { track } from '@/lib/track';
 import { compareCsv, downloadText, reportCsv } from './csv';
 import type { AtlasFacts, Mission, Point, Site } from './types';
 import { useAtlasData } from './useAtlasData';
@@ -42,7 +43,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const [view, setView] = useState<ViewId | null>(state.pick ? null : 'near');
   const { manifest, grids, loading } = useAtlasData(state.pick || sheet === 'compare' ? 2 : hovered ? 1 : 0);
   const [deepLink] = useState(() => !!state.pick);
-  const pick = (p: Point, s: Site | null = siteAt(sites, p)) => { update({ pick: p, site: s?.id ?? null, radiusKm: s?.radiusKm ?? 50 }); setSheet('panel'); setView(null); };
+  const pick = (p: Point, s: Site | null = siteAt(sites, p)) => { track('atlas_pick', { site: s?.id ?? 'point', layer: state.layer }); update({ pick: p, site: s?.id ?? null, radiusKm: s?.radiusKm ?? 50 }); setSheet('panel'); setView(null); };
   const globe = useGlobe(v.container, manifest, state, missions, (p) => pick(p), deepLink);
   const hover = useHover(globe.pointAt, (p) => readPoint(manifest, grids, p), () => setHovered(true));
 
@@ -81,11 +82,12 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const whole = () => { setSheet('none'); v.clearPick(); setView('near'); globe.home(); v.container.current?.focus(); };
   const toggleCompare = () => {
     if (!state.pick) return;
+    if (!inCompare) track('atlas_compare_add', { count: state.compare.length + 1 });
     update({ compare: inCompare ? state.compare.filter((c) => distanceKm(c, state.pick!) >= 1) : [...state.compare, state.pick].slice(-3) });
   };
   const model = manifest?.version ?? 'LHA-1.1';
   const download = () => state.pick && downloadText(`helunar-${state.pick.lat.toFixed(2)}_${state.pick.lon.toFixed(2)}.csv`, reportCsv(state.pick, state.radiusKm, region, model, manifest));
-  const csv = () => downloadText('helunar-compare.csv', compareCsv(compareItems.map(({ sum: s, title }) => ({ name: title, point: s.point, he3: s.he3, low: s.low, high: s.high, slope: s.slope, sure: s.sure.level, area: !!s.site })), model));
+  const csv = () => { track('atlas_csv'); downloadText('helunar-compare.csv', compareCsv(compareItems.map(({ sum: s, title }) => ({ name: title, point: s.point, he3: s.he3, low: s.low, high: s.high, slope: s.slope, sure: s.sure.level, area: !!s.site })), model)); };
   const open = sheet === 'panel' || sheet === 'report';
   const legend = <Legend t={t} f={f} id={state.layer} layer={activeGrid} basemapCredit={gridFor(manifest, 'basemap')?.credit} methodHref={methodHref} median={facts.median} model={model} />;
   const next = state.pick || !guide.show ? nextRichest(order, state.site) : null;
@@ -95,7 +97,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
     <div class={`atlas${open ? ' has-report' : ''}${sheet === 'compare' ? ' has-compare' : ''}${globe.painted ? ' live' : ''}${globe.failed ? ' nogl-on' : ''}`}>
       {!globe.failed && (
         <SidePanel t={t} manifest={manifest} layers={layers} active={state.layer} open={sheet === 'layers'} missions={state.missions} legend={legend} view={view}
-          onLayer={(layer) => update({ layer })} onMissions={() => update({ missions: !state.missions })} onView={onView} onClose={() => setSheet('none')} />
+          onLayer={(layer) => { track('atlas_layer', { layer }); update({ layer }); }} onMissions={() => update({ missions: !state.missions })} onView={onView} onClose={() => setSheet('none')} />
       )}
       <div class="map">
         <div ref={v.container} class="globe" tabIndex={0} role="application" aria-roledescription="globe" aria-label={t('atlas.tapHint')}

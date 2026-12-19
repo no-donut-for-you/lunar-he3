@@ -1,3 +1,4 @@
+import { track } from '@/lib/track';
 /**
  * Story progress on the client: the chapter in view drives the rail (done, current, next), the reading bar,
  * the phone segments, chip and bottom buttons, and the globe (event "story:chapter"). Reaching the last
@@ -53,6 +54,7 @@ function init(root: HTMLElement) {
       next.textContent = i < total ? `${pad(i + 1)} · ${title(i + 1)}` : nav?.dataset.end ?? '';
     }
     document.dispatchEvent(new CustomEvent('story:chapter', { detail: i }));
+    if (i > 0) track('story_chapter', { chapter: i });
     if (i === total) markVisited();
   };
 
