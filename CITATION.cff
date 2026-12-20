@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Helunar, please cite it as below, and cite the source datasets listed in the release README."
+type: software
+title: "Helunar: an open, versioned helium-3 atlas of the Moon"
+version: "1.2.1"
+date-released: "2026-12-20"
+license: [MIT, CC-BY-4.0]
+url: "https://helunar.com"
+repository-code: "https://github.com/no-donut-for-you/lunar-he3"
+authors:
+  - family-names: "Farina"
+    given-names: "Johalf"
+keywords: [Moon, helium-3, TiO2, regolith, lunar resources, LRO, Lunar Prospector]
