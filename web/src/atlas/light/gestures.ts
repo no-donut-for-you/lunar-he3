@@ -7,7 +7,23 @@ export interface GestureTarget {
   busy(on: boolean): void;
 }
 
-const TAP_PX = 6, TAP_MS = 500, KEEP_MS = 100, DECAY_MS = 325, STOP = 0.02, WHEEL_IDLE_MS = 250;
+const TAP_PX = 6, TAP_MS = 500, KEEP_MS = 100, STOP = 0.02, WHEEL_IDLE_MS = 250;
+/**
+ * Glide after a flick, as the Cesium globe glides (inertiaSpin 0.9 there is a 400 ms time constant): the release speed
+ * is capped at MAX_SPEED px/ms, so even the fastest flick glides at most MAX_SPEED * DECAY_MS (400 px) and settles.
+ */
+export const MAX_SPEED = 1, DECAY_MS = 400, MIN_SPEED = 0.1;
+
+/** Release velocity from the last KEEP_MS of the drag, capped at MAX_SPEED; null when too slow to glide. */
+export function flick(a: { x: number; y: number; t: number }, b: { x: number; y: number; t: number }): { vx: number; vy: number } | null {
+  const dt = b.t - a.t;
+  if (dt <= 0) return null;
+  let vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt;
+  const v = Math.hypot(vx, vy);
+  if (v < MIN_SPEED) return null;
+  if (v > MAX_SPEED) { vx *= MAX_SPEED / v; vy *= MAX_SPEED / v; }
+  return { vx, vy };
+}
 
 /**
  * Drag to turn (with inertia unless the reader prefers reduced motion), pinch or wheel to zoom, tap to pick.
@@ -51,9 +67,9 @@ export function gestures(el: HTMLElement, t: GestureTarget, reduced: () => boole
   };
   const glide = () => {
     const a = trail[0], b = trail[trail.length - 1];
-    const dt = b && a ? b.t - a.t : 0;
-    if (reduced() || dt <= 0 || performance.now() - b.t > KEEP_MS) { t.busy(false); return; }
-    let vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt, last = performance.now();
+    const f = a && b && !reduced() && performance.now() - b.t <= KEEP_MS ? flick(a, b) : null;
+    if (!f) { t.busy(false); return; }
+    let { vx, vy } = f, last = performance.now();
     const step = (now: number) => {
       const d = Math.max(0, now - last);
       last = now;

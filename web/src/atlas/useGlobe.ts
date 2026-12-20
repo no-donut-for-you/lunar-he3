@@ -8,7 +8,7 @@ import { gridFor, lowTint, tileUrl, type TileVersions } from './layers';
 import { prefetchGlobe } from './prefetch';
 import { Handover, cesiumWhen } from './swap';
 import { LightGlobe } from './light/LightGlobe';
-import { imageUrl, texSize } from './light/prefetch';
+import { lightUrl, texSize } from './light/prefetch';
 import type { LightLayer } from './light/renderer';
 
 function webglOk(): boolean {
@@ -27,7 +27,7 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export function lightLayer(manifest: Manifest, id: LayerId): LightLayer | null {
   if (id === 'basemap') return { url: null, fade: false, tint: null };
   const g = gridFor(manifest, id);
-  return g?.images ? { url: imageUrl(id), fade: id === 'he3', tint: lowTint(g) } : null;
+  return g?.images ? { url: lightUrl(id), fade: id === 'he3', tint: lowTint(g) } : null;
 }
 
 /**
@@ -88,7 +88,7 @@ export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manife
     if (v.km < lg.limitKm) { pending.current = v; force(); }
     if (!layer) force();
     let alive = true;
-    Promise.all([lg.setBase(imageUrl('basemap')), layer ? lg.setLayer(layer) : null]).then(() => {
+    Promise.all([lg.setBase(lightUrl('basemap')), layer ? lg.setLayer(layer) : null]).then(() => {
       if (alive) requestAnimationFrame(() => { if (alive) { performance.mark('helunar-light'); setLightOn(true); } });
     }).catch(() => { if (alive) { lg.destroy(); light.current = null; setNoLight(true); } });
     return () => { alive = false; lg.destroy(); light.current = null; };

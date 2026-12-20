@@ -80,6 +80,8 @@ export interface AtlasFacts {
   tileVersions?: Record<string, string>;
   /** Content version per grid cut into blocks (atlas/build/gridBlocks.ts), part of the block URLs. */
   blockVersions?: Record<string, string>;
+  /** Content version of the data files (atlas/build/dataVersion.ts), the `?v=` of every data URL. */
+  dataVersion?: string;
 }
 
 /** Per zoom, a base64 bitmap over the tiles the fine rectangle touches (row-major, x fastest). */

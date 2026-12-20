@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { T } from '@/i18n/t';
 import type { LegendSpec } from './Legend';
+import { withDataVersion } from '@/atlas/build/dataVersion';
 
 interface Stop { value: number; color: string }
 export interface Source { title: string; credit: string; licence?: string; resolution?: string; citation?: string }
@@ -22,7 +23,7 @@ const ramp = (stops: Stop[], min: number, max: number) =>
 export function layerImage(layer: string): string | undefined {
   for (const size of [2048, 1024]) {
     const p = `/images/${layer}_${size}.webp`;
-    if (existsSync(join(PUBLIC, p))) return p;
+    if (existsSync(join(PUBLIC, p))) return withDataVersion(p);
   }
   return undefined;
 }

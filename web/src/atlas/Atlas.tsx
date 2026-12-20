@@ -19,6 +19,7 @@ import { compareCsv, downloadText, reportCsv } from './csv';
 import type { AtlasFacts, Mission, Point, Site } from './types';
 import { useAtlasData } from './useAtlasData';
 import { useAtlasView } from './useAtlasView';
+import { setDataVersion } from './dataUrl';
 import { nearKey, useNearGrids } from './useNearGrids';
 import { useGlobe } from './useGlobe';
 import { useHover } from './useHover';
@@ -43,6 +44,7 @@ export interface Props { dict: Dict; locale: string; sites: Site[]; missions: Mi
 const SIDES: Record<'near' | 'far', Point> = { near: { lat: 10, lon: 15 }, far: { lat: -10, lon: -165 } };
 
 export default function Atlas({ dict, locale, sites, missions, price, methodHref, facts, gridsSize, placeBase }: Props) {
+  setDataVersion(facts.dataVersion);
   const t = useMemo(() => makeT(dict), [dict]);
   const f = useMemo(() => makeFormat(locale), [locale]);
   const v = useAtlasView(sites);

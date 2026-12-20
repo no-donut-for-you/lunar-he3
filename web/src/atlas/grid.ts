@@ -2,6 +2,7 @@ import type { GridLayer, Manifest, Point, Sample, Stats } from './types';
 import { distanceKm, MOON_RADIUS_KM } from './geo';
 import { fineOf, type RawFine } from './fine';
 import { MANIFEST_URL, early } from './light/prefetch';
+import { dataUrl } from './dataUrl';
 
 const BASE = '/grids/';
 let manifestPromise: Promise<Manifest> | null = null;
@@ -39,7 +40,7 @@ export function normalizeManifest(raw: RawManifest): Manifest {
 }
 
 export function loadManifest(): Promise<Manifest> {
-  manifestPromise ??= early(MANIFEST_URL).then((r) => {
+  manifestPromise ??= early(dataUrl(MANIFEST_URL)).then((r) => {
     if (!r.ok) throw new Error(`manifest ${r.status}`);
     return r.json();
   }).then(normalizeManifest);
@@ -50,7 +51,7 @@ export function loadGrid(layer: GridLayer): Promise<Int16Array> {
   let p = grids.get(layer.id);
   if (!layer.file) return Promise.reject(new Error(`no grid for ${layer.id}`));
   if (!p) {
-    p = fetch(`${BASE}${layer.file}`)
+    p = fetch(dataUrl(`${BASE}${layer.file}`))
       .then((r) => {
         if (!r.ok) throw new Error(`grid ${layer.id} ${r.status}`);
         return r.arrayBuffer();

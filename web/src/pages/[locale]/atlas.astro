@@ -19,7 +19,8 @@ import { modelDate, placeValues, soilMedian } from '@/atlas/build/placeStats';
 import { fineTiles } from '@/atlas/build/fineTiles';
 import { tileVersions } from '@/atlas/build/tileVersions';
 import { blockVersions } from '@/atlas/build/gridBlocks';
-import { EARLY_SCRIPT } from '@/atlas/light/prefetch';
+import { earlyScript } from '@/atlas/light/prefetch';
+import { dataVersion, withDataVersion } from '@/atlas/build/dataVersion';
 import { fmtBytes, loadRelease } from '@/components/data/release';
 
 export const getStaticPaths = localeStaticPaths;
@@ -29,14 +30,14 @@ const full = clientDict(locale, ['atlas', 'inspect', 'report', 'compare', 'units
 // The atlas names places (name and IAU name); their blurbs belong to the place pages, so they stay out of the HTML.
 const dict = { ...full, sites: Object.fromEntries(Object.entries(full.sites as Record<string, { name: string; iau: string }>).map(([id, s]) => [id, { name: s.name, iau: s.iau }])) };
 const price = { low: market.price.current.low, high: market.price.current.high };
-const srcset = (f: string) => POSTER_SIZES.map((w) => `/images/atlas-${f}-${w}.webp ${w}w`).join(', ');
+const srcset = (f: string) => POSTER_SIZES.map((w) => `${withDataVersion(`/images/atlas-${f}-${w}.webp`)} ${w}w`).join(', ');
 const wide = diameterFraction('wide'), tall = diameterFraction('tall');
 // The map fills the screen width (design v2), so the poster is a fixed share of the viewport.
 const wideSizes = `${(wide * 100).toFixed(2)}vw`;
 const zip = loadRelease().zip;
 const facts: AtlasFacts = {
   places: placeValues(sites as Site[]), median: soilMedian(), generated: modelDate(),
-  gridsHref: zip?.url ?? `${href(locale, 'learn/data')}#files`, gridsBytes: zip?.bytes ?? null, fineTiles: fineTiles(), tileVersions: tileVersions(), blockVersions: blockVersions(),
+  gridsHref: zip?.url ?? `${href(locale, 'learn/data')}#files`, gridsBytes: zip?.bytes ?? null, fineTiles: fineTiles(), tileVersions: tileVersions(), blockVersions: blockVersions(), dataVersion: dataVersion(),
 };
 const gridsSize = facts.gridsBytes != null ? fmtBytes(facts.gridsBytes, locale.code) : null;
 ---
@@ -47,10 +48,10 @@ const gridsSize = facts.gridsBytes != null ? fmtBytes(facts.gridsBytes, locale.c
     <script is:inline>if (/[?&](at|place|site)=/.test(location.search)) document.currentScript.parentElement.hidden = true;</script>
     <picture>
       <source media="(orientation: portrait)" srcset={srcset('tall')} sizes={`calc(${(tall * 100).toFixed(2)}vh - ${Math.round(tall * 56)}px)`} />
-      <img src="/images/atlas-wide-1024.webp" srcset={srcset('wide')} sizes={wideSizes} width="1024" height="1024" alt="" fetchpriority="high" decoding="async" />
+      <img src={withDataVersion('/images/atlas-wide-1024.webp')} srcset={srcset('wide')} sizes={wideSizes} width="1024" height="1024" alt="" fetchpriority="high" decoding="async" />
     </picture>
   </div>
-  <script is:inline set:html={EARLY_SCRIPT} />
+  <script is:inline set:html={earlyScript(dataVersion())} />
   <noscript>
     <div class="wrap">
       <p>{t('atlas.noscript')}</p>

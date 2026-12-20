@@ -78,3 +78,25 @@ describe('first-pick blocks', () => {
     expect(BLOCK_LAYERS).toContain('he3');
   });
 });
+
+describe('light globe flick', () => {
+  it('caps a fast flick and ignores a slow release', async () => {
+    const { flick, MAX_SPEED, DECAY_MS } = await import('./light/gestures');
+    const fast = flick({ x: 0, y: 0, t: 0 }, { x: 900, y: 0, t: 30 })!;
+    expect(Math.hypot(fast.vx, fast.vy)).toBeCloseTo(MAX_SPEED, 6);
+    expect(MAX_SPEED * DECAY_MS).toBeLessThanOrEqual(400);
+    expect(flick({ x: 0, y: 0, t: 0 }, { x: 2, y: 0, t: 100 })).toBeNull();
+    expect(flick({ x: 0, y: 0, t: 5 }, { x: 50, y: 0, t: 5 })).toBeNull();
+  });
+});
+
+describe('data URLs', () => {
+  it('carry the data version once the page set it', async () => {
+    const { dataUrl, setDataVersion } = await import('./dataUrl');
+    setDataVersion(undefined);
+    expect(dataUrl('/grids/he3.i16')).toBe('/grids/he3.i16');
+    setDataVersion('abc123');
+    expect(dataUrl('/grids/he3.i16')).toBe('/grids/he3.i16?v=abc123');
+    setDataVersion(undefined);
+  });
+});
