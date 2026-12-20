@@ -4,19 +4,28 @@ import type { Point } from './types';
 export type FactorId = 'grade' | 'depth' | 'terrain' | 'confidence' | 'comms' | 'power';
 export type Weights = Record<FactorId, number>;
 
+/**
+ * Depth weighs 0 in every preset: the only global thickness layer (Rajšić et al. 2026, interpolated between 67 points)
+ * is at least 2.5 m everywhere, so its factor sits between 0.75 and 1 and cannot tell places apart.
+ */
 export const PRESETS: Record<string, Weights> = {
-  balanced: { grade: 35, depth: 15, terrain: 20, confidence: 10, comms: 10, power: 5 },
+  balanced: { grade: 35, depth: 0, terrain: 30, confidence: 10, comms: 10, power: 5 },
   grade: { grade: 100, depth: 0, terrain: 0, confidence: 0, comms: 0, power: 0 },
-  lander: { grade: 25, depth: 10, terrain: 40, confidence: 10, comms: 10, power: 0 },
-  harvester: { grade: 40, depth: 20, terrain: 25, confidence: 0, comms: 15, power: 0 },
+  lander: { grade: 25, depth: 0, terrain: 50, confidence: 10, comms: 10, power: 0 },
+  harvester: { grade: 40, depth: 0, terrain: 35, confidence: 0, comms: 15, power: 0 },
 };
+
+/** Rock cover (Diviner, % of area): score 1 at or below GOOD, 0 at or above POOR; no score above GATE. */
+export const ROCKS = { good: 0.5, poor: 2, gate: 5 };
+/** Workable share (ground at most WORKABLE_DEG): score 0 at or below LOW, 1 at or above HIGH; no score below GATE. */
+export const WORKABLE = { low: 0.3, high: 0.9, gate: 0.2 };
 
 const ramp = (x: number, x0: number, x1: number) => Math.max(0, Math.min(1, (x - x0) / (x1 - x0)));
 
 export interface ScoreInputs {
   point: Point; ppb: number | null; ppbLow?: number | null; ppbHigh?: number | null;
   regolithM?: number | null; slopeDeg?: number | null; rocksPct?: number | null; sunlightPct?: number | null;
-  /** Share of the circle flat enough to work (slope at most WORKABLE_DEG). */
+  /** Share of the circle flat enough to work (slope at most WORKABLE_DEG): the area mean of workable10 / 100, else from the mean-slope cells. */
   workableFrac?: number | null;
   /** Mean He-3 input quality code (0 camera titanium, 1 Lunar Prospector, 2 above 70 deg). */
   quality?: number | null;
@@ -28,8 +37,8 @@ export const WORKABLE_DEG = 10;
 
 /** 0..1 score per factor; null when the input layer is missing (the factor is then left out and said so). */
 export function factorScores(i: ScoreInputs): Record<FactorId, number | null> {
-  const slopePart = i.workableFrac != null ? ramp(i.workableFrac, 0.3, 0.9) : i.slopeDeg != null ? 1 - ramp(i.slopeDeg, 2, 10) : null;
-  const terrainParts = [slopePart, i.rocksPct != null ? 1 - ramp(i.rocksPct, 0.5, 5) : null].filter((v): v is number => v != null);
+  const slopePart = i.workableFrac != null ? ramp(i.workableFrac, WORKABLE.low, WORKABLE.high) : i.slopeDeg != null ? 1 - ramp(i.slopeDeg, 2, 10) : null;
+  const terrainParts = [slopePart, i.rocksPct != null ? 1 - ramp(i.rocksPct, ROCKS.good, ROCKS.poor) : null].filter((v): v is number => v != null);
   const lon = Math.abs(i.point.lon);
   return {
     grade: i.ppb != null ? ramp(i.ppb, 3, 18) : null, // 18 ppb = highest measured bulk soil; above is extrapolation
@@ -46,8 +55,8 @@ export interface Gate { id: 'slope' | 'rocks' | 'regolith'; failed: boolean }
 
 export function gates(i: ScoreInputs): Gate[] {
   return [
-    { id: 'slope' as const, failed: i.workableFrac != null ? i.workableFrac < 0.2 : i.slopeDeg != null && i.slopeDeg > 15 },
-    { id: 'rocks' as const, failed: i.rocksPct != null && i.rocksPct > 10 },
+    { id: 'slope' as const, failed: i.workableFrac != null ? i.workableFrac < WORKABLE.gate : i.slopeDeg != null && i.slopeDeg > 15 },
+    { id: 'rocks' as const, failed: i.rocksPct != null && i.rocksPct > ROCKS.gate },
     { id: 'regolith' as const, failed: i.regolithM != null && i.regolithM < 1 },
   ];
 }

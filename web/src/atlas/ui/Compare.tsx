@@ -5,6 +5,7 @@ import type { Point } from '../types';
 import { largest, overlaps, type PlaceSummary } from '../summary';
 import { miniRows } from './MiniNums';
 import { sampleLabel } from './ValueCard';
+import { groundRows } from './GroundFacts';
 
 export interface CompareItem { sum: PlaceSummary; title: string; kindLabel: string | null }
 interface Props {
@@ -57,6 +58,7 @@ export function Compare({ t, f, items, loading, onRemove, onClear, onClose, onFo
                 ) : <p class="muted">{loading ? t('atlas.loadingData') : t('inspect.notEstimated')}</p>}
                 <dl class="cmp-table">
                   {miniRows(t, f, s).filter((r) => r.id !== 'side').map((r) => <div key={r.id}><dt>{t(`compare.row.${r.id}`)}</dt><dd class="num">{r.value}</dd></div>)}
+                  {groundRows(t, f, s.ground).map((r) => <div key={r.id}><dt>{r.label}</dt><dd class="num">{r.value}</dd></div>)}
                   <div><dt>{t('report.howSure')}</dt><dd>{t(`report.level.${s.sure.level}`)}</dd></div>
                   <div><dt>{t('compare.row.measured')}</dt><dd class="ok">{sampleLabel(t, f, s) || t('compare.none')}</dd></div>
                 </dl>

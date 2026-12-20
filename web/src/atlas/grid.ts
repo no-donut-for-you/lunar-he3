@@ -11,7 +11,7 @@ interface RawLayer {
   grid?: { file: string; scale: number; offset: number; nodata: number; lat_coverage?: [number, number] };
   legend?: { min: number; max: number; units: string; stops: Array<{ value: number; color: string }>; transparentBelow?: number; alphaRamp?: Array<[number, number]> };
   tiles?: { url: string; maximumLevel: number };
-  model?: { id: string; placeholder?: boolean }; validation?: Sample[];
+  model?: { id: string; placeholder?: boolean }; validation?: Sample[]; kind?: string;
 }
 interface RawManifest { grid: { width: number; height: number }; generated?: string; model?: string; layers: Record<string, RawLayer>; [k: string]: unknown }
 
@@ -30,6 +30,7 @@ export function normalizeManifest(raw: RawManifest): Manifest {
       units: l.legend?.units ?? l.units, min: l.legend?.min ?? 0, max: l.legend?.max ?? 1, stops: l.legend?.stops,
       tiles: l.tiles?.url.replace(/\/\{z\}.*$/, ''), maxZoom: l.tiles?.maximumLevel, credit: l.source?.credit, sourceTitle: l.source?.title,
       placeholder: !!(l.model?.placeholder ?? l.source?.placeholder), samples: l.validation, lowBand: lowBandOf(l.legend),
+      kind: l.kind === 'measured from orbit' ? 'orbit' : l.kind === 'modelled' ? 'modelled' : undefined,
     };
   }
   return { version: String(raw.model ?? (layers.he3?.placeholder ? 'placeholder' : 'dev')), generated: raw.generated, layers };

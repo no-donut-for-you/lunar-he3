@@ -36,6 +36,7 @@ const [pre, em, post] = splitEm(t('learn.heading'), t('learn.headingEm'));
       </CalibrationChart>
       <MostAsked t={t} locale={locale} questions={top} total={qs.length} />
     </div>
+    <p class="gloss"><a href={href(locale, 'learn/predictions')}>{t('predict.title')}</a><span>{t('predict.hubLead')}</span></p>
     <p class="gloss"><a href={href(locale, 'learn/glossary')}>{t('learn.glossary')}</a><span>{t('learn.glossaryLead')}</span></p>
     <NextStep kicker={t('nextStep')} title={t('learn.next.method.title')} body={t('learn.next.method.body')} href={href(locale, 'learn/method')} cta={t('learn.next.method.cta')} />
   </div>
@@ -47,7 +48,8 @@ const [pre, em, post] = splitEm(t('learn.heading'), t('learn.headingEm'));
   h1 { font-size: clamp(2.75rem, 1.6rem + 4.4vw, 5.25rem); margin: 0; }
   .lead { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); color: var(--text-2); margin: var(--s-5) 0 0; max-width: 54ch; }
   .pair { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--s-4); margin-top: var(--s-4); align-items: start; }
-  .gloss { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); margin: var(--s-7) 0 var(--s-6); color: var(--text-2); }
+  .gloss { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); margin: var(--s-6) 0; color: var(--text-2); }
+  .gloss + .gloss { margin-top: calc(-1 * var(--s-4)); }
   .gloss a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; color: var(--info); }
   @media (max-width: 1000px) { .pair { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .head { padding-block: var(--s-6) var(--s-5); } }

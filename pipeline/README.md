@@ -16,6 +16,7 @@ pipeline/.venv/bin/python -m pipeline build              # download + everything
 pipeline/.venv/bin/python -m pipeline download [source]  # only fetch (resumable, size-checked)
 pipeline/.venv/bin/python -m pipeline grids [layer ...]  # values, COGs, grids, manifest (no tiles)
 pipeline/.venv/bin/python -m pipeline layers [layer ...] # same plus tiles
+pipeline/.venv/bin/python -m pipeline fine               # he3_fine: LHA-1.1 on 400 m WAC TiO2, near-side box
 ```
 
 Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finished steps are skipped (output newer than inputs); delete a file in `data/work/` or `data/tiles/<layer>/.done` to redo it. Raw downloads are about 7.0 GB (4.0 GB of them for the operational layers: Diviner rock abundance and LOLA LDEM_128).
@@ -33,6 +34,7 @@ Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finis
 | `layers/rocks.py`, `fine_slope.py`, `regolith.py` | operational screening layers (research/operational-layers.md) |
 | `cells.py` | block-wise aggregation of 128 ppd sources straight onto the 0.25 deg grid |
 | `he3_model.py`, `calibrate.py`, `inventory.py` | He-3 model LHA-1.1 formulas, site calibration, totals |
+| `he3_fine.py`, `fine_check.py` | he3_fine: LHA-1.1 unchanged on native 400 m WAC TiO2, 60S-60N x 90W-90E, COGs, tiles z4-6, check against the 0.25 deg grid, manifest key `he3_fine` (research/he3-fine.md) |
 | `grids.py` | Int16 grids and their manifest entries |
 | `build.py` | runs everything and writes the manifest |
 

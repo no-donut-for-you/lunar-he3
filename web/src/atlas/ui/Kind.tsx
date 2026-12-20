@@ -1,6 +1,7 @@
 import type { ClientT } from '@/i18n/client';
 
-export type NumKind = 'measured' | 'modelled' | 'claimed';
+/** `orbit`: measured from orbit (rocks, slope), not a lab result. */
+export type NumKind = 'measured' | 'modelled' | 'claimed' | 'orbit';
 
 /** Preact twin of NumberKind.astro: the kind-of-number label (copy-rules section 4). */
 export function Kind({ t, kind }: { t: ClientT; kind: NumKind }) {

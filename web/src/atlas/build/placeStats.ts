@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { normalizeManifest, regionStats } from '../grid';
+import { groundOf, type Ground } from '../ground';
+import { GROUND_GRIDS } from '../layers';
 import { HE3_MAX_LAT } from '../reading';
 import type { GridLayer, Manifest, PlaceValue, Site } from '../types';
 
@@ -12,7 +14,7 @@ function load() {
   if (cache) return cache;
   const manifest = normalizeManifest(JSON.parse(readFileSync(join(DIR, 'manifest.json'), 'utf8')));
   const grids: Record<string, Int16Array> = {};
-  for (const id of ['he3', 'he3_low', 'he3_high']) {
+  for (const id of ['he3', 'he3_low', 'he3_high', ...GROUND_GRIDS]) {
     const l = manifest.layers[id];
     if (!l?.file) continue;
     const b = readFileSync(join(DIR, l.file));
@@ -56,3 +58,9 @@ export function soilMedian(): number | null {
 }
 
 export const modelDate = (): string | null => load().manifest.generated ?? null;
+
+/** Ground numbers of a named place (area means over its circle), the same as the atlas report. */
+export function placeGround(s: Site): Ground | null {
+  const { manifest, grids } = load();
+  return groundOf(manifest, grids, s, s.radiusKm);
+}

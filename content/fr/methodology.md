@@ -198,26 +198,22 @@ Le score de prospection classe les lieux selon des hypothèses explicites, de 0 
 
 **Non validé.** Le score classe les lieux selon les hypothèses du modèle. Aucune mesure n’a testé ce classement, et à Chang'e-6 la carte indiquait environ 2,2 fois le ³He mesuré (section 12). Les cellules d’analyse de 0,25° (environ 7,6 km) ne servent qu’à la reconnaissance.
 
-**Critères éliminatoires.** Un lieu ne reçoit pas de score si l’une de ces conditions est remplie (quand la couche est disponible) : moins de 20 % du cercle est praticable (pente d’au plus 10° ; à défaut de cette part, pente moyenne supérieure à 15°), roches couvrant plus de 10 % de la surface, régolithe de moins de 1 m. Il n’y a pas non plus de score là où le ³He n’est pas estimé (au-delà de 70° de latitude) : les autres facteurs ne peuvent pas remplacer la teneur.
+**Critères éliminatoires.** Un lieu ne reçoit pas de score si l’une de ces conditions est remplie (quand la couche est disponible) : moins de 20 % du cercle est praticable (pente d’au plus 10° ; à défaut de cette part, pente moyenne supérieure à 15°), roches couvrant plus de 5 % de la surface, régolithe de moins de 1 m (ce critère ne s’applique jamais : l’épaisseur modélisée est d’au moins 2,5 m partout). Il n’y a pas non plus de score là où le ³He n’est pas estimé (au-delà de 70° de latitude) : les autres facteurs ne peuvent pas remplacer la teneur.
 
 **Facteurs.** Chaque facteur devient un nombre de 0 à 1 par une rampe linéaire bornée, `s = clamp((x - x0) / (x1 - x0), 0, 1)`.
 
 | Facteur | Donnée | Score 0 à | Score 1 à | Pondération par défaut | Pourquoi |
 |---|---|---|---|---|---|
 | Teneur | ³He central LHA-1.1 (ppb) | 3 ppb | 18 ppb | 35 | La production croît avec la teneur ; 18 ppb est le sol brut mesuré le plus riche, et les valeurs au-delà sont des extrapolations |
-| Profondeur exploitable | min(épaisseur du régolithe, 3 m) | 1 m | 3 m | 15 | Les projets excavent sur 3 m [S22, S34] |
-| Terrain | le plus bas du score de terrain praticable (part du cercle dont la pente est d’au plus 10° : 30 % donne 0, 90 % donne 1) et du score de roches (0,5 % donne 1, 5 % donne 0) | | | 20 | Un lieu riche mais accidenté n’est pas une cible ; retenir le score le plus bas évite qu’un lieu plat mais rocheux obtienne une bonne note |
+| Profondeur exploitable | min(épaisseur du régolithe, 3 m), couche de régolithe modélisée (Rajšić et al. 2026) [S39] | 1 m | 3 m | 0 | Les projets excavent sur 3 m [S22, S34]. L’épaisseur modélisée est d’au moins 2,5 m partout : le facteur vaudrait 0,75 à 1 en tout lieu et ne distingue pas les lieux, d’où un poids de 0 |
+| Terrain | le plus bas du score de terrain praticable (part du cercle dont la pente est d’au plus 10°, à partir des pixels LOLA de 237 m : 30 % donne 0, 90 % donne 1) et du score de roches (couverture rocheuse Diviner : 0,5 % ou moins donne 1, 2 % ou plus donne 0) [S29, S54] | | | 30 | Un lieu riche mais accidenté n’est pas une cible ; retenir le score le plus bas évite qu’un lieu plat mais rocheux obtienne une bonne note. Une moyenne de cellule au-dessus de 2 % de roches signale des éjectas récents quelque part dans la cellule |
 | Mesures au sol à proximité | qualité de la donnée ³He (titane de la caméra 1, Lunar Prospector 0,5, au-delà de 70° 0) × distance au site le plus proche où le ³He a été mesuré (1 à moins de 100 km, puis jusqu’à 0,3 à 1 500 km et au-delà) | | | 10 | Les lieux éloignés de tout sol mesuré, ou au titane grossier, sont décotés ; ce facteur n’augmente pas avec la teneur |
 | Contact avec la Terre | longitude par rapport au point subterrestre : moins de 80° donne 1, de 80° à 100° donne 0,5, au-delà donne 0 | | | 10 | Une liaison radio directe avec la Terre évite un satellite relais |
 | Ensoleillement | ensoleillement moyen, utilisé seulement au-delà de 60° de latitude | 40 % | 90 % | 5 | Près de l’équateur, l’ensoleillement est d’environ 50 % partout et ne départage pas les lieux |
 
-**Pas encore pris en compte.** Ces données n’ont pas encore de couche globale dans LHA-1.1 ; le rapport de site les affiche donc comme « Pas encore pris en compte » et les critères éliminatoires associés ne s’appliquent pas :
+**Données.** Depuis le 2026-12-20, Terrain utilise deux couches mesurées depuis l’orbite : la part des pixels LOLA de 237 m dont la pente est d’au plus 10°, et la couverture rocheuse Diviner (roches d’environ 1 m et plus) [S54]. Ce sont des moyennes sur des cellules de 0,25° (environ 7,6 km), et une base de pente de 474 m masque les blocs et les petits cratères : le terrain réel est plus accidenté. Là où la part praticable manque, Terrain utilise les cellules de pente moyenne. L’ensoleillement ne compte qu’au-delà de 60° de latitude (par construction, voir le tableau).
 
-- Profondeur exploitable (pas de couche d’épaisseur du régolithe)
-- Roches, au sein de Terrain (pas de couche de couverture rocheuse ; Terrain n’utilise que la part de terrain praticable)
-- Ensoleillement sous 60° de latitude (par construction, voir le tableau)
-
-Hors des pôles, les poids du préréglage Équilibré se réduisent donc à Teneur 35, Terrain 20, Mesures au sol à proximité 10 et Contact avec la Terre 10, ramenés à 47 %, 27 %, 13 % et 13 %.
+Hors des pôles, les poids du préréglage Équilibré se réduisent donc à Teneur 35, Terrain 30, Mesures au sol à proximité 10 et Contact avec la Terre 10, ramenés à 41 %, 35 %, 12 % et 12 %.
 
 **Combinaison.** `Score = 100 × Σ(wᵢ · sᵢ) / Σwᵢ`, sur les facteurs dont la couche existe en ce lieu. Si une couche manque, le facteur correspondant est écarté, les pondérations sont recalculées, et la fiche du site indique le facteur manquant.
 
@@ -225,10 +221,10 @@ Hors des pôles, les poids du préréglage Équilibré se réduisent donc à Ten
 
 | Préréglage | Teneur | Profondeur | Terrain | Mesures au sol à proximité | Contact avec la Terre | Ensoleillement |
 |---|---|---|---|---|---|---|
-| Équilibré (par défaut) | 35 | 15 | 20 | 10 | 10 | 5 |
+| Équilibré (par défaut) | 35 | 0 | 30 | 10 | 10 | 5 |
 | Teneur seule | 100 | 0 | 0 | 0 | 0 | 0 |
-| Alunissage sûr | 25 | 10 | 40 | 10 | 10 | 0 |
-| Récolteur équatorial | 40 | 20 | 25 | 0 | 15 | 0 |
+| Alunissage sûr | 25 | 0 | 50 | 10 | 10 | 0 |
+| Récolteur équatorial | 40 | 0 | 35 | 0 | 15 | 0 |
 
 Le modèle suivi est la méthode multicritère utilisée pour classer les régions d’alunissage d’Artemis III (Peña-Asensio et al. 2025) [S37]. Nous n’avons trouvé aucune méthode publiée qui combine la teneur en ³He et des facteurs d’ingénierie.
 
@@ -351,3 +347,4 @@ Chaque nouvelle mesure est comparée à la carte publiée, et toute modification
 - **S51** Li, C. et al. (2022). *National Science Review* 9, nwab188. https://doi.org/10.1093/nsr/nwab188. TiO₂ du sol brut de Chang'e-5 : environ 5,0 % en masse (XRF, tableau 1).
 - **S52** Li, C. et al. (2024). *National Science Review* 11, nwae328. https://doi.org/10.1093/nsr/nwae328. Sols prélevés par Chang'e-6 : 2,7 % en masse de TiO₂ (tableau 2) ; basalte local 5,08 % en masse.
 - **S53** Conférence de résultats du premier trimestre de l’exercice 2026 d’ispace (2026-08-12) : la charge utile de Magna Petra passe de la mission 3 (désormais 2028) à la mission 4 ou ultérieure (2029). https://stockanalysis.com/quote/tyo/9348/transcripts/669940-q1-26-27/
+- **S54** Bandfield, J. L. et al. (2011). Lunar surface rock abundance and regolith fines temperatures derived from LRO Diviner Radiometer data. *Journal of Geophysical Research* 116, E00H02. https://doi.org/10.1029/2011JE003866. Data: Diviner rock abundance, DGDR_RA_AVG_CYL_128, PDS Geosciences Node, with the local-slope correction of Bandfield et al. (2016).

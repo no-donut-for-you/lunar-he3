@@ -198,26 +198,22 @@ The prospect score ranks places under stated assumptions, from 0 to 100. It is n
 
 **Not validated.** The score ranks places under the model's assumptions. No measurement has tested the ranking, and at Chang'e-6 the map read about 2.2 times the measured ³He (section 12). The 0.25° analysis cells (about 7.6 km) are for reconnaissance only.
 
-**Gates.** A place gets no score if any of these is true (when the layer is available): less than 20% of the circle is workable (slope at most 10°; where that share is not available, mean slope above 15°), rocks cover more than 10% of the surface, regolith thinner than 1 m. There is also no score where ³He is not estimated (above 70° latitude): the other factors cannot stand in for grade.
+**Gates.** A place gets no score if any of these is true (when the layer is available): less than 20% of the circle is workable (slope at most 10°; where that share is not available, mean slope above 15°), rocks cover more than 5% of the surface, regolith thinner than 1 m (this gate never fires: the modelled thickness is at least 2.5 m everywhere). There is also no score where ³He is not estimated (above 70° latitude): the other factors cannot stand in for grade.
 
 **Factors.** Each factor becomes a number from 0 to 1 with a clamped linear ramp, `s = clamp((x - x0) / (x1 - x0), 0, 1)`.
 
 | Factor | Input | Score 0 at | Score 1 at | Default weight | Why |
 |---|---|---|---|---|---|
 | Grade | LHA-1.1 central ³He (ppb) | 3 ppb | 18 ppb | 35 | Output rises in step with grade; 18 ppb is the highest measured bulk soil, and values above it are extrapolation |
-| Mineable depth | min(regolith thickness, 3 m) | 1 m | 3 m | 15 | Designs dig to 3 m [S22, S34] |
-| Terrain | lower of the workable score (share of the circle with slope at most 10°: 30% gives 0, 90% gives 1) and the rock score (0.5% gives 1, 5% gives 0) | | | 20 | A rich but rough place is not a prospect; taking the lower score stops a flat but rocky place scoring well |
+| Mineable depth | min(regolith thickness, 3 m), modelled regolith layer (Rajšić et al. 2026) [S39] | 1 m | 3 m | 0 | Designs dig to 3 m [S22, S34]. The modelled thickness is at least 2.5 m everywhere, so the factor would read 0.75 to 1 at every place and cannot tell places apart: weight 0 |
+| Terrain | lower of the workable score (share of the circle with slope at most 10°, from 237 m LOLA pixels: 30% gives 0, 90% gives 1) and the rock score (Diviner rock cover: 0.5% or less gives 1, 2% or more gives 0) [S29, S54] | | | 30 | A rich but rough place is not a prospect; taking the lower score stops a flat but rocky place scoring well. A cell mean above 2% rocks means fresh ejecta somewhere in the cell |
 | Ground truth nearby | ³He input quality (camera titanium 1, Lunar Prospector 0.5, above 70° 0) × distance to the nearest site with measured ³He (1 within 100 km, falling to 0.3 at 1,500 km and beyond) | | | 10 | Places far from any measured soil, or on coarse titanium, are discounted; the factor does not rise with grade |
 | Earth contact | longitude from the sub-Earth point: within 80° gives 1, 80° to 100° gives 0.5, beyond gives 0 | | | 10 | Direct radio contact with Earth avoids a relay satellite |
 | Sunlight | average sunlight, used only above 60° latitude | 40% | 90% | 5 | Near the equator sunlight is about 50% everywhere, so it does not separate places |
 
-**Not included yet.** These inputs have no global layer in LHA-1.1, so the site report lists them as "Not included yet" and their gates do not apply:
+**Inputs.** Since 2026-12-20 Terrain uses two layers measured from orbit: the share of 237 m LOLA pixels at most 10° steep, and Diviner rock cover (rocks about 1 m and larger) [S54]. Both are means over 0.25° cells (about 7.6 km), and a 474 m slope baseline hides boulders and small craters, so real ground is rougher. Where the workable share is missing, Terrain uses the mean-slope cells. Sunlight is used only above 60° latitude (by design, see the table).
 
-- Mineable depth (no regolith thickness layer)
-- Rocks, inside Terrain (no rock cover layer; Terrain uses the workable share alone)
-- Sunlight below 60° latitude (by design, see the table)
-
-Away from the poles, the Balanced weights therefore reduce to Grade 35, Terrain 20, Ground truth nearby 10 and Earth contact 10, rescaled to 47%, 27%, 13% and 13%.
+Away from the poles, the Balanced weights therefore reduce to Grade 35, Terrain 30, Ground truth nearby 10 and Earth contact 10, rescaled to 41%, 35%, 12% and 12%.
 
 **Combining.** `Score = 100 × Σ(wᵢ · sᵢ) / Σwᵢ`, over the factors whose input layer exists at that place. If a layer is missing, that factor is left out, the weights are rescaled, and the site report says which factor is missing.
 
@@ -225,10 +221,10 @@ Away from the poles, the Balanced weights therefore reduce to Grade 35, Terrain 
 
 | Preset | Grade | Depth | Terrain | Ground truth nearby | Earth contact | Sunlight |
 |---|---|---|---|---|---|---|
-| Balanced (default) | 35 | 15 | 20 | 10 | 10 | 5 |
+| Balanced (default) | 35 | 0 | 30 | 10 | 10 | 5 |
 | Grade only | 100 | 0 | 0 | 0 | 0 | 0 |
-| Lander-safe | 25 | 10 | 40 | 10 | 10 | 0 |
-| Equatorial harvester | 40 | 20 | 25 | 0 | 15 | 0 |
+| Lander-safe | 25 | 0 | 50 | 10 | 10 | 0 |
+| Equatorial harvester | 40 | 0 | 35 | 0 | 15 | 0 |
 
 The template is the multi-criteria method used to rank Artemis III landing regions (Peña-Asensio et al. 2025) [S37]. We found no published method that combines ³He grade with engineering factors.
 
@@ -351,3 +347,4 @@ Each new measurement is compared with the map as published, and any change to th
 - **S51** Li, C. et al. (2022). *National Science Review* 9, nwab188. https://doi.org/10.1093/nsr/nwab188. Chang'e-5 bulk soil TiO₂ about 5.0 wt% (XRF, Table 1).
 - **S52** Li, C. et al. (2024). *National Science Review* 11, nwae328. https://doi.org/10.1093/nsr/nwae328. Chang'e-6 scooped soils 2.7 wt% TiO₂ (Table 2); local basalt 5.08 wt%.
 - **S53** ispace FY2026 first-quarter earnings call (2026-08-12): Magna Petra's payload moved from Mission 3 (now 2028) to Mission 4 or later (2029). https://stockanalysis.com/quote/tyo/9348/transcripts/669940-q1-26-27/
+- **S54** Bandfield, J. L. et al. (2011). Lunar surface rock abundance and regolith fines temperatures derived from LRO Diviner Radiometer data. *Journal of Geophysical Research* 116, E00H02. https://doi.org/10.1029/2011JE003866. Data: Diviner rock abundance, DGDR_RA_AVG_CYL_128, PDS Geosciences Node, with the local-slope correction of Bandfield et al. (2016).

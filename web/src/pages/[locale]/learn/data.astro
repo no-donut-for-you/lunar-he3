@@ -14,6 +14,7 @@ import { translator } from '@/i18n/t';
 import { href } from '@/i18n/paths';
 import ReadMark from '@/components/learn/ReadMark.astro';
 import NextStep from '@/components/ui/NextStep.astro';
+import MarketExport from '@/components/market/MarketExport.astro';
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
@@ -45,6 +46,8 @@ const meta = date ? t('downloads.meta', { id, date: localDate(date, locale) }) :
       <p>{t('downloads.filesLead')}</p>
       <Files t={t} lang={locale.code} files={r.tiffs} />
       {r.sumsUrl && <p><a href={r.sumsUrl} download>{t('downloads.sums')}</a></p>}
+      <h2 id="market-data">{t('market.export.title')}</h2>
+      <MarketExport t={t} />
       <HowToRead t={t} />
       <CiteBox t={t} text={citation} heading={t('downloads.citeTitle')} id="data-cite">
         {r.citation && (

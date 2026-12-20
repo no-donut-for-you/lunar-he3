@@ -1,8 +1,8 @@
 import type { GridLayer, LayerId, Manifest } from './types';
 import { HE3_MAX_LAT } from './reading';
 
-/** Layers shown in the picker, in order. `grid` is the manifest id used for values. */
-export const LAYERS: Array<{ id: LayerId; grid: string | null }> = [
+/** Layers shown in the picker, in order. `grid` is the manifest id used for values; `ground` layers are listed under their own heading. */
+export const LAYERS: Array<{ id: LayerId; grid: string | null; ground?: boolean }> = [
   { id: 'he3', grid: 'he3' },
   { id: 'tio2', grid: 'tio2' },
   { id: 'omat', grid: 'omat' },
@@ -10,7 +10,18 @@ export const LAYERS: Array<{ id: LayerId; grid: string | null }> = [
   { id: 'slope', grid: 'slope' },
   { id: 'illumination', grid: 'illumination' },
   { id: 'basemap', grid: null },
+  { id: 'workable10', grid: 'workable10', ground: true },
+  { id: 'workable5', grid: 'workable5', ground: true },
+  { id: 'slope_median', grid: 'slope_median', ground: true },
+  { id: 'rocks', grid: 'rocks', ground: true },
+  { id: 'regolith', grid: 'regolith', ground: true },
 ];
+
+export const LAYER_IDS: LayerId[] = LAYERS.map((l) => l.id);
+export const isGround = (id: LayerId) => !!LAYERS.find((l) => l.id === id)?.ground;
+
+/** Grids of the ground layers (and the distance to the nearest regolith estimate), loaded only for a full report, compare or screening. */
+export const GROUND_GRIDS = ['workable10', 'workable5', 'slope_median', 'rocks', 'regolith', 'regolith_nearest'];
 
 export function available(manifest: Manifest | null): LayerId[] {
   if (!manifest) return ['basemap'];

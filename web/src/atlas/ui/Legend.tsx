@@ -1,13 +1,13 @@
 import type { ClientT } from '@/i18n/client';
 import type { Format } from '../format';
-import { legendGradient, lowTint } from '../layers';
+import { isGround, legendGradient, lowTint } from '../layers';
 import { HE3_MAX_LAT } from '../reading';
 import type { GridLayer, LayerId } from '../types';
 import { Kind } from './Kind';
 
 interface Props { t: ClientT; f: Format; id: LayerId; layer: GridLayer | null; basemapCredit?: string; methodHref: string; median: number | null; model: string }
 
-const shownUnit = (u: string) => (u === 'K' ? '°C' : u);
+const shownUnit = (u: string) => (u === 'K' ? '°C' : u === 'deg' ? '°' : u === '% of area' ? '%' : u);
 const shownValue = (u: string, v: number) => (u === 'K' ? v - 273.15 : v);
 
 /** Colour ramp of the active layer; for He-3 also where typical soil sits, the 18+ and pole notes, and the sources line. */
@@ -20,7 +20,7 @@ export function Legend({ t, f, id, layer, basemapCredit, methodHref, median, mod
     <div class="legend" aria-live="polite">
       <div class="legend-head">
         <span class="legend-title">{t(`atlas.layer.${id}`)}{u && !he3 ? `, ${shownUnit(u)}` : he3 ? `, ${t('units.ppb')}` : ''}</span>
-        {he3 && <Kind t={t} kind="modelled" />}
+        {he3 ? <Kind t={t} kind="modelled" /> : layer?.kind && <Kind t={t} kind={layer.kind} />}
       </div>
       {!he3 && <p class="legend-hint">{t(`atlas.layerHint.${id}`)}</p>}
       {layer && (
@@ -35,6 +35,7 @@ export function Legend({ t, f, id, layer, basemapCredit, methodHref, median, mod
         </>
       )}
       {he3 && layer?.lowBand && <LowBand t={t} f={f} layer={layer} />}
+      {isGround(id) && <p class="legend-note">{t(`atlas.layerNote.${id}`)}</p>}
       {he3 && <p class="legend-note">{t('atlas.overflow', { max: f.sig(layer?.max ?? 18) })} {t('atlas.poleNote', { lat: HE3_MAX_LAT })}</p>}
       {credit && (
         <p class="legend-source">

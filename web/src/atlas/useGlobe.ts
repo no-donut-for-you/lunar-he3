@@ -113,5 +113,6 @@ export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manife
     /** Back to the opening whole-Moon view, or the same height over another side. */
     home: (p: Point = START) => flyTo(p, START_KM[tall() ? 'tall' : 'wide']),
     setOverlay: (src: TileSource | null) => globe.current?.setOverlay(src),
+    setHighlight: (url: string | null) => globe.current?.setHighlight(url),
   };
 }

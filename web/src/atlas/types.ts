@@ -1,4 +1,8 @@
-export type LayerId = 'he3' | 'tio2' | 'omat' | 'elevation' | 'slope' | 'temperature' | 'illumination' | 'basemap';
+export type LayerId = 'he3' | 'tio2' | 'omat' | 'elevation' | 'slope' | 'temperature' | 'illumination' | 'basemap'
+  | 'workable10' | 'workable5' | 'slope_median' | 'rocks' | 'regolith';
+
+/** What kind of number a layer holds (manifest `kind`): seen from orbit, or a model between points. */
+export type LayerKind = 'orbit' | 'modelled';
 
 export interface ColorStop { value: number; color: string }
 
@@ -20,6 +24,7 @@ export interface GridLayer {
   credit?: string;
   sourceTitle?: string;
   placeholder?: boolean;
+  kind?: LayerKind;
   /** He-3 layer only: soil samples with a measured value (calibration sites and independent checks). */
   samples?: Sample[];
   /** He-3 layer only: values below `below` are left clear in the tiles; the client washes them with a faint tint at `alpha`. */
@@ -38,6 +43,8 @@ export interface Site extends Point {
   id: string;
   kind: 'mare' | 'highland' | 'polar' | 'landing';
   radiusKm: number;
+  /** Name of the returned soil sample measured here (manifest he3.validation), if any. */
+  sample?: string;
 }
 
 export interface Mission extends Point {

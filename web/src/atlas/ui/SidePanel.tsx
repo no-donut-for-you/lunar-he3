@@ -6,7 +6,7 @@ import { Views, type ViewId } from './Views';
 
 interface Props {
   t: ClientT; manifest: Manifest | null; layers: LayerId[]; active: LayerId; open: boolean; missions: boolean; legend: ComponentChildren; view: ViewId | null;
-  onLayer: (id: LayerId) => void; onMissions: () => void; onView: (v: ViewId) => void; onClose: () => void;
+  onLayer: (id: LayerId) => void; onMissions: () => void; onView: (v: ViewId) => void; onClose: () => void; onScreen: () => void;
 }
 
 /** Start-side panel on wide screens (layers, missions, legend); on phones the same content as a sheet from the layer chip. */
@@ -21,6 +21,9 @@ export function SidePanel(p: Props) {
           <span class="layer-text"><span class="layer-name">{t('atlas.missions')}</span><span class="layer-why">{t('atlas.missionsWhy')}</span></span>
         </button>
         <Views t={t} active={p.view} onView={(v) => { p.onView(v); p.onClose(); }} class="views-side" />
+        <button type="button" class="layer toggle-row" onClick={() => { p.onScreen(); }}>
+          <span class="layer-text"><span class="layer-name">{t('screen.open')}</span><span class="layer-why">{t('screen.why')}</span></span>
+        </button>
       </div>
       {p.legend}
       {p.open && <button type="button" class="btn side-done" onClick={p.onClose}>{t('atlas.close')}</button>}

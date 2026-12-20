@@ -10,11 +10,11 @@ const font = (f: string) => readFile(join(process.cwd(), 'node_modules/@fontsour
 let moon: Promise<Buffer> | null = null;
 let mark: Promise<string> | null = null;
 
-export interface Card { kicker: string; title: string; domain: string; lang?: string }
+export interface Card { kicker: string; title: string; domain: string; lang?: string; /** Optional line under the title (a range, a model version). */ sub?: string }
 
 /** 1200x630 share image: Moon cropped by the right edge, text on the left. */
-export async function ogPng({ kicker, title, domain, lang = 'en' }: Card) {
-  const cjk = await cjkFonts(lang, kicker + title, [400, 600]);
+export async function ogPng({ kicker, title, domain, lang = 'en', sub }: Card) {
+  const cjk = await cjkFonts(lang, kicker + title + (sub ?? ''), [400, 600]);
   moon ??= moonPng(W, H, 1065, 315, 445);
   mark ??= readFile(join(process.cwd(), 'src/assets/logo-mark.svg'), 'utf8').then((s) => `data:image/svg+xml;base64,${Buffer.from(s).toString('base64')}`);
   const logo = await mark;
@@ -33,6 +33,7 @@ export async function ogPng({ kicker, title, domain, lang = 'en' }: Card) {
             children: [
               { type: 'div', props: { style: { color: '#f2b544', fontSize: 20, fontWeight: 600, letterSpacing: 2.4, textTransform: 'uppercase' }, children: kicker } },
               { type: 'div', props: { style: { color: '#eeece6', fontSize: 64, fontWeight: 600, lineHeight: 1.06, letterSpacing: cjk.length ? 0 : -1.9, marginTop: 24 }, children: title } },
+              ...(sub ? [{ type: 'div', props: { style: { color: '#c9c8c2', fontSize: 30, fontWeight: 400, lineHeight: 1.3, marginTop: 20 }, children: sub } }] : []),
               {
                 type: 'div',
                 props: {

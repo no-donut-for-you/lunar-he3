@@ -198,26 +198,22 @@ Der Prospektionswert ordnet Orte unter genannten Annahmen auf einer Skala von 0 
 
 **Nicht validiert.** Der Wert ordnet Orte unter den Annahmen des Modells. Keine Messung hat diese Rangfolge geprüft, und bei Chang'e-6 zeigte die Karte etwa das 2,2-Fache des gemessenen ³He (Abschnitt 12). Die Analysezellen von 0,25° (etwa 7,6 km) dienen nur der Erkundung.
 
-**Ausschlussgrenzen.** Ein Ort erhält keinen Wert, wenn eines davon zutrifft (sofern die Ebene verfügbar ist): weniger als 20 % des Kreises sind bearbeitbar (Hangneigung höchstens 10°; wo dieser Anteil fehlt, mittlere Hangneigung über 15°), Gestein bedeckt mehr als 10 % der Oberfläche, Regolith dünner als 1 m. Außerdem gibt es keinen Wert, wo ³He nicht geschätzt wird (oberhalb von 70° Breite): Die übrigen Faktoren können den Gehalt nicht ersetzen.
+**Ausschlussgrenzen.** Ein Ort erhält keinen Wert, wenn eines davon zutrifft (sofern die Ebene verfügbar ist): weniger als 20 % des Kreises sind bearbeitbar (Hangneigung höchstens 10°; wo dieser Anteil fehlt, mittlere Hangneigung über 15°), Gestein bedeckt mehr als 5 % der Oberfläche, Regolith dünner als 1 m (diese Grenze greift nie: Die modellierte Dicke beträgt überall mindestens 2,5 m). Außerdem gibt es keinen Wert, wo ³He nicht geschätzt wird (oberhalb von 70° Breite): Die übrigen Faktoren können den Gehalt nicht ersetzen.
 
 **Faktoren.** Jeder Faktor wird mit einer begrenzten linearen Rampe zu einer Zahl von 0 bis 1, `s = clamp((x - x0) / (x1 - x0), 0, 1)`.
 
 | Faktor | Eingang | Wert 0 bei | Wert 1 bei | Standardgewicht | Warum |
 |---|---|---|---|---|---|
 | Gehalt | zentrales ³He von LHA-1.1 (ppb) | 3 ppb | 18 ppb | 35 | Der Ertrag steigt im Gleichschritt mit dem Gehalt; 18 ppb ist der höchste gemessene Gesamtboden, Werte darüber sind Extrapolation |
-| Abbaubare Tiefe | min(Regolithdicke, 3 m) | 1 m | 3 m | 15 | Entwürfe graben bis 3 m [S22, S34] |
-| Gelände | der niedrigere aus Bearbeitbarkeitswert (Anteil des Kreises mit Hangneigung höchstens 10°: 30 % ergibt 0, 90 % ergibt 1) und Gesteinswert (0,5 % ergibt 1, 5 % ergibt 0) | | | 20 | Ein reicher, aber rauer Ort ist kein Prospekt; der niedrigere Wert verhindert, dass ein ebener, aber steiniger Ort gut abschneidet |
+| Abbaubare Tiefe | min(Regolithdicke, 3 m), modellierte Regolith-Ebene (Rajšić et al. 2026) [S39] | 1 m | 3 m | 0 | Entwürfe graben bis 3 m [S22, S34]. Die modellierte Dicke beträgt überall mindestens 2,5 m, der Faktor läge also überall bei 0,75 bis 1 und unterscheidet keine Orte: Gewicht 0 |
+| Gelände | der niedrigere aus Bearbeitbarkeitswert (Anteil des Kreises mit Hangneigung höchstens 10°, aus 237-m-Pixeln von LOLA: 30 % ergibt 0, 90 % ergibt 1) und Gesteinswert (Gesteinsbedeckung nach Diviner: 0,5 % oder weniger ergibt 1, 2 % oder mehr ergibt 0) [S29, S54] | | | 30 | Ein reicher, aber rauer Ort ist kein Prospekt; der niedrigere Wert verhindert, dass ein ebener, aber steiniger Ort gut abschneidet. Ein Zellmittel über 2 % Gestein bedeutet frischen Auswurf irgendwo in der Zelle |
 | Gemessene Probe in der Nähe | Qualität des ³He-Eingangs (Kameratitan 1, Lunar Prospector 0,5, oberhalb von 70° 0) × Entfernung zum nächsten Ort mit gemessenem ³He (1 innerhalb von 100 km, fallend auf 0,3 bei 1500 km und darüber) | | | 10 | Orte fern von jedem gemessenen Boden oder mit grobem Titan werden abgewertet; der Faktor steigt nicht mit dem Gehalt |
 | Erdkontakt | Länge vom subterrestrischen Punkt: innerhalb von 80° ergibt 1, 80° bis 100° ergibt 0,5, darüber hinaus 0 | | | 10 | Direkter Funkkontakt zur Erde erspart einen Relaissatelliten |
 | Sonnenlicht | mittleres Sonnenlicht, nur oberhalb von 60° Breite verwendet | 40 % | 90 % | 5 | Nahe dem Äquator liegt das Sonnenlicht überall bei etwa 50 %, es unterscheidet Orte also nicht |
 
-**Noch nicht berücksichtigt.** Für diese Eingangsgrößen gibt es in LHA-1.1 noch keine globale Ebene. Der Ortsbericht führt sie daher als „Noch nicht berücksichtigt“, und die zugehörigen Ausschlussgrenzen greifen nicht:
+**Eingangsgrößen.** Seit dem 2026-12-20 nutzt Gelände zwei aus der Umlaufbahn gemessene Ebenen: den Anteil der 237-m-Pixel von LOLA mit höchstens 10° Neigung und die Gesteinsbedeckung nach Diviner (Gestein ab etwa 1 m) [S54]. Beide sind Mittel über Zellen von 0,25° (etwa 7,6 km), und eine Neigungsbasis von 474 m verbirgt Blöcke und kleine Krater, das Gelände ist also rauer. Wo der bearbeitbare Anteil fehlt, nutzt Gelände die Zellen der mittleren Hangneigung. Sonnenlicht zählt nur oberhalb von 60° Breite (so vorgesehen, siehe Tabelle).
 
-- Abbaubare Tiefe (keine Ebene der Regolithdicke)
-- Gestein, Teil von Gelände (keine Ebene der Gesteinsbedeckung; Gelände nutzt nur den bearbeitbaren Anteil)
-- Sonnenlicht unterhalb von 60° Breite (so vorgesehen, siehe Tabelle)
-
-Abseits der Pole bleiben von den Gewichten der Voreinstellung Ausgewogen daher Gehalt 35, Gelände 20, Gemessene Probe in der Nähe 10 und Erdkontakt 10, umgerechnet 47 %, 27 %, 13 % und 13 %.
+Abseits der Pole bleiben von den Gewichten der Voreinstellung Ausgewogen daher Gehalt 35, Gelände 30, Gemessene Probe in der Nähe 10 und Erdkontakt 10, umgerechnet 41 %, 35 %, 12 % und 12 %.
 
 **Zusammenführung.** `Score = 100 × Σ(wᵢ · sᵢ) / Σwᵢ`, über die Faktoren, deren Eingangsebene an diesem Ort existiert. Fehlt eine Ebene, fällt dieser Faktor weg, die Gewichte werden neu skaliert, und der Standortbericht nennt den fehlenden Faktor.
 
@@ -225,10 +221,10 @@ Abseits der Pole bleiben von den Gewichten der Voreinstellung Ausgewogen daher G
 
 | Voreinstellung | Gehalt | Tiefe | Gelände | Gemessene Probe in der Nähe | Erdkontakt | Sonnenlicht |
 |---|---|---|---|---|---|---|
-| Ausgewogen (Standard) | 35 | 15 | 20 | 10 | 10 | 5 |
+| Ausgewogen (Standard) | 35 | 0 | 30 | 10 | 10 | 5 |
 | Nur Gehalt | 100 | 0 | 0 | 0 | 0 | 0 |
-| Sichere Landung | 25 | 10 | 40 | 10 | 10 | 0 |
-| Abbau am Äquator | 40 | 20 | 25 | 0 | 15 | 0 |
+| Sichere Landung | 25 | 0 | 50 | 10 | 10 | 0 |
+| Abbau am Äquator | 40 | 0 | 35 | 0 | 15 | 0 |
 
 Vorbild ist das multikriterielle Verfahren, mit dem Landeregionen für Artemis III eingestuft wurden (Peña-Asensio et al. 2025) [S37]. Wir haben kein veröffentlichtes Verfahren gefunden, das den ³He-Gehalt mit technischen Faktoren verbindet.
 
@@ -351,3 +347,4 @@ Jede neue Messung wird mit der veröffentlichten Karte verglichen, und jede Änd
 - **S51** Li, C. et al. (2022). *National Science Review* 9, nwab188. https://doi.org/10.1093/nsr/nwab188. TiO₂ im Gesamtboden von Chang'e-5 etwa 5,0 Gew.-% (RFA, Tabelle 1).
 - **S52** Li, C. et al. (2024). *National Science Review* 11, nwae328. https://doi.org/10.1093/nsr/nwae328. Geschaufelte Böden von Chang'e-6 mit 2,7 Gew.-% TiO₂ (Tabelle 2); örtlicher Basalt 5,08 Gew.-%.
 - **S53** Telefonkonferenz von ispace zum ersten Quartal des Geschäftsjahres 2026 (2026-08-12): Die Nutzlast von Magna Petra wurde von Mission 3 (jetzt 2028) auf Mission 4 oder später (2029) verschoben. https://stockanalysis.com/quote/tyo/9348/transcripts/669940-q1-26-27/
+- **S54** Bandfield, J. L. et al. (2011). Lunar surface rock abundance and regolith fines temperatures derived from LRO Diviner Radiometer data. *Journal of Geophysical Research* 116, E00H02. https://doi.org/10.1029/2011JE003866. Data: Diviner rock abundance, DGDR_RA_AVG_CYL_128, PDS Geosciences Node, with the local-slope correction of Bandfield et al. (2016).

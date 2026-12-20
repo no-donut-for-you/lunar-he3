@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PRESETS, prospectScore } from './score';
+import { factorScores, PRESETS, prospectScore, ROCKS } from './score';
 
 describe('prospect score', () => {
   it('rich flat near-side mare scores high, far side lower', () => {
@@ -17,5 +17,15 @@ describe('prospect score', () => {
     const r = prospectScore({ point: { lat: 0, lon: 0 }, ppb: 10 }, PRESETS.balanced);
     expect(r.missing).toContain('terrain');
     expect(r.score).not.toBeNull();
+  });
+  it('rocks ramp from 0.5% (1) to 2% (0) and gate above 5%', () => {
+    const at = (rocksPct: number) => factorScores({ point: { lat: 0, lon: 0 }, ppb: 10, workableFrac: 1, rocksPct }).terrain;
+    expect(at(ROCKS.good)).toBe(1);
+    expect(at(1.25)).toBeCloseTo(0.5);
+    expect(at(ROCKS.poor)).toBe(0);
+    expect(prospectScore({ point: { lat: 0, lon: 0 }, ppb: 10, workableFrac: 1, rocksPct: 6 }, PRESETS.balanced).blocked).toBe(true);
+  });
+  it('regolith weighs nothing in every preset', () => {
+    expect(Object.values(PRESETS).every((w) => w.depth === 0)).toBe(true);
   });
 });

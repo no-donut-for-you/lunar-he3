@@ -139,3 +139,4 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .kind-measured { color: var(--ok); background: rgba(127, 209, 168, 0.1); }
 .kind-modelled { color: var(--accent); border: 1px dashed rgba(242, 181, 68, 0.6); }
 .kind-claimed { color: var(--info); background: rgba(143, 184, 255, 0.1); }
+.kind-orbit { color: var(--ok); border: 1px dashed rgba(127, 209, 168, 0.55); }

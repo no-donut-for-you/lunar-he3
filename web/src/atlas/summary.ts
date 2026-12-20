@@ -1,4 +1,5 @@
 import { regionStats } from './grid';
+import { groundOf, type Ground } from './ground';
 import { readPlace } from './reading';
 import { sureOf, type Sure } from './sure';
 import type { Grids } from './useAtlasData';
@@ -7,6 +8,8 @@ import type { Manifest, Point, Sample, Site } from './types';
 export interface PlaceSummary {
   point: Point; site: Site | null; values: Record<string, number | null>;
   he3: number | null; low: number | null; high: number | null; slope: number | null; sure: Sure;
+  /** Ground numbers over the place (null until the ground grids load). */
+  ground: Ground | null;
 }
 
 /**
@@ -18,7 +21,8 @@ export function summarize(manifest: Manifest | null, grids: Grids, p: Point, sit
   const sl = manifest?.layers.slope, g = grids.slope;
   const slope = site && sl && g ? regionStats(sl, g, p, site.radiusKm)?.mean ?? null : values.slope ?? null;
   const sure = sureOf(p, site?.radiusKm ?? radiusKm, values.he3_quality ?? null, samples);
-  return { point: p, site, values, he3: values.he3 ?? null, low: values.he3_low ?? null, high: values.he3_high ?? null, slope, sure };
+  const ground = groundOf(manifest, grids, p, site?.radiusKm ?? radiusKm);
+  return { point: p, site, values, he3: values.he3 ?? null, low: values.he3_low ?? null, high: values.he3_high ?? null, slope, sure, ground };
 }
 
 /** Pairs of compared places whose He-3 ranges overlap: which one is richer is then not certain. */

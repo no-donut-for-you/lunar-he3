@@ -198,26 +198,22 @@ A pontuação de prospecção classifica lugares sob premissas declaradas, de 0 
 
 **Não validada.** A pontuação classifica lugares sob as premissas do modelo. Nenhuma medição testou essa classificação, e na Chang'e-6 o mapa deu cerca de 2,2 vezes o ³He medido (seção 12). As células de análise de 0,25° (cerca de 7,6 km) servem só para reconhecimento.
 
-**Filtros.** Um lugar fica sem pontuação se qualquer uma destas condições for verdadeira (quando a camada existe): menos de 20% do círculo é trabalhável (declive de no máximo 10°; onde essa parcela não existe, declive médio acima de 15°), rochas cobrindo mais de 10% da superfície, regolito com menos de 1 m. Também não há pontuação onde o ³He não é estimado (acima de 70° de latitude): os outros fatores não substituem o teor.
+**Filtros.** Um lugar fica sem pontuação se qualquer uma destas condições for verdadeira (quando a camada existe): menos de 20% do círculo é trabalhável (declive de no máximo 10°; onde essa parcela não existe, declive médio acima de 15°), rochas cobrindo mais de 5% da superfície, regolito com menos de 1 m (este filtro nunca dispara: a espessura modelada é de pelo menos 2,5 m em toda parte). Também não há pontuação onde o ³He não é estimado (acima de 70° de latitude): os outros fatores não substituem o teor.
 
 **Fatores.** Cada fator vira um número de 0 a 1 por meio de uma rampa linear limitada, `s = clamp((x - x0) / (x1 - x0), 0, 1)`.
 
 | Fator | Dado de entrada | Nota 0 em | Nota 1 em | Peso padrão | Por quê |
 |---|---|---|---|---|---|
 | Teor | ³He central do LHA-1.1 (ppb) | 3 ppb | 18 ppb | 35 | A produção cresce junto com o teor; 18 ppb é o maior valor medido em solo bruto, e acima disso é extrapolação |
-| Profundidade lavrável | min(espessura do regolito, 3 m) | 1 m | 3 m | 15 | Os projetos escavam até 3 m [S22, S34] |
-| Terreno | a menor entre a nota de área trabalhável (parcela do círculo com declive de no máximo 10°: 30% dá 0, 90% dá 1) e a nota de rochas (0,5% dá 1, 5% dá 0) | | | 20 | Um lugar rico, mas acidentado, não é um prospecto; usar a menor nota impede que um lugar plano, mas cheio de rochas, pontue bem |
+| Profundidade lavrável | min(espessura do regolito, 3 m), camada modelada de regolito (Rajšić et al. 2026) [S39] | 1 m | 3 m | 0 | Os projetos escavam até 3 m [S22, S34]. A espessura modelada é de pelo menos 2,5 m em toda parte, então o fator daria de 0,75 a 1 em qualquer lugar e não distingue lugares: peso 0 |
+| Terreno | a menor entre a nota de área trabalhável (parcela do círculo com declive de no máximo 10°, a partir de pixels de 237 m do LOLA: 30% dá 0, 90% dá 1) e a nota de rochas (cobertura de rochas do Diviner: 0,5% ou menos dá 1, 2% ou mais dá 0) [S29, S54] | | | 30 | Um lugar rico, mas acidentado, não é um prospecto; usar a menor nota impede que um lugar plano, mas cheio de rochas, pontue bem. Uma média de célula acima de 2% de rochas indica material ejetado recente em algum ponto da célula |
 | Amostra medida por perto | qualidade do dado de ³He (titânio da câmera 1, Lunar Prospector 0,5, acima de 70° 0) × distância até o local mais próximo com ³He medido (1 até 100 km, caindo para 0,3 a 1.500 km ou mais) | | | 10 | Lugares longe de qualquer solo medido, ou com titânio grosseiro, valem menos; o fator não sobe com o teor |
 | Contato com a Terra | longitude a partir do ponto subterrestre: até 80° dá 1, de 80° a 100° dá 0,5, além disso dá 0 | | | 10 | O contato direto por rádio com a Terra dispensa um satélite de retransmissão |
 | Luz solar | luz solar média, usada só acima de 60° de latitude | 40% | 90% | 5 | Perto do equador a luz solar fica em cerca de 50% em toda parte, então não distingue lugares |
 
-**Ainda não incluídos.** Estes dados de entrada ainda não têm camada global no LHA-1.1, então o relatório do local os mostra como "Ainda não incluído" e os filtros ligados a eles não se aplicam:
+**Dados de entrada.** Desde 2026-12-20, Terreno usa duas camadas medidas da órbita: a parcela de pixels de 237 m do LOLA com declive de no máximo 10° e a cobertura de rochas do Diviner (rochas de cerca de 1 m ou mais) [S54]. As duas são médias em células de 0,25° (cerca de 7,6 km), e uma base de declive de 474 m esconde blocos e crateras pequenas, então o chão real é mais acidentado. Onde falta a parcela trabalhável, Terreno usa as células de declive médio. A luz solar só entra acima de 60° de latitude (por definição, veja a tabela).
 
-- Profundidade lavrável (não há camada de espessura do regolito)
-- Rochas, dentro de Terreno (não há camada de cobertura de rochas; Terreno usa só a área trabalhável)
-- Luz solar abaixo de 60° de latitude (por definição, veja a tabela)
-
-Longe dos polos, os pesos da predefinição Equilibrado ficam então em Teor 35, Terreno 20, Amostra medida por perto 10 e Contato com a Terra 10, reescalados para 47%, 27%, 13% e 13%.
+Longe dos polos, os pesos da predefinição Equilibrado ficam então em Teor 35, Terreno 30, Amostra medida por perto 10 e Contato com a Terra 10, reescalados para 41%, 35%, 12% e 12%.
 
 **Combinação.** `Score = 100 × Σ(wᵢ · sᵢ) / Σwᵢ`, sobre os fatores cuja camada de entrada existe naquele lugar. Se uma camada falta, esse fator fica de fora, os pesos são reescalonados e o relatório do local diz qual fator falta.
 
@@ -225,10 +221,10 @@ Longe dos polos, os pesos da predefinição Equilibrado ficam então em Teor 35,
 
 | Predefinição | Teor | Profundidade | Terreno | Amostra medida por perto | Contato com a Terra | Luz solar |
 |---|---|---|---|---|---|---|
-| Equilibrada (padrão) | 35 | 15 | 20 | 10 | 10 | 5 |
+| Equilibrada (padrão) | 35 | 0 | 30 | 10 | 10 | 5 |
 | Só teor | 100 | 0 | 0 | 0 | 0 | 0 |
-| Pouso seguro | 25 | 10 | 40 | 10 | 10 | 0 |
-| Coletora equatorial | 40 | 20 | 25 | 0 | 15 | 0 |
+| Pouso seguro | 25 | 0 | 50 | 10 | 10 | 0 |
+| Coletora equatorial | 40 | 0 | 35 | 0 | 15 | 0 |
 
 O modelo seguido é o método multicritério usado para classificar regiões de pouso da Artemis III (Peña-Asensio et al. 2025) [S37]. Não encontramos nenhum método publicado que combine o teor de ³He com fatores de engenharia.
 
@@ -351,3 +347,4 @@ Cada nova medição é comparada com o mapa publicado, e qualquer mudança no mo
 - **S51** Li, C. et al. (2022). *National Science Review* 9, nwab188. https://doi.org/10.1093/nsr/nwab188. TiO₂ do solo bruto da Chang'e-5 de cerca de 5,0% em massa (XRF, tabela 1).
 - **S52** Li, C. et al. (2024). *National Science Review* 11, nwae328. https://doi.org/10.1093/nsr/nwae328. Solos coletados com a pá da Chang'e-6 com 2,7% em massa de TiO₂ (tabela 2); basalto local com 5,08% em massa.
 - **S53** Teleconferência de resultados do primeiro trimestre do ano fiscal de 2026 da ispace (2026-08-12): a carga útil da Magna Petra passou da Missão 3 (agora em 2028) para a Missão 4 ou posterior (2029). https://stockanalysis.com/quote/tyo/9348/transcripts/669940-q1-26-27/
+- **S54** Bandfield, J. L. et al. (2011). Lunar surface rock abundance and regolith fines temperatures derived from LRO Diviner Radiometer data. *Journal of Geophysical Research* 116, E00H02. https://doi.org/10.1029/2011JE003866. Data: Diviner rock abundance, DGDR_RA_AVG_CYL_128, PDS Geosciences Node, with the local-slope correction of Bandfield et al. (2016).

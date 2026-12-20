@@ -43,3 +43,4 @@
 }
 @keyframes sheet-up { from { opacity: 0; transform: translateY(24px); } }
 @media (pointer: coarse) { .layer { min-height: 56px; } }
+.layers-sub { margin-top: 10px; }

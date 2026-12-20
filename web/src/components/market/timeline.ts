@@ -1,7 +1,7 @@
 import { dateKey } from './format';
 
 /** One dated item of the market timeline (market.json "timeline"). */
-export interface Ev { date: string; title: string; detail: string; confidence?: string; sources?: string[] }
+export interface Ev { date: string; title: string; detail: string; confidence?: string; sources?: string[]; /** id of our dated prediction for this mission (data/predictions.json) */ predict?: string }
 /** "near" labels sit next to the axis, "far" labels one tier away, so neighbours never overlap. */
 export type Tier = 'near' | 'far';
 export type Placed<E extends Ev = Ev> = E & { col: number; tier: Tier; future: boolean };

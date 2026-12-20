@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { loadGrid, loadManifest } from './grid';
+import { GROUND_GRIDS } from './layers';
 import type { Manifest } from './types';
 
 export type Grids = Record<string, Int16Array>;
@@ -13,12 +14,14 @@ export type DataLevel = 0 | 1 | 2;
 
 /**
  * Loads the manifest at once and the point-query grids only when asked (first hover, first pick, compare),
- * so the globe paints without waiting for ~20 MB.
+ * so the globe paints without waiting for ~20 MB. The ground grids (slope share, rocks, regolith) come only
+ * with `ground`: the full report, compare or site screening.
  */
-export function useAtlasData(level: DataLevel) {
+export function useAtlasData(level: DataLevel, ground = false) {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [grids, setGrids] = useState<Grids>({});
   const [done, setDone] = useState<DataLevel>(0);
+  const [groundDone, setGroundDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -27,17 +30,28 @@ export function useAtlasData(level: DataLevel) {
     return () => { alive = false; };
   }, []);
 
+  const fetchInto = (ids: string[], m: Manifest, onDone: () => void, alive: () => boolean) => {
+    const layers = ids.map((id) => m.layers[id]).filter((l) => l?.file);
+    Promise.all(layers.map((l) => loadGrid(l).then((g) => [l.id, g] as const).catch(() => null))).then((entries) => {
+      if (!alive()) return;
+      setGrids((g) => ({ ...g, ...Object.fromEntries(entries.filter((e): e is readonly [string, Int16Array] => !!e)) }));
+      onDone();
+    });
+  };
+
   useEffect(() => {
     if (!level || !manifest || done >= level) return;
     let alive = true;
-    const layers = (level === 2 ? POINT_LAYERS : HE3_LAYERS).map((id) => manifest.layers[id]).filter((l) => l?.file);
-    Promise.all(layers.map((l) => loadGrid(l).then((g) => [l.id, g] as const).catch(() => null))).then((entries) => {
-      if (!alive) return;
-      setGrids((g) => ({ ...g, ...Object.fromEntries(entries.filter((e): e is readonly [string, Int16Array] => !!e)) }));
-      setDone(level);
-    });
+    fetchInto(level === 2 ? POINT_LAYERS : HE3_LAYERS, manifest, () => setDone(level), () => alive);
     return () => { alive = false; };
   }, [level, manifest]);
 
-  return { manifest, grids, error, loading: level === 2 && done < 2 };
+  useEffect(() => {
+    if (!ground || !manifest || groundDone) return;
+    let alive = true;
+    fetchInto(GROUND_GRIDS, manifest, () => setGroundDone(true), () => alive);
+    return () => { alive = false; };
+  }, [ground, manifest]);
+
+  return { manifest, grids, error, loading: level === 2 && done < 2, groundLoading: ground && !groundDone };
 }

@@ -98,7 +98,12 @@
       "illumination": "Sonnenlicht",
       "basemap": "Foto",
       "slope": "Hangneigung",
-      "omat": "Bodenreife"
+      "omat": "Bodenreife",
+      "workable10": "Ebener Boden, höchstens 10°",
+      "workable5": "Ebener Boden, höchstens 5°",
+      "slope_median": "Median der Hangneigung",
+      "rocks": "Gesteinsbedeckung",
+      "regolith": "Bodentiefe"
     },
     "layerHint": {
       "he3": "Geschätztes Helium-3 in der obersten Bodenschicht, Milliardstel nach Masse (ppb)",
@@ -108,7 +113,12 @@
       "illumination": "Anteil der Zeit im Sonnenlicht in Polnähe",
       "basemap": "Fotomosaik des Lunar Reconnaissance Orbiter der NASA",
       "slope": "Steilheit des Geländes. Lander und Bagger brauchen ebenen Boden, unter etwa 15°",
-      "omat": "Wie lange der Boden schon an der Oberfläche liegt. Frischer, heller Boden hat weniger Helium-3 gesammelt"
+      "omat": "Wie lange der Boden schon an der Oberfläche liegt. Frischer, heller Boden hat weniger Helium-3 gesammelt",
+      "workable10": "Anteil jeder 7,6-km-Zelle mit höchstens 10° Neigung, aus Laserhöhen in 237-m-Pixeln",
+      "workable5": "Anteil jeder Zelle mit höchstens 5° Neigung. Landestudien verlangen unter 5°",
+      "slope_median": "Median der Neigung der 237-m-Pixel jeder Zelle",
+      "rocks": "Anteil der Oberfläche, der von Gestein ab etwa 1 m bedeckt ist, aus der nächtlichen Abkühlung des Bodens",
+      "regolith": "Dicke der lockeren Bodenschicht, in Metern"
     },
     "source": "Quelle",
     "sourceModel": "Unsere Schätzung (Modell {model})",
@@ -127,7 +137,12 @@
       "elevation": "Höhe aus dem LOLA-Laser",
       "slope": "Auf flachem Boden lässt sich leichter graben",
       "illumination": "Strom für Maschinen, nur an den Polen",
-      "basemap": "Mosaik der LRO-Kamera"
+      "basemap": "Mosaik der LRO-Kamera",
+      "workable10": "Wo ein Bagger arbeiten könnte",
+      "workable5": "Wo ein Lander aufsetzen könnte",
+      "slope_median": "Typische Steilheit je Zelle",
+      "rocks": "Blöcke stoppen Bagger und kippen Lander",
+      "regolith": "Aus 67 Punkten modelliert: nur zur Einordnung"
     },
     "missionsWhy": "Landestellen mit Jahr",
     "views": "Seite des Mondes",
@@ -173,7 +188,15 @@
       "downloadSize": "Die Grids herunterladen ({size})"
     },
     "lowBand": "Unter {v} ppb: ein schwacher violetter Schimmer. Sehr wenig, keine fehlenden Daten.",
-    "hoverLow": "Unter {v} ppb: sehr wenig, keine fehlenden Daten."
+    "hoverLow": "Unter {v} ppb: sehr wenig, keine fehlenden Daten.",
+    "layerNote": {
+      "workable10": "Aus der Umlaufbahn über eine Basis von 474 m gemessen, die Blöcke und kleine Krater verbirgt: Das Gelände ist rauer. Eine Hilfe zur Vorauswahl, keine Prüfung eines Landeplatzes.",
+      "workable5": "Aus der Umlaufbahn über eine Basis von 474 m gemessen, die Blöcke und kleine Krater verbirgt: Das Gelände ist rauer. Eine Hilfe zur Vorauswahl, keine Prüfung eines Landeplatzes.",
+      "slope_median": "Aus der Umlaufbahn über eine Basis von 474 m gemessen, die Blöcke und kleine Krater verbirgt: Das Gelände ist rauer. Oberhalb von 85° Breite unzuverlässig.",
+      "rocks": "Aus der Umlaufbahn mit dem Instrument Diviner gemessen. Gestein unter etwa 1 m zählt nicht. Keine Daten oberhalb von 80° Breite.",
+      "regolith": "Modelliert: Rajšić et al. (2026) haben 67 Punktschätzungen (Radar, Seismik, Krater) auf den ganzen Mond übertragen. Überall mindestens 2,5 m, daher unterscheidet sie keine Orte und hat im Prospektionswert kein Gewicht."
+    },
+    "groundHeading": "Boden für Landung und Abbau"
   },
   "inspect": {
     "here": "Gewählter Punkt",
@@ -278,7 +301,9 @@
     "sampleOut": {
       "above": "Der Messwert liegt über diesem Bereich. Der Bereich ist die Schätzung der Karte hier; eine Probe ist nur eine Stelle Boden, und die Karte kann sich irren.",
       "below": "Der Messwert liegt unter diesem Bereich. Der Bereich ist die Schätzung der Karte hier; eine Probe ist nur eine Stelle Boden, und die Karte kann sich irren."
-    }
+    },
+    "ground": "Boden",
+    "placePage": "Seite zu diesem Ort"
   },
   "compare": {
     "title": "Orte vergleichen",
@@ -442,6 +467,12 @@
     },
     "feed": {
       "title": "Helunar: Zeitleiste des Helium-3-Markts"
+    },
+    "export": {
+      "title": "Der Marktüberblick als Daten",
+      "lead": "Jedes Ereignis der Zeitleiste, jeder Vertrag und jede Bezugsquelle als Datei, auf Englisch, mit Verlässlichkeit und Quellenlinks. Frei nutzbar unter CC BY 4.0.",
+      "csv": "CSV herunterladen",
+      "json": "JSON herunterladen"
     }
   },
   "learn": {
@@ -649,6 +680,61 @@
       "name": "Peary-Krater",
       "iau": "Peary",
       "blurb": "Nahe dem Nordpol, mit Rändern, die lange im Sonnenlicht liegen."
+    },
+    "apollo12": {
+      "name": "Landestelle von Apollo 12",
+      "iau": "Oceanus Procellarum",
+      "blurb": "Die zweite bemannte Landung, auf einer dunklen Lavaebene. Ihr Boden gehört zu den neun, auf die die Karte abgestimmt ist."
+    },
+    "apollo14": {
+      "name": "Landestelle von Apollo 14",
+      "iau": "Fra-Mauro-Hochland",
+      "blurb": "Hügeliges Gelände aus altem Auswurf des Imbrium-Einschlags. Einer der neun Böden, auf die die Karte abgestimmt ist."
+    },
+    "apollo15": {
+      "name": "Landestelle von Apollo 15",
+      "iau": "Hadley Rille",
+      "blurb": "Am Fuß der Apenninen, neben einer gewundenen Lavarinne. Einer der neun Böden, auf die die Karte abgestimmt ist."
+    },
+    "apollo16": {
+      "name": "Landestelle von Apollo 16",
+      "iau": "Descartes-Hochland",
+      "blurb": "Die einzige Apollo-Landung im hellen Hochland. Von den neun Böden, auf die die Karte abgestimmt ist, enthält dieser am wenigsten Helium-3."
+    },
+    "luna16": {
+      "name": "Landestelle von Luna 16",
+      "iau": "Mare Fecunditatis",
+      "blurb": "Ein Roboter brachte 1970 Boden von dieser Lavaebene zur Erde. Einer der neun Böden, auf die die Karte abgestimmt ist."
+    },
+    "luna20": {
+      "name": "Landestelle von Luna 20",
+      "iau": "Apollonius-Hochland",
+      "blurb": "Ein Roboter brachte 1972 Hochlandboden von hier zur Erde. Einer der neun Böden, auf die die Karte abgestimmt ist."
+    },
+    "luna24": {
+      "name": "Landestelle von Luna 24",
+      "iau": "Mare Crisium",
+      "blurb": "Die letzte sowjetische Probenrückführung, 1976. Einer der neun Böden, auf die die Karte abgestimmt ist."
+    },
+    "change6": {
+      "name": "Landestelle von Chang'e-6",
+      "iau": "Apollo-Becken",
+      "blurb": "Der erste Boden von der Rückseite, 2024 gesammelt. Die Karte ist nicht darauf abgestimmt und zeigt etwa das 2,2-Fache des gemessenen Helium-3."
+    },
+    "reinergamma": {
+      "name": "Reiner Gamma (geplante Landung von IM-3)",
+      "iau": "Reiner Gamma",
+      "blurb": "Ein heller Wirbel auf einer dunklen Lavaebene, wo IM-3 landen will. Wir haben unseren Helium-3-Wert dafür vor der Landung registriert."
+    },
+    "mm4": {
+      "name": "Landestelle von Chandrayaan-4 (geplant)",
+      "iau": "Region Mons Mouton",
+      "blurb": "Nahe dem Südpol, wo Indien Boden sammeln und zur Erde bringen will. So weit im Süden schätzt die Karte nichts."
+    },
+    "nobile": {
+      "name": "Gebiet des Kraters Nobile (geplante Landung von Griffin-1)",
+      "iau": "Nobile",
+      "blurb": "Nahe dem Südpol, wo Griffin-1 mit einer Kamera landen will, die Helium-3 aus Bildern schätzt. So weit im Süden schätzt die Karte nichts."
     }
   },
   "places": {
@@ -699,8 +785,8 @@
       "power": "Sonnenlicht für Strom"
     },
     "gate": {
-      "slope": "Neigung über 15°",
-      "rocks": "Gestein über 10 %",
+      "slope": "Unter 20 % des Bodens mit höchstens 10°",
+      "rocks": "Gestein über 5 %",
       "regolith": "Boden unter 1 m"
     },
     "missing": "Noch nicht berücksichtigt: {list}.",
@@ -749,7 +835,8 @@
     "machine": "Maschine",
     "process": "Verfahren",
     "notValidated": "Nicht validiert. Bei Chang’e-6, das nicht in die Anpassung einging, zeigte die Karte etwa das 2,2-Fache des gemessenen Helium-3. Bei Chang’e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb); die Karte (8,3 ppb) liegt dazwischen.",
-    "unconstrained": "Hier gibt es keine Helium-3-Schätzung (oberhalb von 70° Breite), daher keinen Helium-3-Prospektionswert."
+    "unconstrained": "Hier gibt es keine Helium-3-Schätzung (oberhalb von 70° Breite), daher keinen Helium-3-Prospektionswert.",
+    "inputs": "Gelände nutzt Hangneigung und Gesteinsbedeckung, aus der Umlaufbahn gemessen. Die Bodentiefe hat kein Gewicht: Der modellierte Regolith ist überall mindestens 2,5 m dick und unterscheidet daher keine Orte."
   },
   "downloads": {
     "title": "Daten und Downloads",
@@ -807,8 +894,10 @@
     "hint": {
       "measured": "Laborergebnis an einer zur Erde gebrachten Bodenprobe",
       "modelled": "Unsere Karte oder ein veröffentlichtes Modell: eine Schätzung mit Spanne",
-      "claimed": "Aussage eines Unternehmens, einer Behörde oder der Presse, nicht unabhängig bestätigt"
-    }
+      "claimed": "Aussage eines Unternehmens, einer Behörde oder der Presse, nicht unabhängig bestätigt",
+      "orbit": "Von einem Instrument auf einer Raumsonde im Orbit erfasst, gemittelt über jede Zelle. Kein Laborergebnis."
+    },
+    "orbit": "Aus der Umlaufbahn gemessen"
   },
   "range": {
     "low": "niedrig",
@@ -890,5 +979,123 @@
     "sectionNav": "Vorheriger und nächster Abschnitt",
     "prev": "Vorheriger Abschnitt",
     "next": "Nächster Abschnitt"
+  },
+  "ground": {
+    "workable10": "Boden mit höchstens 10°",
+    "workable5": "Boden mit höchstens 5°",
+    "slopeMedian": "Median der Hangneigung",
+    "rocks": "Gesteinsbedeckung",
+    "regolith": "Bodentiefe (Regolith)",
+    "nearest": "nächste Schätzung {km} km entfernt",
+    "note": "Mittel über Zellen von 7,6 km: eine Hilfe zur Vorauswahl, keine Prüfung eines Landeplatzes. Die Neigung wird über 474 m gemessen, Blöcke und kleine Krater sind also nicht zu sehen."
+  },
+  "screen": {
+    "kicker": "Orte vorauswählen",
+    "open": "Orte vorauswählen",
+    "why": "Finden Sie Orte innerhalb Ihrer Grenzen",
+    "title": "Orte innerhalb Ihrer Grenzen",
+    "slope": "Boden mit höchstens",
+    "slopeValue": "{deg}°",
+    "slopeHint": "Eine Zelle besteht, wenn mindestens {share} % von ihr diese Neigung oder weniger haben.",
+    "rocks": "Gesteinsbedeckung höchstens",
+    "rocksValue": "{pct} %",
+    "he3": "Helium-3, zentraler Wert mindestens",
+    "near": "Nur Vorderseite (der Erde zugewandt)",
+    "count": "{n} Zellen bestehen, etwa {area} km².",
+    "none": "Keine Zelle besteht. Lockern Sie eine Grenze.",
+    "area": "etwa {area} km²",
+    "ops": "{flat} % mit höchstens {deg}° · Median der Neigung {slope}° · Gestein {rocks} % · Boden {reg} m",
+    "small": "Einige Zellen bestehen, aber keine Gruppe hat {n} Zellen oder mehr. Sie sind auf der Karte hervorgehoben.",
+    "share": "Link kopieren",
+    "note": "Hervorgehobene Zellen erfüllen alle Grenzen. Ein Ort ist ein benanntes Gebiet oder eine Gruppe benachbarter Zellen, benannt nach ihrem reichsten Punkt; Gruppen unter {n} Zellen stehen nicht in der Liste. Bei Zellen von 7,6 km ist das eine Hilfe zur Vorauswahl, keine Prüfung eines Landeplatzes. Helium-3 ist unsere Schätzung mit Spanne."
+  },
+  "predict": {
+    "title": "Anzeigetafel der Vorhersagen",
+    "lead": "Jeder vom Mond zurückgebrachte Boden neben dem, was die Karte ohne ihn sagt, und datierte Vorhersagen für kommende Missionen. Fehlschläge bleiben auf dieser Seite.",
+    "hubLead": "Jeder zurückgebrachte Boden im Vergleich mit der Karte und datierte Vorhersagen für kommende Missionen.",
+    "marketLink": "Unsere datierte Vorhersage für diese Mission",
+    "returnedTitle": "Zurückgebrachter Boden: vorhergesagt und gemessen",
+    "returnedLead": "Für die neun Böden, auf die die Karte abgestimmt ist, stammt jede Vorhersage aus einer Anpassung an die anderen acht (Leave-one-out). Chang'e-5 und Chang'e-6 wurden nie zur Abstimmung genutzt.",
+    "summary": "Innerhalb der vorhergesagten Spanne: {loo} von {looN} ausgelassenen Orten und {ind} von {indN} unabhängigen Werten. Leave-one-out-Fehler: {rmse} ppb.",
+    "rangeNote": "Die Spanne eines ausgelassenen Ortes ist die Spanne der Karte dort, verschoben mit dem Leave-one-out-Zentralwert. Die Werte sind aus der Validierungstabelle des Modells {model} neu berechnet und ergeben wieder seinen Leave-one-out-Fehler von {rmse} ppb.",
+    "registeredTitle": "Registriert am {date}, Modell {model}",
+    "registeredLead": "Unsere Werte für kommende Missionen, vor der Landung festgelegt. Sie werden nie bearbeitet, nur bewertet, sobald Boden aus dem Gebiet gemessen ist. Ein neues Modell fügt Einträge hinzu; es ersetzt diese nie.",
+    "col": {
+      "site": "Ort",
+      "test": "Test",
+      "central": "Vorhergesagter Zentralwert (ppb)",
+      "range": "Vorhergesagte Spanne (ppb)",
+      "measured": "Gemessen (ppb)",
+      "result": "Ergebnis",
+      "area": "Landegebiet",
+      "value": "Unser Wert",
+      "measures": "Misst Helium-3?",
+      "score": "Wie bewertet wird",
+      "source": "Quellen"
+    },
+    "test": {
+      "loo": "Aus der Anpassung ausgelassen",
+      "independent": "Nie zur Abstimmung genutzt"
+    },
+    "inside": "Innerhalb",
+    "outside": "Außerhalb",
+    "noEstimate": "Keine Schätzung, außerhalb des Modells (oberhalb von 70° Breite)",
+    "notPublic": "Landegebiet nicht öffentlich",
+    "valueRange": "{c} ppb ({low} bis {high})",
+    "areaMean": "Flächenmittel über {km} km um das Landegebiet",
+    "measures": {
+      "none": "Kein Helium-3-Instrument",
+      "proxy": "Schätzt es aus Bildern (Titan und Bodenalter)",
+      "direct": "Ja, im Boden",
+      "sample": "Bringt Boden zur Erde"
+    },
+    "score": {
+      "open": "Innerhalb oder außerhalb der Spanne, sobald Helium-3 in Boden aus diesem Gebiet gemessen ist.",
+      "later": "Diese Mission misst kein Helium-3. Der Wert wird nur bewertet, wenn später Boden aus diesem Gebiet gemessen wird.",
+      "none": "Nichts zu bewerten: Wir nennen hier keine Zahl."
+    },
+    "rule": "Am Registrierungstag eingefroren: nie bearbeitet, nur bewertet.",
+    "file": "Eingefrorene Datei herunterladen (JSON)",
+    "area": {
+      "im3": "Reiner Gamma, westlicher Oceanus Procellarum",
+      "griffin1": "Südpol, nahe dem Krater Nobile und Mons Mouton",
+      "prospect": "Noch nicht gewählt (das Unternehmen bevorzugt nach eigener Aussage Orte nahe dem Äquator)",
+      "msolo": "Für den neuen Flug nicht öffentlich (Mission 3 zielte auf das Schrödinger-Becken, oberhalb von 70° S)",
+      "change7": "Südpol, Rand des Kraters Shackleton",
+      "change8": "Südpolregion",
+      "chandrayaan4": "Südpol, nahe Mons Mouton (Ort MM-4, etwa 84° S)",
+      "lupex": "Südpol, Grat zwischen den Kratern Shackleton und de Gerlache"
+    }
+  },
+  "place": {
+    "listTitle": "Orte mit eigener Seite",
+    "metaTitle": "{name}: Helium-3-Schätzung",
+    "metaDesc": "Helium-3 bei {name}: {c} ppb, Spanne {low} bis {high} ppb, aus der offenen Helunar-Karte. Gelände, Proben, Missionen und Quellen.",
+    "metaDescNone": "{name} auf der offenen Helunar-Karte: Gelände, Proben, Missionen und Quellen. Keine Helium-3-Schätzung oberhalb von 70° Breite.",
+    "ogTitle": "{name}: {c} ppb Helium-3",
+    "ogSub": "{c} ppb Helium-3 ({low} bis {high}) · Modell {model}",
+    "ogSubNone": "Keine Helium-3-Schätzung oberhalb von 70° · Modell {model}",
+    "valueTitle": "Helium-3, Flächenmittel über {km} km",
+    "valueNote": "Zentralwert und Spanne aus Modell {model}. Jede Zelle hat ihre eigene Spanne; dies ist ihr Flächenmittel.",
+    "open": "Im Atlas öffnen",
+    "measuredTitle": "Gemessen in zurückgebrachtem Boden",
+    "twoStudies": "Zwei veröffentlichte Studien desselben Bodens weichen voneinander ab.",
+    "testLoo": "Aus der Anpassung ausgelassen, sagt die Karte {c} ppb ({low} bis {high}) voraus; gemessen {m} ppb: {result}.",
+    "testInd": "Nie zur Abstimmung genutzt, zeigt die Karte {c} ppb ({low} bis {high}); gemessen {m} ppb: {result}.",
+    "inside": "innerhalb der Spanne",
+    "outside": "außerhalb der Spanne",
+    "scoreLink": "Alle zurückgebrachten Böden auf der Anzeigetafel der Vorhersagen",
+    "plannedTitle": "Hier ist eine Mission geplant",
+    "plannedBody": "Wir haben unseren Eintrag für {mission} am {date} registriert. Er wird nie bearbeitet, nur bewertet.",
+    "samplesTitle": "Nächste zurückgebrachte Proben",
+    "sampleRow": "{v} ppb · {km} km",
+    "noMissions": "Keine Landung im Umkreis von 600 km.",
+    "sourcesTitle": "Quellen",
+    "sourceModel": "Helium-3-Karte, Modell {model}: Methode und Daten",
+    "sourceSample": "Messwert",
+    "citeTitle": "Diesen Wert zitieren",
+    "cite": "{work}, Modell {model} (Version {version}). Helium-3 bei {name}, Flächenmittel über {km} km: {c} ppb (Spanne {low} bis {high}). DOI: {doi}. {url} (abgerufen am {date}).",
+    "citeNone": "{work}, Modell {model} (Version {version}). {name}: keine Helium-3-Schätzung oberhalb von 70° Breite. DOI: {doi}. {url} (abgerufen am {date}).",
+    "doiPending": "noch nicht vergeben"
   }
 }

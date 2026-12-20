@@ -1,0 +1,70 @@
+{
+  "registered": "2026-12-20",
+  "model": "LHA-1.1",
+  "rule": "Frozen on the registration date. These entries are never edited, only scored when soil from the area is measured. A new model version adds new entries; it never replaces these.",
+  "method": "Area mean of the LHA-1.1 grids he3, he3_low and he3_high over a circle of radiusKm around the published landing area (cells above 70 degrees latitude left out, as on the map). No number where the area is above 70 degrees latitude or not public.",
+  "predictions": [
+    {
+      "id": "im3", "mission": "IM-3", "operator": "Intuitive Machines / NASA CLPS", "date": "2027", "measures": "none",
+      "place": "reinergamma", "status": "estimate", "lat": 7.585, "lon": -58.725, "radiusKm": 30, "central": 6.71, "low": 1.38, "high": 10.63,
+      "sources": [
+        { "title": "NASA, CLPS flight: Intuitive Machines IM-3 (Reiner Gamma)", "url": "https://www.nasa.gov/event/clps-flight-intuitive-machines-im-3/" },
+        { "title": "Lunar Vertex study area at Reiner Gamma, EGU General Assembly 2024, abstract EGU24-21717", "url": "https://meetingorganizer.copernicus.org/EGU24/EGU24-21717.html" }
+      ]
+    },
+    {
+      "id": "griffin1", "place": "nobile", "mission": "Griffin-1 with the Interlune camera", "operator": "Astrobotic / Astrolab / Interlune / NASA CLPS", "date": "2027", "measures": "proxy",
+      "status": "polar", "lat": null, "lon": null, "radiusKm": null, "central": null, "low": null, "high": null,
+      "sources": [
+        { "title": "NASA, CLPS flight: Astrobotic Griffin Mission One (Nobile crater)", "url": "https://www.nasa.gov/event/clps-flight-astrobotics-griffin-mission-one/" },
+        { "title": "Voyager Technologies, How Voyager chose Griffin's lunar landing site (near Mons Mouton, 2026-10-22)", "url": "https://voyagertechnologies.com/insights/how-voyager-chose-griffins-lunar-landing-site" },
+        { "title": "Astrolab, Interlune to fly multispectral camera on the FLIP rover (2025-08-05)", "url": "https://www.astrolab.space/2025/08/05/interlune-to-fly-multispectral-camera-on-astrolab-flip-rover-to-measure-helium-3-on-the-moon/" }
+      ]
+    },
+    {
+      "id": "prospect", "mission": "Interlune helium-3 extraction payload", "operator": "Interlune / NASA", "date": "2028", "measures": "direct",
+      "status": "notPublic", "lat": null, "lon": null, "radiusKm": null, "central": null, "low": null, "high": null,
+      "sources": [
+        { "title": "Interlune, awarded 6.9 million dollar NASA contract for lunar resource development (2026-05-04)", "url": "https://www.interlune.space/press-release/interlune-awarded-6-9-million-contract-from-nasa-for-lunar-resource-development" },
+        { "title": "Universe Today, A new company plans to prospect the Moon (site preference near the equator)", "url": "https://www.universetoday.com/articles/a-new-company-plans-to-prospect-the-moon" }
+      ]
+    },
+    {
+      "id": "msolo", "mission": "Magna Petra helium-3 instrument (NASA MSOLO) on ispace", "operator": "Magna Petra / ispace / NASA", "date": "2029", "measures": "direct",
+      "status": "notPublic", "lat": null, "lon": null, "radiusKm": null, "central": null, "low": null, "high": null,
+      "sources": [
+        { "title": "ispace-U.S., Mission 3 (Schrödinger basin)", "url": "https://www.ispace-us.com/mission-3" },
+        { "title": "ispace, ULTRA lander and mission plan (2026-03-27)", "url": "https://ispace-inc.com/wp-content/uploads/2026/03/20260327-ULTRA.pdf" }
+      ]
+    },
+    {
+      "id": "change7", "place": "shackleton", "mission": "Chang'e-7", "operator": "CNSA (China)", "date": "2027", "measures": "none",
+      "status": "polar", "lat": null, "lon": null, "radiusKm": null, "central": null, "low": null, "high": null,
+      "sources": [
+        { "title": "Scientific American, China delays Chang'e-7 until 2027", "url": "https://www.scientificamerican.com/article/china-delays-ambitious-change-7-moon-mission-until-2027/" },
+        { "title": "The Planetary Society, Chang'e-7", "url": "https://www.planetary.org/space-missions/change-7" }
+      ]
+    },
+    {
+      "id": "change8", "mission": "Chang'e-8", "operator": "CNSA (China)", "date": "2029", "measures": "none",
+      "status": "polar", "lat": null, "lon": null, "radiusKm": null, "central": null, "low": null, "high": null,
+      "sources": [
+        { "title": "Wikipedia, Chang'e 8 (read 2026-12-20)", "url": "https://en.wikipedia.org/wiki/Chang%27e_8" }
+      ]
+    },
+    {
+      "id": "chandrayaan4", "mission": "Chandrayaan-4", "operator": "ISRO (India)", "date": "2028", "measures": "sample", "place": "mm4",
+      "status": "polar", "lat": null, "lon": null, "radiusKm": null, "central": null, "low": null, "high": null,
+      "sources": [
+        { "title": "ISRO Space Applications Centre, Chandrayaan-4 landing site near Mons Mouton (site MM-4), LPSC 2026 abstract 1198", "url": "https://www.hou.usra.edu/meetings/lpsc2026/pdf/1198.pdf" }
+      ]
+    },
+    {
+      "id": "lupex", "place": "shackleton", "mission": "LUPEX (Chandrayaan-5)", "operator": "JAXA and ISRO", "date": "2028", "measures": "none",
+      "status": "polar", "lat": null, "lon": null, "radiusKm": null, "central": null, "low": null, "high": null,
+      "sources": [
+        { "title": "Wikipedia, Lunar Polar Exploration Mission (read 2026-12-20)", "url": "https://en.wikipedia.org/wiki/LUPEX" }
+      ]
+    }
+  ]
+}

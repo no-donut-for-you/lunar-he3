@@ -5,6 +5,7 @@ import '@/atlas/atlas.css';
 import '@/atlas/atlas-side.css';
 import '@/atlas/atlas-report.css';
 import '@/atlas/atlas-compare.css';
+import '@/atlas/atlas-screen.css';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { clientDict } from '@/i18n/dict';
 import { translator } from '@/i18n/t';
@@ -20,7 +21,7 @@ import { fmtBytes, loadRelease } from '@/components/data/release';
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
-const dict = clientDict(locale, ['atlas', 'inspect', 'report', 'compare', 'units', 'sites', 'places', 'pro', 'kind', 'range']);
+const dict = clientDict(locale, ['atlas', 'inspect', 'report', 'compare', 'units', 'sites', 'places', 'pro', 'kind', 'range', 'ground', 'screen']);
 const price = { low: market.price.current.low, high: market.price.current.high };
 const srcset = (f: string) => POSTER_SIZES.map((w) => `/images/atlas-${f}-${w}.webp ${w}w`).join(', ');
 const wide = diameterFraction('wide'), tall = diameterFraction('tall');
@@ -43,6 +44,12 @@ const gridsSize = facts.gridsBytes != null ? fmtBytes(facts.gridsBytes, locale.c
       <img src="/images/atlas-wide-1024.webp" srcset={srcset('wide')} sizes={wideSizes} width="1024" height="1024" alt="" fetchpriority="high" decoding="async" />
     </picture>
   </div>
-  <noscript><p class="wrap">{t('atlas.noscript')}</p></noscript>
-  <Atlas client:only="preact" dict={dict} locale={locale.code} sites={sites as Site[]} missions={landings as Mission[]} price={price} methodHref={href(locale, 'learn/method')} facts={facts} gridsSize={gridsSize} />
+  <noscript>
+    <div class="wrap">
+      <p>{t('atlas.noscript')}</p>
+      <h2>{t('place.listTitle')}</h2>
+      <ul>{(sites as Site[]).map((s) => <li><a href={href(locale, `place/${s.id}`)}>{t(`sites.${s.id}.name`)}</a></li>)}</ul>
+    </div>
+  </noscript>
+  <Atlas client:only="preact" dict={dict} locale={locale.code} sites={sites as Site[]} missions={landings as Mission[]} price={price} methodHref={href(locale, 'learn/method')} facts={facts} gridsSize={gridsSize} placeBase={href(locale, 'place')} />
 </Base>

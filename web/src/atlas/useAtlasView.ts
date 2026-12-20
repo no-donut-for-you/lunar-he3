@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { readState, writeState, type ViewState } from './state';
 import type { Site } from './types';
 
-export type Sheet = 'none' | 'panel' | 'report' | 'compare' | 'layers';
+export type Sheet = 'none' | 'panel' | 'report' | 'compare' | 'layers' | 'screen';
 
 /**
- * View state in the URL (?at, site or place, r, layer, cmp, missions), which sheet is open, and the keys:
+ * View state in the URL (?at, site or place, r, layer, cmp, missions, screen), which sheet is open, and the keys:
  * Escape steps back (full report, summary, closed) and returns focus to the globe; "/" focuses search.
  */
 export function useAtlasView(sites: Site[]) {
@@ -15,7 +15,7 @@ export function useAtlasView(sites: Site[]) {
     // ?place=<id> or ?site=<id> alone opens that place
     return site && !s.pick ? { ...s, pick: { lat: site.lat, lon: site.lon }, radiusKm: site.radiusKm } : s;
   });
-  const [sheet, setSheet] = useState<Sheet>(state.pick ? 'panel' : state.compare.length ? 'compare' : 'none');
+  const [sheet, setSheet] = useState<Sheet>(state.screen ? 'screen' : state.pick ? 'panel' : state.compare.length ? 'compare' : 'none');
   const [toast, setToast] = useState<string | null>(null);
   const container = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);

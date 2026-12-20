@@ -1,0 +1,148 @@
+---
+import Base from '@/layouts/Base.astro';
+import CiteBox from '@/components/learn/CiteBox.astro';
+import NumberKind from '@/components/ui/NumberKind.astro';
+import RangeBar from '@/components/ui/RangeBar.astro';
+import { GroundFacts } from '@/atlas/ui/GroundFacts';
+import { makeFormat } from '@/atlas/format';
+import { formatCoord } from '@/atlas/geo';
+import { localDate, todayIso } from '@/components/learn/cite';
+import { parseCff } from '@/components/data/cff';
+import { loadRelease } from '@/components/data/release';
+import { placeData, placeStaticPaths } from '@/components/place/place';
+import { registered } from '@/components/learn/predictions';
+import { LOCALES, localeByPath } from '@/i18n/config';
+import { translator } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import '@/atlas/atlas-report.css';
+import '@/atlas/atlas-screen.css';
+
+export const getStaticPaths = () => placeStaticPaths(LOCALES);
+const locale = localeByPath(Astro.params.locale as string);
+const id = String(Astro.params.id);
+const t = translator(locale);
+const f = makeFormat(locale.code);
+const d = placeData(id);
+const { site, he3 } = d;
+const name = t(`sites.${id}.name`);
+const cff = parseCff(loadRelease().citation);
+const n1 = (v: number) => f.ppb(v);
+const nmf = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+const nm = (v: number) => nmf.format(v);
+const value = he3?.he3 != null && he3.low != null && he3.high != null ? { c: n1(he3.he3), low: n1(he3.low), high: n1(he3.high) } : null;
+const url = new URL(href(locale, `place/${id}`), 'https://helunar.com').toString();
+const accessed = todayIso();
+const citeVars = { name, km: site.radiusKm, work: t('learn.cite.work'), model: d.model, version: cff.version ?? d.model, doi: cff.doi ?? t('place.doiPending'), url, year: (cff.date ?? accessed).slice(0, 4), date: accessed };
+const cite = value ? t('place.cite', { ...citeVars, ...value }) : t('place.citeNone', citeVars);
+const atlas = `${href(locale, 'atlas')}?site=${id}`;
+const scoreHref = href(locale, 'learn/predictions');
+const title = t('place.metaTitle', { name });
+const desc = value ? t('place.metaDesc', { name, ...value }) : t('place.metaDescNone', { name });
+const result = (inside: boolean) => t(inside ? 'place.inside' : 'place.outside');
+const measured = d.sample ? [d.sample.measured, ...(d.sample.measuredHigh != null && d.sample.measuredHigh !== d.sample.measured ? [d.sample.measuredHigh] : [])] : [];
+const max = Math.max(1, he3?.high ?? 0, ...measured) * 1.08;
+---
+<Base locale={locale} title={title} description={desc} ogImage={`/og/place/${locale.path}/${id}.png`} ogAlt={value ? t('place.ogTitle', { name, c: value.c }) : name}>
+  <div class="wrap place">
+    <nav class="trail" aria-label={t('learn.trail')}>
+      <a href={href(locale, 'atlas')}>{t('atlas.title')}</a><span aria-hidden="true"> / </span><span>{t(`places.kind.${site.kind}`)}</span><span aria-hidden="true"> / </span><span aria-current="page">{name}</span>
+    </nav>
+    <h1 class="display">{name}</h1>
+    <p class="sub">{[t(`sites.${id}.iau`), formatCoord(site, 2), t(`places.kind.${site.kind}`)].join(' · ')}</p>
+    <p class="blurb">{t(`sites.${id}.blurb`)}</p>
+
+    <div class="grid">
+      <section class="card value" aria-labelledby="v-h">
+        <div class="vh"><h2 id="v-h">{t('place.valueTitle', { km: site.radiusKm })}</h2><NumberKind t={t} kind="modelled" /></div>
+        {value && he3?.he3 != null ? (
+          <>
+            <p class="big"><span class="num-big">{value.c}</span> <span class="unit">{t('units.ppb')}</span></p>
+            <RangeBar low={he3.low ?? he3.he3} central={he3.he3} high={he3.high ?? he3.he3} min={0} max={max}
+              lowLabel={value.low} highLabel={value.high} label={t('report.rangeLabel', value)} />
+            <p class="muted">{t('place.valueNote', { model: d.model })}</p>
+          </>
+        ) : <p>{t('inspect.notEstimated')}</p>}
+        <a class="btn btn-primary open" href={atlas}>{t('place.open')}</a>
+      </section>
+
+      {d.sample && (
+        <section class="card" aria-labelledby="m-h">
+          <div class="vh"><h2 id="m-h">{t('place.measuredTitle')}</h2><NumberKind t={t} kind="measured" /></div>
+          <p class="big"><span class="num-big">{measured.map((m) => nm(m)).join(' · ')}</span> <span class="unit">{t('units.ppb')}</span></p>
+          {measured.length > 1 && <p class="muted">{t('place.twoStudies')}</p>}
+          <ul class="tests">
+            {d.tests.map((r) => (
+              <li>{t(r.test === 'loo' ? 'place.testLoo' : 'place.testInd', { c: n1(r.central), low: n1(r.low), high: n1(r.high), m: nm(r.measured), result: result(r.inside) })}</li>
+            ))}
+          </ul>
+          <p><a href={scoreHref}>{t('place.scoreLink')}</a></p>
+        </section>
+      )}
+
+      {d.planned.length > 0 && (
+        <section class="card" aria-labelledby="p-h">
+          <h2 id="p-h">{t('place.plannedTitle')}</h2>
+          {d.planned.map((p) => (
+            <p>{t('place.plannedBody', { mission: p.mission, date: localDate(registered.registered, locale) })} <a href={`${scoreHref}#${p.id}`}>{t('predict.marketLink')}</a></p>
+          ))}
+        </section>
+      )}
+    </div>
+
+    <section class="block" aria-labelledby="g-h">
+      <h2 id="g-h">{t('report.ground')}</h2>
+      <GroundFacts t={t} f={f} g={d.ground} loading={false} />
+    </section>
+
+    <section class="block" aria-labelledby="s-h">
+      <h2 id="s-h">{t('place.samplesTitle')}</h2>
+      <dl class="facts">
+        {d.samples.map(({ site: s, km, v }) => (
+          <div class="fact"><dt><a href={href(locale, `place/${s.id}`)}>{t(`sites.${s.id}.name`)}</a></dt><dd class="num">{t('place.sampleRow', { v: v ? nm(v.measured) : '', km: f.int(km) })}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="block" aria-labelledby="mi-h">
+      <h2 id="mi-h">{t('report.missions')}</h2>
+      {d.missions.length ? (
+        <dl class="facts">
+          {d.missions.map(({ m, km }) => <div class="fact"><dt>{m.name} <span class="muted">{m.agency}, {m.year}</span></dt><dd class="num">{km < 5 ? t('inspect.landingSite') : `${f.int(km)} km`}</dd></div>)}
+        </dl>
+      ) : <p class="muted">{t('place.noMissions')}</p>}
+    </section>
+
+    <section class="block" aria-labelledby="src-h">
+      <h2 id="src-h">{t('place.sourcesTitle')}</h2>
+      <ul class="srcs">
+        <li><a href={`${href(locale, 'learn/method')}#data`}>{t('place.sourceModel', { model: d.model })}</a></li>
+        {d.sampleSources.map((s) => <li>{t('place.sourceSample')}: <a href={s.url} rel="noopener">{s.label}</a></li>)}
+        {d.credits.map((s) => <li>{s.title}. {s.citation}</li>)}
+      </ul>
+    </section>
+
+    <CiteBox t={t} text={cite} heading={t('place.citeTitle')} accessed={accessed} id="place-cite" />
+  </div>
+</Base>
+<style>
+  .place { padding-block: var(--s-7) var(--s-9); max-width: 64rem; }
+  .trail { font-size: var(--fs-small); color: var(--muted); margin-bottom: var(--s-5); display: flex; flex-wrap: wrap; gap: 4px; }
+  .trail a { color: var(--text-2); display: inline-flex; min-height: 24px; align-items: center; }
+  h1 { font-size: var(--fs-display); margin: 0; }
+  .sub { color: var(--text-2); margin: var(--s-3) 0 0; }
+  .blurb { max-width: 62ch; font-size: 1.0625rem; margin: var(--s-4) 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--s-4); margin-top: var(--s-6); align-items: start; }
+  .card { padding: var(--s-5); }
+  .vh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  h2 { font-size: 1.125rem; margin: 0 0 var(--s-3); font-weight: 600; }
+  .vh h2 { margin: 0; }
+  .big { margin: var(--s-3) 0; }
+  .num-big { font-size: 3rem; }
+  .unit { font-family: var(--display); font-size: 1.25rem; color: var(--text-2); }
+  .muted { color: var(--text-2); font-size: var(--fs-small); }
+  .open { margin-top: var(--s-4); }
+  .tests { padding-inline-start: 1.1em; font-size: var(--fs-small); color: var(--text-2); }
+  .card a:not(.btn), .srcs a, .fact a { color: var(--info); }
+  .block { margin-top: var(--s-7); }
+  .srcs { padding-inline-start: 1.1em; font-size: var(--fs-small); color: var(--text-2); display: grid; gap: 6px; overflow-wrap: anywhere; }
+</style>

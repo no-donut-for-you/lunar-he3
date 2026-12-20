@@ -98,7 +98,12 @@
       "illumination": "Ensoleillement",
       "basemap": "Photo",
       "slope": "Pente",
-      "omat": "Maturité du sol"
+      "omat": "Maturité du sol",
+      "workable10": "Sol plat, 10° ou moins",
+      "workable5": "Sol plat, 5° ou moins",
+      "slope_median": "Pente médiane",
+      "rocks": "Couverture rocheuse",
+      "regolith": "Épaisseur du sol"
     },
     "layerHint": {
       "he3": "Hélium 3 estimé dans la couche superficielle du sol, en parties par milliard en masse",
@@ -108,7 +113,12 @@
       "illumination": "Part du temps passée au soleil près des pôles",
       "basemap": "Mosaïque de photos de la sonde Lunar Reconnaissance Orbiter de la NASA",
       "slope": "Inclinaison du terrain. Atterrisseurs et engins d’excavation ont besoin d’un sol plat, sous 15° environ",
-      "omat": "Depuis combien de temps le sol est à la surface. Un sol frais et clair a recueilli moins d'hélium 3"
+      "omat": "Depuis combien de temps le sol est à la surface. Un sol frais et clair a recueilli moins d'hélium 3",
+      "workable10": "Part de chaque cellule de 7,6 km dont la pente est de 10° ou moins, d’après des altitudes laser en pixels de 237 m",
+      "workable5": "Part de chaque cellule dont la pente est de 5° ou moins. Les études d’alunissage demandent moins de 5°",
+      "slope_median": "Pente médiane des pixels de 237 m de chaque cellule",
+      "rocks": "Part de la surface couverte de roches d’environ 1 m et plus, d’après la vitesse à laquelle le sol refroidit la nuit",
+      "regolith": "Épaisseur de la couche de sol meuble, en mètres"
     },
     "source": "Source",
     "sourceModel": "Notre estimation (modèle {model})",
@@ -127,7 +137,12 @@
       "elevation": "Altitude mesurée par le laser LOLA",
       "slope": "Un terrain plat est plus facile à creuser",
       "illumination": "Énergie pour les machines, pôles seulement",
-      "basemap": "Mosaïque de la caméra LRO"
+      "basemap": "Mosaïque de la caméra LRO",
+      "workable10": "Là où un engin pourrait creuser",
+      "workable5": "Là où un atterrisseur pourrait se poser",
+      "slope_median": "Pente typique dans chaque cellule",
+      "rocks": "Les blocs bloquent les engins et renversent les atterrisseurs",
+      "regolith": "Modélisée à partir de 67 points : contexte seulement"
     },
     "missionsWhy": "Sites d'atterrissage, avec l'année",
     "views": "Face de la Lune",
@@ -173,7 +188,15 @@
       "downloadSize": "Télécharger les grilles ({size})"
     },
     "lowBand": "Sous {v} ppb : un léger voile violet. Très faible, pas une donnée manquante.",
-    "hoverLow": "Sous {v} ppb : très faible, pas une donnée manquante."
+    "hoverLow": "Sous {v} ppb : très faible, pas une donnée manquante.",
+    "layerNote": {
+      "workable10": "Mesurée depuis l’orbite sur une base de 474 m, qui masque les blocs et les petits cratères : le terrain réel est plus accidenté. Une aide au tri, pas la validation d’un site d’alunissage.",
+      "workable5": "Mesurée depuis l’orbite sur une base de 474 m, qui masque les blocs et les petits cratères : le terrain réel est plus accidenté. Une aide au tri, pas la validation d’un site d’alunissage.",
+      "slope_median": "Mesurée depuis l’orbite sur une base de 474 m, qui masque les blocs et les petits cratères : le terrain réel est plus accidenté. Peu fiable au-delà de 85° de latitude.",
+      "rocks": "Mesurée depuis l’orbite par l’instrument Diviner. Les roches de moins d’environ 1 m ne sont pas comptées. Pas de données au-delà de 80° de latitude.",
+      "regolith": "Modélisée : Rajšić et al. (2026) ont étendu 67 estimations ponctuelles (radar, sismique, cratères) à toute la Lune. Au moins 2,5 m partout : elle ne distingue donc pas les lieux et ne pèse pas dans le score de prospection."
+    },
+    "groundHeading": "Sol pour se poser et creuser"
   },
   "inspect": {
     "here": "Point sélectionné",
@@ -278,7 +301,9 @@
     "sampleOut": {
       "above": "La valeur mesurée est au-dessus de cette plage. La plage est l’estimation de la carte ici ; un échantillon n’est qu’un point de sol, et la carte peut se tromper.",
       "below": "La valeur mesurée est en dessous de cette plage. La plage est l’estimation de la carte ici ; un échantillon n’est qu’un point de sol, et la carte peut se tromper."
-    }
+    },
+    "ground": "Sol",
+    "placePage": "Page de ce lieu"
   },
   "compare": {
     "title": "Comparer des lieux",
@@ -442,6 +467,12 @@
     },
     "feed": {
       "title": "Helunar : chronologie du marché de l’hélium 3"
+    },
+    "export": {
+      "title": "Le suivi du marché en données",
+      "lead": "Chaque événement de la chronologie, accord et source d’approvisionnement dans un fichier, en anglais, avec son niveau de confiance et les liens vers les sources. Libre de réutilisation sous CC BY 4.0.",
+      "csv": "Télécharger le CSV",
+      "json": "Télécharger le JSON"
     }
   },
   "learn": {
@@ -649,6 +680,61 @@
       "name": "Cratère Peary",
       "iau": "Peary",
       "blurb": "Près du pôle Nord, avec des rebords qui restent longtemps au soleil."
+    },
+    "apollo12": {
+      "name": "Site d’alunissage d’Apollo 12",
+      "iau": "Oceanus Procellarum",
+      "blurb": "Le deuxième alunissage habité, sur une plaine sombre de lave. Son sol est l’un des neuf qui servent à caler la carte."
+    },
+    "apollo14": {
+      "name": "Site d’alunissage d’Apollo 14",
+      "iau": "hautes terres de Fra Mauro",
+      "blurb": "Terrain vallonné de débris anciens projetés par l’impact d’Imbrium. L’un des neuf sols qui servent à caler la carte."
+    },
+    "apollo15": {
+      "name": "Site d’alunissage d’Apollo 15",
+      "iau": "Hadley Rille",
+      "blurb": "Au pied des Apennins, près d’un chenal de lave sinueux. L’un des neuf sols qui servent à caler la carte."
+    },
+    "apollo16": {
+      "name": "Site d’alunissage d’Apollo 16",
+      "iau": "hautes terres de Descartes",
+      "blurb": "Le seul alunissage Apollo dans les hautes terres claires. Des neuf sols qui servent à caler la carte, c’est celui qui contient le moins d’hélium 3."
+    },
+    "luna16": {
+      "name": "Site d’alunissage de Luna 16",
+      "iau": "Mare Fecunditatis",
+      "blurb": "Un robot a rapporté du sol de cette plaine de lave en 1970. L’un des neuf sols qui servent à caler la carte."
+    },
+    "luna20": {
+      "name": "Site d’alunissage de Luna 20",
+      "iau": "hautes terres d’Apollonius",
+      "blurb": "Un robot a rapporté d’ici du sol des hautes terres en 1972. L’un des neuf sols qui servent à caler la carte."
+    },
+    "luna24": {
+      "name": "Site d’alunissage de Luna 24",
+      "iau": "Mare Crisium",
+      "blurb": "Le dernier retour d’échantillons soviétique, en 1976. L’un des neuf sols qui servent à caler la carte."
+    },
+    "change6": {
+      "name": "Site d’alunissage de Chang'e-6",
+      "iau": "bassin Apollo",
+      "blurb": "Le premier sol de la face cachée, prélevé en 2024. La carte n’a pas été calée sur lui et donne environ 2,2 fois l’hélium 3 mesuré."
+    },
+    "reinergamma": {
+      "name": "Reiner Gamma (alunissage prévu d’IM-3)",
+      "iau": "Reiner Gamma",
+      "blurb": "Un tourbillon clair sur une plaine sombre de lave, où IM-3 prévoit de se poser. Nous avons enregistré notre valeur d’hélium 3 avant l’alunissage."
+    },
+    "mm4": {
+      "name": "Site d’alunissage de Chandrayaan-4 (prévu)",
+      "iau": "région de Mons Mouton",
+      "blurb": "Près du pôle Sud, où l’Inde prévoit de prélever du sol et de le rapporter sur Terre. La carte ne donne pas d’estimation aussi loin au sud."
+    },
+    "nobile": {
+      "name": "Zone du cratère Nobile (alunissage prévu de Griffin-1)",
+      "iau": "Nobile",
+      "blurb": "Près du pôle Sud, où Griffin-1 prévoit de se poser avec une caméra qui estime l’hélium 3 à partir d’images. La carte ne donne pas d’estimation aussi loin au sud."
     }
   },
   "places": {
@@ -699,8 +785,8 @@
       "power": "Soleil pour l’énergie"
     },
     "gate": {
-      "slope": "Pente supérieure à 15°",
-      "rocks": "Roches sur plus de 10 %",
+      "slope": "Moins de 20 % du sol à 10° ou moins",
+      "rocks": "Roches sur plus de 5 %",
       "regolith": "Sol de moins de 1 m"
     },
     "missing": "Pas encore pris en compte : {list}.",
@@ -749,7 +835,8 @@
     "machine": "Machine",
     "process": "Procédé",
     "notValidated": "Non validé. À Chang’e-6, laissé hors du calage, la carte indiquait environ 2,2 fois l’hélium 3 mesuré. À Chang’e-5, deux mesures publiées divergent (3,7 et 11,2 ppb) ; la carte (8,3 ppb) se situe entre les deux.",
-    "unconstrained": "Pas d’estimation d’hélium 3 ici (au-delà de 70° de latitude), donc pas de score de prospection hélium 3."
+    "unconstrained": "Pas d’estimation d’hélium 3 ici (au-delà de 70° de latitude), donc pas de score de prospection hélium 3.",
+    "inputs": "Le terrain utilise la pente et la couverture rocheuse mesurées depuis l’orbite. L’épaisseur du sol ne pèse pas : le régolithe modélisé fait au moins 2,5 m partout, il ne distingue donc pas les lieux."
   },
   "downloads": {
     "title": "Données et téléchargements",
@@ -807,8 +894,10 @@
     "hint": {
       "measured": "Résultat de laboratoire sur un échantillon de sol rapporté sur Terre",
       "modelled": "Notre carte ou un modèle publié : une estimation avec fourchette",
-      "claimed": "Déclaration d’une entreprise, d’une agence ou de la presse, non confirmée de façon indépendante"
-    }
+      "claimed": "Déclaration d’une entreprise, d’une agence ou de la presse, non confirmée de façon indépendante",
+      "orbit": "Vu par un instrument à bord d’un engin en orbite, en moyenne sur chaque cellule. Pas un résultat de laboratoire."
+    },
+    "orbit": "Mesuré depuis l’orbite"
   },
   "range": {
     "low": "bas",
@@ -890,5 +979,123 @@
     "sectionNav": "Section précédente et suivante",
     "prev": "Section précédente",
     "next": "Section suivante"
+  },
+  "ground": {
+    "workable10": "Sol à 10° ou moins",
+    "workable5": "Sol à 5° ou moins",
+    "slopeMedian": "Pente médiane",
+    "rocks": "Couverture rocheuse",
+    "regolith": "Épaisseur du sol (régolithe)",
+    "nearest": "estimation la plus proche à {km} km",
+    "note": "Moyennes sur des cellules de 7,6 km : une aide au tri, pas la validation d’un site d’alunissage. La pente est mesurée sur 474 m, les blocs et les petits cratères n’apparaissent donc pas."
+  },
+  "screen": {
+    "kicker": "Trier les sites",
+    "open": "Trier les sites",
+    "why": "Trouvez les lieux qui respectent vos limites",
+    "title": "Lieux qui respectent vos limites",
+    "slope": "Sol à au plus",
+    "slopeValue": "{deg}°",
+    "slopeHint": "Une cellule passe quand au moins {share} % de sa surface a cette pente ou moins.",
+    "rocks": "Couverture rocheuse d’au plus",
+    "rocksValue": "{pct} %",
+    "he3": "Hélium 3 central d’au moins",
+    "near": "Face visible seulement (tournée vers la Terre)",
+    "count": "{n} cellules passent, environ {area} km².",
+    "none": "Aucune cellule ne passe. Assouplissez une limite.",
+    "area": "environ {area} km²",
+    "ops": "{flat} % à {deg}° ou moins · pente médiane {slope}° · roches {rocks} % · sol {reg} m",
+    "small": "Des cellules passent, mais aucun groupe n’en compte {n} ou plus. Elles sont éclairées sur la carte.",
+    "share": "Copier le lien",
+    "note": "Les cellules éclairées respectent toutes les limites. Un lieu est une zone nommée, ou des cellules voisines nommées d’après leur point le plus riche ; les groupes de moins de {n} cellules restent hors de la liste. Avec des cellules de 7,6 km, c’est une aide au tri, pas la validation d’un site d’alunissage. L’hélium 3 est notre estimation, avec une fourchette."
+  },
+  "predict": {
+    "title": "Tableau des prévisions",
+    "lead": "Chaque sol rapporté de la Lune, à côté de ce que dit la carte sans lui, et des prévisions datées pour les prochaines missions. Les erreurs restent sur cette page.",
+    "hubLead": "Chaque sol rapporté face à la carte, et des prévisions datées pour les prochaines missions.",
+    "marketLink": "Notre prévision datée pour cette mission",
+    "returnedTitle": "Sols rapportés : prévu et mesuré",
+    "returnedLead": "Pour les neuf sols qui servent à caler la carte, chaque prévision vient d’un ajustement sur les huit autres (validation croisée en laissant un site de côté). Chang'e-5 et Chang'e-6 n’ont jamais servi à caler la carte.",
+    "summary": "Dans la fourchette prévue : {loo} sur {looN} sites laissés de côté et {ind} sur {indN} valeurs indépendantes. Erreur en laissant un site de côté : {rmse} ppb.",
+    "rangeNote": "La fourchette d’un site laissé de côté est la fourchette de la carte à cet endroit, décalée avec la valeur centrale prévue sans lui. Les valeurs sont recalculées à partir de la table de validation du modèle {model} et retrouvent son erreur de {rmse} ppb.",
+    "registeredTitle": "Enregistrées le {date}, modèle {model}",
+    "registeredLead": "Nos valeurs pour les prochaines missions, fixées avant l’alunissage. Elles ne seront jamais modifiées, seulement évaluées quand le sol de la zone sera mesuré. Un nouveau modèle ajoute des entrées ; il ne remplace jamais celles-ci.",
+    "col": {
+      "site": "Site",
+      "test": "Test",
+      "central": "Valeur centrale prévue (ppb)",
+      "range": "Fourchette prévue (ppb)",
+      "measured": "Mesuré (ppb)",
+      "result": "Résultat",
+      "area": "Zone d’alunissage",
+      "value": "Notre valeur",
+      "measures": "Mesure l’hélium 3 ?",
+      "score": "Comment elle sera évaluée",
+      "source": "Sources"
+    },
+    "test": {
+      "loo": "Laissé hors de l’ajustement",
+      "independent": "Jamais utilisé pour caler"
+    },
+    "inside": "Dedans",
+    "outside": "Dehors",
+    "noEstimate": "Pas d’estimation, hors du modèle (au-delà de 70° de latitude)",
+    "notPublic": "Zone d’alunissage non publique",
+    "valueRange": "{c} ppb ({low} à {high})",
+    "areaMean": "moyenne sur {km} km autour de la zone d’alunissage",
+    "measures": {
+      "none": "Pas d’instrument pour l’hélium 3",
+      "proxy": "L’estime à partir d’images (titane et âge du sol)",
+      "direct": "Oui, dans le sol",
+      "sample": "Rapporte du sol sur Terre"
+    },
+    "score": {
+      "open": "Dedans ou dehors de la fourchette, une fois l’hélium 3 mesuré dans le sol de cette zone.",
+      "later": "Cette mission ne mesure pas l’hélium 3. La valeur ne sera évaluée que si le sol de cette zone est mesuré plus tard.",
+      "none": "Rien à évaluer : nous ne donnons pas de nombre ici."
+    },
+    "rule": "Figées à la date d’enregistrement : jamais modifiées, seulement évaluées.",
+    "file": "Télécharger le fichier figé (JSON)",
+    "area": {
+      "im3": "Reiner Gamma, ouest d’Oceanus Procellarum",
+      "griffin1": "Pôle Sud, près du cratère Nobile et de Mons Mouton",
+      "prospect": "Pas encore choisie (l’entreprise dit préférer des sites proches de l’équateur)",
+      "msolo": "Non publique pour le nouveau vol (la Mission 3 visait le bassin Schrödinger, au-delà de 70° S)",
+      "change7": "Pôle Sud, bord du cratère Shackleton",
+      "change8": "Région du pôle Sud",
+      "chandrayaan4": "Pôle Sud, près de Mons Mouton (site MM-4, vers 84° S)",
+      "lupex": "Pôle Sud, crête entre les cratères Shackleton et de Gerlache"
+    }
+  },
+  "place": {
+    "listTitle": "Lieux avec leur propre page",
+    "metaTitle": "{name} : estimation d’hélium 3",
+    "metaDesc": "Hélium 3 à {name} : {c} ppb, fourchette de {low} à {high} ppb, d’après la carte ouverte Helunar. Terrain, échantillons, missions et sources.",
+    "metaDescNone": "{name} sur la carte ouverte Helunar : terrain, échantillons, missions et sources. Pas d’estimation d’hélium 3 au-delà de 70° de latitude.",
+    "ogTitle": "{name} : {c} ppb d’hélium 3",
+    "ogSub": "{c} ppb d’hélium 3 ({low} à {high}) · modèle {model}",
+    "ogSubNone": "Pas d’estimation d’hélium 3 au-delà de 70° · modèle {model}",
+    "valueTitle": "Hélium 3, moyenne sur {km} km",
+    "valueNote": "Valeur centrale et fourchette du modèle {model}. Chaque cellule a sa propre fourchette ; voici leur moyenne sur la zone.",
+    "open": "Ouvrir dans l’atlas",
+    "measuredTitle": "Mesuré dans le sol rapporté",
+    "twoStudies": "Deux études publiées du même sol ne concordent pas.",
+    "testLoo": "Laissé hors de l’ajustement, la carte prévoit {c} ppb ({low} à {high}) ; mesuré {m} ppb : {result}.",
+    "testInd": "Jamais utilisé pour caler, la carte indique {c} ppb ({low} à {high}) ; mesuré {m} ppb : {result}.",
+    "inside": "dans la fourchette",
+    "outside": "hors de la fourchette",
+    "scoreLink": "Tous les sols rapportés sur le tableau des prévisions",
+    "plannedTitle": "Une mission est prévue ici",
+    "plannedBody": "Nous avons enregistré notre prévision pour {mission} le {date}. Elle ne sera jamais modifiée, seulement évaluée.",
+    "samplesTitle": "Échantillons rapportés les plus proches",
+    "sampleRow": "{v} ppb · {km} km",
+    "noMissions": "Aucun alunissage dans un rayon de 600 km.",
+    "sourcesTitle": "Sources",
+    "sourceModel": "Carte de l’hélium 3, modèle {model} : méthode et données",
+    "sourceSample": "Valeur mesurée",
+    "citeTitle": "Citer cette valeur",
+    "cite": "{work}, modèle {model} (version {version}). Hélium 3 à {name}, moyenne sur {km} km : {c} ppb (fourchette de {low} à {high}). DOI : {doi}. {url} (consulté le {date}).",
+    "citeNone": "{work}, modèle {model} (version {version}). {name} : pas d’estimation d’hélium 3 au-delà de 70° de latitude. DOI : {doi}. {url} (consulté le {date}).",
+    "doiPending": "pas encore attribué"
   }
 }

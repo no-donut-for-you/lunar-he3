@@ -17,8 +17,8 @@ import { DEFAULT_LOCALE } from '@/i18n/config';
 
 import { LOCALES } from '@/i18n/config';
 
-interface Props { locale: Locale; title?: string; description?: string; fullBleed?: boolean; noindex?: boolean }
-const { locale, title, description, fullBleed = false, noindex = false } = Astro.props;
+interface Props { locale: Locale; title?: string; description?: string; fullBleed?: boolean; noindex?: boolean; /** Share image path (default: the locale card) and its alt text. */ ogImage?: string; ogAlt?: string }
+const { locale, title, description, fullBleed = false, noindex = false, ogImage, ogAlt } = Astro.props;
 const t = translator(locale);
 const pageTitle = title ? `${title} · ${t('meta.siteName')}` : `${t('meta.siteName')} · ${t('meta.tagline')}`;
 const desc = description ?? t('meta.description');
@@ -57,10 +57,10 @@ const siteLd = {
     <meta property="og:site_name" content={t('meta.siteName')} />
     <meta property="og:locale" content={ogLocale(locale.code)} />
     {LOCALES.filter((l) => l.code !== locale.code).map((l) => <meta property="og:locale:alternate" content={ogLocale(l.code)} />)}
-    <meta property="og:image" content={new URL(`/og/${locale.path}.png`, Astro.site).toString()} />
+    <meta property="og:image" content={new URL(ogImage ?? `/og/${locale.path}.png`, Astro.site).toString()} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${t('meta.siteName')} · ${t('meta.tagline')}`} />
+    <meta property="og:image:alt" content={ogAlt ?? `${t('meta.siteName')} · ${t('meta.tagline')}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#07080b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

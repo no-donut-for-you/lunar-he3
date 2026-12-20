@@ -1,12 +1,16 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { makeT, type Dict } from '@/i18n/client';
 import { makeFormat } from './format';
-import { distanceKm } from './geo';
+import { distanceKm, formatCoord } from './geo';
 import { available, gridFor, lowTint, tileUrl } from './layers';
 import { nextRichest, richest, siteAt } from './places';
 import { percentileOf, readPoint, readRegion, HE3_MAX_LAT } from './reading';
 import { fractionAtMost } from './grid';
+import { groundOf, workableFrac } from './ground';
 import { WORKABLE_DEG } from './score';
+import { DEFAULT_CRITERIA, screenCells, screenCsv, type ScreenGroup } from './screen';
+import { highlightUrl } from './highlight';
+import { Screen } from './ui/Screen';
 import { summarize } from './summary';
 import { placeTimeline } from './timeline';
 import { track } from '@/lib/track';
@@ -30,18 +34,19 @@ import { Compare } from './ui/Compare';
 import { ProSection } from './ui/ProSection';
 import type { ViewId } from './ui/Views';
 
-interface Props { dict: Dict; locale: string; sites: Site[]; missions: Mission[]; price: { low: number; high: number }; methodHref: string; facts: AtlasFacts; gridsSize: string | null }
+interface Props { dict: Dict; locale: string; sites: Site[]; missions: Mission[]; price: { low: number; high: number }; methodHref: string; facts: AtlasFacts; gridsSize: string | null; placeBase: string }
 
 const SIDES: Record<'near' | 'far', Point> = { near: { lat: 10, lon: 15 }, far: { lat: -10, lon: -165 } };
 
-export default function Atlas({ dict, locale, sites, missions, price, methodHref, facts, gridsSize }: Props) {
+export default function Atlas({ dict, locale, sites, missions, price, methodHref, facts, gridsSize, placeBase }: Props) {
   const t = useMemo(() => makeT(dict), [dict]);
   const f = useMemo(() => makeFormat(locale), [locale]);
   const v = useAtlasView(sites);
   const { state, update, sheet, setSheet } = v;
   const [hovered, setHovered] = useState(false);
   const [view, setView] = useState<ViewId | null>(state.pick ? null : 'near');
-  const { manifest, grids, loading } = useAtlasData(state.pick || sheet === 'compare' ? 2 : hovered ? 1 : 0);
+  const screening = sheet === 'screen';
+  const { manifest, grids, loading, groundLoading } = useAtlasData(state.pick || sheet === 'compare' ? 2 : hovered || screening ? 1 : 0, sheet === 'report' || sheet === 'compare' || screening);
   const [deepLink] = useState(() => !!state.pick);
   const pick = (p: Point, s: Site | null = siteAt(sites, p)) => { track('atlas_pick', { site: s?.id ?? 'point', layer: state.layer }); update({ pick: p, site: s?.id ?? null, radiusKm: s?.radiusKm ?? 50 }); setSheet('panel'); setView(null); };
   const globe = useGlobe(v.container, manifest, state, missions, (p) => pick(p), deepLink);
@@ -62,14 +67,22 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const site = state.site ? sites.find((s) => s.id === state.site) ?? null : null;
   const sum = useMemo(() => (state.pick ? summarize(manifest, grids, state.pick, site, state.radiusKm, samples) : null), [state.pick, site, state.radiusKm, manifest, grids]);
   const region = useMemo(() => (state.pick ? readRegion(manifest, grids, state.pick, state.radiusKm) : {}), [state.pick, state.radiusKm, manifest, grids]);
+  const ground = useMemo(() => (state.pick && sheet === 'report' ? groundOf(manifest, grids, state.pick, state.radiusKm) : null), [state.pick, state.radiusKm, sheet, manifest, grids]);
+  // Share of the circle at most 10 degrees: from the 237 m workable10 layer, else from the 64 ppd mean-slope cells.
   const workable = useMemo(() => {
     const l = manifest?.layers.slope, g = grids.slope;
-    return state.pick && sheet === 'report' && l && g ? fractionAtMost(l, g, state.pick, state.radiusKm, WORKABLE_DEG) : null;
-  }, [state.pick, state.radiusKm, sheet, manifest, grids]);
+    return workableFrac(ground) ?? (state.pick && sheet === 'report' && l && g ? fractionAtMost(l, g, state.pick, state.radiusKm, WORKABLE_DEG) : null);
+  }, [ground, state.pick, state.radiusKm, sheet, manifest, grids]);
+  const [lastCriteria, setLastCriteria] = useState(state.screen ?? DEFAULT_CRITERIA);
+  const criteria = state.screen ?? lastCriteria;
+  const screen = useMemo(() => (screening ? screenCells(manifest, grids, criteria, sites) : null), [screening, manifest, grids, criteria, sites]);
+  useEffect(() => { if (!screening && state.screen) update({ screen: null }); }, [screening]);
+  useEffect(() => { if (globe.ready) globe.setHighlight(screen ? highlightUrl(screen) : null); }, [globe.ready, screen]);
   const pct = useMemo(() => (sum?.he3 != null ? percentileOf(manifest, grids, 'he3', sum.he3) : null), [sum?.he3, manifest, grids]);
   const events = useMemo(() => (state.pick ? placeTimeline(state.pick, site?.radiusKm ?? state.radiusKm, missions, samples, facts.generated) : []), [state.pick, site, manifest]);
   const inCompare = !!state.pick && state.compare.some((c) => distanceKm(c, state.pick!) < 1);
   const nameOf = (s: Site | null, p: Point) => (s ? t(`sites.${s.id}.name`) : `${f.one(p.lat)}°, ${f.one(p.lon)}°`);
+  const groupName = (g: ScreenGroup) => (g.site ? t(`sites.${g.site.id}.name`) : formatCoord(g.point, 1));
   const compareItems = state.compare.map((p) => {
     const s = siteAt(sites, p);
     return { sum: summarize(manifest, grids, p, s, 50, samples), title: nameOf(s, p), kindLabel: s ? t(`places.kind.${s.kind}`) : null };
@@ -87,17 +100,20 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   };
   const model = manifest?.version ?? 'LHA-1.1';
   const download = () => state.pick && downloadText(`helunar-${state.pick.lat.toFixed(2)}_${state.pick.lon.toFixed(2)}.csv`, reportCsv(state.pick, state.radiusKm, region, model, manifest));
-  const csv = () => { track('atlas_csv'); downloadText('helunar-compare.csv', compareCsv(compareItems.map(({ sum: s, title }) => ({ name: title, point: s.point, he3: s.he3, low: s.low, high: s.high, slope: s.slope, sure: s.sure.level, area: !!s.site })), model)); };
-  const open = sheet === 'panel' || sheet === 'report';
+  const csv = () => { track('atlas_csv'); downloadText('helunar-compare.csv', compareCsv(compareItems.map(({ sum: s, title }) => ({ name: title, point: s.point, he3: s.he3, low: s.low, high: s.high, slope: s.slope, sure: s.sure.level, area: !!s.site, ground: s.ground })), model)); };
+  const openScreen = () => { track('atlas_screen'); v.clearPick(); update({ screen: criteria }); setSheet('screen'); setView(null); };
+  const screenPick = (g: ScreenGroup) => { if (g.site) goSite(g.site); else { pick(g.point, null); globe.flyTo(g.point); } };
+  const screenCsvDl = () => { if (screen) { track('atlas_screen_csv'); downloadText('helunar-screening.csv', screenCsv(screen, criteria, groupName, model)); } };
+  const open = (sheet === 'panel' || sheet === 'report');
   const legend = <Legend t={t} f={f} id={state.layer} layer={activeGrid} basemapCredit={gridFor(manifest, 'basemap')?.credit} methodHref={methodHref} median={facts.median} model={model} />;
   const next = state.pick || !guide.show ? nextRichest(order, state.site) : null;
   const firstVisit = guide.show && !globe.failed && sheet === 'none';
 
   return (
-    <div class={`atlas${open ? ' has-report' : ''}${sheet === 'compare' ? ' has-compare' : ''}${globe.painted ? ' live' : ''}${globe.failed ? ' nogl-on' : ''}`}>
+    <div class={`atlas${open || screening ? ' has-report' : ''}${sheet === 'compare' ? ' has-compare' : ''}${globe.painted ? ' live' : ''}${globe.failed ? ' nogl-on' : ''}`}>
       {!globe.failed && (
         <SidePanel t={t} manifest={manifest} layers={layers} active={state.layer} open={sheet === 'layers'} missions={state.missions} legend={legend} view={view}
-          onLayer={(layer) => { track('atlas_layer', { layer }); update({ layer }); }} onMissions={() => update({ missions: !state.missions })} onView={onView} onClose={() => setSheet('none')} />
+          onLayer={(layer) => { track('atlas_layer', { layer }); update({ layer }); }} onMissions={() => update({ missions: !state.missions })} onView={onView} onClose={() => setSheet('none')} onScreen={openScreen} />
       )}
       <div class="map">
         <div ref={v.container} class="globe" tabIndex={0} role="application" aria-roledescription="globe" aria-label={t('atlas.tapHint')}
@@ -111,21 +127,26 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
         {firstVisit && <Suggest t={t} f={f} sites={sites} values={values} onPick={goSite} />}
         {hover.hover && <HoverTip t={t} f={f} hover={hover.hover} polar={Math.abs(hover.hover.p.lat) > HE3_MAX_LAT} lowBelow={gridFor(manifest, 'he3')?.lowBand?.below} />}
         {!globe.failed && !firstVisit && (
-          <MapNav t={t} next={next} compareN={state.compare.length} showWhole={!!state.pick} showCompare={sheet !== 'compare'}
-            onWhole={whole} onNext={goSite} onCompare={() => setSheet('compare')} />
+          <MapNav t={t} next={next} compareN={state.compare.length} showWhole={!!state.pick} showCompare={sheet !== 'compare'} showScreen={!screening}
+            onWhole={whole} onNext={goSite} onCompare={() => setSheet('compare')} onScreen={openScreen} />
         )}
         {v.toast && <div class="toast" role="status">{v.toast}</div>}
       </div>
-      {globe.failed && <NoGL t={t} f={f} places={order} gridsHref={facts.gridsHref} gridsSize={gridsSize} legend={legend} onPick={(s) => pick({ lat: s.lat, lon: s.lon }, s)} />}
+      {globe.failed && <NoGL t={t} f={f} places={order} gridsHref={facts.gridsHref} gridsSize={gridsSize} legend={legend} placeBase={placeBase} onPick={(s) => pick({ lat: s.lat, lon: s.lon }, s)} />}
       {open && sum && (
         <Panel t={t} f={f} locale={locale} sum={sum} title={site ? t(`sites.${site.id}.name`) : null} kindLabel={site ? t(`places.kind.${site.kind}`) : null}
           iau={site ? t(`sites.${site.id}.iau`) : null} percentile={pct} median={facts.median} loading={loading} expanded={sheet === 'report'} events={events} model={model}
           compareN={state.compare.length} inCompare={inCompare} onCompare={toggleCompare} onShare={() => v.share(t('report.copied'))} onDownload={download}
           onClose={() => { setSheet('none'); v.clearPick(); }} onExpand={() => setSheet('report')} onCollapse={() => setSheet('panel')}>
-          <ReportMore t={t} f={f} point={sum.point} radiusKm={state.radiusKm} onRadius={(radiusKm) => update({ radiusKm })} stats={region} missions={missions} price={price} methodHref={methodHref}>
+          <ReportMore t={t} f={f} point={sum.point} radiusKm={state.radiusKm} onRadius={(radiusKm) => update({ radiusKm })} stats={region} missions={missions} price={price} methodHref={methodHref}
+            ground={ground} groundLoading={groundLoading} placeHref={site ? `${placeBase}${site.id}/` : null}>
             <ProSection t={t} f={f} point={sum.point} stats={region} price={price} samples={samples} workableFrac={workable} />
           </ReportMore>
         </Panel>
+      )}
+      {screening && (
+        <Screen t={t} f={f} c={criteria} result={screen} name={groupName} onChange={(c) => { setLastCriteria(c); update({ screen: c }); }} onPick={screenPick}
+          onClose={() => setSheet('none')} onShare={() => v.copyLink(t('report.copied'))} onCsv={screenCsvDl} />
       )}
       {sheet === 'compare' && (
         <Compare t={t} f={f} items={compareItems} loading={loading} onClose={() => setSheet('none')} onClear={() => update({ compare: [] })} onShare={() => v.copyLink(t('report.copied'))} onCsv={csv}

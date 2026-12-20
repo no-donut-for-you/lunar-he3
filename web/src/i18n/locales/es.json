@@ -98,7 +98,12 @@
       "illumination": "Luz solar",
       "basemap": "Foto",
       "slope": "Pendiente",
-      "omat": "Madurez del suelo"
+      "omat": "Madurez del suelo",
+      "workable10": "Terreno llano, 10° o menos",
+      "workable5": "Terreno llano, 5° o menos",
+      "slope_median": "Pendiente mediana",
+      "rocks": "Cobertura de rocas",
+      "regolith": "Profundidad del suelo"
     },
     "layerHint": {
       "he3": "Helio-3 estimado en la capa superior del suelo, en partes por mil millones en masa",
@@ -108,7 +113,12 @@
       "illumination": "Proporción del tiempo con luz solar cerca de los polos",
       "basemap": "Mosaico de fotos del Lunar Reconnaissance Orbiter de la NASA",
       "slope": "Inclinación del terreno. Los módulos de aterrizaje y las excavadoras necesitan terreno plano, por debajo de unos 15°",
-      "omat": "Cuánto tiempo lleva el suelo en la superficie. El suelo fresco y claro ha recogido menos helio-3"
+      "omat": "Cuánto tiempo lleva el suelo en la superficie. El suelo fresco y claro ha recogido menos helio-3",
+      "workable10": "Fracción de cada celda de 7,6 km con pendiente de 10° o menos, a partir de alturas láser en píxeles de 237 m",
+      "workable5": "Fracción de cada celda con pendiente de 5° o menos. Los estudios de alunizaje piden menos de 5°",
+      "slope_median": "Pendiente mediana de los píxeles de 237 m de cada celda",
+      "rocks": "Fracción de la superficie cubierta por rocas de alrededor de 1 m o más, según lo rápido que se enfría el suelo de noche",
+      "regolith": "Espesor de la capa de suelo suelto, en metros"
     },
     "source": "Fuente",
     "sourceModel": "Nuestra estimación (modelo {model})",
@@ -127,7 +137,12 @@
       "elevation": "Altura medida por el láser LOLA",
       "slope": "En terreno llano es más fácil excavar",
       "illumination": "Energía para las máquinas, solo en los polos",
-      "basemap": "Mosaico de la cámara de LRO"
+      "basemap": "Mosaico de la cámara de LRO",
+      "workable10": "Donde podría trabajar una excavadora",
+      "workable5": "Donde podría posarse un módulo",
+      "slope_median": "Inclinación típica en cada celda",
+      "rocks": "Los bloques frenan excavadoras y vuelcan módulos",
+      "regolith": "Modelado a partir de 67 puntos: solo contexto"
     },
     "missionsWhy": "Lugares de alunizaje, con el año",
     "views": "Cara de la Luna",
@@ -173,7 +188,15 @@
       "downloadSize": "Descargar las cuadrículas ({size})"
     },
     "lowBand": "Por debajo de {v} ppb: un leve tono violeta. Muy bajo, no faltan datos.",
-    "hoverLow": "Por debajo de {v} ppb: muy bajo, no faltan datos."
+    "hoverLow": "Por debajo de {v} ppb: muy bajo, no faltan datos.",
+    "layerNote": {
+      "workable10": "Medido desde órbita con una base de 474 m, que oculta bloques y cráteres pequeños: el terreno real es más irregular. Sirve para filtrar, no para aprobar un sitio de alunizaje.",
+      "workable5": "Medido desde órbita con una base de 474 m, que oculta bloques y cráteres pequeños: el terreno real es más irregular. Sirve para filtrar, no para aprobar un sitio de alunizaje.",
+      "slope_median": "Medido desde órbita con una base de 474 m, que oculta bloques y cráteres pequeños: el terreno real es más irregular. Poco fiable por encima de 85° de latitud.",
+      "rocks": "Medido desde órbita por el instrumento Diviner. No cuenta rocas de menos de 1 m aproximadamente. Sin datos por encima de 80° de latitud.",
+      "regolith": "Modelado: Rajšić et al. (2026) extendieron 67 estimaciones puntuales (radar, sismología, cráteres) a toda la Luna. Es de al menos 2,5 m en todas partes, así que no distingue lugares y no pesa en la puntuación de prospección."
+    },
+    "groundHeading": "Terreno para alunizar y excavar"
   },
   "inspect": {
     "here": "Punto seleccionado",
@@ -278,7 +301,9 @@
     "sampleOut": {
       "above": "El valor medido está por encima de este rango. El rango es la estimación del mapa aquí; una muestra es un solo punto de suelo, y el mapa puede equivocarse.",
       "below": "El valor medido está por debajo de este rango. El rango es la estimación del mapa aquí; una muestra es un solo punto de suelo, y el mapa puede equivocarse."
-    }
+    },
+    "ground": "Terreno",
+    "placePage": "Página de este lugar"
   },
   "compare": {
     "title": "Comparar lugares",
@@ -442,6 +467,12 @@
     },
     "feed": {
       "title": "Helunar: cronología del mercado del helio-3"
+    },
+    "export": {
+      "title": "El seguimiento del mercado como datos",
+      "lead": "Cada evento de la cronología, acuerdo y fuente de suministro en un archivo, en inglés, con su grado de confianza y los enlaces a las fuentes. Libre para reutilizar bajo CC BY 4.0.",
+      "csv": "Descargar CSV",
+      "json": "Descargar JSON"
     }
   },
   "learn": {
@@ -649,6 +680,61 @@
       "name": "Cráter Peary",
       "iau": "Peary",
       "blurb": "Cerca del polo norte, con bordes que quedan iluminados por el Sol durante largos periodos."
+    },
+    "apollo12": {
+      "name": "Sitio de alunizaje del Apolo 12",
+      "iau": "Oceanus Procellarum",
+      "blurb": "El segundo alunizaje tripulado, en una llanura oscura de lava. Su suelo es uno de los nueve con los que se calibra el mapa."
+    },
+    "apollo14": {
+      "name": "Sitio de alunizaje del Apolo 14",
+      "iau": "tierras altas de Fra Mauro",
+      "blurb": "Terreno ondulado de restos antiguos lanzados por el impacto de Imbrium. Uno de los nueve suelos con los que se calibra el mapa."
+    },
+    "apollo15": {
+      "name": "Sitio de alunizaje del Apolo 15",
+      "iau": "Hadley Rille",
+      "blurb": "Al pie de los montes Apeninos, junto a un canal sinuoso de lava. Uno de los nueve suelos con los que se calibra el mapa."
+    },
+    "apollo16": {
+      "name": "Sitio de alunizaje del Apolo 16",
+      "iau": "tierras altas de Descartes",
+      "blurb": "El único alunizaje Apolo en las tierras altas claras. De los nueve suelos con los que se calibra el mapa, es el que tiene menos helio-3."
+    },
+    "luna16": {
+      "name": "Sitio de alunizaje de la Luna 16",
+      "iau": "Mare Fecunditatis",
+      "blurb": "Un robot trajo suelo de esta llanura de lava en 1970. Uno de los nueve suelos con los que se calibra el mapa."
+    },
+    "luna20": {
+      "name": "Sitio de alunizaje de la Luna 20",
+      "iau": "tierras altas de Apollonius",
+      "blurb": "Un robot trajo suelo de las tierras altas de aquí en 1972. Uno de los nueve suelos con los que se calibra el mapa."
+    },
+    "luna24": {
+      "name": "Sitio de alunizaje de la Luna 24",
+      "iau": "Mare Crisium",
+      "blurb": "El último retorno de muestras soviético, en 1976. Uno de los nueve suelos con los que se calibra el mapa."
+    },
+    "change6": {
+      "name": "Sitio de alunizaje de la Chang'e-6",
+      "iau": "cuenca Apolo",
+      "blurb": "El primer suelo de la cara oculta, recogido en 2024. El mapa no se calibró con él y da unas 2,2 veces el helio-3 medido."
+    },
+    "reinergamma": {
+      "name": "Reiner Gamma (alunizaje previsto del IM-3)",
+      "iau": "Reiner Gamma",
+      "blurb": "Un remolino claro sobre una llanura oscura de lava, donde el IM-3 planea alunizar. Registramos nuestro valor de helio-3 antes del alunizaje."
+    },
+    "mm4": {
+      "name": "Sitio de alunizaje de Chandrayaan-4 (previsto)",
+      "iau": "región de Mons Mouton",
+      "blurb": "Cerca del polo sur, donde India planea recoger suelo y traerlo a la Tierra. El mapa no hace estimaciones tan al sur."
+    },
+    "nobile": {
+      "name": "Zona del cráter Nobile (alunizaje previsto de Griffin-1)",
+      "iau": "Nobile",
+      "blurb": "Cerca del polo sur, donde Griffin-1 planea alunizar con una cámara que estima el helio-3 a partir de fotos. El mapa no hace estimaciones tan al sur."
     }
   },
   "places": {
@@ -699,8 +785,8 @@
       "power": "Luz solar para energía"
     },
     "gate": {
-      "slope": "Pendiente de más de 15°",
-      "rocks": "Rocas en más del 10 %",
+      "slope": "Menos del 20 % del terreno con 10° o menos",
+      "rocks": "Rocas en más del 5 %",
       "regolith": "Suelo de menos de 1 m"
     },
     "missing": "Aún no incluido: {list}.",
@@ -749,7 +835,8 @@
     "machine": "Máquina",
     "process": "Proceso",
     "notValidated": "No validado. En Chang’e-6, que quedó fuera del ajuste, el mapa dio unas 2,2 veces el helio-3 medido. En Chang’e-5 dos mediciones publicadas no coinciden (3,7 y 11,2 ppb); el mapa (8,3 ppb) queda entre ellas.",
-    "unconstrained": "Aquí no hay estimación de helio-3 (por encima de 70° de latitud), así que no hay puntuación de prospección de helio-3."
+    "unconstrained": "Aquí no hay estimación de helio-3 (por encima de 70° de latitud), así que no hay puntuación de prospección de helio-3.",
+    "inputs": "El terreno usa la pendiente y la cobertura de rocas medidas desde órbita. La profundidad del suelo no pesa: el regolito modelado es de al menos 2,5 m en todas partes, así que no distingue lugares."
   },
   "downloads": {
     "title": "Datos y descargas",
@@ -807,8 +894,10 @@
     "hint": {
       "measured": "Resultado de laboratorio en una muestra de suelo traída a la Tierra",
       "modelled": "Nuestro mapa o un modelo publicado: una estimación con rango",
-      "claimed": "Declaración de una empresa, agencia o prensa, sin confirmación independiente"
-    }
+      "claimed": "Declaración de una empresa, agencia o prensa, sin confirmación independiente",
+      "orbit": "Visto por un instrumento en una nave en órbita, promediado en cada celda. No es un resultado de laboratorio."
+    },
+    "orbit": "Medido desde órbita"
   },
   "range": {
     "low": "bajo",
@@ -890,5 +979,123 @@
     "sectionNav": "Sección anterior y siguiente",
     "prev": "Sección anterior",
     "next": "Sección siguiente"
+  },
+  "ground": {
+    "workable10": "Terreno de 10° o menos",
+    "workable5": "Terreno de 5° o menos",
+    "slopeMedian": "Pendiente mediana",
+    "rocks": "Cobertura de rocas",
+    "regolith": "Profundidad del suelo (regolito)",
+    "nearest": "estimación más cercana a {km} km",
+    "note": "Medias en celdas de 7,6 km: sirven para filtrar, no para aprobar un sitio de alunizaje. La pendiente se mide sobre 474 m, así que no se ven bloques ni cráteres pequeños."
+  },
+  "screen": {
+    "kicker": "Filtrar sitios",
+    "open": "Filtrar sitios",
+    "why": "Encuentra lugares que cumplen tus límites",
+    "title": "Lugares que cumplen tus límites",
+    "slope": "Terreno de como máximo",
+    "slopeValue": "{deg}°",
+    "slopeHint": "Una celda pasa cuando al menos el {share} % de ella tiene esta pendiente o menos.",
+    "rocks": "Cobertura de rocas de como máximo",
+    "rocksValue": "{pct} %",
+    "he3": "Helio-3 central de al menos",
+    "near": "Solo la cara visible (mira a la Tierra)",
+    "count": "Pasan {n} celdas, unos {area} km².",
+    "none": "Ninguna celda pasa. Afloja un límite.",
+    "area": "unos {area} km²",
+    "ops": "{flat} % con {deg}° o menos · pendiente mediana {slope}° · rocas {rocks} % · suelo {reg} m",
+    "small": "Algunas celdas pasan, pero ningún grupo tiene {n} celdas o más. Aparecen iluminadas en el mapa.",
+    "share": "Copiar enlace",
+    "note": "Las celdas iluminadas cumplen todos los límites. Un lugar es un área con nombre, o celdas vecinas nombradas por su punto más rico; los grupos de menos de {n} celdas quedan fuera de la lista. Con celdas de 7,6 km esto sirve para filtrar, no para aprobar un sitio de alunizaje. El helio-3 es nuestra estimación, con rango."
+  },
+  "predict": {
+    "title": "Marcador de predicciones",
+    "lead": "Cada suelo traído de la Luna, junto a lo que dice el mapa sin él, y predicciones con fecha para las próximas misiones. Los fallos se quedan en esta página.",
+    "hubLead": "Cada suelo traído de la Luna frente al mapa, y predicciones con fecha para las próximas misiones.",
+    "marketLink": "Nuestra predicción con fecha para esta misión",
+    "returnedTitle": "Suelo traído: previsto y medido",
+    "returnedLead": "Para los nueve suelos con los que se calibra el mapa, cada predicción sale de un ajuste a los otros ocho (dejando uno fuera). Chang'e-5 y Chang'e-6 nunca se usaron para calibrar el mapa.",
+    "summary": "Dentro del rango previsto: {loo} de {looN} sitios dejados fuera y {ind} de {indN} valores independientes. Error dejando uno fuera: {rmse} ppb.",
+    "rangeNote": "El rango de un sitio dejado fuera es el propio rango del mapa allí, desplazado con el valor central previsto sin él. Los valores se recalculan con la tabla de validación del modelo {model} y reproducen su error dejando uno fuera, de {rmse} ppb.",
+    "registeredTitle": "Registradas el {date}, modelo {model}",
+    "registeredLead": "Nuestros valores para las próximas misiones, fijados antes del alunizaje. Nunca se editarán, solo se evaluarán cuando se mida el suelo de la zona. Un modelo nuevo añade entradas; nunca reemplaza estas.",
+    "col": {
+      "site": "Sitio",
+      "test": "Prueba",
+      "central": "Central previsto (ppb)",
+      "range": "Rango previsto (ppb)",
+      "measured": "Medido (ppb)",
+      "result": "Resultado",
+      "area": "Zona de alunizaje",
+      "value": "Nuestro valor",
+      "measures": "¿Mide helio-3?",
+      "score": "Cómo se evaluará",
+      "source": "Fuentes"
+    },
+    "test": {
+      "loo": "Dejado fuera del ajuste",
+      "independent": "Nunca usado para calibrar"
+    },
+    "inside": "Dentro",
+    "outside": "Fuera",
+    "noEstimate": "Sin estimación, fuera del modelo (por encima de 70° de latitud)",
+    "notPublic": "Zona de alunizaje no pública",
+    "valueRange": "{c} ppb ({low} a {high})",
+    "areaMean": "media en {km} km alrededor de la zona de alunizaje",
+    "measures": {
+      "none": "Sin instrumento de helio-3",
+      "proxy": "Lo estima a partir de fotos (titanio y edad del suelo)",
+      "direct": "Sí, en el suelo",
+      "sample": "Trae suelo a la Tierra"
+    },
+    "score": {
+      "open": "Dentro o fuera del rango, cuando se mida helio-3 en suelo de esta zona.",
+      "later": "Esta misión no mide helio-3. El valor solo se evaluará si más adelante se mide suelo de esta zona.",
+      "none": "Nada que evaluar: aquí no damos número."
+    },
+    "rule": "Congeladas en la fecha de registro: nunca se editan, solo se evalúan.",
+    "file": "Descargar el archivo congelado (JSON)",
+    "area": {
+      "im3": "Reiner Gamma, oeste de Oceanus Procellarum",
+      "griffin1": "Polo sur, cerca del cráter Nobile y de Mons Mouton",
+      "prospect": "Aún no elegida (la empresa dijo que prefiere sitios cerca del ecuador)",
+      "msolo": "No pública para el nuevo vuelo (la Misión 3 apuntaba a la cuenca Schrödinger, por encima de 70° S)",
+      "change7": "Polo sur, borde del cráter Shackleton",
+      "change8": "Región del polo sur",
+      "chandrayaan4": "Polo sur, cerca de Mons Mouton (sitio MM-4, unos 84° S)",
+      "lupex": "Polo sur, cresta entre los cráteres Shackleton y de Gerlache"
+    }
+  },
+  "place": {
+    "listTitle": "Lugares con página propia",
+    "metaTitle": "{name}: estimación de helio-3",
+    "metaDesc": "Helio-3 en {name}: {c} ppb, rango de {low} a {high} ppb, en el mapa abierto de Helunar. Terreno, muestras, misiones y fuentes.",
+    "metaDescNone": "{name} en el mapa abierto de Helunar: terreno, muestras, misiones y fuentes. Sin estimación de helio-3 por encima de 70° de latitud.",
+    "ogTitle": "{name}: {c} ppb de helio-3",
+    "ogSub": "{c} ppb de helio-3 ({low} a {high}) · modelo {model}",
+    "ogSubNone": "Sin estimación de helio-3 por encima de 70° · modelo {model}",
+    "valueTitle": "Helio-3, media en {km} km a la redonda",
+    "valueNote": "Valor central y rango del modelo {model}. Cada celda tiene su propio rango; esta es su media en la zona.",
+    "open": "Abrir en el atlas",
+    "measuredTitle": "Medido en suelo traído",
+    "twoStudies": "Dos estudios publicados del mismo suelo no coinciden.",
+    "testLoo": "Dejado fuera del ajuste, el mapa predice {c} ppb ({low} a {high}); medido {m} ppb: {result}.",
+    "testInd": "Nunca usado para calibrar, el mapa da {c} ppb ({low} a {high}); medido {m} ppb: {result}.",
+    "inside": "dentro del rango",
+    "outside": "fuera del rango",
+    "scoreLink": "Todos los suelos traídos en el marcador de predicciones",
+    "plannedTitle": "Hay una misión prevista aquí",
+    "plannedBody": "Registramos nuestra predicción para {mission} el {date}. Nunca se editará, solo se evaluará.",
+    "samplesTitle": "Muestras traídas más cercanas",
+    "sampleRow": "{v} ppb · {km} km",
+    "noMissions": "Ningún alunizaje en 600 km a la redonda.",
+    "sourcesTitle": "Fuentes",
+    "sourceModel": "Mapa de helio-3, modelo {model}: método y datos",
+    "sourceSample": "Valor medido",
+    "citeTitle": "Citar este valor",
+    "cite": "{work}, modelo {model} (versión {version}). Helio-3 en {name}, media en {km} km a la redonda: {c} ppb (rango de {low} a {high}). DOI: {doi}. {url} (consultado el {date}).",
+    "citeNone": "{work}, modelo {model} (versión {version}). {name}: sin estimación de helio-3 por encima de 70° de latitud. DOI: {doi}. {url} (consultado el {date}).",
+    "doiPending": "aún sin asignar"
   }
 }

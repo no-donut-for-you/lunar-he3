@@ -1,12 +1,14 @@
 ---
 import type { T } from '@/i18n/t';
 import SectionHead from './SectionHead.astro';
+import MarketExport from './MarketExport.astro';
 interface Src { id: string; title: string; publisher: string; url: string; date: string | null; accessed?: string }
 interface Props { t: T; items: Src[]; date: (d: string | null) => string }
 const { t, items, date } = Astro.props;
 ---
 <section id="sources" aria-labelledby="sources-title">
   <SectionHead kicker={t('market.sources')} title={t('market.sourcesTitle', { n: items.length })} id="sources-title" />
+  <MarketExport t={t} />
   <ol class="sources">
     {items.map((s) => (
       <li id={`src-${s.id}`}>

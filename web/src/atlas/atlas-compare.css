@@ -62,3 +62,6 @@ main:has(.nogl-on) .atlas-poster { display: none; }
   .still figcaption { position: static; display: inline-block; margin-top: 12px; }
   .nogl-row { grid-template-columns: 24px minmax(0, 1fr) 64px 64px; gap: 8px; }
 }
+.nogl-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+.nogl-list li .nogl-row { border-bottom: 0; }
+.nogl-page { font-size: var(--fs-small); color: var(--info); min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }

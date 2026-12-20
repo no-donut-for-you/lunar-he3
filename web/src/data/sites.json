@@ -46,21 +46,24 @@
     "kind": "landing",
     "lat": 0.674,
     "lon": 23.473,
-    "radiusKm": 30
+    "radiusKm": 30,
+    "sample": "Apollo 11"
   },
   {
     "id": "apollo17",
     "kind": "landing",
     "lat": 20.191,
     "lon": 30.772,
-    "radiusKm": 30
+    "radiusKm": 30,
+    "sample": "Apollo 17"
   },
   {
     "id": "rumker",
     "kind": "landing",
     "lat": 43.06,
     "lon": -51.92,
-    "radiusKm": 40
+    "radiusKm": 40,
+    "sample": "Chang'e-5"
   },
   {
     "id": "aristarchus",
@@ -102,6 +105,91 @@
     "kind": "polar",
     "lat": 88.6,
     "lon": 33.0,
+    "radiusKm": 40
+  },
+  {
+    "id": "apollo12",
+    "kind": "landing",
+    "lat": -3.012,
+    "lon": -23.422,
+    "radiusKm": 30,
+    "sample": "Apollo 12"
+  },
+  {
+    "id": "apollo14",
+    "kind": "landing",
+    "lat": -3.645,
+    "lon": -17.471,
+    "radiusKm": 30,
+    "sample": "Apollo 14"
+  },
+  {
+    "id": "apollo15",
+    "kind": "landing",
+    "lat": 26.132,
+    "lon": 3.634,
+    "radiusKm": 30,
+    "sample": "Apollo 15"
+  },
+  {
+    "id": "apollo16",
+    "kind": "landing",
+    "lat": -8.973,
+    "lon": 15.5,
+    "radiusKm": 30,
+    "sample": "Apollo 16"
+  },
+  {
+    "id": "luna16",
+    "kind": "landing",
+    "lat": -0.513,
+    "lon": 56.364,
+    "radiusKm": 30,
+    "sample": "Luna 16"
+  },
+  {
+    "id": "luna20",
+    "kind": "landing",
+    "lat": 3.787,
+    "lon": 56.625,
+    "radiusKm": 30,
+    "sample": "Luna 20"
+  },
+  {
+    "id": "luna24",
+    "kind": "landing",
+    "lat": 12.714,
+    "lon": 62.213,
+    "radiusKm": 30,
+    "sample": "Luna 24"
+  },
+  {
+    "id": "change6",
+    "kind": "landing",
+    "lat": -41.6,
+    "lon": -153.98,
+    "radiusKm": 30,
+    "sample": "Chang'e-6"
+  },
+  {
+    "id": "reinergamma",
+    "kind": "landing",
+    "lat": 7.585,
+    "lon": -58.725,
+    "radiusKm": 30
+  },
+  {
+    "id": "mm4",
+    "kind": "landing",
+    "lat": -84.289,
+    "lon": 32.808,
+    "radiusKm": 30
+  },
+  {
+    "id": "nobile",
+    "kind": "landing",
+    "lat": -85.2,
+    "lon": 53.5,
     "radiusKm": 40
   }
 ]

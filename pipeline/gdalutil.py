@@ -139,8 +139,8 @@ def colorize(src, ramp, out):
     return Path(out)
 
 
-def tiles(src, layer, zmax, resampling="average"):
-    """Geodetic XYZ WebP tiles, 2x1 at level 0 (Cesium GeographicTilingScheme)."""
+def tiles(src, layer, zmax, resampling="average", zmin=0):
+    """Geodetic XYZ WebP tiles, 2x1 at level 0 (Cesium GeographicTilingScheme), levels zmin..zmax."""
     dest = TILES / layer
     stamp = dest / ".done"
     if done(stamp, src):
@@ -152,7 +152,7 @@ def tiles(src, layer, zmax, resampling="average"):
     gdal.Translate(str(vrt), str(src), format="VRT", outputSRS=TILE_SRS,
                    bandList=[1, 1, 1] if grey else None)
     sh("gdal2tiles.py", "--profile=geodetic", "--tmscompatible", "--xyz", "--tiledriver=WEBP",
-       "--webp-quality=85", "-r", resampling, "-w", "none", "-z", f"0-{zmax}",
+       "--webp-quality=85", "-r", resampling, "-w", "none", "-z", f"{zmin}-{zmax}",
        f"--processes={PROCESSES}", "-q", vrt, dest)
     stamp.touch()
     return dest

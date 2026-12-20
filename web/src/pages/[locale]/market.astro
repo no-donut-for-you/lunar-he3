@@ -54,7 +54,7 @@ const tabs = [
       <StatCards t={t} m={m} num={(n) => num.format(n)} date={date} cite={cite} />
     </section>
 
-    <Timeline t={t} items={withSlugs(m.timeline)} urls={urls} date={date} dayMonth={dayMonth} today={today} cite={cite} />
+    <Timeline t={t} items={withSlugs(m.timeline)} urls={{ ...urls, predictions: href(locale, "learn/predictions") }} date={date} dayMonth={dayMonth} today={today} cite={cite} />
 
     <div class="pair">
       <Flows t={t} m={m} num={(n) => num.format(n)} cite={cite} />

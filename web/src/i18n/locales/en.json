@@ -98,7 +98,12 @@
       "illumination": "Sunlight",
       "basemap": "Photo",
       "slope": "Slope",
-      "omat": "Soil maturity"
+      "omat": "Soil maturity",
+      "workable10": "Flat ground, 10° or less",
+      "workable5": "Flat ground, 5° or less",
+      "slope_median": "Median slope",
+      "rocks": "Rock cover",
+      "regolith": "Soil depth"
     },
     "layerHint": {
       "he3": "Estimated helium-3 in the top soil, parts per billion by mass",
@@ -108,7 +113,12 @@
       "illumination": "Share of time in sunlight near the poles",
       "basemap": "Photo mosaic from NASA's Lunar Reconnaissance Orbiter",
       "slope": "Steepness of the ground. Landers and diggers need flat ground, under about 15°",
-      "omat": "How long the soil has lain at the surface. Fresh, bright soil has collected less helium-3"
+      "omat": "How long the soil has lain at the surface. Fresh, bright soil has collected less helium-3",
+      "workable10": "Share of each 7.6 km cell with slope of 10° or less, from 237 m laser heights",
+      "workable5": "Share of each cell with slope of 5° or less. Landing studies ask for under 5°",
+      "slope_median": "Median slope of the 237 m pixels in each cell",
+      "rocks": "Share of the surface covered by rocks about 1 m and larger, from how fast the ground cools at night",
+      "regolith": "Thickness of the loose soil layer, in meters"
     },
     "source": "Source",
     "sourceModel": "Our estimate (model {model})",
@@ -127,7 +137,12 @@
       "elevation": "Height from the LOLA laser",
       "slope": "Flat ground is easier to dig",
       "illumination": "Power for machines, poles only",
-      "basemap": "LRO camera mosaic"
+      "basemap": "LRO camera mosaic",
+      "workable10": "Where a digger could work",
+      "workable5": "Where a lander could set down",
+      "slope_median": "Typical steepness in each cell",
+      "rocks": "Boulders stop diggers and tip landers",
+      "regolith": "Modeled from 67 points: context only"
     },
     "missionsWhy": "Landing sites, with the year",
     "views": "Side of the Moon",
@@ -173,7 +188,15 @@
       "downloadSize": "Download the grids ({size})"
     },
     "lowBand": "Below {v} ppb: a faint violet wash. Very low, not missing.",
-    "hoverLow": "Below {v} ppb: very low, not missing."
+    "hoverLow": "Below {v} ppb: very low, not missing.",
+    "layerNote": {
+      "workable10": "Measured from orbit over a 474 m baseline, which hides boulders and small craters: real ground is rougher. A screening aid, not a landing-site check.",
+      "workable5": "Measured from orbit over a 474 m baseline, which hides boulders and small craters: real ground is rougher. A screening aid, not a landing-site check.",
+      "slope_median": "Measured from orbit over a 474 m baseline, which hides boulders and small craters: real ground is rougher. Unreliable above 85° latitude.",
+      "rocks": "Measured from orbit by the Diviner instrument. Rocks smaller than about 1 m are not counted. No data above 80° latitude.",
+      "regolith": "Modeled: Rajšić et al. (2026) spread 67 point estimates (radar, seismic, craters) over the whole Moon. At least 2.5 m everywhere, so it cannot tell places apart and has no weight in the prospect score."
+    },
+    "groundHeading": "Ground for landing and digging"
   },
   "inspect": {
     "here": "Selected point",
@@ -278,7 +301,9 @@
     "sampleOut": {
       "above": "The measured value is above this range. The range is the map's estimate here; a sample is one spot of soil, and the map can be wrong.",
       "below": "The measured value is below this range. The range is the map's estimate here; a sample is one spot of soil, and the map can be wrong."
-    }
+    },
+    "ground": "Ground",
+    "placePage": "Page for this place"
   },
   "compare": {
     "title": "Compare places",
@@ -442,6 +467,12 @@
     },
     "feed": {
       "title": "Helunar: helium-3 market timeline"
+    },
+    "export": {
+      "title": "Market tracker as data",
+      "lead": "Every timeline event, deal and supply source as a file, in English, with its confidence and source links. Free to reuse under CC BY 4.0.",
+      "csv": "Download CSV",
+      "json": "Download JSON"
     }
   },
   "learn": {
@@ -649,6 +680,61 @@
       "name": "Peary crater",
       "iau": "Peary",
       "blurb": "Near the north pole, with rims that stay in sunlight for long periods."
+    },
+    "apollo12": {
+      "name": "Apollo 12 landing site",
+      "iau": "Oceanus Procellarum",
+      "blurb": "The second crewed landing, on a dark lava plain. Its soil is one of the nine the map is tuned on."
+    },
+    "apollo14": {
+      "name": "Apollo 14 landing site",
+      "iau": "Fra Mauro highlands",
+      "blurb": "Hilly ground of old debris thrown out by the Imbrium impact. One of the nine soils the map is tuned on."
+    },
+    "apollo15": {
+      "name": "Apollo 15 landing site",
+      "iau": "Hadley Rille",
+      "blurb": "At the foot of the Apennine mountains, next to a winding lava channel. One of the nine soils the map is tuned on."
+    },
+    "apollo16": {
+      "name": "Apollo 16 landing site",
+      "iau": "Descartes highlands",
+      "blurb": "The only Apollo landing in the bright highlands. Of the nine soils the map is tuned on, its soil holds the least helium-3."
+    },
+    "luna16": {
+      "name": "Luna 16 landing site",
+      "iau": "Mare Fecunditatis",
+      "blurb": "A robot brought soil home from this lava plain in 1970. One of the nine soils the map is tuned on."
+    },
+    "luna20": {
+      "name": "Luna 20 landing site",
+      "iau": "Apollonius highlands",
+      "blurb": "A robot brought highland soil home from here in 1972. One of the nine soils the map is tuned on."
+    },
+    "luna24": {
+      "name": "Luna 24 landing site",
+      "iau": "Mare Crisium",
+      "blurb": "The last Soviet sample return, in 1976. One of the nine soils the map is tuned on."
+    },
+    "change6": {
+      "name": "Chang'e-6 landing site",
+      "iau": "Apollo basin",
+      "blurb": "The first soil from the far side, collected in 2024. The map was not tuned on it and reads about 2.2 times its measured helium-3."
+    },
+    "reinergamma": {
+      "name": "Reiner Gamma (planned IM-3 landing)",
+      "iau": "Reiner Gamma",
+      "blurb": "A bright swirl on a dark lava plain, where IM-3 plans to land. We registered our helium-3 value for it before the landing."
+    },
+    "mm4": {
+      "name": "Chandrayaan-4 landing site (planned)",
+      "iau": "Mons Mouton region",
+      "blurb": "Near the south pole, where India plans to collect soil and bring it to Earth. The map makes no estimate this far south."
+    },
+    "nobile": {
+      "name": "Nobile crater area (planned Griffin-1 landing)",
+      "iau": "Nobile",
+      "blurb": "Near the south pole, where Griffin-1 plans to land with a camera that estimates helium-3 from pictures. The map makes no estimate this far south."
     }
   },
   "places": {
@@ -699,8 +785,8 @@
       "power": "Sunlight for power"
     },
     "gate": {
-      "slope": "Slope over 15°",
-      "rocks": "Rocks over 10%",
+      "slope": "Under 20% of the ground at 10° or less",
+      "rocks": "Rocks over 5%",
       "regolith": "Soil under 1 m"
     },
     "missing": "Not included yet: {list}.",
@@ -749,7 +835,8 @@
     "machine": "Machine",
     "process": "Process",
     "notValidated": "Not validated. At Chang’e-6, kept out of the fit, the map read about 2.2 times the measured helium-3. At Chang’e-5 two published measurements disagree (3.7 and 11.2 ppb); the map (8.3 ppb) falls between them.",
-    "unconstrained": "No helium-3 estimate here (above 70° latitude), so no helium-3 prospect score."
+    "unconstrained": "No helium-3 estimate here (above 70° latitude), so no helium-3 prospect score.",
+    "inputs": "Terrain uses slope and rock cover measured from orbit. Soil depth has no weight: the modeled regolith is at least 2.5 m everywhere, so it cannot tell places apart."
   },
   "downloads": {
     "title": "Data and downloads",
@@ -807,8 +894,10 @@
     "hint": {
       "measured": "A lab result on a returned soil sample",
       "modelled": "Our map or a published model: an estimate with a range",
-      "claimed": "A company, agency or press statement, not independently confirmed"
-    }
+      "claimed": "A company, agency or press statement, not independently confirmed",
+      "orbit": "Seen by an instrument on a spacecraft in orbit, averaged over each cell. Not a lab result."
+    },
+    "orbit": "Measured from orbit"
   },
   "range": {
     "low": "low",
@@ -890,5 +979,123 @@
     "sectionNav": "Previous and next section",
     "prev": "Previous section",
     "next": "Next section"
+  },
+  "ground": {
+    "workable10": "Ground at 10° or less",
+    "workable5": "Ground at 5° or less",
+    "slopeMedian": "Median slope",
+    "rocks": "Rock cover",
+    "regolith": "Soil depth (regolith)",
+    "nearest": "nearest estimate {km} km away",
+    "note": "Means over 7.6 km cells: a screening aid, not a landing-site check. Slope is measured over 474 m, so boulders and small craters do not show."
+  },
+  "screen": {
+    "kicker": "Screen sites",
+    "open": "Screen sites",
+    "why": "Find places that pass your limits",
+    "title": "Places that pass your limits",
+    "slope": "Ground at most",
+    "slopeValue": "{deg}°",
+    "slopeHint": "A cell passes when at least {share}% of it is at or under this slope.",
+    "rocks": "Rock cover at most",
+    "rocksValue": "{pct}%",
+    "he3": "Helium-3 central at least",
+    "near": "Near side only (faces Earth)",
+    "count": "{n} cells pass, about {area} km².",
+    "none": "No cell passes. Loosen a limit.",
+    "area": "about {area} km²",
+    "ops": "{flat}% at {deg}° or less · median slope {slope}° · rocks {rocks}% · soil {reg} m",
+    "small": "Some cells pass, but no group has {n} cells or more. They are lit on the map.",
+    "share": "Copy link",
+    "note": "Lit cells pass every limit. A place is a named area, or touching cells named by their richest point; groups under {n} cells stay off the list. The 7.6 km cells make this a screening aid, not a landing-site check. Helium-3 is our estimate with a range."
+  },
+  "predict": {
+    "title": "Prediction scoreboard",
+    "lead": "Every soil brought back from the Moon, next to what the map says without it, and dated predictions for coming missions. Misses stay on this page.",
+    "hubLead": "Every returned soil against the map, and dated predictions for coming missions.",
+    "marketLink": "Our dated prediction for this mission",
+    "returnedTitle": "Returned soil: predicted and measured",
+    "returnedLead": "For the nine soils the map is tuned on, each prediction comes from a fit to the other eight (leave-one-out). Chang'e-5 and Chang'e-6 were never used to tune the map.",
+    "summary": "Inside the predicted range: {loo} of {looN} left-out sites and {ind} of {indN} independent values. Leave-one-out error: {rmse} ppb.",
+    "rangeNote": "The range for a left-out site is the map's own range there, moved with the leave-one-out central. The values are recomputed from the validation table of model {model} and reproduce its leave-one-out error of {rmse} ppb.",
+    "registeredTitle": "Registered on {date}, model {model}",
+    "registeredLead": "Our values for coming missions, fixed before they land. They will never be edited, only scored when soil from the area is measured. A new model adds new entries; it never replaces these.",
+    "col": {
+      "site": "Site",
+      "test": "Test",
+      "central": "Predicted central (ppb)",
+      "range": "Predicted range (ppb)",
+      "measured": "Measured (ppb)",
+      "result": "Result",
+      "area": "Landing area",
+      "value": "Our value",
+      "measures": "Measures helium-3?",
+      "score": "How it will be scored",
+      "source": "Sources"
+    },
+    "test": {
+      "loo": "Left out of the fit",
+      "independent": "Never used to tune"
+    },
+    "inside": "Inside",
+    "outside": "Outside",
+    "noEstimate": "No estimate, outside the model (above 70° latitude)",
+    "notPublic": "Landing area not public",
+    "valueRange": "{c} ppb ({low} to {high})",
+    "areaMean": "area mean over {km} km around the landing area",
+    "measures": {
+      "none": "No helium-3 instrument",
+      "proxy": "Estimates it from pictures (titanium and soil age)",
+      "direct": "Yes, in the soil",
+      "sample": "Brings soil back to Earth"
+    },
+    "score": {
+      "open": "Inside or outside the range, once helium-3 is measured in soil from this area.",
+      "later": "This mission does not measure helium-3. The value is scored only if soil from this area is measured later.",
+      "none": "Nothing to score: we give no number here."
+    },
+    "rule": "Frozen on the registration date: never edited, only scored.",
+    "file": "Download the frozen file (JSON)",
+    "area": {
+      "im3": "Reiner Gamma, western Oceanus Procellarum",
+      "griffin1": "South pole, near Nobile crater and Mons Mouton",
+      "prospect": "Not chosen yet (the company has said it prefers sites near the equator)",
+      "msolo": "Not public for the new flight (Mission 3 aimed at Schrödinger basin, above 70° S)",
+      "change7": "South pole, rim of Shackleton crater",
+      "change8": "South pole region",
+      "chandrayaan4": "South pole, near Mons Mouton (site MM-4, about 84° S)",
+      "lupex": "South pole, ridge between Shackleton and de Gerlache craters"
+    }
+  },
+  "place": {
+    "listTitle": "Places with their own page",
+    "metaTitle": "{name}: helium-3 estimate",
+    "metaDesc": "Helium-3 at {name}: {c} ppb, range {low} to {high} ppb, from the open Helunar map. Ground, samples, missions and sources.",
+    "metaDescNone": "{name} on the open Helunar map: ground, samples, missions and sources. No helium-3 estimate above 70° latitude.",
+    "ogTitle": "{name}: {c} ppb helium-3",
+    "ogSub": "{c} ppb helium-3 ({low} to {high}) · model {model}",
+    "ogSubNone": "No helium-3 estimate above 70° · model {model}",
+    "valueTitle": "Helium-3, area mean over {km} km",
+    "valueNote": "Central value and range from model {model}. Each cell has its own range; this is their area mean.",
+    "open": "Open in the atlas",
+    "measuredTitle": "Measured in returned soil",
+    "twoStudies": "Two published studies of the same soil disagree.",
+    "testLoo": "Left out of the fit, the map predicts {c} ppb ({low} to {high}); measured {m} ppb: {result}.",
+    "testInd": "Never used to tune, the map reads {c} ppb ({low} to {high}); measured {m} ppb: {result}.",
+    "inside": "inside the range",
+    "outside": "outside the range",
+    "scoreLink": "All returned soils on the prediction scoreboard",
+    "plannedTitle": "A mission is planned here",
+    "plannedBody": "We registered our entry for {mission} on {date}. It will never be edited, only scored.",
+    "samplesTitle": "Nearest returned samples",
+    "sampleRow": "{v} ppb · {km} km",
+    "noMissions": "No landing within 600 km.",
+    "sourcesTitle": "Sources",
+    "sourceModel": "Helium-3 map, model {model}: method and data",
+    "sourceSample": "Measured value",
+    "citeTitle": "Cite this value",
+    "cite": "{work}, model {model} (release {version}). Helium-3 at {name}, area mean over {km} km: {c} ppb (range {low} to {high}). DOI: {doi}. {url} (accessed {date}).",
+    "citeNone": "{work}, model {model} (release {version}). {name}: no helium-3 estimate above 70° latitude. DOI: {doi}. {url} (accessed {date}).",
+    "doiPending": "not assigned yet"
   }
 }

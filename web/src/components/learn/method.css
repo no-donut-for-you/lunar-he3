@@ -46,3 +46,5 @@ html[data-method-mode='plain'] .method .sec-short .sec-nav { display: none; }
 .method .btn-primary { color: var(--accent-ink); text-decoration: none; }
 .method :is(p, li, td) > math { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
 .method .sec-sources li, .method .sec-sources a { overflow-wrap: anywhere; word-break: normal; }
+.method .pred-link { margin: var(--s-7) 0 0; color: var(--text-2); }
+.method .pred-link a { font-weight: 600; color: var(--info); margin-inline-end: var(--s-2); }

@@ -1,6 +1,6 @@
-"""CLI: python -m pipeline [download|layers|grids|build|release] [layer ...]"""
+"""CLI: python -m pipeline [download|layers|grids|build|release|fine] [layer ...]"""
 import sys
-from . import download, build, release
+from . import download, build, he3_fine, release
 
 
 def main(argv):
@@ -10,6 +10,8 @@ def main(argv):
         download.run(names)
     elif step == "release":
         release.run()
+    elif step == "fine":
+        he3_fine.run()
     elif step in ("layers", "grids", "build"):
         if step == "build":
             download.run()

@@ -198,26 +198,22 @@ La puntuación de prospección clasifica lugares bajo supuestos explícitos, de 
 
 **Sin validar.** La puntuación clasifica lugares según los supuestos del modelo. Ninguna medición ha puesto a prueba esa clasificación, y en el Chang'e-6 el mapa marcó unas 2,2 veces el ³He medido (sección 12). Las celdas de análisis de 0,25° (unos 7,6 km) sirven solo para reconocimiento.
 
-**Filtros.** Un lugar no recibe puntuación si se cumple alguna de estas condiciones (cuando la capa está disponible): menos del 20 % del círculo es trabajable (pendiente de 10° como máximo; donde esa fracción no está disponible, pendiente media superior a 15°), rocas que cubren más del 10 % de la superficie, regolito de menos de 1 m de espesor. Tampoco hay puntuación donde no se estima el ³He (por encima de 70° de latitud): los demás factores no pueden sustituir a la ley.
+**Filtros.** Un lugar no recibe puntuación si se cumple alguna de estas condiciones (cuando la capa está disponible): menos del 20 % del círculo es trabajable (pendiente de 10° como máximo; donde esa fracción no está disponible, pendiente media superior a 15°), rocas que cubren más del 5 % de la superficie, regolito de menos de 1 m de espesor (este filtro nunca se activa: el espesor modelado es de al menos 2,5 m en todas partes). Tampoco hay puntuación donde no se estima el ³He (por encima de 70° de latitud): los demás factores no pueden sustituir a la ley.
 
 **Factores.** Cada factor se convierte en un número de 0 a 1 mediante una rampa lineal acotada, `s = clamp((x - x0) / (x1 - x0), 0, 1)`.
 
 | Factor | Dato | Puntuación 0 en | Puntuación 1 en | Peso por defecto | Por qué |
 |---|---|---|---|---|---|
 | Ley | ³He central de LHA-1.1 (ppb) | 3 ppb | 18 ppb | 35 | La producción aumenta en proporción a la ley; 18 ppb es el mayor valor medido en suelo en bruto, y por encima es extrapolación |
-| Profundidad explotable | mín(espesor del regolito, 3 m) | 1 m | 3 m | 15 | Los diseños excavan hasta 3 m [S22, S34] |
-| Terreno | la menor entre la puntuación de terreno trabajable (fracción del círculo con pendiente de 10° como máximo: 30 % da 0, 90 % da 1) y la de rocas (0,5 % da 1, 5 % da 0) | | | 20 | Un lugar rico pero accidentado no es un prospecto; tomar la menor evita que un lugar plano pero rocoso puntúe bien |
+| Profundidad explotable | mín(espesor del regolito, 3 m), capa modelada de regolito (Rajšić et al. 2026) [S39] | 1 m | 3 m | 0 | Los diseños excavan hasta 3 m [S22, S34]. El espesor modelado es de al menos 2,5 m en todas partes, así que el factor daría entre 0,75 y 1 en cualquier lugar y no distingue lugares: peso 0 |
+| Terreno | la menor entre la puntuación de terreno trabajable (fracción del círculo con pendiente de 10° como máximo, a partir de píxeles de 237 m de LOLA: 30 % da 0, 90 % da 1) y la de rocas (cobertura de rocas de Diviner: 0,5 % o menos da 1, 2 % o más da 0) [S29, S54] | | | 30 | Un lugar rico pero accidentado no es un prospecto; tomar la menor evita que un lugar plano pero rocoso puntúe bien. Una media de celda por encima del 2 % de rocas indica material eyectado reciente en algún punto de la celda |
 | Muestra medida cerca | calidad del dato de ³He (titanio de la cámara 1, Lunar Prospector 0,5, por encima de 70° 0) × distancia al lugar más cercano con ³He medido (1 hasta 100 km, bajando a 0,3 a 1500 km o más) | | | 10 | Se penalizan los lugares lejos de cualquier suelo medido o con titanio poco detallado; el factor no sube con la ley |
 | Contacto con la Tierra | longitud desde el punto subterrestre: hasta 80° da 1, de 80° a 100° da 0,5, más allá da 0 | | | 10 | El contacto de radio directo con la Tierra evita un satélite de retransmisión |
 | Luz solar | luz solar media, usada solo por encima de 60° de latitud | 40 % | 90 % | 5 | Cerca del ecuador la luz solar ronda el 50 % en todas partes, así que no distingue lugares |
 
-**Aún no incluidos.** Estas entradas todavía no tienen capa global en LHA-1.1, así que el informe del lugar las muestra como "Aún no incluido" y sus filtros no se aplican:
+**Entradas.** Desde el 2026-12-20, Terreno usa dos capas medidas desde órbita: la fracción de píxeles de 237 m de LOLA con 10° de pendiente como máximo y la cobertura de rocas de Diviner (rocas de alrededor de 1 m o más) [S54]. Ambas son medias sobre celdas de 0,25° (unos 7,6 km), y una base de pendiente de 474 m oculta bloques y cráteres pequeños, así que el terreno real es más irregular. Donde falta la fracción trabajable, Terreno usa las celdas de pendiente media. La luz solar solo se usa por encima de 60° de latitud (por diseño, ver la tabla).
 
-- Profundidad explotable (no hay capa de espesor del regolito)
-- Rocas, dentro de Terreno (no hay capa de cobertura de rocas; Terreno usa solo la fracción trabajable)
-- Luz solar por debajo de 60° de latitud (por diseño, ver la tabla)
-
-Lejos de los polos, los pesos de la configuración Equilibrado quedan así en Ley 35, Terreno 20, Muestra medida cerca 10 y Contacto con la Tierra 10, reescalados a 47 %, 27 %, 13 % y 13 %.
+Lejos de los polos, los pesos de la configuración Equilibrado quedan así en Ley 35, Terreno 30, Muestra medida cerca 10 y Contacto con la Tierra 10, reescalados a 41 %, 35 %, 12 % y 12 %.
 
 **Combinación.** `Score = 100 × Σ(wᵢ · sᵢ) / Σwᵢ`, sobre los factores cuya capa de datos existe en ese lugar. Si falta una capa, ese factor se omite, los pesos se reescalan y el informe del lugar indica qué factor falta.
 
@@ -225,10 +221,10 @@ Lejos de los polos, los pesos de la configuración Equilibrado quedan así en Le
 
 | Configuración | Ley | Profundidad | Terreno | Muestra medida cerca | Contacto con la Tierra | Luz solar |
 |---|---|---|---|---|---|---|
-| Equilibrada (por defecto) | 35 | 15 | 20 | 10 | 10 | 5 |
+| Equilibrada (por defecto) | 35 | 0 | 30 | 10 | 10 | 5 |
 | Solo ley | 100 | 0 | 0 | 0 | 0 | 0 |
-| Alunizaje seguro | 25 | 10 | 40 | 10 | 10 | 0 |
-| Cosechadora ecuatorial | 40 | 20 | 25 | 0 | 15 | 0 |
+| Alunizaje seguro | 25 | 0 | 50 | 10 | 10 | 0 |
+| Cosechadora ecuatorial | 40 | 0 | 35 | 0 | 15 | 0 |
 
 La plantilla es el método multicriterio que se usó para clasificar las regiones de alunizaje de Artemis III (Peña-Asensio et al. 2025) [S37]. No encontramos ningún método publicado que combine la ley de ³He con factores de ingeniería.
 
@@ -351,3 +347,4 @@ Cada nueva medición se compara con el mapa publicado, y cualquier cambio del mo
 - **S51** Li, C. et al. (2022). *National Science Review* 9, nwab188. https://doi.org/10.1093/nsr/nwab188. TiO₂ del suelo en bruto del Chang'e-5 de unos 5,0 % en peso (XRF, tabla 1).
 - **S52** Li, C. et al. (2024). *National Science Review* 11, nwae328. https://doi.org/10.1093/nsr/nwae328. Suelos recogidos con la pala del Chang'e-6 con 2,7 % en peso de TiO₂ (tabla 2); basalto local con 5,08 % en peso.
 - **S53** Conferencia de resultados del primer trimestre del año fiscal 2026 de ispace (2026-08-12): la carga útil de Magna Petra pasó de la Misión 3 (ahora en 2028) a la Misión 4 o posterior (2029). https://stockanalysis.com/quote/tyo/9348/transcripts/669940-q1-26-27/
+- **S54** Bandfield, J. L. et al. (2011). Lunar surface rock abundance and regolith fines temperatures derived from LRO Diviner Radiometer data. *Journal of Geophysical Research* 116, E00H02. https://doi.org/10.1029/2011JE003866. Data: Diviner rock abundance, DGDR_RA_AVG_CYL_128, PDS Geosciences Node, with the local-slope correction of Bandfield et al. (2016).

@@ -2,17 +2,18 @@ import type { ClientT } from '@/i18n/client';
 import { RangeBar } from '@/components/ui/RangeBar';
 import type { Format } from '../format';
 import { POSTER_SIZES, posterXY } from '../poster';
+import { SUGGESTED } from '../places';
 import type { PlaceValue, Site } from '../types';
 
 interface Props {
   t: ClientT; f: Format; places: Array<{ site: Site; v: PlaceValue }>; gridsHref: string; gridsSize: string | null;
-  legend: preact.ComponentChildren; onPick: (s: Site) => void;
+  legend: preact.ComponentChildren; onPick: (s: Site) => void; placeBase: string;
 }
 
 const srcset = POSTER_SIZES.map((w) => `/images/atlas-wide-${w}.webp ${w}w`).join(', ');
 
 /** Without WebGL the atlas is never black: a banner, the still map built from the He-3 grid, and every place richest first. */
-export function NoGL({ t, f, places, gridsHref, gridsSize, legend, onPick }: Props) {
+export function NoGL({ t, f, places, gridsHref, gridsSize, legend, onPick, placeBase }: Props) {
   const max = Math.max(1, ...places.map((p) => p.v.high ?? 0));
   return (
     <div class="nogl">
@@ -24,7 +25,7 @@ export function NoGL({ t, f, places, gridsHref, gridsSize, legend, onPick }: Pro
         <figure class="still">
           <div class="still-disc">
             <img src="/images/atlas-wide-800.webp" srcset={srcset} sizes="(min-width: 901px) 50vw, 90vw" width="800" height="800" alt={t('atlas.nogl.alt')} loading="lazy" decoding="async" />
-            {places.map(({ site }) => {
+            {places.filter(({ site }) => site.kind !== 'landing' || SUGGESTED.includes(site.id)).map(({ site }) => {
               const xy = posterXY('wide', site);
               return xy && (
                 <span key={site.id} class="still-label" aria-hidden="true" style={{ left: `${((xy.x + 1) / 2) * 100}%`, top: `${((1 - xy.y) / 2) * 100}%` }}>
@@ -50,6 +51,7 @@ export function NoGL({ t, f, places, gridsHref, gridsSize, legend, onPick }: Pro
                   label={t('report.rangeLabel', { c: f.ppb(v.he3), low: f.ppb(v.low ?? v.he3), high: f.ppb(v.high ?? v.he3) })} /></span>}
                 <span class="num nogl-v">{v.he3 != null ? f.ppb(v.he3) : ''} <small class="muted">{t('units.ppb')}</small></span>
               </button>
+              <a class="nogl-page" href={`${placeBase}${site.id}/`}>{t('report.placePage')}<span class="sr-only">: {t(`sites.${site.id}.name`)}</span></a>
             </li>
           ))}
         </ol>

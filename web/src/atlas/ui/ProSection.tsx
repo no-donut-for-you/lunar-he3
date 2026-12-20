@@ -29,6 +29,7 @@ export function ProSection({ t, f, point, stats: s, price, samples, workableFrac
       <summary><span class="kicker">{t('pro.title')}</span></summary>
       <p class="muted note">{t('pro.lead')}</p>
       <p class="note warn-text">{t('pro.notValidated')}</p>
+      <p class="note muted">{t('pro.inputs')}</p>
       <h3>{t('pro.score')}</h3>
       <div class="score-row">
         <div>

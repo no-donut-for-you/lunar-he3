@@ -1,7 +1,7 @@
 import {
   Cartesian2, Cartesian3, Cartographic, Color, ConstantProperty, Ellipsoid, Entity, GeographicTilingScheme,
   HorizontalOrigin, ImageryLayer, LabelStyle, Math as CMath, NearFarScalar, Rectangle, ScreenSpaceEventHandler,
-  ScreenSpaceEventType, SingleTileImageryProvider, UrlTemplateImageryProvider, VerticalOrigin, Viewer,
+  ScreenSpaceEventType, SingleTileImageryProvider, TextureMagnificationFilter, UrlTemplateImageryProvider, VerticalOrigin, Viewer,
 } from 'cesium';
 // Cesium's widget CSS is fetched with the globe, so it never blocks the atlas page's first paint.
 import widgetsCss from 'cesium/Build/Cesium/Widgets/widgets.css?url';
@@ -56,6 +56,7 @@ export class Globe {
   readonly viewer: Viewer;
   private overlay: ImageryLayer | null = null;
   private tint: ImageryLayer | null = null;
+  private highlight: ImageryLayer | null = null;
   private pickEntity: Entity | null = null;
   private missionEntities: Entity[] = [];
   private handler: ScreenSpaceEventHandler;
@@ -101,6 +102,20 @@ export class Globe {
     this.overlay = this.tint = null;
     if (src?.tint) { this.tint = tintLayer(src.tint); layers.add(this.tint); }
     if (src) { this.overlay = layerFrom(src, alpha); layers.add(this.overlay); }
+    if (this.highlight) layers.raiseToTop(this.highlight);
+    this.viewer.scene.requestRender();
+  }
+
+  /** Screen sites: an equirectangular image of the passing cells (whole globe), drawn above every other layer; null removes it. */
+  setHighlight(url: string | null) {
+    const layers = this.viewer.imageryLayers;
+    if (this.highlight) layers.remove(this.highlight, true);
+    this.highlight = null;
+    if (url) {
+      const provider = new SingleTileImageryProvider({ url, tileWidth: 1440, tileHeight: 720, ellipsoid: MOON, rectangle: Rectangle.fromDegrees(-180, -90, 180, 90) });
+      this.highlight = new ImageryLayer(provider, { magnificationFilter: TextureMagnificationFilter.NEAREST });
+      layers.add(this.highlight);
+    }
     this.viewer.scene.requestRender();
   }
 

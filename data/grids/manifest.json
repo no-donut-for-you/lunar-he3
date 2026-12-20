@@ -1953,5 +1953,146 @@
     "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)"
   },
   "he3UnconstrainedAboveLat": 70,
-  "images": "images/<layer>_{2048,1024}.webp: whole globe, equirectangular 2:1, lon -180 at left, north up, same colours as the tiles, transparent where no data"
+  "images": "images/<layer>_{2048,1024}.webp: whole globe, equirectangular 2:1, lon -180 at left, north up, same colours as the tiles, transparent where no data",
+  "he3_fine": {
+    "id": "he3_fine",
+    "model": "LHA-1.1",
+    "caveat": "same model as LHA-1.1, finer TiO2 input; the uncertainty is not smaller: calibration still on 9 sites",
+    "title": "Helium-3, near-side maria box at 400 m (LHA-1.1, finer TiO2 input)",
+    "units": "ppb",
+    "resolution": {
+      "ppd": 76,
+      "pixelDeg": 0.01315789,
+      "pixelMEquator": 399.0,
+      "width": 13680,
+      "height": 9120
+    },
+    "extent": {
+      "west": -90,
+      "south": -60,
+      "east": 90,
+      "north": 60,
+      "why": "near-side maria, where lunar companies look; no mare mask in the pipeline, so a box"
+    },
+    "cog": {
+      "he3_fine": "cog/he3_fine.tif",
+      "he3_fine_low": "cog/he3_fine_low.tif",
+      "he3_fine_high": "cog/he3_fine_high.tif",
+      "he3_fine_quality": "cog/he3_fine_quality.tif"
+    },
+    "tiles": {
+      "url": "tiles/he3_fine/{z}/{x}/{y}.webp",
+      "minimumLevel": 4,
+      "maximumLevel": 6,
+      "rectangle": {
+        "west": -90,
+        "south": -60,
+        "east": 90,
+        "north": 60
+      },
+      "use": "draw over tiles/he3 (z0-3), only inside the rectangle; same colours (helio ramp)",
+      "countByZoom": {
+        "4": 184,
+        "5": 619,
+        "6": 2242
+      }
+    },
+    "sizes": {
+      "cogMB": 459.2,
+      "tilesMB": 12.3,
+      "tiles": 3045
+    },
+    "inputs": {
+      "tio2": "LROC WAC TiO2 at native 1/76 deg (~400 m), Sato et al. (2017) Icarus 296, 216-238, doi:10.1016/j.icarus.2017.06.013, the same 8 PDS tiles as LHA-1.1, no averaging",
+      "blend": "WAC/Lunar Prospector blend weight of LHA-1.1 (16 ppd, sigma 0.25 deg), bilinear to 76 ppd; Lunar Prospector TiO2 (Prettyman et al. 2006) smoothed as in LHA-1.1, bilinear",
+      "fluence": "Fn of LHA-1.1 evaluated at each pixel centre (analytic, s = 0.77)",
+      "calibration": "A = (0.6408 + 1.2999 T) Fn / 0.6491, B and C, w = 3.34 ppb: read from LHA-1.1, not refitted"
+    },
+    "quality": "he3_fine_quality: 0 = WAC share of the blend >= 0.5, 1 = mostly Lunar Prospector (range +1 ppb)",
+    "limits": [
+      "same model as LHA-1.1, finer TiO2 input; the uncertainty is not smaller: calibration still on 9 sites",
+      "WAC TiO2 below 2 wt% is a 1 wt% placeholder; inside WAC-dominated areas such pixels read 1 wt%",
+      "the low/high range is LHA-1.1's (leave-one-out RMSE 3.34 ppb plus model spread); a 400 m pixel does not have a 400 m-scale error",
+      "Chang'e-5 and Chang'e-6 checks of LHA-1.1 apply unchanged (map about 2.2x high at Chang'e-6)",
+      "values above 18 ppb are extrapolation, as in LHA-1.1"
+    ],
+    "consistency": {
+      "method": "mean of the 19 x 19 fine pixels in each 0.25 deg cell minus the published Int16 grid (0.01 ppb steps) over the box",
+      "tolerancePpb": 0.25,
+      "he3": {
+        "all": {
+          "cells": 345600,
+          "meanDiffPpb": -0.0001,
+          "meanAbsDiffPpb": 0.0026,
+          "rmsePpb": 0.0057,
+          "p95AbsPpb": 0.0049,
+          "p99AbsPpb": 0.0073,
+          "maxAbsPpb": 1.1581,
+          "shareWithinTolerance": 0.9999,
+          "meanAbsDiffRelative": 0.0008
+        },
+        "wacCells": {
+          "cells": 84375,
+          "meanDiffPpb": -0.0001,
+          "meanAbsDiffPpb": 0.0028,
+          "rmsePpb": 0.0043,
+          "p95AbsPpb": 0.0056,
+          "p99AbsPpb": 0.009,
+          "maxAbsPpb": 0.6807,
+          "shareWithinTolerance": 1.0,
+          "meanAbsDiffRelative": 0.0004
+        }
+      },
+      "he3_low": {
+        "all": {
+          "cells": 345600,
+          "meanDiffPpb": 0.0125,
+          "meanAbsDiffPpb": 0.0129,
+          "rmsePpb": 0.0402,
+          "p95AbsPpb": 0.097,
+          "p99AbsPpb": 0.1954,
+          "maxAbsPpb": 0.5179,
+          "shareWithinTolerance": 0.9974,
+          "meanAbsDiffRelative": 0.0181
+        },
+        "wacCells": {
+          "cells": 84375,
+          "meanDiffPpb": 0.0478,
+          "meanAbsDiffPpb": 0.0492,
+          "rmsePpb": 0.0798,
+          "p95AbsPpb": 0.1855,
+          "p99AbsPpb": 0.2522,
+          "maxAbsPpb": 0.5179,
+          "shareWithinTolerance": 0.9893,
+          "meanAbsDiffRelative": 0.0175
+        }
+      },
+      "he3_high": {
+        "all": {
+          "cells": 345600,
+          "meanDiffPpb": 0.0012,
+          "meanAbsDiffPpb": 0.0037,
+          "rmsePpb": 0.0103,
+          "p95AbsPpb": 0.0113,
+          "p99AbsPpb": 0.0277,
+          "maxAbsPpb": 2.3884,
+          "shareWithinTolerance": 0.9999,
+          "meanAbsDiffRelative": 0.0005
+        },
+        "wacCells": {
+          "cells": 84375,
+          "meanDiffPpb": 0.0052,
+          "meanAbsDiffPpb": 0.0067,
+          "rmsePpb": 0.0115,
+          "p95AbsPpb": 0.0232,
+          "p99AbsPpb": 0.0393,
+          "maxAbsPpb": 1.2323,
+          "shareWithinTolerance": 1.0,
+          "meanAbsDiffRelative": 0.0006
+        }
+      },
+      "pass": true
+    },
+    "doc": "research/he3-fine.md"
+  }
 }

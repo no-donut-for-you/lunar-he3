@@ -5,10 +5,13 @@ import { distanceKm } from '../geo';
 import { DEFAULTS, kgInCircle, LITERS_PER_KG, soilTonnesPerKg } from '../he3';
 import type { Mission, Point, Stats } from '../types';
 import { Facts } from './Facts';
+import { GroundFacts } from './GroundFacts';
+import type { Ground } from '../ground';
 
 interface Props {
   t: ClientT; f: Format; point: Point; radiusKm: number; onRadius: (km: number) => void;
   stats: Record<string, Stats | null>; missions: Mission[]; price: { low: number; high: number }; methodHref: string; children?: preact.ComponentChildren;
+  ground: Ground | null; groundLoading: boolean; placeHref: string | null;
 }
 
 function Slider(p: { label: string; value: number; min: number; max: number; step: number; shown: string; onChange: (v: number) => void }) {
@@ -69,6 +72,8 @@ export function ReportMore(p: Props) {
       )}
       <h3>{t('report.conditions')}</h3>
       <Facts t={t} f={f} v={means} />
+      <h3>{t('report.ground')}</h3>
+      <GroundFacts t={t} f={f} g={p.ground} loading={p.groundLoading} />
       {near.length > 0 && (
         <>
           <h3>{t('report.missions')}</h3>
@@ -78,7 +83,7 @@ export function ReportMore(p: Props) {
         </>
       )}
       {p.children}
-      <p class="provenance"><a href={p.methodHref}>{t('report.method')}</a></p>
+      <p class="provenance">{p.placeHref && <><a href={p.placeHref}>{t('report.placePage')}</a> · </>}<a href={p.methodHref}>{t('report.method')}</a></p>
     </div>
   );
 }

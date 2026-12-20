@@ -1,0 +1,138 @@
+---
+import Base from '@/layouts/Base.astro';
+import LearnHead from '@/components/learn/LearnHead.astro';
+import CiteBox from '@/components/learn/CiteBox.astro';
+import NumberKind from '@/components/ui/NumberKind.astro';
+import NextStep from '@/components/ui/NextStep.astro';
+import { localDate, pageCitation } from '@/components/learn/cite';
+import { independentRows, looRows, registered, rmse, type ScoreRow } from '@/components/learn/predictions';
+import { manifest } from '@/story/legends';
+import sites from '@/data/sites.json';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+import { translator } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const t = translator(locale);
+const n1 = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n2 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 2 });
+const nm = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+const model = String(manifest().model ?? registered.model);
+const loo = looRows();
+const ind = independentRows();
+const fitLoo = (manifest().layers?.he3 as { fit?: { A?: { looRmse?: number } } } | undefined)?.fit?.A?.looRmse ?? rmse(loo);
+const siteOf = (name: string) => (sites as Array<{ id: string; sample?: string }>).find((s) => s.sample === name)?.id;
+const name = (n: string) => { const id = siteOf(n); return id ? t(`sites.${id}.name`) : n; };
+const placeHref = (n: string) => { const id = siteOf(n); return id ? href(locale, `place/${id}`) : null; };
+const range = (r: { low: number; high: number }) => t('inspect.range', { low: n1.format(r.low), high: n1.format(r.high) });
+const rows: Array<ScoreRow & { label: string }> = [...loo, ...ind].map((r) => ({ ...r, label: name(r.name) }));
+const date = localDate(registered.registered, locale);
+const cite = pageCitation(t, locale, 'learn/predictions');
+---
+<Base locale={locale} title={t('predict.title')} description={t('predict.lead')}>
+  <div class="wrap preds">
+    <LearnHead locale={locale} t={t} title={t('predict.title')} crumb={t('predict.title')} lead={t('predict.lead')} chip={t('method.model', { model })} />
+
+    <section aria-labelledby="ret-h" class="block">
+      <h2 id="ret-h">{t('predict.returnedTitle')}</h2>
+      <p class="muted">{t('predict.returnedLead')}</p>
+      <p class="summary">{t('predict.summary', { loo: loo.filter((r) => r.inside).length, looN: loo.length, ind: ind.filter((r) => r.inside).length, indN: ind.length, rmse: n2.format(rmse(loo)) })}</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="ret-h">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t('predict.col.site')}</th><th scope="col">{t('predict.col.test')}</th>
+              <th scope="col">{t('predict.col.central')} <NumberKind t={t} kind="modelled" /></th><th scope="col">{t('predict.col.range')}</th>
+              <th scope="col">{t('predict.col.measured')} <NumberKind t={t} kind="measured" /></th><th scope="col">{t('predict.col.result')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => {
+              const h = placeHref(r.name);
+              return (
+                <tr>
+                  <th scope="row">{h ? <a href={h}>{r.label}</a> : r.label}{r.source && <span class="src"> ({r.source})</span>}</th>
+                  <td>{t(`predict.test.${r.test}`)}</td>
+                  <td class="num">{n1.format(r.central)}</td>
+                  <td class="num">{range(r)}</td>
+                  <td class="num">{nm.format(r.measured)}</td>
+                  <td class={r.inside ? 'in' : 'out'}>{t(r.inside ? 'predict.inside' : 'predict.outside')}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">{t('predict.rangeNote', { model, rmse: n2.format(fitLoo) })}</p>
+    </section>
+
+    <section aria-labelledby="reg-h" class="block">
+      <h2 id="reg-h">{t('predict.registeredTitle', { date, model: registered.model })}</h2>
+      <p class="muted">{t('predict.registeredLead')}</p>
+      <ol class="regs">
+        {registered.predictions.map((p) => (
+          <li id={p.id} class="reg card">
+            <div class="reg-head">
+              <h3>{p.mission}</h3>
+              <span class="label-mono muted">{p.operator} · {p.date}</span>
+            </div>
+            <dl>
+              <div><dt>{t('predict.col.area')}</dt><dd>{t(`predict.area.${p.id}`)}{'place' in p && p.place && <> · <a class="pl" href={href(locale, `place/${p.place}`)}>{t('report.placePage')}</a></>}</dd></div>
+              <div>
+                <dt>{t('predict.col.value')}</dt>
+                <dd>
+                  {p.status === 'estimate' && p.central != null && p.low != null && p.high != null ? (
+                    <><strong class="num">{t('predict.valueRange', { c: n1.format(p.central), low: n1.format(p.low), high: n1.format(p.high) })}</strong> <NumberKind t={t} kind="modelled" />
+                      <span class="muted sub">{t('predict.areaMean', { km: p.radiusKm ?? 0 })}</span></>
+                  ) : <strong>{t(p.status === 'polar' ? 'predict.noEstimate' : 'predict.notPublic')}</strong>}
+                </dd>
+              </div>
+              <div><dt>{t('predict.col.measures')}</dt><dd>{t(`predict.measures.${p.measures}`)}</dd></div>
+              <div><dt>{t('predict.col.score')}</dt><dd>{t(p.status === 'estimate' ? (p.measures === 'none' ? 'predict.score.later' : 'predict.score.open') : 'predict.score.none')}</dd></div>
+              <div>
+                <dt>{t('predict.col.source')}</dt>
+                <dd><ul class="srcs">{p.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul></dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ol>
+      <p class="note">{t('predict.rule')} <a href="/predictions.json" download>{t('predict.file')}</a></p>
+    </section>
+
+    <CiteBox t={t} text={cite.text} accessed={cite.accessed} />
+    <div class="end"><NextStep kicker={t('nextStep')} title={t('learn.next.method.title')} body={t('learn.next.method.body')} href={href(locale, 'learn/method')} cta={t('learn.next.method.cta')} /></div>
+  </div>
+</Base>
+<style>
+  .preds { padding-bottom: var(--s-9); max-width: 72rem; }
+  .block { margin-top: var(--s-7); }
+  h2 { font-size: var(--fs-h2, 1.6rem); margin: 0 0 var(--s-3); font-weight: 600; }
+  .muted { color: var(--text-2); max-width: 68ch; }
+  .summary { font-size: 1.0625rem; margin: var(--s-4) 0; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .scroll:focus-visible { outline: 2px solid var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); }
+  th, td { text-align: start; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { color: var(--text-2); font-weight: 500; white-space: nowrap; }
+  tbody th { font-weight: 600; }
+  tbody th a { color: var(--text); }
+  .src { color: var(--text-2); font-weight: 400; }
+  .num { font-family: var(--mono); white-space: nowrap; }
+  .in { color: var(--ok); }
+  .out { color: var(--accent); font-weight: 600; }
+  .note { color: var(--text-2); font-size: var(--fs-small); margin: var(--s-4) 0 0; max-width: 72ch; }
+  .note a { color: var(--info); }
+  .regs { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); }
+  .reg { padding: var(--s-5); scroll-margin-top: 80px; }
+  .reg:target { border-color: var(--accent); }
+  .reg-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: var(--s-3); }
+  h3 { margin: 0; font-size: 1.125rem; }
+  dl { margin: 0; display: grid; gap: 10px; font-size: var(--fs-small); }
+  dt { color: var(--text-2); }
+  dd { margin: 2px 0 0; }
+  .sub { display: block; font-size: var(--fs-label); }
+  .srcs { margin: 0; padding-inline-start: 1.1em; }
+  .srcs a, .pl { color: var(--info); overflow-wrap: anywhere; }
+  .end { margin-top: var(--s-7); }
+</style>

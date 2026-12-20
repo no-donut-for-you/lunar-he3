@@ -1109,7 +1109,7 @@
     },
     {
       "date": "2026-08-12",
-      "title": "Magna Petra instrument moves off ispace Mission 3",
+      "predict": "msolo", "title": "Magna Petra instrument moves off ispace Mission 3",
       "detail": "ispace said the helium-3 instrument will fly on Mission 4 or later, planned for 2029. Mission 3 is now planned for 2028.",
       "category": "mission",
       "confidence": "verified",
@@ -1119,7 +1119,7 @@
     },
     {
       "date": "2026-08-23",
-      "title": "Chang'e-7 delayed",
+      "predict": "change7", "title": "Chang'e-7 delayed",
       "detail": "China missed its 2026 launch window. The south pole mission moved to 2027.",
       "category": "mission",
       "confidence": "secondary",
@@ -1160,7 +1160,7 @@
     },
     {
       "date": "2027-01",
-      "title": "Griffin-1 launch (no earlier than January 2027)",
+      "predict": "griffin1", "title": "Griffin-1 launch (no earlier than January 2027)",
       "detail": "Will carry the first camera built to look for helium-3 on the Moon. It lands near the south pole, where our map makes no claim.",
       "category": "mission",
       "confidence": "uncertain",
@@ -1171,7 +1171,7 @@
     },
     {
       "date": "2028",
-      "title": "Interlune extraction test and Artemis IV (planned)",
+      "predict": "prospect", "title": "Interlune extraction test and Artemis IV (planned)",
       "detail": "Interlune plans its first helium-3 extraction on the Moon. NASA plans the first crewed landing since 1972. Bluefors deliveries may start, possibly with helium-3 from Earth (Cold Capture).",
       "category": "mission",
       "confidence": "uncertain",

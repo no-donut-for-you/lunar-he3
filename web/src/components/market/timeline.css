@@ -67,3 +67,4 @@
   .tl-grid .tl-hint-past { grid-row: 4; grid-column: 1 / var(--today); justify-self: start; margin-top: var(--s-2); color: var(--text-2); }
   .tl-grid .tl-hint-future { grid-row: 6; grid-column: var(--next) / -1; justify-self: end; margin-top: var(--s-2); }
 }
+.tl-predict { margin-inline-end: 12px; }
