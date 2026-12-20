@@ -1,56 +1,55 @@
 ---
 import Base from '@/layouts/Base.astro';
-import HubCards from '@/components/learn/HubCards.astro';
+import HubRows from '@/components/learn/HubRows.astro';
 import CalibrationChart from '@/components/learn/CalibrationChart.astro';
-import MostAsked from '@/components/learn/MostAsked.astro';
 import NextStep from '@/components/ui/NextStep.astro';
 import { hubCards } from '@/components/learn/hub';
 import { calibrationFacts } from '@/components/learn/calibration';
-import { splitEm } from '@/story/page';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { translator } from '@/i18n/t';
 import { href } from '@/i18n/paths';
-import { getDoc } from '@/i18n/docs';
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
 const cards = await hubCards(t, locale);
-const TOP = ['what-is-it', 'how-much', 'how-sure', 'worth-mining', 'price', 'where-best'];
-const qs = (await getDoc(locale, 'faq'))?.data.questions ?? [];
-const top = [...TOP.map((id) => qs.find((q) => q.id === id)).filter((q) => !!q), ...qs].filter((q, i, a) => a.indexOf(q) === i).slice(0, 6);
 const f = calibrationFacts();
 const n1 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 });
-const [pre, em, post] = splitEm(t('learn.heading'), t('learn.headingEm'));
+const more = [
+  { href: href(locale, 'learn/predictions'), title: t('predict.title'), body: t('predict.hubLead') },
+  { href: href(locale, 'learn/glossary'), title: t('learn.glossary'), body: t('learn.glossaryLead') },
+];
 ---
 <Base locale={locale} title={t('learn.title')} description={t('learn.intro')}>
-  <div class="wrap wide hub">
+  <div class="wrap hub">
     <header class="head">
-      <p class="label-mono kick">{t('learn.kicker')}</p>
-      <h1 class="display">{pre}{em && <em>{em}</em>}{post}</h1>
+      <p class="kick">{t('learn.title')}</p>
+      <h1 class="display">{t('learn.heading')}</h1>
       <p class="lead">{t('learn.intro')}</p>
     </header>
-    <HubCards t={t} cards={cards} label={t('learn.stepsLabel')} />
-    <div class="pair">
-      <CalibrationChart t={t} locale={locale} id="cal" title={t('learn.chart.title')}>
-        <p class="plain"><strong>{t('learn.chart.plainLabel')}</strong> {t('learn.chart.plain', { loo: n1.format(f.loo), ratio: n1.format(f.ratio) })}</p>
+    <HubRows cards={cards} label={t('learn.stepsLabel')} />
+    <ul class="more">
+      {more.map((m) => <li><a class="link" href={m.href}>{m.title}</a> <span>{m.body}</span></li>)}
+    </ul>
+    <div class="chart">
+      <CalibrationChart t={t} locale={locale} id="cal" title={t('learn.chart.title')} split>
+        <p slot="text">{t('learn.chart.short', { loo: n1.format(f.loo) })}</p>
+        <p class="plain">{t('learn.chart.plain', { loo: n1.format(f.loo), ratio: n1.format(f.ratio) })}</p>
       </CalibrationChart>
-      <MostAsked t={t} locale={locale} questions={top} total={qs.length} />
     </div>
-    <p class="gloss"><a href={href(locale, 'learn/predictions')}>{t('predict.title')}</a><span>{t('predict.hubLead')}</span></p>
-    <p class="gloss"><a href={href(locale, 'learn/glossary')}>{t('learn.glossary')}</a><span>{t('learn.glossaryLead')}</span></p>
-    <NextStep kicker={t('nextStep')} title={t('learn.next.method.title')} body={t('learn.next.method.body')} href={href(locale, 'learn/method')} cta={t('learn.next.method.cta')} />
+    <NextStep kicker={t('nextStep')} title={t('learn.next.atlas.title')} body={t('learn.next.atlas.body')} href={href(locale, 'atlas')} cta={t('learn.next.atlas.cta')} />
   </div>
 </Base>
 <style>
-  .hub { padding-bottom: var(--s-9); }
+  .wrap.hub { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
+  @media (min-width: 1800px) { .wrap.hub { max-width: 2000px; padding-inline: 80px; } }
   .head { padding-block: var(--s-8) var(--s-7); max-width: 64rem; }
-  .kick { margin: 0 0 var(--s-4); color: var(--accent); }
-  h1 { font-size: clamp(2.75rem, 1.6rem + 4.4vw, 5.25rem); margin: 0; }
-  .lead { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); color: var(--text-2); margin: var(--s-5) 0 0; max-width: 54ch; }
-  .pair { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--s-4); margin-top: var(--s-4); align-items: start; }
-  .gloss { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); margin: var(--s-6) 0; color: var(--text-2); }
-  .gloss + .gloss { margin-top: calc(-1 * var(--s-4)); }
-  .gloss a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; color: var(--info); }
-  @media (max-width: 1000px) { .pair { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .head { padding-block: var(--s-6) var(--s-5); } }
+  .kick { margin: 0 0 var(--s-3); color: var(--text-2); font-size: var(--fs-small); }
+  h1 { font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.5rem); letter-spacing: -0.04em; margin: 0; }
+  .lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); color: var(--text-2); margin: var(--s-5) 0 0; max-width: 52ch; }
+  .more { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; gap: var(--s-2); }
+  .more li { color: var(--text-2); font-size: var(--fs-ui); }
+  .more .link { color: var(--text); font-size: var(--fs-ui); display: inline-flex; min-height: 32px; align-items: center; margin-inline-end: var(--s-2); }
+  .chart { margin-block: var(--s-9) var(--s-8); }
+  .plain { margin-bottom: var(--s-4) !important; max-width: 72ch; }
+  @media (max-width: 560px) { .head { padding-block: var(--s-6) var(--s-5); } .chart { margin-block: var(--s-7); } }
 </style>

@@ -3,7 +3,7 @@ import type { T } from '@/i18n/t';
 interface Props { t: T; text: string; heading?: string; accessed?: string; id?: string }
 const { t, text, heading = t('learn.cite.title'), accessed, id = 'cite' } = Astro.props;
 ---
-<aside class="cite card" aria-labelledby={`${id}-title`}>
+<aside class="cite" aria-labelledby={`${id}-title`}>
   <h2 id={`${id}-title`}>{heading}</h2>
   <p class="text" data-cite data-accessed={accessed}>{text}</p>
   <div class="row">
@@ -30,9 +30,9 @@ const { t, text, heading = t('learn.cite.title'), accessed, id = 'cite' } = Astr
   }
 </script>
 <style>
-  .cite { margin-top: var(--s-8); padding: var(--s-5); }
-  h2 { font-size: var(--fs-h3); margin: 0 0 var(--s-3) !important; }
-  .text { font-family: var(--mono); font-size: var(--fs-small); color: var(--text-2); background: var(--bg-3); border-radius: var(--r-sm); padding: var(--s-3) var(--s-4); margin: 0 0 var(--s-4); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .cite { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line-2); }
+  h2 { font-family: var(--display); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 var(--s-3) !important; }
+  .text { color: var(--text-2); font-size: var(--fs-ui); margin: 0 0 var(--s-2); overflow-wrap: anywhere; white-space: pre-wrap; }
   .row { display: flex; align-items: center; gap: var(--s-3); }
-  .status { color: var(--ok); font-size: var(--fs-small); }
+  .status { color: var(--text-2); font-size: var(--fs-small); }
 </style>

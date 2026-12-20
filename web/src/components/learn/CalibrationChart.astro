@@ -1,15 +1,17 @@
 ---
 /**
  * "The map against every soil ever measured": one row per site with the map's range, its central value and
- * the measured soil. Chang'e-5 and Chang'e-6 are the independent checks (blue). The picture is hidden from
- * screen readers; the table under "See the numbers" carries the same values.
+ * the measured soil (design v2: white diamond measured, orange dot our estimate, light band our range, no box).
+ * Chang'e-5 and Chang'e-6 are the independent checks. The picture is hidden from screen readers; the table under
+ * "See the numbers" carries the same values. `split` puts the words and legend beside the plot (Learn hub).
  */
 import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
 import { calibrationRows, chartScale } from './calibration';
+import Accordion from '@/components/ui/Accordion.astro';
 import './calibration.css';
-interface Props { t: T; locale: Locale; id: string; title: string; level?: 2 | 3 | 4; chip?: string }
-const { t, locale, id, title, level = 2, chip } = Astro.props;
+interface Props { t: T; locale: Locale; id: string; title: string; level?: 2 | 3 | 4; chip?: string; split?: boolean }
+const { t, locale, id, title, level = 2, chip, split } = Astro.props;
 const rows = calibrationRows(t);
 const { max, ticks } = chartScale(rows);
 const at = (v: number) => `${((Math.max(0, v) / max) * 100).toFixed(2)}%`;
@@ -21,49 +23,49 @@ const measuredText = (r: (typeof rows)[number]) => r.measured.length === 2
   : nf.format(r.measured[0]);
 const H = `h${level}` as 'h2';
 ---
-<figure class="cal card" aria-labelledby={`${id}-title`}>
-  <div class="cal-head">
-    <div>
-      <p class="label-mono cal-kicker">{t('learn.chart.kicker')}</p>
-      <H id={`${id}-title`} class="cal-title">{title}</H>
+<figure class:list={['cal', { split }]} aria-labelledby={`${id}-title`}>
+  <div class="cal-text">
+    <p class="cal-kicker">{t('learn.chart.kicker')}</p>
+    <H id={`${id}-title`} class="cal-title">{title}</H>
+    <slot name="text" />
+    {chip && <p class="cal-chip">{chip}</p>}
+    <ul class="legend">
+      <li><span class="k dia"></span>{t('learn.chart.legend.measured')}</li>
+      <li><span class="k dot"></span>{t('learn.chart.legend.central')}</li>
+      <li><span class="k band"></span>{t('learn.chart.legend.range')}</li>
+      <li><span class="k chk">{t('learn.chart.check')}</span>{t('learn.chart.legend.independent')}</li>
+    </ul>
+  </div>
+  <div class="cal-plot">
+    <div class="plot" aria-hidden="true" style={`--cols:${ticks.length - 1}`}>
+      {rows.map((r) => (
+        <div class:list={['row', { ind: r.independent }]}>
+          <span class="site">{r.name}{r.independent && <span class="chk"> {t('learn.chart.check')}</span>}</span>
+          <span class="lane">
+            <span class="band" style={`inset-inline-start:${at(r.low)};width:calc(${at(r.high)} - ${at(r.low)})`}></span>
+            <span class="dot" style={`inset-inline-start:${at(r.central)}`}></span>
+            {r.measured.map((v, i) => <span class:list={['dia', { ring: i > 0 }]} style={`inset-inline-start:${at(v)}`}></span>)}
+          </span>
+        </div>
+      ))}
+      <div class="row axis">
+        <span></span>
+        <span class="lane">{ticks.map((v) => <span class="ax" style={`inset-inline-start:${at(v)}`}>{n1.format(v)}</span>)}</span>
+      </div>
       <p class="cal-unit">{t('learn.chart.unit')}</p>
     </div>
-    {chip && <span class="cal-chip label-mono">{chip}</span>}
-  </div>
-  <div class="plot" aria-hidden="true" style={`--cols:${ticks.length - 1}`}>
-    {rows.map((r) => (
-      <div class:list={['row', { ind: r.independent }]}>
-        <span class="site">{r.name}{r.independent && <span class="chk"> {t('learn.chart.check')}</span>}</span>
-        <span class="lane">
-          <span class="band" style={`inset-inline-start:${at(r.low)};width:calc(${at(r.high)} - ${at(r.low)})`}></span>
-          <span class="tick" style={`inset-inline-start:${at(r.central)}`}></span>
-          {r.measured.map((v, i) => <span class:list={['dot', { ring: i > 0 }]} style={`inset-inline-start:${at(v)}`}></span>)}
-        </span>
+    <Accordion id={`${id}-n`} title={t('learn.chart.table')} level={level === 2 ? 3 : 4}>
+      <slot />
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">{t('learn.chart.col.site')}</th><th scope="col">{t('learn.chart.col.measured')}</th><th scope="col">{t('learn.chart.col.central')}</th><th scope="col">{t('learn.chart.col.range')}</th><th scope="col">{t('learn.chart.col.used')}</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr><th scope="row">{r.name}</th><td>{measuredText(r)}</td><td>{n1.format(r.central)}</td><td>{range(r)}</td><td>{t(r.independent ? 'learn.chart.no' : 'learn.chart.yes')}</td></tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-    ))}
-    <div class="row axis">
-      <span></span>
-      <span class="lane">{ticks.map((v) => <span class="ax" style={`inset-inline-start:${at(v)}`}>{n1.format(v)}</span>)}</span>
-    </div>
+    </Accordion>
   </div>
-  <ul class="legend">
-    <li><span class="k dot"></span>{t('learn.chart.legend.measured')}</li>
-    <li><span class="k tick"></span>{t('learn.chart.legend.central')}</li>
-    <li><span class="k band"></span>{t('learn.chart.legend.range')}</li>
-    <li><span class="k dot ind"></span>{t('learn.chart.legend.independent')}</li>
-  </ul>
-  <details class="numbers">
-    <summary>{t('learn.chart.table')}</summary>
-    <div class="scroll">
-      <table>
-        <thead><tr><th scope="col">{t('learn.chart.col.site')}</th><th scope="col">{t('learn.chart.col.measured')}</th><th scope="col">{t('learn.chart.col.central')}</th><th scope="col">{t('learn.chart.col.range')}</th><th scope="col">{t('learn.chart.col.used')}</th></tr></thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr><th scope="row">{r.name}</th><td>{measuredText(r)}</td><td>{n1.format(r.central)}</td><td>{range(r)}</td><td>{t(r.independent ? 'learn.chart.no' : 'learn.chart.yes')}</td></tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </details>
-  <slot />
 </figure>

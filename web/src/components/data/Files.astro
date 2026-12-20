@@ -4,7 +4,7 @@ import { fmtBytes, type ReleaseFile } from './release';
 interface Props { t: T; lang: string; files: ReleaseFile[] }
 const { t, lang, files } = Astro.props;
 ---
-<ol class="files card">
+<ol class="files">
   {files.map((f) => (
     <li>
       <div class="name">
@@ -22,9 +22,9 @@ const { t, lang, files } = Astro.props;
   ))}
 </ol>
 <style>
-  .files { list-style: none; margin: var(--s-4) 0 var(--s-6); padding: 0; overflow: hidden; font-size: var(--fs-small); }
-  .files li { padding: var(--s-4) var(--s-5); margin: 0; }
-  .files li + li { border-top: 1px solid var(--line); }
+  .files { list-style: none; margin: var(--s-4) 0 var(--s-6); padding: 0; overflow: hidden; font-size: var(--fs-small); border-top: 1px solid var(--line); }
+  .files li { padding: var(--s-4) 0; margin: 0; }
+  .files li { border-bottom: 1px solid var(--line); }
   .name a, .name > span:first-child { font-family: var(--mono); font-weight: 600; font-size: var(--fs-ui); }
   .what { display: block; color: var(--muted); }
   dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2) var(--s-5); margin: var(--s-3) 0 0; }

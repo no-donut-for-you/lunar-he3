@@ -474,7 +474,7 @@
     "sources": "Sources",
     "methodLead": "What goes into the map, the formula, and how sure we are.",
     "glossaryLead": "Every word on this site in one plain sentence.",
-    "faqLead": "Honest answers to the questions people ask most.",
+    "faqLead": "The questions people ask most. One short answer each, with a link if you want more.",
     "aboutLead": "Who makes Helunar, data credits, license and how to cite.",
     "onThisPage": "On this page",
     "cite": {
@@ -495,11 +495,8 @@
     "az": "Jump to letter",
     "linkTo": "Link to {term}",
     "heading": "How we know, and how sure we are.",
-    "intro": "Nobody has measured helium-3 across the whole Moon. These pages explain how the map is estimated and where each number comes from, so you can judge it yourself. Go in order, or jump.",
-    "mostAsked": "Most asked",
+    "intro": "Nobody has measured helium-3 across the whole Moon. These pages show how the map is estimated, so you can judge it yourself.",
     "dataPage": "Data and downloads",
-    "kicker": "Step 04 · Check the science",
-    "headingEm": "how sure",
     "stepsLabel": "Learn, step by step",
     "trail": "You are here",
     "cards": {
@@ -512,19 +509,8 @@
       "aboutTitle": "About and credits",
       "about": "Who makes Helunar and whose data it uses"
     },
-    "state": {
-      "read": "Read",
-      "next": "Next for you"
-    },
     "time": {
       "method": "{short} min short · {full} min full"
-    },
-    "fullAnswer": "Full answer",
-    "allN": "All {n} questions",
-    "mistake": {
-      "title": "Found a mistake?",
-      "body": "Corrections and new data are welcome. Every change is logged with the model version.",
-      "link": "See the change log"
     },
     "chart": {
       "kicker": "How sure, in one picture",
@@ -553,7 +539,8 @@
       "no": "No, independent check",
       "two": "{a} ({sa}) and {b} ({sb})",
       "plainLabel": "In plain words:",
-      "plain": "left out of the fit in turn, the landing sites are off by about {loo} ppb, and the range held {{cov.cal}} of {{cov.calN}} of them, roughly a 3 in 4 chance. At Chang'e-6, the one new site we can score, the map reads about {ratio} times the measured value. Chang'e-5 is not scored while its two studies disagree."
+      "plain": "left out of the fit in turn, the landing sites are off by about {loo} ppb, and the range held {{cov.cal}} of {{cov.calN}} of them, roughly a 3 in 4 chance. At Chang'e-6, the one new site we can score, the map reads about {ratio} times the measured value. Chang'e-5 is not scored while its two studies disagree.",
+      "short": "Left out of the fit in turn, the landing sites are off by about {loo} ppb. The range held {{cov.cal}} of {{cov.calN}} of them: roughly a 3 in 4 chance, not a certainty."
     },
     "next": {
       "method": {
@@ -571,18 +558,17 @@
         "body": "Open the atlas, tap any spot and see its range.",
         "cta": "Open the atlas"
       }
-    }
+    },
+    "faqChapter": "Read chapter {n} of the story"
   },
   "footer": {
-    "data": "Data: NASA, USGS, JAXA, ISRO and published research. Estimates, not measurements.",
-    "open": "Open data, open method.",
-    "cite": "Cite this",
     "mission": "An open atlas of helium-3 on the Moon: where it may be, how much, and what it would take to get it.",
     "explore": "Explore",
     "sources": "Data and credits",
     "license": "Data CC BY 4.0 · Model {{model}}",
     "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO and published research.",
-    "analytics": "We use Google Analytics to count visits and see which pages people use."
+    "analytics": "We use Google Analytics to count visits and see which pages people use.",
+    "madeBy": "Made by {name}"
   },
   "units": {
     "ppb": "ppb",
@@ -745,12 +731,16 @@
     "cite": "How to cite",
     "contact": "Contact",
     "contactBody": "Corrections, data and research collaborations are welcome.",
-    "who": "Who makes this",
-    "whoBody": "Helunar is an independent project. It is not run by a space agency, a university or a company. The method and the data are public, so anyone can check every number. The code is not public yet; it will be published, with a DOI for each release.",
+    "whoBody": "It is not run by a space agency, a university or a company. The method, the data and the code are public, so anyone can check every number.",
     "changes": "Change log",
     "changesBody": "Model {{model}} ({{modelDate}}) follows titanium alone: the version that also gave the far side more solar wind, the central map of {{prevModel}}, is kept as an alternative, because the one far-side soil measured so far does not support it. The low end of the range now stops at {{floor}} ppb, an assumption we state, and every helium-3 layer is empty above 70° latitude. {{prevModel}} ({{prevDate}}) stays downloadable unchanged.",
     "changesLink": "Full change log and downloads",
-    "contactSoon": "Contact address coming at launch."
+    "maker": {
+      "title": "Made by {name}",
+      "body": "Helunar is an independent project by someone who is not a scientist. It is built only from public data and published research, and it is open to correction.",
+      "repo": "Code and data on GitHub"
+    },
+    "whyTitle": "Why it exists"
   },
   "pro": {
     "title": "For professionals",
@@ -833,7 +823,6 @@
     "meta": "Release {id} · {date}",
     "release": "Release {id}",
     "zipLead": "One zip with every 0.25° GeoTIFF, sites.csv, the compact grids, the manifest, the citation file and the change log. The 400 m near-side files are separate downloads (below).",
-    "zip": "Download everything ({size})",
     "missing": "The {id} files are being prepared. They will be listed here as soon as they are published.",
     "apiTitle": "No API yet.",
     "api": "The grids are the API: every value the atlas shows can be read from these files with a few lines of code.",
@@ -854,7 +843,6 @@
     "qgis4": "Use Identify Features and click a cell to read its value.",
     "verifyTitle": "Check your download",
     "verify": "In the folder with the files, this command compares every file with its SHA-256 checksum:",
-    "citeTitle": "How to cite the data",
     "citeText": "{authors} ({year}). {title}, model {version}.",
     "changelog": "Change log",
     "changelogEnglish": "The change log is written in English.",
@@ -893,7 +881,16 @@
     "fineTitle": "Near-side detail, about 400 m",
     "fineLead": "The same model on finer titanium, from 60° S to 60° N and 90° W to 90° E, as Cloud Optimized GeoTIFFs. They are too large for the zip, so each is a separate download. The uncertainty is the same as on the 0.25° map.",
     "sitesTitle": "Measured sites (CSV)",
-    "sitesLead": "One row per soil with measured helium-3: the published value and its source, the map at the landing point and in its 0.25° cell, the leave-one-out prediction and the result. Chang'e-5 has one row with both published values and is not scored."
+    "sitesLead": "One row per soil with measured helium-3: the published value and its source, the map at the landing point and in its 0.25° cell, the leave-one-out prediction and the result. Chang'e-5 has one row with both published values and is not scored.",
+    "everything": "Everything, release {id}",
+    "zipShort": "{n} GeoTIFF grids, sites.csv, manifest, citation file and change log · {size}",
+    "zipCta": "Download zip",
+    "zipMore": "What is in the zip",
+    "showAll": "Show all {n} files",
+    "get": "Download {name}",
+    "pyTitle": "Read it in Python",
+    "citeShort": "How to cite",
+    "details": "Licences, credits and checksums"
   },
   "kind": {
     "measured": "Measured",
@@ -959,7 +956,6 @@
   "method": {
     "model": "Model {model}",
     "updated": "Updated {date}",
-    "reading": "Reading",
     "minLeft": "{n} min left",
     "mode": {
       "label": "Level of detail",

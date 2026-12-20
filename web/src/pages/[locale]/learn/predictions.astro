@@ -49,7 +49,7 @@ const result = (r: ScoreRow) => r.inside === null ? { cls: 'ns', text: t('predic
 const cite = pageCitation(t, locale, 'learn/predictions');
 ---
 <Base locale={locale} title={t('predict.title')} description={t('predict.lead')}>
-  <div class="wrap wide preds">
+  <div class="wrap preds">
     <LearnHead locale={locale} t={t} title={t('predict.title')} crumb={t('predict.title')} lead={t('predict.lead')} chip={t('method.model', { model })} />
 
     <section aria-labelledby="ret-h" class="block">
@@ -91,7 +91,7 @@ const cite = pageCitation(t, locale, 'learn/predictions');
       <p class="muted">{t('predict.registeredLead')}</p>
       <ol class="regs">
         {registered.predictions.map((p) => (
-          <li id={p.id} class="reg card">
+          <li id={p.id} class="reg">
             <div class="reg-head">
               <h3>{p.mission}</h3>
               <span class="label-mono muted">{p.operator} · {p.date}</span>
@@ -146,12 +146,13 @@ const cite = pageCitation(t, locale, 'learn/predictions');
   </div>
 </Base>
 <style>
-  .preds { padding-bottom: var(--s-9); max-width: 72rem; }
+  .wrap.preds { padding-bottom: var(--s-9); max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
+  .preds > :global(*) { max-width: 72rem; }
   .block { margin-top: var(--s-7); }
   h2 { font-size: var(--fs-h2, 1.6rem); margin: 0 0 var(--s-3); font-weight: 600; }
   .muted { color: var(--text-2); max-width: 68ch; }
   .summary { font-size: 1.0625rem; margin: var(--s-4) 0; }
-  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .scroll { overflow-x: auto; border-top: 1px solid var(--line); }
   .scroll:focus-visible { outline: 2px solid var(--accent); }
   table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); }
   th, td { text-align: start; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -160,16 +161,16 @@ const cite = pageCitation(t, locale, 'learn/predictions');
   tbody th a { color: var(--text); }
   .src { color: var(--text-2); font-weight: 400; }
   .num { font-family: var(--mono); white-space: nowrap; }
-  .in { color: var(--ok); }
-  .out { color: var(--accent); font-weight: 600; }
+  .in { color: var(--text); }
+  .out { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-2); }
   .ns { color: var(--text-2); }
   .how { margin: var(--s-4) 0 0; padding-inline-start: 1.4em; max-width: 72ch; display: grid; gap: var(--s-3); }
   .sha { font-family: var(--mono); overflow-wrap: anywhere; }
   .note { color: var(--text-2); font-size: var(--fs-small); margin: var(--s-4) 0 0; max-width: 72ch; }
-  .note a { color: var(--info); }
-  .regs { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); }
-  .reg { padding: var(--s-5); scroll-margin-top: 80px; }
-  .reg:target { border-color: var(--accent); }
+  .note a { color: var(--text); }
+  .regs { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); column-gap: var(--s-7); }
+  .reg { padding-block: var(--s-5); border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  .reg:target { border-top-color: var(--text); }
   .reg-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: var(--s-3); }
   h3 { margin: 0; font-size: 1.125rem; }
   dl { margin: 0; display: grid; gap: 10px; font-size: var(--fs-small); }
@@ -179,6 +180,6 @@ const cite = pageCitation(t, locale, 'learn/predictions');
   .now { border-top: 1px dashed var(--line-2); border-bottom: 1px dashed var(--line-2); padding: 8px 0; }
   .now dt { color: var(--text-2); }
   .srcs { margin: 0; padding-inline-start: 1.1em; }
-  .srcs a, .pl { color: var(--info); overflow-wrap: anywhere; }
+  .srcs a, .pl { color: var(--text); overflow-wrap: anywhere; }
   .end { margin-top: var(--s-7); }
 </style>

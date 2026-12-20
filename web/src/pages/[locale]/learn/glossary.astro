@@ -20,7 +20,7 @@ const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const science = (s?: string) => (s && !s.includes('TODO') ? s : '');
 ---
 <Base locale={locale} title={doc?.data.title ?? t('learn.glossary')} description={t('learn.glossaryLead')}>
-  <div class="wrap wide">
+  <div class="wrap gl">
     <LearnHead locale={locale} t={t} title={doc?.data.title ?? t('learn.glossary')} lead={t('learn.glossaryLead')} />
     {alphabetic && (
       <nav class="az" aria-label={t('learn.az')}>
@@ -51,16 +51,17 @@ const science = (s?: string) => (s && !s.includes('TODO') ? s : '');
 <style>
   .az { position: sticky; top: var(--header-h); z-index: 5; display: flex; flex-wrap: wrap; gap: 2px; padding-block: var(--s-3); background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: var(--s-5); }
   .az a, .az span { min-width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: var(--r-sm); font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
-  .az a { color: var(--text); } .az a:hover { background: var(--bg-3); }
+  .az a { color: var(--text); } .az a:hover { text-decoration: underline; }
   .az span { color: var(--line-2); }
+  .wrap.gl { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
   .glossary { max-width: 72ch; }
   .end { max-width: 72ch; margin: var(--s-8) 0 var(--s-9); }
   section { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-4); border-top: 1px solid var(--line); padding-top: var(--s-4); margin-top: var(--s-5); scroll-margin-top: calc(var(--header-h) + 64px); }
-  .letter { font-family: var(--display); font-weight: 600; font-size: 2.5rem; line-height: 1; color: var(--accent); margin: 0; }
+  .letter { font-family: var(--display); font-weight: 600; font-size: 2.5rem; line-height: 1; color: var(--text); margin: 0; }
   dl { margin: 0; }
   .term { padding-block: var(--s-3) var(--s-4); scroll-margin-top: calc(var(--header-h) + 72px); border-radius: var(--r-sm); }
   .term + .term { border-top: 1px solid var(--line); }
-  .term:target { background: var(--accent-soft); box-shadow: 0 0 0 8px var(--accent-soft); }
+  .term:target dfn { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
   dt { display: flex; align-items: baseline; gap: var(--s-2); font-weight: 600; font-size: var(--fs-h3); }
   dfn { font-style: normal; }
   .self { color: var(--muted); text-decoration: none; font-weight: 400; opacity: 0; transition: opacity var(--t-fast); }

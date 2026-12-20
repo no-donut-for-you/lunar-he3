@@ -474,7 +474,7 @@
     "sources": "Quellen",
     "methodLead": "Was in die Karte eingeht, die Formel und wie sicher wir sind.",
     "glossaryLead": "Jeder Begriff dieser Website in einem einfachen Satz.",
-    "faqLead": "Ehrliche Antworten auf die häufigsten Fragen.",
+    "faqLead": "Die Fragen, die am häufigsten gestellt werden. Je eine kurze Antwort, mit einem Link, wenn Sie mehr wissen möchten.",
     "aboutLead": "Wer Helunar macht, Datennachweise, Lizenz und Zitierweise.",
     "onThisPage": "Auf dieser Seite",
     "cite": {
@@ -495,11 +495,8 @@
     "az": "Buchstabe wählen",
     "linkTo": "Link zu {term}",
     "heading": "Woher wir es wissen und wie sicher wir sind.",
-    "intro": "Niemand hat Helium-3 auf dem ganzen Mond gemessen. Diese Seiten erklären, wie die Karte geschätzt wird und woher jede Zahl stammt, damit Sie selbst urteilen können. Lesen Sie der Reihe nach oder springen Sie direkt.",
-    "mostAsked": "Häufig gefragt",
+    "intro": "Niemand hat Helium-3 auf dem ganzen Mond gemessen. Diese Seiten zeigen, wie die Karte geschätzt wird, damit Sie selbst urteilen können.",
     "dataPage": "Daten und Downloads",
-    "kicker": "Schritt 04 · Die Wissenschaft prüfen",
-    "headingEm": "wie sicher",
     "stepsLabel": "Lernen, Schritt für Schritt",
     "trail": "Sie sind hier",
     "cards": {
@@ -512,19 +509,8 @@
       "aboutTitle": "Über uns und Nachweise",
       "about": "Wer Helunar macht und wessen Daten es nutzt"
     },
-    "state": {
-      "read": "Gelesen",
-      "next": "Als Nächstes für Sie"
-    },
     "time": {
       "method": "{short} Min. kurz · {full} Min. komplett"
-    },
-    "fullAnswer": "Ganze Antwort",
-    "allN": "Alle {n} Fragen",
-    "mistake": {
-      "title": "Einen Fehler gefunden?",
-      "body": "Korrekturen und neue Daten sind willkommen. Jede Änderung wird mit der Modellversion protokolliert.",
-      "link": "Zum Änderungsprotokoll"
     },
     "chart": {
       "kicker": "Wie sicher, in einem Bild",
@@ -553,7 +539,8 @@
       "no": "Nein, unabhängige Prüfung",
       "two": "{a} ({sa}) und {b} ({sb})",
       "plainLabel": "Einfach gesagt:",
-      "plain": "Der Reihe nach aus der Anpassung herausgenommen, liegt die Karte an den Landestellen um etwa {loo} ppb daneben, und die Spanne enthielt {{cov.cal}} von {{cov.calN}}, eine Wahrscheinlichkeit von etwa drei Vierteln. Bei Chang'e-6, dem einzigen neuen Ort, den wir bewerten können, zeigt die Karte etwa das {ratio}-Fache des Messwerts. Chang'e-5 wird nicht bewertet, solange sich seine beiden Studien widersprechen."
+      "plain": "Der Reihe nach aus der Anpassung herausgenommen, liegt die Karte an den Landestellen um etwa {loo} ppb daneben, und die Spanne enthielt {{cov.cal}} von {{cov.calN}}, eine Wahrscheinlichkeit von etwa drei Vierteln. Bei Chang'e-6, dem einzigen neuen Ort, den wir bewerten können, zeigt die Karte etwa das {ratio}-Fache des Messwerts. Chang'e-5 wird nicht bewertet, solange sich seine beiden Studien widersprechen.",
+      "short": "Lässt man jede Landestelle einmal aus der Anpassung weg, liegt die Karte dort um etwa {loo} ppb daneben. Der Bereich traf bei {{cov.cal}} von {{cov.calN}}: etwa 3 zu 4, keine Gewissheit."
     },
     "next": {
       "method": {
@@ -571,18 +558,17 @@
         "body": "Öffnen Sie den Atlas, tippen Sie auf einen Punkt und sehen Sie seine Spanne.",
         "cta": "Atlas öffnen"
       }
-    }
+    },
+    "faqChapter": "Kapitel {n} der Geschichte lesen"
   },
   "footer": {
-    "data": "Daten: NASA, USGS, JAXA, ISRO und veröffentlichte Forschung. Schätzungen, keine Messungen.",
-    "open": "Offene Daten, offene Methode.",
-    "cite": "Zitieren",
     "mission": "Ein offener Atlas des Helium-3 auf dem Mond: wo es liegen könnte, wie viel und was nötig wäre, um es zu gewinnen.",
     "explore": "Erkunden",
     "sources": "Daten und Nachweise",
     "license": "Daten CC BY 4.0 · Modell {{model}}",
     "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO und veröffentlichte Forschung.",
-    "analytics": "Wir verwenden Google Analytics, um Besuche zu zählen und zu sehen, welche Seiten genutzt werden."
+    "analytics": "Wir verwenden Google Analytics, um Besuche zu zählen und zu sehen, welche Seiten genutzt werden.",
+    "madeBy": "Gemacht von {name}"
   },
   "units": {
     "ppb": "ppb",
@@ -745,12 +731,16 @@
     "cite": "Zitierweise",
     "contact": "Kontakt",
     "contactBody": "Korrekturen, Daten und Forschungskooperationen sind willkommen.",
-    "who": "Wer steht dahinter",
-    "whoBody": "Helunar ist ein unabhängiges Projekt. Es wird von keiner Raumfahrtagentur, keiner Hochschule und keinem Unternehmen betrieben. Methode und Daten sind öffentlich, damit Sie jede Zahl selbst prüfen können. Der Code ist noch nicht öffentlich; er wird veröffentlicht, mit einem DOI für jedes Release.",
+    "whoBody": "Helunar wird weder von einer Raumfahrtagentur noch von einer Universität oder einem Unternehmen betrieben. Methode, Daten und Code sind öffentlich, sodass jede Zahl überprüfbar ist.",
     "changes": "Änderungen",
     "changesBody": "Modell {{model}} ({{modelDate}}) folgt allein dem Titan: Die Version, die der Rückseite zusätzlich mehr Sonnenwind gab, die zentrale Karte von {{prevModel}}, bleibt als Alternative erhalten, weil der bisher einzige gemessene Boden der Rückseite sie nicht stützt. Das untere Ende der Spanne endet jetzt bei {{floor}} ppb, einer Annahme, die wir offenlegen, und jede Helium-3-Ebene ist oberhalb von 70° Breite leer. {{prevModel}} ({{prevDate}}) bleibt unverändert herunterladbar.",
     "changesLink": "Alle Änderungen und Downloads",
-    "contactSoon": "Eine Kontaktadresse folgt zum Start."
+    "maker": {
+      "title": "Gemacht von {name}",
+      "body": "Helunar ist ein unabhängiges Projekt von jemandem, der kein Wissenschaftler ist. Es beruht nur auf öffentlichen Daten und veröffentlichter Forschung und ist offen für Korrekturen.",
+      "repo": "Code und Daten auf GitHub"
+    },
+    "whyTitle": "Warum es Helunar gibt"
   },
   "pro": {
     "title": "Für Fachleute",
@@ -833,7 +823,6 @@
     "meta": "Version {id} · {date}",
     "release": "Version {id}",
     "zipLead": "Ein ZIP mit allen GeoTIFFs zu 0,25°, sites.csv, den kompakten Rastern, dem Manifest, der Zitierdatei und den Änderungen. Die 400-m-Dateien der Vorderseite sind einzelne Downloads (unten).",
-    "zip": "Alles herunterladen ({size})",
     "missing": "Die Dateien von {id} werden gerade erstellt. Sie erscheinen hier, sobald sie veröffentlicht sind.",
     "apiTitle": "Noch keine API.",
     "api": "Die Raster sind die API: Jeder Wert, den der Atlas zeigt, lässt sich mit wenigen Zeilen Code aus diesen Dateien lesen.",
@@ -854,7 +843,6 @@
     "qgis4": "Mit „Objekte abfragen“ und einem Klick auf eine Zelle lesen Sie ihren Wert.",
     "verifyTitle": "Download prüfen",
     "verify": "Im Ordner mit den Dateien vergleicht dieser Befehl jede Datei mit ihrer SHA-256-Prüfsumme:",
-    "citeTitle": "So zitieren Sie die Daten",
     "citeText": "{authors} ({year}). {title}, model {version}.",
     "changelog": "Änderungen",
     "changelogEnglish": "Die Liste der Änderungen ist auf Englisch.",
@@ -893,7 +881,16 @@
     "fineTitle": "Detail der Vorderseite, etwa 400 m",
     "fineLead": "Dasselbe Modell mit feinerem Titan, von 60° S bis 60° N und 90° W bis 90° O, als Cloud Optimized GeoTIFFs. Sie sind zu groß für das ZIP, daher ist jede Datei ein eigener Download. Die Unsicherheit ist dieselbe wie auf der Karte mit 0,25°.",
     "sitesTitle": "Gemessene Orte (CSV)",
-    "sitesLead": "Eine Zeile pro Boden mit gemessenem Helium-3: der veröffentlichte Wert und seine Quelle, die Karte am Landepunkt und in seiner 0,25°-Zelle, die Leave-one-out-Vorhersage und das Ergebnis. Chang'e-5 hat eine Zeile mit beiden veröffentlichten Werten und wird nicht bewertet."
+    "sitesLead": "Eine Zeile pro Boden mit gemessenem Helium-3: der veröffentlichte Wert und seine Quelle, die Karte am Landepunkt und in seiner 0,25°-Zelle, die Leave-one-out-Vorhersage und das Ergebnis. Chang'e-5 hat eine Zeile mit beiden veröffentlichten Werten und wird nicht bewertet.",
+    "everything": "Alles, Release {id}",
+    "zipShort": "{n} GeoTIFF-Raster, sites.csv, Manifest, Zitierdatei und Änderungsprotokoll · {size}",
+    "zipCta": "ZIP herunterladen",
+    "zipMore": "Was im ZIP steckt",
+    "showAll": "Alle {n} Dateien zeigen",
+    "get": "{name} herunterladen",
+    "pyTitle": "In Python lesen",
+    "citeShort": "Zitieren",
+    "details": "Lizenzen, Nachweise und Prüfsummen"
   },
   "kind": {
     "measured": "Gemessen",
@@ -959,7 +956,6 @@
   "method": {
     "model": "Modell {model}",
     "updated": "Aktualisiert am {date}",
-    "reading": "Lesefortschritt",
     "minLeft": "noch {n} Min.",
     "mode": {
       "label": "Detailtiefe",

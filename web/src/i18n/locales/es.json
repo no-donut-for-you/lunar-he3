@@ -474,7 +474,7 @@
     "sources": "Fuentes",
     "methodLead": "Qué entra en el mapa, la fórmula y qué tan seguros estamos.",
     "glossaryLead": "Cada palabra de este sitio en una frase sencilla.",
-    "faqLead": "Respuestas honestas a las preguntas más frecuentes.",
+    "faqLead": "Las preguntas más frecuentes. Una respuesta corta para cada una, con un enlace si quieres saber más.",
     "aboutLead": "Quién hace Helunar, créditos de los datos, licencia y cómo citar.",
     "onThisPage": "En esta página",
     "cite": {
@@ -495,11 +495,8 @@
     "az": "Ir a la letra",
     "linkTo": "Enlace a {term}",
     "heading": "Cómo lo sabemos y qué tan seguros estamos.",
-    "intro": "Nadie ha medido el helio-3 en toda la Luna. Estas páginas explican cómo se estima el mapa y de dónde sale cada cifra, para que puedas juzgarlo tú. Léelas en orden o salta a la que quieras.",
-    "mostAsked": "Lo más preguntado",
+    "intro": "Nadie ha medido el helio-3 en toda la Luna. Estas páginas muestran cómo se estima el mapa, para que puedas juzgarlo tú.",
     "dataPage": "Datos y descargas",
-    "kicker": "Paso 04 · Revisa la ciencia",
-    "headingEm": "qué tan seguros",
     "stepsLabel": "Aprende, paso a paso",
     "trail": "Estás aquí",
     "cards": {
@@ -512,19 +509,8 @@
       "aboutTitle": "Acerca de y créditos",
       "about": "Quién hace Helunar y de quién son los datos que usa"
     },
-    "state": {
-      "read": "Leído",
-      "next": "Lo siguiente para ti"
-    },
     "time": {
       "method": "{short} min la corta · {full} min completa"
-    },
-    "fullAnswer": "Respuesta completa",
-    "allN": "Las {n} preguntas",
-    "mistake": {
-      "title": "¿Encontraste un error?",
-      "body": "Las correcciones y los datos nuevos son bienvenidos. Cada cambio queda registrado con la versión del modelo.",
-      "link": "Ver el registro de cambios"
     },
     "chart": {
       "kicker": "Qué tan seguros, en una imagen",
@@ -553,7 +539,8 @@
       "no": "No, control independiente",
       "two": "{a} ({sa}) y {b} ({sb})",
       "plainLabel": "En pocas palabras:",
-      "plain": "dejando cada uno fuera del ajuste por turno, el mapa se desvía unos {loo} ppb en los lugares de alunizaje, y el rango contuvo {{cov.cal}} de {{cov.calN}}, una probabilidad de más o menos 3 de 4. En Chang'e-6, el único lugar nuevo que podemos evaluar, el mapa marca unas {ratio} veces el valor medido. Chang'e-5 no se evalúa mientras sus dos estudios no coincidan."
+      "plain": "dejando cada uno fuera del ajuste por turno, el mapa se desvía unos {loo} ppb en los lugares de alunizaje, y el rango contuvo {{cov.cal}} de {{cov.calN}}, una probabilidad de más o menos 3 de 4. En Chang'e-6, el único lugar nuevo que podemos evaluar, el mapa marca unas {ratio} veces el valor medido. Chang'e-5 no se evalúa mientras sus dos estudios no coincidan.",
+      "short": "Si se deja fuera del ajuste cada sitio de alunizaje por turno, el mapa falla allí por unos {loo} ppb. El intervalo acertó en {{cov.cal}} de {{cov.calN}}: más o menos 3 de cada 4, no una certeza."
     },
     "next": {
       "method": {
@@ -571,18 +558,17 @@
         "body": "Abre el atlas, toca cualquier punto y mira su rango.",
         "cta": "Abrir el atlas"
       }
-    }
+    },
+    "faqChapter": "Lee el capítulo {n} de la historia"
   },
   "footer": {
-    "data": "Datos: NASA, USGS, JAXA, ISRO e investigaciones publicadas. Estimaciones, no mediciones.",
-    "open": "Datos abiertos, método abierto.",
-    "cite": "Cita esto",
     "mission": "Un atlas abierto del helio-3 en la Luna: dónde podría estar, cuánto hay y qué haría falta para obtenerlo.",
     "explore": "Explorar",
     "sources": "Datos y créditos",
     "license": "Datos CC BY 4.0 · Modelo {{model}}",
     "credits": "LRO de la NASA, USGS, Kaguya de la JAXA, ISRO e investigaciones publicadas.",
-    "analytics": "Usamos Google Analytics para contar visitas y ver qué páginas se usan."
+    "analytics": "Usamos Google Analytics para contar visitas y ver qué páginas se usan.",
+    "madeBy": "Hecho por {name}"
   },
   "units": {
     "ppb": "ppb",
@@ -745,12 +731,16 @@
     "cite": "Cómo citar",
     "contact": "Contacto",
     "contactBody": "Agradecemos correcciones, datos y colaboraciones de investigación.",
-    "who": "Quién hace esto",
-    "whoBody": "Helunar es un proyecto independiente. No lo dirige ninguna agencia espacial, universidad ni empresa. El método y los datos son públicos, así que puedes comprobar cada cifra. El código todavía no es público; se publicará, con un DOI para cada versión.",
+    "whoBody": "No lo dirige una agencia espacial, una universidad ni una empresa. El método, los datos y el código son públicos, así que cualquiera puede comprobar cada número.",
     "changes": "Registro de cambios",
     "changesBody": "El modelo {{model}} ({{modelDate}}) sigue solo al titanio: la versión que además daba más viento solar a la cara oculta, el mapa central de {{prevModel}}, se conserva como alternativa, porque el único suelo de la cara oculta medido hasta ahora no la respalda. El extremo inferior del rango ahora se detiene en {{floor}} ppb, una suposición que declaramos, y todas las capas de helio-3 están vacías por encima de 70° de latitud. {{prevModel}} ({{prevDate}}) sigue disponible para descargar sin cambios.",
     "changesLink": "Registro completo y descargas",
-    "contactSoon": "La dirección de contacto llegará con el lanzamiento."
+    "maker": {
+      "title": "Hecho por {name}",
+      "body": "Helunar es un proyecto independiente de alguien que no es científico. Se basa solo en datos públicos e investigación publicada, y está abierto a correcciones.",
+      "repo": "Código y datos en GitHub"
+    },
+    "whyTitle": "Por qué existe"
   },
   "pro": {
     "title": "Para profesionales",
@@ -833,7 +823,6 @@
     "meta": "Versión {id} · {date}",
     "release": "Versión {id}",
     "zipLead": "Un zip con todos los GeoTIFF de 0,25°, sites.csv, las cuadrículas compactas, el manifiesto, el archivo de cita y el registro de cambios. Los archivos de 400 m de la cara visible se descargan aparte (más abajo).",
-    "zip": "Descargar todo ({size})",
     "missing": "Los archivos de {id} se están preparando. Aparecerán aquí en cuanto se publiquen.",
     "apiTitle": "Todavía no hay API.",
     "api": "Las cuadrículas son la API: cada valor que muestra el atlas se puede leer de estos archivos con unas pocas líneas de código.",
@@ -854,7 +843,6 @@
     "qgis4": "Usa Identificar objetos y haz clic en una celda para leer su valor.",
     "verifyTitle": "Comprueba tu descarga",
     "verify": "En la carpeta con los archivos, este comando compara cada archivo con su suma SHA-256:",
-    "citeTitle": "Cómo citar los datos",
     "citeText": "{authors} ({year}). {title}, model {version}.",
     "changelog": "Registro de cambios",
     "changelogEnglish": "El registro de cambios está en inglés.",
@@ -893,7 +881,16 @@
     "fineTitle": "Detalle de la cara visible, unos 400 m",
     "fineLead": "El mismo modelo con un titanio más fino, de 60° S a 60° N y de 90° O a 90° E, en Cloud Optimized GeoTIFF. Son demasiado grandes para el zip, así que cada uno se descarga aparte. La incertidumbre es la misma que en el mapa de 0,25°.",
     "sitesTitle": "Lugares medidos (CSV)",
-    "sitesLead": "Una fila por suelo con helio-3 medido: el valor publicado y su fuente, el mapa en el punto de alunizaje y en su celda de 0,25°, la predicción dejando uno fuera y el resultado. Chang'e-5 tiene una fila con sus dos valores publicados y no se evalúa."
+    "sitesLead": "Una fila por suelo con helio-3 medido: el valor publicado y su fuente, el mapa en el punto de alunizaje y en su celda de 0,25°, la predicción dejando uno fuera y el resultado. Chang'e-5 tiene una fila con sus dos valores publicados y no se evalúa.",
+    "everything": "Todo, versión {id}",
+    "zipShort": "{n} cuadrículas GeoTIFF, sites.csv, manifiesto, archivo de cita y registro de cambios · {size}",
+    "zipCta": "Descargar zip",
+    "zipMore": "Qué incluye el zip",
+    "showAll": "Ver los {n} archivos",
+    "get": "Descargar {name}",
+    "pyTitle": "Léelo en Python",
+    "citeShort": "Cómo citar",
+    "details": "Licencias, créditos y sumas de verificación"
   },
   "kind": {
     "measured": "Medido",
@@ -959,7 +956,6 @@
   "method": {
     "model": "Modelo {model}",
     "updated": "Actualizado el {date}",
-    "reading": "Lectura",
     "minLeft": "Quedan {n} min",
     "mode": {
       "label": "Nivel de detalle",

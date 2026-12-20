@@ -3,6 +3,7 @@ import type { Locale } from '@/i18n/config';
 import { translator } from '@/i18n/t';
 import { href } from '@/i18n/paths';
 import Logo from './Logo.astro';
+import { MAKER } from '@/lib/maker';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = translator(locale);
@@ -13,6 +14,7 @@ const t = translator(locale);
       <a class="brand" href={href(locale, '')}><Logo size={32} /><span>Helunar</span></a>
       <p>{t('footer.mission')}</p>
       <p class="muted">{t('footer.license')}</p>
+      <p class="muted"><a href={`${href(locale, 'learn/about')}#who`}>{t('footer.madeBy', { name: MAKER.name })}</a></p>
       <p class="muted small">{t('footer.analytics')}</p>
     </div>
     <nav aria-label={t('footer.explore')}>

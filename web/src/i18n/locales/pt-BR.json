@@ -474,7 +474,7 @@
     "sources": "Fontes",
     "methodLead": "O que entra no mapa, a fórmula e o grau de certeza.",
     "glossaryLead": "Cada palavra deste site numa frase simples.",
-    "faqLead": "Respostas francas às perguntas mais comuns.",
+    "faqLead": "As perguntas mais feitas. Uma resposta curta para cada uma, com um link se você quiser saber mais.",
     "aboutLead": "Quem faz o Helunar, créditos dos dados, licença e como citar.",
     "onThisPage": "Nesta página",
     "cite": {
@@ -495,11 +495,8 @@
     "az": "Ir para a letra",
     "linkTo": "Link para {term}",
     "heading": "Como sabemos e qual o grau de certeza.",
-    "intro": "Ninguém mediu o hélio-3 na Lua inteira. Estas páginas explicam como o mapa é estimado e de onde vem cada número, para você julgar por conta própria. Leia na ordem ou vá direto ao que quiser.",
-    "mostAsked": "Mais comuns",
+    "intro": "Ninguém mediu o hélio-3 na Lua inteira. Estas páginas mostram como o mapa é estimado, para que você mesmo possa julgar.",
     "dataPage": "Dados e downloads",
-    "kicker": "Passo 04 · Confira a ciência",
-    "headingEm": "qual o grau de certeza",
     "stepsLabel": "Aprenda, passo a passo",
     "trail": "Você está aqui",
     "cards": {
@@ -512,19 +509,8 @@
       "aboutTitle": "Sobre e créditos",
       "about": "Quem faz o Helunar e de quem são os dados que ele usa"
     },
-    "state": {
-      "read": "Lido",
-      "next": "Próximo para você"
-    },
     "time": {
       "method": "{short} min a curta · {full} min completa"
-    },
-    "fullAnswer": "Resposta completa",
-    "allN": "Todas as {n} perguntas",
-    "mistake": {
-      "title": "Encontrou um erro?",
-      "body": "Correções e dados novos são bem-vindos. Cada mudança fica registrada com a versão do modelo.",
-      "link": "Ver o registro de mudanças"
     },
     "chart": {
       "kicker": "Qual a certeza, em uma imagem",
@@ -553,7 +539,8 @@
       "no": "Não, checagem independente",
       "two": "{a} ({sa}) e {b} ({sb})",
       "plainLabel": "Em poucas palavras:",
-      "plain": "deixando cada um fora do ajuste por vez, o mapa erra em cerca de {loo} ppb nos locais de pouso, e a faixa incluiu {{cov.cal}} de {{cov.calN}}, uma chance de mais ou menos 3 em 4. Em Chang'e-6, o único local novo que podemos avaliar, o mapa marca cerca de {ratio} vezes o valor medido. Chang'e-5 não é avaliada enquanto seus dois estudos discordam."
+      "plain": "deixando cada um fora do ajuste por vez, o mapa erra em cerca de {loo} ppb nos locais de pouso, e a faixa incluiu {{cov.cal}} de {{cov.calN}}, uma chance de mais ou menos 3 em 4. Em Chang'e-6, o único local novo que podemos avaliar, o mapa marca cerca de {ratio} vezes o valor medido. Chang'e-5 não é avaliada enquanto seus dois estudos discordam.",
+      "short": "Deixando cada local de pouso de fora do ajuste, um de cada vez, o mapa erra ali por cerca de {loo} ppb. A faixa acertou em {{cov.cal}} de {{cov.calN}}: mais ou menos 3 em 4, não uma certeza."
     },
     "next": {
       "method": {
@@ -571,18 +558,17 @@
         "body": "Abra o atlas, toque em qualquer ponto e veja a faixa dele.",
         "cta": "Abrir o atlas"
       }
-    }
+    },
+    "faqChapter": "Ler o capítulo {n} da história"
   },
   "footer": {
-    "data": "Dados: NASA, USGS, JAXA, ISRO e pesquisas publicadas. Estimativas, não medições.",
-    "open": "Dados abertos, método aberto.",
-    "cite": "Citar",
     "mission": "Um atlas aberto do hélio-3 na Lua: onde pode estar, quanto há e o que seria preciso para obtê-lo.",
     "explore": "Explorar",
     "sources": "Dados e créditos",
     "license": "Dados CC BY 4.0 · Modelo {{model}}",
     "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO e pesquisas publicadas.",
-    "analytics": "Usamos o Google Analytics para contar visitas e ver quais páginas as pessoas usam."
+    "analytics": "Usamos o Google Analytics para contar visitas e ver quais páginas as pessoas usam.",
+    "madeBy": "Feito por {name}"
   },
   "units": {
     "ppb": "ppb",
@@ -745,12 +731,16 @@
     "cite": "Como citar",
     "contact": "Contato",
     "contactBody": "Correções, dados e colaborações de pesquisa são bem-vindos.",
-    "who": "Quem faz isto",
-    "whoBody": "O Helunar é um projeto independente. Não é dirigido por nenhuma agência espacial, universidade ou empresa. O método e os dados são públicos, então você pode conferir cada número. O código ainda não é público; ele será publicado, com um DOI para cada versão.",
+    "whoBody": "Não é mantido por uma agência espacial, uma universidade ou uma empresa. O método, os dados e o código são públicos, então qualquer pessoa pode conferir cada número.",
     "changes": "Registro de mudanças",
     "changesBody": "O modelo {{model}} ({{modelDate}}) segue só o titânio: a versão que também dava mais vento solar ao lado oculto, o mapa central do {{prevModel}}, é mantida como alternativa, porque o único solo do lado oculto medido até agora não a confirma. O limite inferior da faixa agora para em {{floor}} ppb, uma suposição que declaramos, e todas as camadas de hélio-3 ficam vazias acima de 70° de latitude. O {{prevModel}} ({{prevDate}}) continua disponível para download sem mudanças.",
     "changesLink": "Registro completo e downloads",
-    "contactSoon": "O endereço de contato chega no lançamento."
+    "maker": {
+      "title": "Feito por {name}",
+      "body": "O Helunar é um projeto independente de alguém que não é cientista. É feito só com dados públicos e pesquisas publicadas, e está aberto a correções.",
+      "repo": "Código e dados no GitHub"
+    },
+    "whyTitle": "Por que existe"
   },
   "pro": {
     "title": "Para profissionais",
@@ -833,7 +823,6 @@
     "meta": "Versão {id} · {date}",
     "release": "Versão {id}",
     "zipLead": "Um zip com todos os GeoTIFFs de 0,25°, o sites.csv, as grades compactas, o manifesto, o arquivo de citação e o registro de mudanças. Os arquivos de 400 m do lado visível são baixados à parte (abaixo).",
-    "zip": "Baixar tudo ({size})",
     "missing": "Os arquivos da {id} estão sendo preparados. Eles aparecem aqui assim que forem publicados.",
     "apiTitle": "Ainda não há API.",
     "api": "As grades são a API: cada valor que o atlas mostra pode ser lido destes arquivos com poucas linhas de código.",
@@ -854,7 +843,6 @@
     "qgis4": "Use Identificar feições e clique em uma célula para ler o valor.",
     "verifyTitle": "Confira seu download",
     "verify": "Na pasta com os arquivos, este comando compara cada arquivo com sua soma SHA-256:",
-    "citeTitle": "Como citar os dados",
     "citeText": "{authors} ({year}). {title}, model {version}.",
     "changelog": "Registro de mudanças",
     "changelogEnglish": "O registro de mudanças está em inglês.",
@@ -893,7 +881,16 @@
     "fineTitle": "Detalhe do lado visível, cerca de 400 m",
     "fineLead": "O mesmo modelo com um titânio mais fino, de 60° S a 60° N e de 90° O a 90° L, em Cloud Optimized GeoTIFFs. Eles são grandes demais para o zip, então cada um é baixado à parte. A incerteza é a mesma do mapa de 0,25°.",
     "sitesTitle": "Locais medidos (CSV)",
-    "sitesLead": "Uma linha por solo com hélio-3 medido: o valor publicado e sua fonte, o mapa no ponto de pouso e na sua célula de 0,25°, a previsão deixando um de fora e o resultado. A Chang'e-5 tem uma linha com os dois valores publicados e não é avaliada."
+    "sitesLead": "Uma linha por solo com hélio-3 medido: o valor publicado e sua fonte, o mapa no ponto de pouso e na sua célula de 0,25°, a previsão deixando um de fora e o resultado. A Chang'e-5 tem uma linha com os dois valores publicados e não é avaliada.",
+    "everything": "Tudo, versão {id}",
+    "zipShort": "{n} grades GeoTIFF, sites.csv, manifesto, arquivo de citação e registro de mudanças · {size}",
+    "zipCta": "Baixar zip",
+    "zipMore": "O que vem no zip",
+    "showAll": "Mostrar os {n} arquivos",
+    "get": "Baixar {name}",
+    "pyTitle": "Ler em Python",
+    "citeShort": "Como citar",
+    "details": "Licenças, créditos e somas de verificação"
   },
   "kind": {
     "measured": "Medido",
@@ -959,7 +956,6 @@
   "method": {
     "model": "Modelo {model}",
     "updated": "Atualizado em {date}",
-    "reading": "Leitura",
     "minLeft": "Faltam {n} min",
     "mode": {
       "label": "Nível de detalhe",

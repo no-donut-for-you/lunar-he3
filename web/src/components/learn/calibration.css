@@ -1,40 +1,38 @@
-/* Calibration chart (CalibrationChart.astro): map range band, central tick, measured dot, one row per site. */
-.cal { margin: 0; padding: clamp(var(--s-4), 3vw, var(--s-6)); min-width: 0; }
-.cal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-4); margin-bottom: var(--s-5); }
-.cal-kicker { color: var(--muted); margin: 0 0 var(--s-2); }
-.cal .cal-title { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; margin: 0; }
-.cal-unit { margin: var(--s-1) 0 0; font-size: var(--fs-small); color: var(--text-2); }
-.cal-chip { flex: none; border: 1px solid var(--line-2); border-radius: var(--r-pill); padding: 4px 10px; color: var(--text-2); text-transform: none; letter-spacing: 0.02em; }
-.cal .plot { --label: clamp(6.5rem, 22vw, 9.5rem); display: grid; gap: 6px; }
+/* Calibration chart (CalibrationChart.astro, design v2): light range band, orange dot for our estimate, white diamond for the soil. No box. */
+.cal { margin: 0; min-width: 0; display: grid; gap: var(--s-5); }
+.cal.split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: var(--s-8); align-items: start; }
+.cal-kicker { color: var(--text-2); font-size: var(--fs-small); margin: 0 0 6px; }
+.cal .cal-title { font-family: var(--display); font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; margin: 0; }
+.cal-text > p:not(.cal-kicker) { color: var(--text-2); font-size: var(--fs-body); margin: var(--s-4) 0 0; max-width: 48ch; }
+.cal-chip { font-family: var(--mono); font-size: var(--fs-small) !important; color: var(--muted) !important; }
+.cal-plot { border-top: 1px solid var(--line); padding-top: var(--s-5); min-width: 0; }
+.cal .plot { --label: clamp(6.5rem, 22vw, 8.5rem); display: grid; gap: 8px; }
 .cal .row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; min-height: 22px; gap: var(--s-3); }
 .cal .site { font-size: var(--fs-small); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cal .ind .site { color: var(--info); }
-.cal .chk { font-size: var(--fs-label); }
-.cal .lane { position: relative; height: 22px; background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: calc(100% / var(--cols)) 100%; background-position: 0 0; box-shadow: inset -1px 0 0 var(--line); }
-.cal .band { position: absolute; top: 8px; height: 6px; border-radius: var(--r-pill); background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 42%, transparent)); }
-.cal .tick { position: absolute; top: 3px; width: 3px; height: 16px; margin-inline-start: -1.5px; border-radius: 2px; background: var(--accent-2); }
-.cal .dot { position: absolute; top: 5px; width: 12px; height: 12px; margin-inline-start: -6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px var(--bg-2); }
-.cal .ind .dot { background: var(--info); }
-.cal .ind .dot.ring { background: var(--bg-2); box-shadow: inset 0 0 0 2px var(--info), 0 0 0 2px var(--bg-2); }
+.cal .ind .site { color: var(--muted); }
+.cal .chk { font-size: var(--fs-label); color: var(--muted); }
+.cal .lane { position: relative; height: 22px; background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: calc(100% / var(--cols)) 100%; box-shadow: inset -1px 0 0 var(--line); }
+.cal .band { position: absolute; top: 8px; height: 6px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+.cal .dot { position: absolute; top: 6px; width: 10px; height: 10px; margin-inline-start: -5px; border-radius: 50%; background: var(--accent); }
+.cal .dia { position: absolute; top: 6px; width: 10px; height: 10px; margin-inline-start: -5px; background: var(--text); transform: rotate(45deg); box-shadow: 0 0 0 2px var(--bg); }
+.cal .dia.ring { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--text); }
 .cal .axis .lane { background: none; box-shadow: none; height: 18px; }
 .cal .ax { position: absolute; top: 2px; transform: translateX(-50%); font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); font-variant-numeric: tabular-nums; }
 [dir='rtl'] .cal .ax { transform: translateX(50%); }
-.cal .legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-5) 0 0; padding: 0; font-size: var(--fs-small); color: var(--text-2); }
-.cal .legend li { display: inline-flex; align-items: center; gap: var(--s-2); margin: 0; }
+.cal .cal-unit { margin: 2px 0 0; font-size: var(--fs-small); color: var(--muted); text-align: end; }
+.cal .legend { list-style: none; display: grid; gap: var(--s-3); margin: var(--s-5) 0 0; padding: 0; font-size: var(--fs-ui); color: var(--text-2); }
+.cal:not(.split) .legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--fs-small); }
+.cal .legend li { display: inline-flex; align-items: center; gap: var(--s-3); margin: 0; }
 .cal .k { position: relative; flex: none; }
-.cal .k.dot { top: 0; width: 9px; height: 9px; margin: 0; box-shadow: none; }
-.cal .k.dot.ind { background: var(--info); }
-.cal .k.tick { top: 0; width: 3px; height: 12px; margin: 0; }
+.cal .k.dia { top: 0; width: 9px; height: 9px; margin: 0 2px; }
+.cal .k.dot { top: 0; width: 9px; height: 9px; margin: 0; }
 .cal .k.band { top: 0; width: 18px; height: 6px; }
-.cal .numbers { margin-top: var(--s-4); border-top: 1px solid var(--line); }
-.cal .numbers summary { justify-content: flex-start; min-height: 44px; font-size: var(--fs-small); color: var(--text-2); }
-.cal .numbers summary:hover { color: var(--text); }
+.cal .k.chk { font-size: var(--fs-label); }
+.cal .acc { margin-top: var(--s-3); }
 .cal .scroll { overflow-x: auto; }
 .cal table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
 .cal th, .cal td { text-align: start; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .cal thead th { font-family: var(--mono); font-size: var(--fs-label); font-weight: 400; color: var(--muted); }
 .cal tbody th { font-weight: 500; white-space: nowrap; }
 .cal td { color: var(--text-2); }
-.cal .plain { margin: var(--s-5) 0 0; padding: var(--s-4) var(--s-5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); font-size: var(--fs-ui); color: var(--text-2); }
-.cal .plain strong { color: var(--text); }
-@media (max-width: 560px) { .cal-head { flex-direction: column; } }
+@media (max-width: 1000px) { .cal.split { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }

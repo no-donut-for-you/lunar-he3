@@ -474,7 +474,7 @@
     "sources": "Sources",
     "methodLead": "Ce qui entre dans la carte, la formule, et notre degré de certitude.",
     "glossaryLead": "Chaque mot de ce site, en une phrase simple.",
-    "faqLead": "Des réponses franches aux questions les plus fréquentes.",
+    "faqLead": "Les questions les plus posées. Une réponse courte pour chacune, avec un lien si vous voulez en savoir plus.",
     "aboutLead": "Qui fait Helunar, crédits des données, licence et façon de citer.",
     "onThisPage": "Sur cette page",
     "cite": {
@@ -495,11 +495,8 @@
     "az": "Aller à la lettre",
     "linkTo": "Lien vers {term}",
     "heading": "Comment nous le savons, et avec quelle certitude.",
-    "intro": "Personne n’a mesuré l’hélium 3 sur toute la Lune. Ces pages expliquent comment la carte est estimée et d’où vient chaque chiffre, pour que vous puissiez en juger vous-même. Lisez-les dans l’ordre ou allez directement à celle qui vous intéresse.",
-    "mostAsked": "Les plus fréquentes",
+    "intro": "Personne n’a mesuré l’hélium 3 sur toute la Lune. Ces pages montrent comment la carte est estimée, pour que vous puissiez en juger vous-même.",
     "dataPage": "Données et téléchargements",
-    "kicker": "Étape 04 · Vérifier la science",
-    "headingEm": "avec quelle certitude",
     "stepsLabel": "Apprendre, étape par étape",
     "trail": "Vous êtes ici",
     "cards": {
@@ -512,19 +509,8 @@
       "aboutTitle": "À propos et crédits",
       "about": "Qui fait Helunar et quelles données il utilise"
     },
-    "state": {
-      "read": "Lu",
-      "next": "À lire ensuite"
-    },
     "time": {
       "method": "{short} min en bref · {full} min en entier"
-    },
-    "fullAnswer": "Réponse complète",
-    "allN": "Les {n} questions",
-    "mistake": {
-      "title": "Vous avez trouvé une erreur ?",
-      "body": "Les corrections et les nouvelles données sont les bienvenues. Chaque modification est consignée avec la version du modèle.",
-      "link": "Voir le journal des modifications"
     },
     "chart": {
       "kicker": "Quelle certitude, en une image",
@@ -553,7 +539,8 @@
       "no": "Non, contrôle indépendant",
       "two": "{a} ({sa}) et {b} ({sb})",
       "plainLabel": "En clair :",
-      "plain": "en excluant tour à tour chaque site de l’ajustement, la carte s’écarte d’environ {loo} ppb aux sites d’alunissage, et la fourchette en a contenu {{cov.cal}} sur {{cov.calN}}, soit environ 3 chances sur 4. À Chang'e-6, le seul nouveau site que nous pouvons évaluer, la carte indique environ {ratio} fois la valeur mesurée. Chang'e-5 n’est pas évalué tant que ses deux études divergent."
+      "plain": "en excluant tour à tour chaque site de l’ajustement, la carte s’écarte d’environ {loo} ppb aux sites d’alunissage, et la fourchette en a contenu {{cov.cal}} sur {{cov.calN}}, soit environ 3 chances sur 4. À Chang'e-6, le seul nouveau site que nous pouvons évaluer, la carte indique environ {ratio} fois la valeur mesurée. Chang'e-5 n’est pas évalué tant que ses deux études divergent.",
+      "short": "Chaque site d’atterrissage laissé de côté à tour de rôle, la carte s’en écarte d’environ {loo} ppb. La fourchette a contenu la valeur mesurée pour {{cov.cal}} sur {{cov.calN}} : environ 3 chances sur 4, pas une certitude."
     },
     "next": {
       "method": {
@@ -571,18 +558,17 @@
         "body": "Ouvrez l’atlas, touchez un point et voyez sa fourchette.",
         "cta": "Ouvrir l’atlas"
       }
-    }
+    },
+    "faqChapter": "Lire le chapitre {n} du récit"
   },
   "footer": {
-    "data": "Données : NASA, USGS, JAXA, ISRO et travaux publiés. Des estimations, pas des mesures.",
-    "open": "Données ouvertes, méthode ouverte.",
-    "cite": "Citer",
     "mission": "Un atlas ouvert de l’hélium 3 lunaire : où il pourrait se trouver, en quelle quantité, et ce qu’il faudrait pour l’obtenir.",
     "explore": "Explorer",
     "sources": "Données et crédits",
     "license": "Données CC BY 4.0 · Modèle {{model}}",
     "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO et travaux publiés.",
-    "analytics": "Nous utilisons Google Analytics pour compter les visites et voir quelles pages sont consultées."
+    "analytics": "Nous utilisons Google Analytics pour compter les visites et voir quelles pages sont consultées.",
+    "madeBy": "Réalisé par {name}"
   },
   "units": {
     "ppb": "ppb",
@@ -745,12 +731,16 @@
     "cite": "Comment citer",
     "contact": "Contact",
     "contactBody": "Corrections, données et collaborations de recherche sont les bienvenues.",
-    "who": "Qui fait ce site",
-    "whoBody": "Helunar est un projet indépendant. Il ne dépend d’aucune agence spatiale, université ou entreprise. La méthode et les données sont publiques, vous pouvez donc vérifier chaque chiffre. Le code n’est pas encore public ; il sera publié, avec un DOI pour chaque version.",
+    "whoBody": "Helunar ne dépend ni d’une agence spatiale, ni d’une université, ni d’une entreprise. La méthode, les données et le code sont publics : chacun peut vérifier chaque chiffre.",
     "changes": "Historique des versions",
     "changesBody": "Le modèle {{model}} ({{modelDate}}) suit le titane seul : la version qui donnait aussi plus de vent solaire à la face cachée, la carte centrale de {{prevModel}}, est conservée comme alternative, car le seul sol de la face cachée mesuré à ce jour ne la confirme pas. Le bas de la fourchette s’arrête désormais à {{floor}} ppb, une hypothèse que nous affichons, et toutes les couches d’hélium 3 sont vides au-delà de 70° de latitude. {{prevModel}} ({{prevDate}}) reste téléchargeable sans modification.",
     "changesLink": "Historique complet et téléchargements",
-    "contactSoon": "Une adresse de contact sera publiée au lancement."
+    "maker": {
+      "title": "Réalisé par {name}",
+      "body": "Helunar est un projet indépendant mené par une personne qui n’est pas scientifique. Il repose uniquement sur des données publiques et des travaux publiés, et reste ouvert aux corrections.",
+      "repo": "Code et données sur GitHub"
+    },
+    "whyTitle": "Pourquoi Helunar existe"
   },
   "pro": {
     "title": "Pour les professionnels",
@@ -833,7 +823,6 @@
     "meta": "Version {id} · {date}",
     "release": "Version {id}",
     "zipLead": "Un zip avec tous les GeoTIFF à 0,25°, sites.csv, les grilles compactes, le manifeste, le fichier de citation et l’historique des versions. Les fichiers à 400 m de la face visible se téléchargent à part (ci-dessous).",
-    "zip": "Tout télécharger ({size})",
     "missing": "Les fichiers de {id} sont en préparation. Ils apparaîtront ici dès leur publication.",
     "apiTitle": "Pas encore d’API.",
     "api": "Les grilles sont l’API : chaque valeur affichée par l’atlas se lit dans ces fichiers en quelques lignes de code.",
@@ -854,7 +843,6 @@
     "qgis4": "Utilisez Identifier les entités et cliquez sur une cellule pour lire sa valeur.",
     "verifyTitle": "Vérifier votre téléchargement",
     "verify": "Dans le dossier des fichiers, cette commande compare chaque fichier à sa somme SHA-256 :",
-    "citeTitle": "Comment citer les données",
     "citeText": "{authors} ({year}). {title}, model {version}.",
     "changelog": "Historique des versions",
     "changelogEnglish": "L’historique des versions est rédigé en anglais.",
@@ -893,7 +881,16 @@
     "fineTitle": "Détail de la face visible, environ 400 m",
     "fineLead": "Le même modèle sur un titane plus fin, de 60° S à 60° N et de 90° O à 90° E, en Cloud Optimized GeoTIFF. Trop volumineux pour le zip, chaque fichier se télécharge à part. L’incertitude est la même que sur la carte à 0,25°.",
     "sitesTitle": "Sites mesurés (CSV)",
-    "sitesLead": "Une ligne par sol où l’hélium 3 a été mesuré : la valeur publiée et sa source, la carte au point d’alunissage et dans sa cellule de 0,25°, la prévision leave-one-out et le résultat. Chang'e-5 a une seule ligne avec ses deux valeurs publiées et n’est pas évalué."
+    "sitesLead": "Une ligne par sol où l’hélium 3 a été mesuré : la valeur publiée et sa source, la carte au point d’alunissage et dans sa cellule de 0,25°, la prévision leave-one-out et le résultat. Chang'e-5 a une seule ligne avec ses deux valeurs publiées et n’est pas évalué.",
+    "everything": "Tout, version {id}",
+    "zipShort": "{n} grilles GeoTIFF, sites.csv, manifeste, fichier de citation et journal des modifications · {size}",
+    "zipCta": "Télécharger le zip",
+    "zipMore": "Contenu du zip",
+    "showAll": "Afficher les {n} fichiers",
+    "get": "Télécharger {name}",
+    "pyTitle": "Lire en Python",
+    "citeShort": "Comment citer",
+    "details": "Licences, crédits et sommes de contrôle"
   },
   "kind": {
     "measured": "Mesuré",
@@ -959,7 +956,6 @@
   "method": {
     "model": "Modèle {model}",
     "updated": "Mis à jour le {date}",
-    "reading": "Lecture",
     "minLeft": "Encore {n} min",
     "mode": {
       "label": "Niveau de détail",

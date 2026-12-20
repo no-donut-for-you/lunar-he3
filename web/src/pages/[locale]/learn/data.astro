@@ -3,6 +3,8 @@ import Base from '@/layouts/Base.astro';
 import LearnHead from '@/components/learn/LearnHead.astro';
 import CiteBox from '@/components/learn/CiteBox.astro';
 import Files from '@/components/data/Files.astro';
+import FileRows from '@/components/data/FileRows.astro';
+import Accordion from '@/components/ui/Accordion.astro';
 import HowToRead from '@/components/data/HowToRead.astro';
 import Changelog from '@/components/data/Changelog.astro';
 import { fmtBytes, loadRelease, PREVIOUS } from '@/components/data/release';
@@ -30,81 +32,102 @@ const url = new URL(href(locale, 'learn/data'), 'https://helunar.com').toString(
 const citation = t('downloads.citeText', { authors: cff.authors.join(', ') || 'Helunar contributors', year: date.slice(0, 4) || '2026', title: cff.title ?? 'Helunar lunar helium-3 atlas', version, url });
 const ld = datasetLd(r, cff, { name: `${cff.title ?? 'Helunar lunar helium-3 atlas'} ${id}`, description: t('downloads.ldDescription'), url, citation });
 const meta = date ? t('downloads.meta', { id, date: localDate(date, locale) }) : t('downloads.release', { id });
+// The six grids most people want first, then the rest in release order.
+const FIRST = ['he3.tif', 'he3_low.tif', 'he3_high.tif', 'tio2.tif', 'elevation.tif', 'slope.tif'];
+const rank = (n: string) => (FIRST.includes(n) ? FIRST.indexOf(n) : FIRST.length);
+const grids = [...r.tiffs].sort((a, b) => rank(a.name) - rank(b.name));
+const py = 'rasterio.open("he3.tif").read(1)';
 ---
 <Base locale={locale} title={t('downloads.title')} description={t('downloads.lead')}>
-  <div class="wrap wide">
-    <LearnHead locale={locale} t={t} title={t('downloads.title')} lead={t('downloads.lead')} chip={meta} />
-    <article class="prose data">
-      <section class="release card">
-        <h2>{t('downloads.release', { id })}</h2>
-        {r.zip?.url ? (
-          <>
-            <p>{t('downloads.zipLead')}</p>
-            <a class="btn btn-primary" href={r.zip.url} download>{t('downloads.zip', { size: fmtBytes(r.zip.bytes, locale.code) })}</a>
-            {r.zip.sha256 && <p class="sha">SHA-256 {r.zip.sha256}</p>}
-          </>
-        ) : <p>{t('downloads.missing', { id })}</p>}
-        <p class="api"><strong>{t('downloads.apiTitle')}</strong> {t('downloads.api')}</p>
-      </section>
-      {prev.zip?.url && (
-        <section class="prev" aria-labelledby="prev-h">
-          <h2 id="prev-h">{t('downloads.previousTitle')}</h2>
-          <p>{t('downloads.previous')}</p>
-          <p><a href={prev.zip.url} download>{t('downloads.previousZip', { size: fmtBytes(prev.zip.bytes, locale.code) })}</a>{prev.sumsUrl && <> · <a href={prev.sumsUrl} download>SHA256SUMS</a></>}</p>
-          {prev.zip.sha256 && <p class="sha">SHA-256 {prev.zip.sha256}</p>}
-        </section>
-      )}
-      <h2 id="files">{t('downloads.files')}</h2>
-      <p>{t('downloads.filesLead')}</p>
-      <Files t={t} lang={locale.code} files={r.tiffs} />
-      {r.fine.length > 0 && (
-        <>
-          <h2 id="fine">{t('downloads.fineTitle')}</h2>
-          <p>{t('downloads.fineLead')}</p>
-          <Files t={t} lang={locale.code} files={r.fine} />
-        </>
-      )}
-      {r.sites && (
-        <>
-          <h2 id="sites">{t('downloads.sitesTitle')}</h2>
-          <p>{t('downloads.sitesLead')}</p>
-          <Files t={t} lang={locale.code} files={[r.sites]} />
-        </>
-      )}
-      {r.sumsUrl && <p><a href={r.sumsUrl} download>{t('downloads.sums')}</a></p>}
-      <h2 id="market-data">{t('market.export.title')}</h2>
-      <MarketExport t={t} />
-      <HowToRead t={t} />
-      <CiteBox t={t} text={citation} heading={t('downloads.citeTitle')} id="data-cite">
-        {r.citation && (
-          <details class="cff">
-            <summary>CITATION.cff</summary>
-            <pre>{r.citation.trim()}</pre>
-          </details>
+  <div class="wrap data-page">
+    <LearnHead locale={locale} t={t} title={t('downloads.title')} lead={t('downloads.lead')} meta={meta} />
+    <div class="data">
+      <section class="rel" aria-labelledby="rel-h">
+        <div>
+          <h2 id="rel-h">{t('downloads.everything', { id })}</h2>
+          <p>{r.zip?.url ? t('downloads.zipShort', { n: r.tiffs.length, size: fmtBytes(r.zip.bytes, locale.code) }) : t('downloads.missing', { id })}</p>
+        </div>
+        {r.zip?.url && (
+          <a class="btn btn-primary" href={r.zip.url} download>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            {t('downloads.zipCta')}
+          </a>
         )}
-      </CiteBox>
-      <h2 id="changes">{t('downloads.changelog')}</h2>
-      {locale.code !== 'en' && <p class="muted">{t('downloads.changelogEnglish')}</p>}
-      {r.changelog ? <Changelog md={r.changelog} /> : <p>{t('downloads.changelogMissing')}</p>}
+      </section>
+
+      <section id="files" class="files-sec" aria-label={t('downloads.files')}>
+        <FileRows t={t} lang={locale.code} files={grids} show={6} id="grids" />
+      </section>
+
+      <div class="pair">
+        <section aria-labelledby="py-h">
+          <h2 id="py-h">{t('downloads.pyTitle')}</h2>
+          <pre class="py"><code>{py}</code></pre>
+        </section>
+        <CiteBox t={t} text={citation} heading={t('downloads.citeShort')} id="data-cite" />
+      </div>
+
+      <div class="more">
+        <Accordion id="zip-more" title={t('downloads.zipMore')}>
+          <p>{t('downloads.zipLead')}</p>
+          {r.zip?.sha256 && <p class="sha">SHA-256 {r.zip.sha256}</p>}
+          <p><strong>{t('downloads.apiTitle')}</strong> {t('downloads.api')}</p>
+        </Accordion>
+        <Accordion id="read" title={t('downloads.readTitle')}><HowToRead t={t} /></Accordion>
+        <Accordion id="details" title={t('downloads.details')} count={r.tiffs.length}>
+          <p>{t('downloads.filesLead')}</p>
+          <Files t={t} lang={locale.code} files={r.tiffs} />
+          {r.sumsUrl && <p><a href={r.sumsUrl} download>{t('downloads.sums')}</a></p>}
+        </Accordion>
+        {r.fine.length > 0 && (
+          <Accordion id="fine" title={t('downloads.fineTitle')} count={r.fine.length}>
+            <p>{t('downloads.fineLead')}</p>
+            <Files t={t} lang={locale.code} files={r.fine} />
+          </Accordion>
+        )}
+        {r.sites && (
+          <Accordion id="sites" title={t('downloads.sitesTitle')}>
+            <p>{t('downloads.sitesLead')}</p>
+            <Files t={t} lang={locale.code} files={[r.sites]} />
+          </Accordion>
+        )}
+        <Accordion id="market-data" title={t('market.export.title')}><MarketExport t={t} /></Accordion>
+        {r.citation && <Accordion id="cff" title="CITATION.cff"><pre class="cff">{r.citation.trim()}</pre></Accordion>}
+        {prev.zip?.url && (
+          <Accordion id="prev" title={t('downloads.previousTitle')}>
+            <p>{t('downloads.previous')}</p>
+            <p><a href={prev.zip.url} download>{t('downloads.previousZip', { size: fmtBytes(prev.zip.bytes, locale.code) })}</a>{prev.sumsUrl && <> · <a href={prev.sumsUrl} download>SHA256SUMS</a></>}</p>
+            {prev.zip.sha256 && <p class="sha">SHA-256 {prev.zip.sha256}</p>}
+          </Accordion>
+        )}
+        <Accordion id="changes" title={t('downloads.changelog')}>
+          {locale.code !== 'en' && <p>{t('downloads.changelogEnglish')}</p>}
+          {r.changelog ? <Changelog md={r.changelog} /> : <p>{t('downloads.changelogMissing')}</p>}
+        </Accordion>
+      </div>
       <ReadMark page="data" />
-    </article>
+    </div>
     <div class="end"><NextStep kicker={t('nextStep')} title={t('learn.next.atlas.title')} body={t('learn.next.atlas.body')} href={href(locale, 'atlas')} cta={t('learn.next.atlas.cta')} /></div>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </Base>
 <style>
-  .data { max-width: 76ch; }
-  .data :global(h2) { font-size: var(--fs-h2); }
-  .end { max-width: 76ch; margin: var(--s-8) 0 var(--s-9); }
-  .data :global(h2) { scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
-  .release { padding: var(--s-5) var(--s-6); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%), var(--bg-2); }
-  .release h2 { margin-top: 0; font-size: var(--fs-h2); }
-  .release .btn-primary { color: var(--bg); text-decoration: none; }
-  .sha { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; margin-top: var(--s-3); }
-  .prev { margin-top: var(--s-6); }
-  .prev h2 { font-size: var(--fs-h3, 1.25rem); }
-  .api { border-top: 1px solid var(--line); padding-top: var(--s-4); margin-top: var(--s-5); color: var(--text-2); }
-  .cff { margin-top: var(--s-4); font-size: var(--fs-small); }
-  .cff summary { cursor: pointer; color: var(--text-2); font-family: var(--mono); }
-  .cff pre { background: var(--bg-3); border-radius: var(--r-sm); padding: var(--s-3) var(--s-4); overflow-x: auto; font-family: var(--mono); font-size: 0.8rem; }
+  .wrap.data-page { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
+  .data { max-width: 968px; }
+  .rel { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); padding-block: var(--s-5); border-block: 1px solid var(--line); }
+  .rel h2, .pair h2 { font-family: var(--display); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+  .rel p { margin: 4px 0 0; color: var(--text-2); font-size: var(--fs-small); }
+  .rel .btn { flex: none; }
+  .files-sec { margin-top: var(--s-7); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7); margin-top: var(--s-8); }
+  .pair > section { border-top: 1px solid var(--line-2); padding-top: var(--s-5); }
+  .pair :global(.cite) { margin-top: 0; }
+  .py { margin: var(--s-3) 0 0; font-family: var(--mono); font-size: var(--fs-ui); color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .more { margin-top: var(--s-8); border-top: 1px solid var(--line); }
+  .more :global(.acc-p) { max-width: 76ch; }
+  .sha { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
+  .cff { font-family: var(--mono); font-size: 0.8rem; overflow-x: auto; margin: 0; }
+  .end { max-width: 968px; margin: var(--s-8) 0 var(--s-9); }
+  .end :global(.next-step) { border-top: 0; }
+  @media (max-width: 720px) { .rel { flex-direction: column; align-items: stretch; } .pair { grid-template-columns: minmax(0, 1fr); } }
 </style>

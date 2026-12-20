@@ -1,7 +1,7 @@
 /* Method page: layout, Plain / Technical visibility, section headings, equations and tables from the content. */
 .method-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); padding-bottom: var(--s-8); }
-@media (min-width: 1100px) { .method-layout { grid-template-columns: 260px minmax(0, 1fr); gap: var(--s-8); } }
-.method { max-width: 78ch; }
+@media (min-width: 1100px) { .method-layout { grid-template-columns: 240px minmax(0, 680px); gap: clamp(48px, 8vw, 128px); } }
+.method { max-width: 680px; }
 html[data-method-mode='plain'] .method [data-technical] { display: none; }
 html:not([data-method-mode='plain']) .method .plain-only { display: none; }
 html[data-method-mode='plain'] .method .sec-short .sec-nav { display: none; }
@@ -12,11 +12,12 @@ html[data-method-mode='plain'] .method .sec-short .sec-nav { display: none; }
 .method .anchor-alias { display: block; position: relative; top: calc(-1 * (var(--header-h) + var(--s-4))); }
 .method .sec > h2:first-child, .method .sec > .anchor-alias:first-child + h2 { margin-top: 0; }
 .method h2 { font-size: var(--fs-h2); }
+.method p { color: var(--text-2); }
 .method h3 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem); font-weight: 600; letter-spacing: -0.01em; margin: 0 0 var(--s-4); display: flex; align-items: baseline; gap: var(--s-3); }
-.method .sec-n { font-family: var(--mono); font-size: 0.6em; font-weight: 400; color: var(--accent); }
+.method .sec-n { font-family: var(--mono); font-size: 0.6em; font-weight: 400; color: var(--muted); }
 .method .sec-technical h2 { margin: 0 0 var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); font-size: var(--fs-label); font-family: var(--mono); font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 :lang(ja) .method .sec-technical h2, :lang(ko) .method .sec-technical h2, :lang(zh-Hans) .method .sec-technical h2 { text-transform: none; letter-spacing: 0.02em; }
-.method .eqs { margin: var(--s-5) 0; padding: var(--s-4) var(--s-5); background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-md); overflow-x: auto; }
+.method .eqs { margin: var(--s-5) 0; padding-block: var(--s-3); border-block: 1px solid var(--line); overflow-x: auto; }
 .method .eq { display: grid; grid-template-columns: minmax(0, 1fr) auto 3.5em; align-items: center; gap: var(--s-4); padding-block: var(--s-2); }
 .method .eq + .eq { border-top: 1px solid var(--line); }
 .method .eq math { font-size: 1.12em; margin: 0; }
@@ -24,8 +25,8 @@ html[data-method-mode='plain'] .method .sec-short .sec-nav { display: none; }
 .method .eq-unit { color: var(--muted); font-size: var(--fs-small); white-space: nowrap; }
 .method .eq-num { color: var(--muted); font-size: var(--fs-small); text-align: end; font-variant-numeric: tabular-nums; }
 .method li[id^='src-'] { border-radius: var(--r-sm); }
-.method li[id^='src-']:target, .method .eq:target { background: var(--accent-soft); border-radius: var(--r-sm); }
-.method .eq-text { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); overflow-x: auto; font-size: var(--fs-small); }
+.method li[id^='src-']:target, .method .eq:target { box-shadow: inset 2px 0 0 var(--text); }
+.method .eq-text { border-block: 1px solid var(--line); padding-block: var(--s-4); overflow-x: auto; font-size: var(--fs-small); }
 .method var.sym, .method td math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", serif; font-style: italic; }
 .method table { display: block; overflow-x: auto; font-variant-numeric: tabular-nums; }
 .method td, .method th { min-width: 6em; }
@@ -47,4 +48,5 @@ html[data-method-mode='plain'] .method .sec-short .sec-nav { display: none; }
 .method :is(p, li, td) > math { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
 .method .sec-sources li, .method .sec-sources a { overflow-wrap: anywhere; word-break: normal; }
 .method .pred-link { margin: var(--s-7) 0 0; color: var(--text-2); }
-.method .pred-link a { font-weight: 600; color: var(--info); margin-inline-end: var(--s-2); }
+.method .pred-link a { font-weight: 500; color: var(--text); margin-inline-end: var(--s-2); }
+.wrap.method-page { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }

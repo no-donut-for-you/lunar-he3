@@ -1,33 +1,46 @@
 ---
 /** Closed-by-default section (design v2: notes, sources and technical detail wait one tap away). A real button with
- * aria-expanded; the panel is hidden="until-found", so find-in-page and crawlers still reach the text. */
-interface Props { id: string; title: string; count?: number }
-const { id, title, count } = Astro.props;
+ * aria-expanded; the panel is hidden="until-found", so find-in-page and crawlers still reach the text.
+ * `group`: opening one closes the others of the same group (FAQ). `large`: question-size title. A link to the panel's id opens it. */
+interface Props { id: string; title: string; count?: number; group?: string; large?: boolean; level?: 2 | 3 | 4 }
+const { id, title, count, group, large, level = 2 } = Astro.props;
+const H = `h${level}` as 'h2';
 ---
-<div class="acc">
-  <h2 class="acc-h">
-    <button type="button" class="acc-b" aria-expanded="false" aria-controls={id} data-acc>
+<div class:list={['acc', { 'acc-lg': large }]}>
+  <H class="acc-h">
+    <button type="button" class="acc-b" aria-expanded="false" aria-controls={id} data-acc={group ?? ''}>
       <span>{title}{count !== undefined && <span class="acc-n"> · {count}</span>}</span>
       <span class="acc-i" aria-hidden="true"></span>
     </button>
-  </h2>
+  </H>
   <div id={id} class="acc-p" hidden="until-found"><slot /></div>
 </div>
 <script>
+  const all = () => [...document.querySelectorAll<HTMLButtonElement>('[data-acc]')];
+  const panel = (b: HTMLButtonElement) => document.getElementById(b.getAttribute('aria-controls') ?? '');
   const toggle = (b: HTMLButtonElement, open = b.getAttribute('aria-expanded') !== 'true') => {
+    if (open && b.dataset.acc) for (const o of all()) if (o !== b && o.dataset.acc === b.dataset.acc && o.getAttribute('aria-expanded') === 'true') toggle(o, false);
     b.setAttribute('aria-expanded', String(open));
-    const p = document.getElementById(b.getAttribute('aria-controls') ?? '');
+    const p = panel(b);
     if (open) p?.removeAttribute('hidden'); else p?.setAttribute('hidden', 'until-found');
   };
-  document.querySelectorAll<HTMLButtonElement>('[data-acc]').forEach((b) => {
+  const fromHash = () => {
+    const el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const b = el?.closest('.acc')?.querySelector<HTMLButtonElement>('[data-acc]');
+    if (b && b.getAttribute('aria-expanded') !== 'true') toggle(b, true);
+  };
+  all().forEach((b) => {
     b.addEventListener('click', () => toggle(b));
-    document.getElementById(b.getAttribute('aria-controls') ?? '')?.addEventListener('beforematch', () => toggle(b, true));
+    panel(b)?.addEventListener('beforematch', () => toggle(b, true));
   });
+  fromHash();
+  addEventListener('hashchange', fromHash);
 </script>
 <style>
-  .acc { border-bottom: 1px solid var(--line); }
+  .acc { border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
   .acc-h { margin: 0; font: inherit; }
   .acc-b { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 64px; padding: 0; background: none; border: 0; color: var(--text); font-size: 1.0625rem; font-weight: 500; text-align: start; cursor: pointer; }
+  .acc-lg .acc-b { min-height: 76px; padding-block: var(--s-4); font-family: var(--display); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
   .acc-n { color: var(--muted); }
   .acc-i { position: relative; flex: none; width: 14px; height: 14px; }
   .acc-i::before, .acc-i::after { content: ""; position: absolute; inset: 6px 0 auto; height: 1.5px; background: var(--text-2); transition: transform var(--t-med) var(--ease-out); }
@@ -37,4 +50,6 @@ const { id, title, count } = Astro.props;
   .acc-p { color: var(--text-2); font-size: var(--fs-ui); }
   .acc-p:not([hidden]) { padding-bottom: var(--s-5); }
   .acc-p :global(p) { margin: 0 0 var(--s-3); }
+  .acc-lg .acc-p { font-size: var(--fs-body); }
+  @media (prefers-reduced-motion: reduce) { .acc-i::before, .acc-i::after { transition: none; } }
 </style>

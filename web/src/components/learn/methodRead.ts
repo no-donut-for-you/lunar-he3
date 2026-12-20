@@ -30,7 +30,6 @@ const sections = $$('[data-sec]');
 const items = new Map($$('[data-m-item]').map((el) => [el.dataset.mItem ?? '', el]));
 const fill = document.querySelector<HTMLElement>('[data-m-fill]');
 const left = document.querySelector<HTMLElement>('[data-m-left]');
-const shortDone = document.querySelector<HTMLElement>('[data-short-done]');
 const done = new Set<string>();
 let queued = false;
 
@@ -53,7 +52,6 @@ function update() {
   }
   if (fill) fill.style.transform = `scaleX(${total ? 1 - rest / total : 0})`;
   if (left) left.textContent = (left.dataset.tpl ?? '').replace('{n}', String(Math.max(rest > 20 ? 1 : 0, Math.round(rest / 60))));
-  if (shortDone && done.has('short')) shortDone.dataset.shortDone = 'true';
 }
 function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
 addEventListener('scroll', queue, { passive: true });
