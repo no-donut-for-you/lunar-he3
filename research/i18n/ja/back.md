@@ -1,0 +1,343 @@
+# ja blind back-translation (written before opening English)
+
+Reviewer: independent ja reviewer, 2026-12-19. Literal back-translation of ja.json and content/ja/*.md.
+
+## UI (web/src/i18n/locales/ja.json)
+
+- meta.siteName = Helunar
+- meta.tagline = Helium-3 atlas of the Moon
+- meta.description = You can explore where on the Moon helium-3 is likely to be, how much there is, and who wants it. With open data and gentle words, we also honestly tell you what is not known.
+- nav.home = Story
+- nav.atlas = Atlas
+- nav.market = Market
+- nav.learn = Explanation
+- nav.language = Language
+- nav.skip = Skip to main text
+- home.kicker = Helium-3 atlas of the Moon
+- home.title = For 4 billion years, the Sun has been filling the Moon with a rare fuel.
+- home.lead = Helium-3 barely exists on Earth. On the Moon, a tiny amount is contained in the sand, spread over millions of square kilometres. We introduce where it is likely to be, how much there is, and why people want it.
+- home.start = Start the story
+- home.explore = Open the atlas
+- home.scroll = Scroll
+- home.end = Now, let's search for yourself
+- home.endLead = Tap anywhere on the Moon and you will learn what is there.
+- home.legend.he3 = Helium-3, ppb
+- home.legend.tio2 = Titanium dioxide, wt%
+- home.legend.sun = Mean illumination, fraction of time (%)
+- home.legend.estimated = Estimate (not a measurement)
+- home.legend.orbit = Observed from orbit
+- home.legend.poles = Observed from orbit (polar regions only)
+- home.progress = Chapters of the story
+- home.ogTitle = Where does the Moon store helium-3
+- home.sources = Sources
+- home.sourcesTitle = Sources of the story
+- atlas.title = Atlas
+- atlas.layers = Maps
+- atlas.legend = Legend
+- atlas.loading = Loading the Moon
+- atlas.tapHint = Tap anywhere on the Moon
+- atlas.sites = Places
+- atlas.search = Search places
+- atlas.missions = Missions
+- atlas.showMissions = Show missions
+- atlas.reset = Reset view
+- atlas.noWebgl = This map needs WebGL, but it is disabled in your browser. The place list and reports below are available.
+- atlas.close = Close
+- atlas.layer.he3 = Helium-3
+- atlas.layer.tio2 = Titanium
+- atlas.layer.elevation = Elevation
+- atlas.layer.temperature = Temperature
+- atlas.layer.illumination = Illumination
+- atlas.layer.basemap = Photo
+- atlas.layer.slope = Slope
+- atlas.layerHint.he3 = Estimate of helium-3 in the surface soil, ppb (parts per billion) by mass
+- atlas.layerHint.tio2 = Titanium dioxide in the soil. More titanium usually means more helium-3 too
+- atlas.layerHint.elevation = Height above the Moon's mean radius
+- atlas.layerHint.temperature = Middle value between the daytime maximum and night-time minimum surface temperature
+- atlas.layerHint.illumination = Fraction of time sunlit near the poles
+- atlas.layerHint.basemap = Photo mosaic by NASA's Lunar Reconnaissance Orbiter
+- atlas.layerHint.slope = How steep the ground is. Landers and diggers need flat ground under about 15°
+- atlas.back = Back
+- atlas.legendMore = Show legend
+- atlas.source = Source
+- atlas.sourceModel = Helunar estimate (model {model})
+- atlas.he3Inputs = Titanium is taken from a map by NASA LRO's camera (Sato et al. 2017) and calibrated with Apollo and Luna soil samples (Slyuta 2007)
+- atlas.sourceMore = About the basis
+- atlas.overflow = Values above {max} ppb exceed the highest soil sample and are therefore extrapolation.
+- inspect.here = Selected point
+- inspect.he3 = Helium-3
+- inspect.he3Range = {low} to {high} ppb
+- inspect.perKm2 = About {value} per km² in the top 3 m
+- inspect.tio2 = Titanium dioxide
+- inspect.elevation = Elevation
+- inspect.temperature = Temperature
+- inspect.sunlight = Sunlight
+- inspect.terrain = Terrain
+- inspect.mare = Dark plain (mare)
+- inspect.highlands = Bright highlands
+- inspect.nearest = Nearest mission
+- inspect.distance = {km} km away
+- inspect.report = Detailed report
+- inspect.compare = Add to comparison
+- inspect.inCompare = In comparison
+- inspect.noData = No data for this point
+- inspect.plain.high = One of the rich places on the Moon.
+- inspect.plain.mid = About the Moon's average.
+- inspect.plain.low = A place with less than most of the Moon.
+- inspect.range = {low} to {high}
+- inspect.polarNote = Near the poles there are no samples to check the model. Some scientists think a lot of helium-3 remains here because of the cold, but nobody has measured it.
+- inspect.placeholder = This is preview data. The helium-3 layer is not final yet.
+- inspect.landingSite = Landing site
+- inspect.percentile = Richer than {p}% of the Moon
+- inspect.scaleLow = Lowest
+- inspect.scaleHigh = Highest
+- inspect.dayNight = Day / night
+- inspect.dayNightValue = {day} / {night}
+- inspect.slope = Slope
+- inspect.provenance = Helium-3 is an estimate by Helunar's open model {model}, not a measurement. The other rows are NASA LRO data.
+- inspect.lowTiNote = Titanium here is below the lower limit the orbiting camera can measure, so we use the coarser Lunar Prospector map and widen the range.
+- report.title = Site report
+- report.radius = Area: circle of radius {km} km
+- report.inPlace = Helium-3 in place
+- report.recoverable = Amount extractable on a design proposal
+- report.efficiency = Fraction extractable by machine
+- report.depth = Digging depth
+- report.regolith = Soil moved to get 1 kg of helium-3
+- report.trucks = About {n} large mining trucks' worth
+- report.valueNote = This is not the value of this site. Because nobody has yet collected lunar helium-3, and if large amounts circulate the price will change.
+- report.conditions = Environment
+- report.missions = Nearby missions
+- report.share = Share
+- report.copied = Link copied
+- report.download = Download CSV
+- report.method = Method of estimation
+- report.uncertainty = Published whole-Moon estimates differ by about 4 times. Here we show our estimate range.
+- report.area = Area: radius of the circle
+- report.recoverableNote = Assumption of a University of Wisconsin mining machine from the 1990s, never tried on the Moon. Not a reserve.
+- report.price = Current price on Earth
+- report.priceValue = {low} to {high} US dollars per litre ({lowKg} to {highKg} million US dollars per kg)
+- compare.title = Compare places
+- compare.empty = Add up to 3 places from the atlas and you can compare them here.
+- compare.remove = Remove
+- compare.clear = Clear
+- compare.open = Compare ({n})
+- compare.emptyOne = You can add up to 3 places from each place's panel and compare.
+- market.title = Helium-3 market
+- market.lead = Who makes it, who buys it, how much it costs. Every number has a source and date.
+- market.updated = Updated {date}
+- market.price = Price
+- market.priceNow = Current price
+- market.priceHistory = Price history
+- market.supply = Current sources of supply
+- market.demand = Uses
+- market.contracts = Contracts
+- market.companies = Companies
+- market.missions = Missions to watch
+- market.timeline = Chronology
+- market.sources = Sources
+- market.confidence.verified = Verified
+- market.confidence.secondary = Reported
+- market.confidence.uncertain = Unconfirmed
+- market.estimate = Estimate
+- market.perLiter = Per litre of gas
+- market.priceScale = On a scale of 0 to 4,000 dollars per litre, Helunar's estimate is {estimate}, industry reports {reported}
+- market.reportedRange = Industry reports
+- market.ourEstimate = Helunar's estimate
+- market.historyLead = Each bar shows from the lowest to highest published price in that period. Because prices rose more than 50 times, the scale is logarithmic.
+- market.supplyLead = Annual litres of helium-3 gas, where published values exist.
+- market.supplyUnknown = Annual figure not published
+- market.litersYear = L/year
+- market.demandLead = Uses of this gas, and the future direction of demand.
+- market.trend.up = Increasing
+- market.trend.down = Decreasing
+- market.trend.flat = Flat
+- market.deal.buyer = Buyer
+- market.deal.seller = Seller
+- market.deal.what = Content
+- market.deal.signed = Concluded
+- market.external = Another site opens
+- market.more = See more
+- market.today = Now
+- market.confidenceHint.secondary = From news reports or secondary sources, not confirmed by the parties
+- market.confidenceHint.uncertain = Unconfirmed: estimate, plan, or a single unverified source
+- market.chart.official = Official sale price (US Department of Energy)
+- market.chart.reported = Reported market price
+- market.chart.estimate = Current Helunar estimate
+- market.chart.today = Now
+- market.chart.axis = US dollars per litre of gas, logarithmic scale. Hover or focus a bar to show details.
+- market.chart.table = Show as table
+- market.chart.period = Period
+- market.chart.price = Price per litre
+- market.chart.note = Note
+- learn.title = Explanation
+- learn.method = How the map works
+- learn.glossary = Glossary
+- learn.faq = Frequently asked questions
+- learn.about = Overview and credits
+- learn.forScientists = For researchers
+- learn.sources = Sources
+- learn.methodLead = The data used for the map, the formulas, and how certain it is.
+- learn.glossaryLead = We explain words that appear on this site gently, one sentence each.
+- learn.faqLead = We answer frequently received questions honestly.
+- learn.aboutLead = Helunar's makers, data credits, licence, how to cite.
+- learn.onThisPage = Contents of this page
+- learn.modelMeta = Model {model} · updated {date}
+- learn.cite.title = Cite this page
+- learn.cite.copy = Copy citation
+- learn.cite.copied = Copied
+- learn.cite.method = Helunar ({year}) "{title}" model {model}, updated {date}. {url}
+- learn.data.title = The data behind every number
+- learn.data.lead = Each atlas layer is based on one of the public datasets below. Model {model}, grid creation date {date}.
+- learn.data.provider = Provider
+- learn.data.resolution = Resolution and coverage
+- learn.data.license = Licence
+- learn.data.reference = Reference
+- learn.az = Jump to initial letter
+- learn.linkTo = Link to {term}
+- learn.heading = Basis and certainty
+- learn.intro = Nobody has measured helium-3 across the whole Moon. This page explains how we estimate the map, what each term means, and where each number comes from. So that you can judge for yourself.
+- learn.mostAsked = Frequently asked questions
+- learn.allQuestions = All questions
+- footer.data = Data: NASA, USGS, JAXA, ISRO and published research. Estimates, not measurements.
+- footer.open = Open data, open methods.
+- footer.cite = Cite
+- footer.mission = An open atlas of lunar helium-3. Shows where it is likely to be, how much there is, and what it takes to get it out.
+- footer.explore = Explore
+- footer.sources = Data and credits
+- footer.license = Data CC BY 4.0 · Model LHA-1.0
+- footer.credits = NASA LRO, USGS, JAXA "Kaguya", ISRO and published research.
+- units.* = ppb, wt%, m, km, kg, t, °C, %
+- sites.tranquillitatis = Sea of Tranquillity / Mare Tranquillitatis / A dark lava plain rich in titanium, one of the strong candidate sites for helium-3. Apollo 11 landed on its edge.
+- sites.procellarum = Ocean of Storms / The largest dark plain on the Moon. Parts are titanium-rich and also old, both good conditions for helium-3.
+- sites.imbrium = Sea of Showers (Rains) / A huge impact basin filled with lava. Some lava flows are titanium-rich and some are poor.
+- sites.serenitatis = Sea of Serenity / A circular lava plain next to the Sea of Tranquillity; the central part is somewhat low in titanium.
+- sites.crisium = Sea of Crises / An isolated lava plain on the eastern edge. Luna 24 and Blue Ghost 1 landed here.
+- sites.fecunditatis = Sea of Fertility / The lava plain where Luna 16 collected soil in 1970.
+- sites.apollo11 = Apollo 11 landing site / Statio Tranquillitatis / The place where humans first walked on the Moon. The soil here is among the richest in helium-3 measured so far.
+- sites.apollo17 = Apollo 17's valley / Taurus-Littrow / The last landing site of the Apollo programme. Geologist Harrison Schmitt, who later advocated lunar helium-3, collected soil here.
+- sites.rumker = Chang'e-5 landing site / Mons Rümker region / Young lava where China collected soil in 2020. The samples were later found to contain helium-3.
+- sites.aristarchus = Aristarchus Plateau / One of the brightest places on the Moon, a new crater formed in volcanic ground. New soil contains little helium-3.
+- sites.tycho = Tycho Crater / A young bright crater in the highlands. Low titanium and new soil, so little helium-3. A good comparison.
+- sites.vonkarman = Von Kármán Crater / On the far side; the place where Chang'e-4 achieved the first far-side landing in 2019.
+- sites.spa = South Pole-Aitken Basin / On the far side, the oldest and largest basin on the Moon. Little titanium, but cold.
+- sites.shackleton = Shackleton Crater / At the south pole. The rim is sunlit most of the time, the floor almost never. Target of the Artemis programme and Chang'e-7.
+- sites.peary = Peary Crater / Near the north pole; the rim stays sunlit for long periods.
+- places.kind = Dark plain / Highlands / Polar / Landing site
+- places.all = All places
+- places.filter = Filter places
+- places.none = No matching places.
+- about.title = About Helunar
+- about.what = Helunar is an open atlas of lunar helium-3. It turns published scientific research and public mission data into maps and clear answers for curious people and experts alike.
+- about.why = Helium-3 is becoming a real market, but knowledge of where it is lies scattered across separate papers. We gather it in one place, show every source, and show every estimate as a range.
+- about.credits = Data credits
+- about.creditsLead = Helunar stands on the work of the teams below. The data are public, and any errors in our use of them are our responsibility.
+- about.license = Licence
+- about.licenseBody = Our maps and derived data are free to use under CC BY 4.0. Please credit "Helunar" and the source of the original data.
+- about.cite = How to cite
+- about.contact = Contact
+- about.contactBody = We welcome corrections, data contributions, and research collaboration.
+- pro.title = For experts
+- pro.lead = Rankings based on stated assumptions, and mining scenarios. Not a resource estimate. Nobody has yet taken samples at these places.
+- pro.score = Prospect score
+- pro.scoreOf = {n} out of 100
+- pro.blocked = Does not meet required conditions
+- pro.preset = Weights
+- pro.presets = Balanced / Grade only / Safe landing / Equatorial harvester
+- pro.factor = Helium-3 grade / Diggable depth / Flat and few rocks / Certainty / Earth directly visible / Sunlight for power / Ease of reach
+- pro.gate = Slope over 15° / Rock fraction over 10% / Soil thickness under 1 m
+- pro.missing = Not reflected: {list}.
+- pro.scenario = Mining scenario
+- pro.scenarioNote = A scenario based on assumptions, not a forecast.
+- pro.in = Grade / Throughput / Number of machines / Annual operating hours / Depth / Heating temperature / Sieve first to keep only fine grains
+- pro.out = Annual helium-3 / {n} L of gas / Annual soil dug / Annual area / Heat needed per year / Heater power while running / Annual electricity / Annual value at current price / Annual amount released at the same time / Number of machines needed for 1 kg a year / Overall recovery rate
+- pro.how = How it is calculated
+- pro.howBody = Soil dug = machines × throughput × operating hours. Helium-3 = soil × grade × recovery. Recovery = fines retention × release fraction at heating temperature × capture rate (0.9). Heat = heated soil × 0.78 kJ/kg·K × temperature rise × (1 − heat recovery 0.85). Standard plant: 100 t/h (target stated by Interlune). Check: the 1980s University of Wisconsin Mark II miner (1,258 t/h, 10 ppb) gives about 34 kg a year.
+- pro.gas = Hydrogen, Helium-4, Water, Carbon monoxide, Carbon dioxide, Methane, Nitrogen
+- pro.weight = Weight {n}%
+- pro.level = Low / Fair / Good / Very good
+- pro.machine = Machine
+- pro.process = Process
+
+Blind notes: footer.license says LHA-1.0 while everything else says LHA-1.1. report.recoverableNote says 1990s, pro.howBody says 1980s for the Wisconsin miner.
+
+## content/ja/story.md
+
+- Title: Helium-3 of the Moon: a story told in 9 steps
+- sun-to-soil "From the Sun to the Moon's soil". Figure: about 1 in 2,400; ratio of helium-3 atoms to helium-4 atoms in the solar wind (published values 1 in 2,200 to 1 in 2,700). Body: The Sun blows a thin stream of particles called the solar wind into space. On Earth the atmosphere and magnetic field keep it away from the ground. The Moon has neither, so the particles hit the surface directly and over billions of years have gradually been trapped in the sand. Most of it is hydrogen. A few percent is helium, and a tiny part of that helium is helium-3, the rare light helium.
+- why-titanium "Why titanium matters". Figure: 10 to 100 times; how much better the mineral ilmenite retains helium compared with other common lunar minerals. Body: Not all lunar sand retains helium equally. Ilmenite, a dark titanium-rich mineral, retains helium far better. So soils formed from titanium-rich lava tend to contain more helium-3. Satellites can map titanium from orbit, so helium-3 can also be estimated at places nobody has visited. Still, helium-3 is very rare: about 4 ppb (4 parts per billion) in an average soil sample.
+- old-soil "Older soil holds more". Figure: 2 m to 3 m; depth in Apollo drill cores where nearly the same amount of solar-wind gas is seen. Body: The longer soil has been exposed to the solar wind, the more helium it collects. Scientists call this maturity. Young craters like Copernicus seen here scatter fresh rock. They look bright because they have not been exposed long. Small meteorites keep stirring the surface, so helium is mixed through the first few metres.
+- best-spots "Where are the most promising places". Figure: about 10 to 11 ppb; median of central estimates in the titanium-richest plains (Sea of Tranquillity, western Ocean of Storms). A few places exceed 18 ppb, but that is higher than any sample. Also, each site's range is wider than this. Body: Overlaying titanium and sunlight, two dark plains on the near side stand out: the Sea of Tranquillity where Apollo 11 landed, and the vast Ocean of Storms. In our model the far side receives more solar wind, because the near side enters the shadow of Earth's magnetotail for a few days every month. But how much more has not been measured. Also the far side has few titanium-rich plains, and its highlands stay at about 3 ppb.
+- how-much "How much is there". Figure: about 50 to 100 kg per km²; helium-3 in the top 3 m of the richest soil, for 10 to 20 ppb (from our median in the best plains to the highest published estimate). Body: In our map there are about 600,000 tonnes of helium-3 in the top 3 metres. Published whole-Moon estimates vary from about 650,000 t to about 2.5 million t. The spread is mainly because studies assume different soil depth and density, and different highland helium. Either way helium-3 is spread very thin. Even at the best places, digging 1 km² to 3 m yields only about 50 to 100 kg of helium-3.
+- getting-it-out "How do you get it out". Figure: about 130 tonnes; soil dug to get 1 gram of helium-3 from soil at 11 ppb, the median in the best plains, under realistic recovery (about 75 t at 20 ppb). Body: Helium-3 does not sit in lumps that can be struck. Scoop up loose soil, sieve out the finest sand, heat to about 700 °C. Then 80 to 90% of the trapped helium-3 is released. Next it is separated from far more abundant hydrogen and ordinary helium. The hard part is scale: for a tiny yield, machines must dig and heat enormous amounts of soil.
+- who-wants-it "Who wants it, and why". Figure: up to 10,000 litres a year; helium-3 (about 1.35 kg) that cryogenics maker Bluefors agreed to buy from Interlune from 2028 to 2037. Body: Today's demand is not for power plants. It comes from ultra-cold refrigerators used in quantum computers and physics labs, and from radiation detectors. On Earth helium-3 is mostly made by slow decay of tritium, and only a few thousand litres are available each year. So some buyers have signed contracts to buy lunar helium-3 even before anyone has collected it.
+- fusion-power "Can it power the Earth". Figure: about 500 km² a year; area of rich soil to dig to 3 m to make 10% of the world electricity expected in 2040. Body: In theory helium-3 could fuel a kind of fusion with little radioactive waste. One gram can release about as much heat as burning about 24 tonnes of coal. But no reactor has yet generated electricity with it. And the fuel must be heated to about 3 times the temperature of today's leading fusion experiments. Supplying one tenth of world electricity would mean digging up hundreds of km² every year.
+- unknowns "What we do not know yet". Figure: 9 sites; landing sites where helium-3 was measured and that we used to tune our map. All on the near side. Body: Our map is an estimate tuned with soil from only 9 places, and even at those 9 it is off by about 2.5 ppb on average. The richest places on the map have never been sampled. Helium may have leaked from samples on the way to Earth, so real values may be higher. Nobody knows how much helium the very cold polar regions hold, so the map marks them "unconstrained". And nobody has yet shown that mining pays.
+- Sources: M1 Helunar model LHA-1.1; see "How the map is made" for formula, inputs, calibration at 9 sites, ranges. Medians: Tranquillitatis 10.8, western Procellarum 10.0, far-side highlands 3.1 ppb. Whole-Moon inventory about 602,000 t at top 3 m, 1,660 kg/m³. Only a few tiny places exceed 18 ppb, the highest measured bulk soil. S1 Crawford 2015: uniform profile to 2 to 3 m in drill cores; about 0.10 g/m² in richest maria (2 × 10⁸ kg in 3 m over 2 million km²); 500 km²/year to supply 10% of 2040 projected world electricity (40,000 TWh) at 50% efficiency; solar wind He/H about 0.04; up to 40% loss from samples possible. S2 Fegley and Swindle 1993 via S1: Apollo and Luna soil mean 4.2 ± 3.4 ppb (Ding 2023 gives Apollo mean 3.59). S3 Apollo SWC (5 flights) ³He/⁴He about 4.2 × 10⁻⁴; Ulysses about 3.75 × 10⁻⁴; Chang'e-5 soil 4.02 × 10⁻⁴ (S32). S5 Fa and Jin 2007: over 20 ppb in Tranquillitatis and Procellarum; inventory about 6.5 × 10⁸ kg. S9 DOE isotope programme: "a few thousand litres" a year from tritium decay. S10 Bluefors 2025-09-16; 10,000 L about 1.35 kg at 7,430 L/kg. S22 Olson 2021: solar wind ³He/⁴He about 4.6 × 10⁻⁴; 75 t of 20 ppb soil gives 1 g (Mark III); 80 to 90% released at 700 °C (Gibson 1971 via Sviatoslavsky 1992). S23 Slyuta 2007: values at Apollo 11, 12, 14, 15, 16, 17, Luna 16, 20, 24; inventory about 2.47 million t. S25 Ding 2023: ilmenite retains 10 to 100 times more than pyroxene, olivine, plagioclase; 0.083 to 0.114 g/m² at Chang'e-3 site. E1 our calculation: soil = 1 g ÷ (C × 10⁻⁹ × 0.69); 0.69 overall recovery (90% with fines, 85% released at 700 °C, 90% captured); 130 t at 11 ppb, 72 t at 20 ppb, consistent with S22; per km² to 3 m about 5 kg per ppb, so 50 kg at 10 ppb, 100 kg at 20 ppb; D-³He 18.35 MeV, about 163 MWh heat per gram; at about 24 MJ/kg coal about 24 t; "about 3 times hotter": D-T works best near 20 keV, D-³He near 60 keV.
+
+## content/ja/faq.md
+
+- what-is-it "What is helium-3?": A light, rare kind of helium. Ordinary helium has 2 neutrons, helium-3 has 1. Very rare on Earth; most supply is a by-product of tritium, a radioactive gas that slowly turns into helium-3.
+- why-moon "Why does the Moon have helium-3 and Earth hardly any?": It is in the wind blowing from the Sun, the solar wind. On Earth atmosphere and magnetic field keep it from the ground, and helium that reaches the atmosphere slowly escapes to space. The Moon has no atmosphere and no global magnetic field, so for billions of years the solar wind has pushed helium-3 into the sand.
+- how-much "How much is there?": Our map: about 600,000 t in the top 3 m. Published whole-Moon estimates vary from about 650,000 t to about 2.5 million t, mainly because studies assume different soil depths. Very thin: about 0.007 g in an average cubic metre of soil.
+- how-sure "How certain is the map?": Not very, and we show that. Tuned with soil from 9 landing sites, all on the near side. Off by about 2.5 ppb on average there; at Luna 24 twice too high; at Apollo 11 below the measurement, which lies above our range. We show ranges everywhere, so look at the range, not only the middle value. We claim nothing above 70° latitude.
+- where-best "Where are the most promising places?": Titanium-rich dark lava plains, especially Tranquillitatis and Procellarum on the near side. In our model their middle value is about 10 to 11 ppb, a few places exceed 18. Earlier models say over 20 ppb. In our model the far side gets more solar wind, but how much more is not measured, and the far side has few such plains. The poles are an open question.
+- worth-mining "Is it worth mining?": Nobody knows yet. Rare, so sells at very high prices, and some buyers signed early. But even in the richest plains, at our median grade, 1 g needs about 130 t dug. One machine digging 100 t an hour by day gets only about 3 kg a year there. Whether that pays has not been shown.
+- price "How much is it worth?": No public market price. Recent estimates about 2,000 to 2,700 US dollars per litre of gas. Interlune, a company planning mining, says about 20 million dollars per kg, which is about 2,700 dollars per litre. These are estimates and company claims, not market data.
+- power-earth "Can it power the Earth?": Not soon, maybe never. Needs a kind of fusion reactor that does not exist yet, running about 3 times hotter than today's leading experiments. According to one review, supplying just one tenth of world electricity would mean digging about 500 km² of the richest soil every year.
+- clean "Is helium-3 fusion clean?": Cleaner than some other schemes, but not fully clean. The main reaction does not emit neutrons that activate reactor parts. But some deuterium-deuterium side reactions are unavoidable and emit neutrons.
+- uses-today "What is it used for today?": Mainly cooling and detection. Special refrigerators use helium-3 to cool to just above absolute zero, which many quantum computers and physics experiments need. Each holds tens of litres. Also used in neutron detectors for security and research and in some medical lung imaging.
+- legal "Is mining the Moon legal?": Not settled. The 1967 Outer Space Treaty says no nation can claim the Moon, but whether companies may take and sell resources is unclear. The 1979 treaty (Moon Agreement) makes lunar resources common heritage of mankind, but few nations joined. A 2015 US law says its citizens can own what they collect, and 79 countries signed the Artemis Accords, which take a similar view. Some countries disagree.
+- who "Who is trying to get it?": Startup Interlune has purchase contracts, including delivering 3 litres to the US DOE by April 2029. It plans to send a camera to the Moon in 2027 and do a small extraction test in 2028. Magna Petra plans to measure helium-3 from a rover. Chinese scientists study helium-3 in Chang'e-5 soil. Nobody has collected helium-3 on the Moon yet.
+- harm "Does mining harm the Moon?": It would dig up surface soil over wide areas, soil that also holds a record of the Sun's history. Dust thrown up by machines and landers could damage other missions and historic places like Apollo sites. NASA published recommendations to keep away, but they bind no one.
+- other-gases "Can you get anything else from the soil?": Yes, in much larger amounts. For each kg of helium-3, heating releases about 6 t hydrogen, 3 t ordinary helium, 3 t water, plus gases with carbon and nitrogen. On the Moon these may be more useful than helium-3, e.g. as rocket fuel.
+- data "Where does the data come from and can I use it freely?": From published science: analyses of Apollo and Luna samples and maps from lunar orbiters of NASA, JAXA and others. Each layer links to its source and method page. Our maps and data can be downloaded and reused under a Creative Commons Attribution licence if you credit us and the original missions.
+- Sources: S7 Johnson 1999 (highest values in far-side maria and Ti-rich near-side maria). S16 Interlune DOE press release 2025-05-07; 20 million per kg is Interlune's statement (CEO Rob Meyerson, SpaceNews, GeekWire 2025); 20 million ÷ 7,430 L/kg about 2,700/L. S17 bulk price estimates about 2,000 to 2,600/L (industry, 2024 to 2025) and about 2,500/L (Edelgas, CIM 2025); labelled "estimate". S18 OST Art. II. S19 CSLCA PL 114-90 Title IV. S20 Artemis Accords (79 signatories per NASA 2026-12-13). S21 Interlune contracts: DOE 3 L by April 2029; Maybell thousands of L a year 2029 to 2035; Bluefors up to 10,000 L a year 2028 to 2037. S22b CRS 2011. S23b Moon Agreement (about 17 parties, not US, China, Russia). S24b Interlune camera on Astrolab FLIP on Griffin-1 (2025-08-05); NASA-funded payload on 2028 commercial lander (2026-05-04); Griffin-1 launch now expected around January 2027. S25b Magna Petra and ispace, MSOLO on Mission 3 micro-rover. S26b CAS July 2026. S27b NASA 2011.
+
+## content/ja/glossary.md
+
+- helium-3: light rare helium, 1 neutron instead of 2. Sci: stable isotope, 2 protons 1 neutron, 3.016 g/mol, about 7,430 L gas per kg at standard conditions.
+- helium-4: ordinary helium in party balloons, by far the most common. Sci: solar wind ³He/⁴He about 3.75 to 4.6 × 10⁻⁴ by number, depending on measurement (S3, S22).
+- isotope: one of several kinds of the same element differing only in weight. Sci: nuclides with same Z, different N.
+- solar wind: stream of charged particles the Sun keeps blowing into space. Sci: mostly protons, He/H about 0.04 by number; ³He about 0.002% of solar wind nuclei (S1, S22).
+- implantation: how solar-wind particles become embedded in the thin outer layer of tiny grains. Sci: ions stop in the outer 14 to 32 nm, so fine grains with large surface area per gram carry most of the gas (S22).
+- regolith: loose layer of sand and broken rock covering the Moon. Sci: about 4 to 5 m thick in maria, about 10 m in highlands (S23); 2026 crater-based map about 4 m and 6 m (S39); mean grain about 60 µm (S1).
+- mare: dark flat plains of old solidified lava. Sci: basaltic lava plains covering about 16% of the surface, mostly near side (S12).
+- highlands: bright, older, heavily cratered parts. Sci: feldspar-rich (anorthositic) crust, low TiO₂; Apollo 16 highland soil ³He about 1.4 ppb (S23).
+- ilmenite: dark mineral of iron, titanium, oxygen that holds helium well. Sci: FeTiO₃; retains implanted He 10 to 100 times better than pyroxene, olivine, plagioclase (S25, S32).
+- TiO₂: amount of titanium in soil, used as a clue to ilmenite. Sci: weight percent; LROC WAC map (Sato 2017) at or above detection limit 2 wt%, Lunar Prospector (Prettyman 2006) below and above 70° (S26, S28). Proxy for ilmenite, not direct.
+- maturity: how long soil has been exposed to the Sun at the surface. Sci: measured from orbit as OMAT (lower = more mature). Shown for reference, not used in LHA-1.1.
+- gardening: slow stirring of the surface by small meteorite impacts. Sci: impact overturn keeps implanted gas at nearly constant concentration over the top 2 to 3 m (S1, S2).
+- magnetotail: long tail of Earth's magnetic field casting a shadow that shields the Moon from the solar wind a few days a month. Sci: Moon is inside for about 4.5 days around full moon in the 29.5-day orbit, partly exposed to the plasma sheet then (Hapgood 2007, S44). LHA-1.1 sets near-side centre fluence at 0.65 of far side; samples cannot confirm.
+- fluence: total number of particles hitting a surface over a long time. Sci: time integral of flux; LHA-1 uses normalised fluence falling as cos(latitude) and lower on the near side (Methodology step 2).
+- ppb: unit for very small amounts; 1 ppb = 1 gram in 1,000 tonnes. Sci: always by mass (ng/g) in this atlas, not volume or atoms.
+- inventory: our estimate of total helium-3 in the soil of an area. Sci: concentration × bulk density × depth × area; 1,660 kg/m³ and 3 m, so 1 ppb about 5 mg per m² (S1, S33).
+- bulk density: weight per volume of loose soil including air gaps. Sci: 1,660 kg/m³ common lunar average (Carrier 1991); density increases with depth (S33).
+- LHA-1: name of our model; always clear which version made the map. Sci: v1.1 C = (1.671 + 1.098·TiO₂) · Fn / 0.649, map's own titanium, fitted at 9 Apollo and Luna sites; R² 0.57, RMSE 2.51 ppb, leave-one-out 3.45 ppb.
+- range: low and high values within which we think the true value probably lies. Sci: per cell min and max of 3 versions (LHA-1, TiO₂ only, Ding 2023), widened by 3.45 ppb, plus 1 ppb where Ti from Lunar Prospector. Spread between models, not a formal confidence interval.
+- PSR: places near poles never reached by sunlight, mostly crater floors. Sci: total about 31,000 km² (McGovern 2013 via S1); measured temperatures below 40 K.
+- cold trap: place so cold that gas landing there may freeze and stay. Sci: unknown whether highly volatile helium is better retained in cold polar regolith (S1); atlas marks the model above 70° "unconstrained".
+- remote sensing: measuring from orbit with cameras etc. without touching. Sci: mainly multispectral reflectance (TiO₂, FeO, maturity), laser altimetry (elevation, slope, illumination), gamma-ray spectroscopy (Ti in highlands and polar regions).
+- sample return: missions bringing real lunar soil to Earth. Sci: Apollo 11 to 17, Luna 16, 20, 24, Chang'e-5 (2020), Chang'e-6 (2024, far side). LHA-1 calibrated on 9 Apollo and Luna sites.
+- volatiles: substances that easily become gas when heated, like hydrogen, helium, water. Sci: include H, He, C, N; most outgas between 300 and 900 °C (S1).
+- extraction: taking trapped gas out of soil, usually by heating. Sci: ³He about 50% by 500 °C, 80 to 90% at 700 °C, about 95% by 800 °C (S22, S34). Grinding or stirring studied but not demonstrated on real lunar soil.
+- beneficiation: sieving soil and heating only the fine sand with most helium. Sci: keeping grains finer than 50 to 100 µm keeps about 45% of mass and about 90% of He.
+- prospect score: 0 to 100 rating of how promising a place looks, with changeable rules. Sci: gated by slope, rocks, depth; weighted mean of ramped factors; not a resource estimate.
+- dilution refrigerator: device using helium-3 to cool things to just above absolute zero. Sci: ³He/⁴He mixture to millikelvin; holds tens of litres, circulates, not consumed (S14).
+- D-³He fusion: fusion of deuterium and helium-3 with less radioactive waste. Sci: D + ³He → ⁴He + p + 18.35 MeV; about 163 MWh heat per gram; best near 60 keV, about 3 times D-T; D-D side reactions give some neutrons.
+- tritium: radioactive hydrogen turning slowly into helium-3, main source on Earth. Sci: half-life 12.3 years; US ³He recovered from stored tritium at Savannah River, sold by DOE Isotope Program.
+
+## content/ja/methodology.md
+
+- Summary: Nobody measured whole-Moon helium-3. Calibration uses analyses from 9 Apollo and Luna landing sites, all on the Earth-facing side. Chang'e-5 and 6 soils were measured but not yet in our fit. Everything else is an estimate. LHA-1.1 uses two clues: titanium mapped from orbit (soil rich in ilmenite holds helium better), and the solar wind a place receives; in our model the near-side centre receives about 65% of the far side, due to magnetotail days each month, which samples cannot confirm. At the 9 sites the map is off by about 2.5 ppb on average, and Apollo 11's measurement lies above the map range. We claim nothing above 70° latitude.
+- 1 Quantities: C concentration ppb by mass (ng/g); C_low, C_high; Q quality code 0, 1, 2; I ³He per area to 3 m in g/m² (1 g/m² = 1 t/km²); M total in tonnes.
+- 2 Model: follows the structure of Fa and Jin 2007 [S5] and Johnson 1999 [S7]; ³He linear in TiO₂ and proportional to fluence. Original coefficients unpublished, so LHA-1 fits its own to public published site values [S23]. v1.1 fits using the TiO₂ the map itself reads at each site, so statistics describe the published map. Step 1: LROC WAC TiO₂ at or above 2 wt%, averaged to 16 px/deg; below 2 wt% WAC gives only provisional values (makers say variation below the limit does not match true abundance), so there and everywhere above 70° use Lunar Prospector GRS TiO₂; floor 0.3 wt%; quality codes 0 WAC, 1 LP (below limit), 2 above 70°. Step 2: λ latitude, p angular distance in longitude from the sub-Earth meridian (0 to π rad); following Fa and Jin 2007 as written out by Shukla 2020 eq. 4, the fraction of the sun-elevation-weighted flux over a lunation not lost in the magnetotail is g(p)/2. f = 4.5/29.53 = 0.152, about 4.5 days around full moon. s = 0.77, fraction of flux blocked while inside; even inside, the Moon is exposed to the plasma sheet about 25 of about 108 hours (Hapgood: 10 to 40 hours per month). Excluded days are when the Sun is high over the near-side centre, so they weigh heavily; Fn is 0.65 at near-side centre, 1.00 at far-side equator. Samples cannot constrain shielding strength; refitting s from 0 to 1 gives leave-one-out 2.87 to 3.74 ppb, best with no shielding. We keep 0.77 because physics makes some shielding unavoidable and version B without fluence is in the range. Step 3: C formula; 0.649 is mean Fn of the 6 Apollo sites, so the bracket is concentration at Apollo-mean exposure. Step 4 table A, B (1.950 + 1.209·T, same 9 sites, no fluence), C Ding 2023 (1.379 + 1.072·T, Apollo 12, 14, 15, 16, 17 soils, R² 0.81). Step 5: w = 3.45 (+1 where Q ≥ 1); 3.45 is RMS leave-one-out error of A at 9 sites; extra 1 ppb for coarse (about 60 km) LP titanium. Step 6: maturity excluded for lack of usable published coefficients; OMAT shown as reference only. Step 7: values above 18 ppb flagged as extrapolation; highest bulk soil found 17.9 ppb (one analysis of 10084) [S22]; no clipping; above 18 only tiny places (about 0.003% of mapped area); highest about 31 ppb near 62°N 132°E, probably "human error" [translation says 人為的な誤差]; titanium map makers warn against trusting high-latitude anomalies. Above 70° marked unconstrained: no samples, WAC only to 70°, nobody knows whether cold polar soil holds extra helium.
+- 3 Inputs: 0.25° grid (1440 × 720) equirectangular, IAU sphere 1,737.4 km, longitude east positive -180° to 180°; cell about 7.6 km at equator; display 16 px/deg (about 1.9 km). Table: WAC TiO₂ 400 m, 70°S to 70°N, values above 15 wt% unreliable per makers; LP GRS 2° (about 60 km) global; Kaguya MI FeO and OMAT 0.25°, 50°S to 50°N; WAC mosaic 64 px/deg about 474 m; LOLA LDEM_64 about 474 m; LOLA illumination and PSR 240 m averaged to about 950 m, poleward of 65°; Diviner 0.5° global; calibration points.
+- 4 Inventory: drill cores show nearly constant gas over top 2 to 3 m; all designs dig to 3 m. I = C × 1e-9 × ρ × d, ρ 1,660, d 3 m; about 5 mg/m² per ppb (5 kg per km² per ppb). Tranquillitatis median 10.8 ppb about 54 kg/km²; 20 ppb highest published model estimate about 100 kg/km². Results table 10.8, 10.0, 3.1. Whole Moon to 3 m about 602,000 t; Fa and Jin about 650,000 t. Choices: depth-dependent density gives 5,440 kg instead of 4,980 kg per m² column, about 9% more; full regolith thicker (4 to 5 m maria, about 10 m highlands, or 4 and 6 m in 2026 map); counting all raises inventory, especially highlands. Hence about 4 times spread; atlas shows only 3 m and says so.
+- 5 Calibration: "most representative" bulk ³He values compiled by Slyuta 2007, which they call strongly bound (implanted); selected from past analyses, not new measurements; titanium from the cell containing each site. Table (measured, centre, range, TiO₂, inside?): A11 15.1, 10.5, 6.2 to 14.7, 7.7, no measured above; A12 7.1, 4.9, 0.5 to 9.2, 2.8, yes; A14 5.7, 3.1, 0 to 7.9, 1.2; A15 4.4, 3.3, 0 to 8.6, 1.8; A16 1.4, 2.0, 0 to 6.8, 0.3; A17 8.0, 9.4, 5.4 to 13.9, 7.0; L16 7.9, 10.6, 4.7 to 14.1, 6.3; L20 3.1, 3.8, 0 to 8.3, 1.3; L24 3.4, 6.9, 1.7 to 10.4, 3.5. A11: Slyuta's 15.1 higher than mean of 11 bulk analyses of 10084 (11.8, range 9.2 to 17.9); map closer to 11.8. Stats A 0.57, 2.51, 3.45; B 0.69, 2.12, 3.00; C 0.60, 2.40 (not fitted here). Plainly: off about 2.5 ppb; A11 too low (4.6 ppb, measured above range), L24 too high (about twice); at sites not used for tuning error larger, about 3.5 ppb, hence 3.45 widening; 9 points cannot pin down a model with this many choices; fluence model A does not fit better than B here; A is centre for physics, B kept in range; all 9 sites low-to-mid latitude near side, mostly maria; nothing calibrates far side or poles; 7.6 km cell mean vs a few grams at one spot; bulk values hide grain-size differences, most helium in grains finer than 100 µm, one A17 soil from 8.8 ppb finest to 1.0 coarse [S24]; samples may have lost helium, up to perhaps 40%, so all values and calibration would be too low. Not yet fitted: Chang'e-5 (Procellarum 2020) ³He/⁴He (4.02 ± 0.11) × 10⁻⁴ published, ilmenite holds He best [S32], but bulk ³He concentration not yet extracted for our table; Chang'e-6 (far side, 2024) helium results not available to us; both added when possible, each as a new model version.
+- 6 Resolution: analysis 0.25° (about 7.6 km); display 16 px/deg (about 1.9 km); real detail coarser, about 60 km where LP titanium (quality 1, 2); read at lava-plain scale, not crater scale.
+- 7 Uncertainty: range = spread of A, B, C widened 3.45 both sides, +1 ppb LP; spread not formal CI. 1 of 9 (A11) measured above range. Not included: titanium map errors, magnetotail shielding, possible handling loss (0% to +40%); as a rough judgement, not a computed interval, maria values may be off by about half, highlands by 2 times or more. Published inventories about 4 times spread mainly from depth and density: about 650,000 to 660,000 t (Fa and Jin 2007, 2010), about 1 million t (Wittenberg 1986), about 2.5 million t (Slyuta 2007, 87% in thick highland soil). Our 602,000 t counts only top 3 m; not directly comparable.
+- 8 Limits: 1 poles unknown (model predicts low; some argue cold soil may hold 2 times or more, one theoretical estimate up to about 44 ppb; Crawford "currently unknown"; atlas marks above 70° unconstrained). 2 most promising places unsampled. 3 titanium is a proxy (glassy Ti-rich soils hold little; A17 orange glass 8.6 wt% TiO₂ but 1.1 ppb even in finest fraction; Chang'e-5 study found He held in bubbles in glassy rims of ilmenite grains). 4 highland titanium coarse (LP about 60 km below 2 wt%). 5 no maturity term (fresh crater ejecta probably less He than shown). 6 concentration is not a reserve; scenario tools are assumption-based. 7 static picture; no simulation of helium loss over time.
+- 9 Prospect score: ranks 0 to 100 under stated assumptions; not a resource estimate; classified resources need on-site sampling; weights editable and stored in the link. Gates: mean slope over 15°, rocks over 10% of surface, regolith under 1 m (where layer exists). Factors ramp clamp. Table grade 3 to 30 ppb, weight 35; depth min(thickness, 3 m) 1 to 3 m, 15; terrain lower of slope score (1 at 2°, 0 at 10°) and rock score (1 at 0.5%, 0 at 5%), 20; confidence range ÷ centre 100% to 20%, 10; Earth comms longitude from sub-Earth point within 80° = 1, 80° to 100° = 0.5, beyond 0, 10; illumination mean, only above 60° latitude, 40% to 90%, 5; access cos(latitude), 5 (product light; cost is delivering the plant). Combination only with available layers, weights redistributed, report shows missing. Presets table. Modelled on Artemis III multi-criteria method (Peña-Asensio 2024); no published method combining ³He grade with engineering factors found.
+- 10 Scenario: answers "how much does one machine produce here under these assumptions"; scenario, not reserve, not forecast. Defaults: grade LHA-1 centre; depth 3 m (UW Mark II and Mark III); ρ 1.66 t/m³ consistent with Mark II trench (1,258 t/h ÷ (11 m × 3 m × 23 m/h)); R 100 t/h Interlune design target, not demonstrated; H 3,942 h daylight solar thermal; sieving keeps 45% mass, 90% ³He; 700 °C; release 0.85 at 700; capture and isotope separation 0.90 assumed, chosen so the chain reproduces Mark II yield; heat recovery 85%; heat capacity 0.78 kJ/(kg·K) from UW heater (82 MW to heat 157 kg/s by 670 K); electricity 0.28 kWh per tonne dug from Mark III (350 kW at 1,258 t/h); 7,430 L/kg from 3.016 g/mol, 22.414 L/mol. Release curve: 0 at 20, 0.50 at 500, 0.70 at 600 (interpolated, not measured), 0.85 at 700, 0.95 at 800, 0.96 at 900; measured: about 50% by 500, about 95% by 800 (Pepin 1970), 80% to 90% at 700 (Gibson 1971). By-products per kg ³He at 700 °C from one Apollo 11 soil, indicative only: H 6,100, He-4 3,100, water 3,300, CO 1,900, CO₂ 1,700, CH₄ 1,600, N₂ 500. Consistency: Mark II inputs give about 34 kg/yr, about 1 km²/yr, heat about 48 GWh, near published 33 kg/yr; a calibration, not independent validation. One 100 t/h machine: about 2.7 kg/yr at 10 ppb, 5.4 at 20 ppb; largest announced purchase 10,000 L/yr about 1.35 kg. Not included: launch and transport, wear and repair, night operation, dust, energy and cost of shipping to Earth; mechanical release not modelled (worked in lab on helium-implanted simulant, not shown on real soil).
+- 11 Reproducibility: code in pipeline/he3_model.py; each grid's manifest records model id and inputs; any change makes a new version, logged with date.
+- Sources list: S1, S2, S4 Wittenberg 1986, S5, S6 Fa and Jin 2010, S7, S44, S45, S8 NASA 2008 ("about 6 days to cross"), S12, S13 Materials Futures 2022, S14, S22, S23, S24, S25, S26 to S35, S37, S39, S40, S42, S43.

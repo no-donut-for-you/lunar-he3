@@ -47,6 +47,7 @@ Every model change follows the same path: rules written down before the test, an
 | Folder | What |
 |---|---|
 | [`pipeline/`](pipeline/) | Python + GDAL pipeline: downloads public rasters, builds grids, COGs and tiles, calibrates and validates the model, writes the release packages. See [`pipeline/README.md`](pipeline/README.md). |
+| [`research/`](research/) | Expert reviews, independent checks, plans for the next model. |
 | [`web/`](web/) | The site: Astro, Preact islands, CesiumJS for the globe. Static, no backend. |
 | [`content/`](content/) | Story, methodology and FAQ text, one folder per language, same numbers in all. |
 | [`data/`](data/) | Point-query grids and the manifest the site reads. Large products (GeoTIFFs, tiles, release packages) are served from the site. |

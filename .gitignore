@@ -10,6 +10,5 @@ infra/
 # Private notes and design files (not in the public repo)
 design/
 OWNER-TODO.md
-research/
 decisions/
 patch*.json
