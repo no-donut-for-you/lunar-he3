@@ -1,0 +1,15 @@
+/* Market numbers (design v2): numbers between thin lines, split by thin vertical lines. */
+.mn { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); border-block: 1px solid var(--line); padding-block: var(--s-6); }
+.mn-item { display: grid; align-content: start; justify-items: start; gap: var(--s-2); padding-inline: clamp(20px, 3vw, 40px); min-width: 0; }
+.mn-item:first-child { padding-inline-start: 0; }
+.mn-item + .mn-item { border-inline-start: 1px solid var(--line); }
+.mn p { margin: 0; }
+.mn-value { font-family: var(--display); font-weight: 600; font-size: clamp(1.75rem, 1rem + 1.8vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; margin-top: var(--s-3) !important; font-variant-numeric: tabular-nums lining-nums; }
+.mn .mn-label { color: var(--text-2); font-size: var(--fs-body); max-width: 34ch; }
+.mn .mn-scale { width: 100%; max-width: 420px; margin-top: var(--s-4); }
+.mn .mn-scale .central { display: none; }
+@media (max-width: 860px) {
+  .mn { grid-template-columns: minmax(0, 1fr); padding-block: 0; }
+  .mn-item { padding: var(--s-5) 0; }
+  .mn-item + .mn-item { border-inline-start: 0; border-top: 1px solid var(--line); }
+}

@@ -6,13 +6,13 @@ const { t } = Astro.props;
 ---
 <p class="mx">
   <span>{t('market.export.lead')}</span>
-  <a href="/market/events.csv" download data-export="csv">{t('market.export.csv')}</a>
-  <a href="/market/events.json" download data-export="json">{t('market.export.json')}</a>
+  <a class="link" href="/market/events.csv" download data-export="csv">{t('market.export.csv')}</a>
+  <a class="link" href="/market/events.json" download data-export="json">{t('market.export.json')}</a>
 </p>
 <style>
-  .mx { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); font-size: var(--fs-small); color: var(--text-2); margin: var(--s-4) 0; }
+  .mx { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); font-size: var(--fs-small); color: var(--text-2); margin: var(--s-5) 0 0; }
   .mx span { flex-basis: 100%; }
-  a { color: var(--info); display: inline-flex; min-height: 24px; align-items: center; }
+  .mx a { display: inline-flex; min-height: 24px; align-items: center; font-size: var(--fs-small); }
 </style>
 <script>
   import { track } from '@/lib/track';

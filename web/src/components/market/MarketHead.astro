@@ -1,28 +1,20 @@
 ---
-import SinceVisit from './SinceVisit.astro';
-import type { T } from '@/i18n/t';
-import type { Ev } from './timeline';
-interface Props { t: T; updated: string; updatedIso: string; recent: Ev[]; date: (d: string) => string }
-const { t, updated, updatedIso, recent, date } = Astro.props;
+/** Market page head (screen 07): update date, title, one sentence. Subpages add a "Market / page" trail. */
+interface Props { updated: string; updatedIso: string; title: string; lead: string; trail?: { href: string; label: string; current: string; aria: string } }
+const { updated, updatedIso, title, lead, trail } = Astro.props;
 ---
 <header class="m-head">
-  <div class="m-intro">
-    <p class="m-kicker">
-      <span class="label-mono gold">{t('story.end.step', { n: '03' })} · {t('story.end.marketTitle')}</span>
-      <span class="label-mono m-chip"><time datetime={updatedIso}>{updated}</time></span>
-    </p>
-    <h1 class="display m-title">{t('market.title')}</h1>
-    <p class="m-lead">{t('market.lead')}</p>
-  </div>
-  <SinceVisit t={t} items={recent} date={date} />
+  {trail && <nav class="m-trail" aria-label={trail.aria}><a href={trail.href}>{trail.label}</a><span aria-hidden="true"> / </span><span aria-current="page">{trail.current}</span></nav>}
+  <p class="m-date"><time datetime={updatedIso}>{updated}</time></p>
+  <h1 class="display">{title}</h1>
+  <p class="m-lead">{lead}</p>
 </header>
 <style>
-  .m-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: var(--s-6); align-items: start; padding-block: var(--s-7) var(--s-5); }
-  .m-head:has(> :global(.since[hidden])) { grid-template-columns: minmax(0, 1fr); }
-  .m-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin: 0 0 var(--s-3); }
-  .gold { color: var(--accent); }
-  .m-chip { padding: 3px 10px; border-radius: var(--r-sm); background: var(--bg-3); color: var(--text-2); text-transform: none; letter-spacing: 0.02em; }
-  .m-title { font-size: var(--fs-display); margin: 0 0 var(--s-3); }
-  .m-lead { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem); color: var(--text-2); margin: 0; max-width: 62ch; }
-  @media (max-width: 860px) { .m-head { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-6) var(--s-4); } }
+  .m-head { padding-block: var(--s-8) var(--s-7); }
+  .m-trail { font-size: var(--fs-small); color: var(--muted); margin-bottom: var(--s-4); }
+  .m-trail a { display: inline-flex; min-height: 24px; align-items: center; color: var(--text-2); }
+  .m-date { margin: 0 0 var(--s-3); color: var(--text-2); font-size: var(--fs-small); }
+  h1 { font-size: clamp(2.125rem, 1.4rem + 3.4vw, 4rem); letter-spacing: -0.04em; margin: 0; }
+  .m-lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); color: var(--text-2); margin: var(--s-4) 0 0; max-width: 44ch; }
+  @media (max-width: 700px) { .m-head { padding-block: var(--s-6) var(--s-5); } }
 </style>

@@ -304,23 +304,19 @@
   },
   "market": {
     "title": "헬륨-3 시장",
-    "lead": "누가 만들고, 누가 사고, 얼마인지 정리했습니다. 모든 숫자에 출처가 있고, 출처의 날짜나 저희가 확인한 날짜를 함께 적었습니다.",
+    "lead": "아직 아무도 채취하지 않은 달의 헬륨-3를 두고 구매자들이 계약을 맺고 있습니다. 가격, 구매자, 그리고 앞으로 일어날 일을 정리했습니다.",
     "updated": "{date} 업데이트",
     "priceNow": "현재 가격",
     "priceHistory": "가격 추이",
     "supply": "현재 공급처",
     "demand": "용도",
     "contracts": "계약",
-    "companies": "기업",
-    "missions": "주목할 탐사 임무",
-    "timeline": "연표",
     "sources": "출처",
     "confidence": {
       "verified": "확인됨",
       "secondary": "보도됨",
       "uncertain": "미확인"
     },
-    "perLiter": "기체 1리터당",
     "litersYear": "L/년",
     "trend": {
       "up": "증가",
@@ -353,38 +349,19 @@
       "note": "비고"
     },
     "accessed": "{date} 확인",
-    "since": {
-      "title": "지난 방문 이후"
-    },
-    "tabs": {
-      "label": "이 페이지의 내용",
-      "overview": "개요",
-      "flows": "공급과 수요",
-      "sources": "출처 ({n})"
-    },
     "pc": {
-      "noOfficial": "공식 가격은 발표되지 않습니다",
       "scale": "보도된 가격 범위는 리터당 {range}입니다 (0부터 {max}까지의 눈금)",
-      "why": "이 범위의 근거",
-      "asOf": "{date}까지의 출처"
+      "why": "이 범위의 근거"
     },
     "stat": {
-      "supply": "지구에서 알려진 공급",
       "liters": "{n} L",
       "supplyNote": "미국 삼중수소 붕괴로 연간 생기는 양 ({year}년 추정)",
-      "demand": "체결된 수요",
       "upTo": "최대 {n} L",
-      "demandNote": "{year}년부터 연간, 구매자 1곳 ({buyer}), {date} 체결",
-      "delivered": "달에서 가져온 양",
-      "deliveredNote": "지금까지의 양입니다. 첫 인도 기한은 {date}입니다."
+      "demandNote": "{year}년부터 연간, 구매자 1곳 ({buyer}), {date} 체결"
     },
-    "legend": "라벨 읽는 법",
     "tl": {
-      "title": "첫 계약부터 첫 인도까지",
-      "order": "앞으로 볼 일, 그다음 지난 일",
       "happened": "지난 일",
       "watch": "앞으로 볼 일",
-      "earlier": "이전 사건 ({n}건, {year}년부터)",
       "calendar": "캘린더에 추가",
       "feed": "팔로우(RSS)",
       "eventCal": "캘린더에 추가: {title}"
@@ -412,7 +389,6 @@
     "deals": {
       "title": "체결된 계약 {n}건"
     },
-    "sourcesTitle": "출처 {n}건",
     "co": {
       "kicker": "참여하는 곳",
       "title": "기업과 연구 기관 {n}곳",
@@ -430,8 +406,9 @@
       "equipment": "장비"
     },
     "next": {
-      "title": "지도는 얼마나 확실할까요? 과학을 확인해 보세요.",
-      "body": "{n}곳의 보정 지점, 공식, 모든 데이터 파일을 볼 수 있습니다."
+      "title": "지도는 얼마나 확실합니까?",
+      "body": "{n}곳의 보정 지점, 공식, 모든 데이터 파일을 볼 수 있습니다.",
+      "cta": "과학적 근거 확인하기"
     },
     "cal": {
       "name": "Helunar: 헬륨-3 시장 일정",
@@ -449,6 +426,42 @@
       "lead": "타임라인의 모든 사건, 거래, 공급원을 파일로 제공합니다. 영어이며 신뢰도와 출처 링크가 있습니다. CC BY 4.0으로 자유롭게 재사용할 수 있습니다.",
       "csv": "CSV 내려받기",
       "json": "JSON 내려받기"
+    },
+    "three": {
+      "label": "세 가지 숫자로 보는 시장",
+      "priceKind": "발표 · 업계 보고",
+      "priceUnit": "현재 가스 1리터당",
+      "official": "공식"
+    },
+    "dates": {
+      "kicker": "앞으로 일어날 일",
+      "title": "주목할 세 날짜",
+      "remind": "날짜마다 1주일 전에 알림 받기",
+      "all": "모든 날짜"
+    },
+    "buy": {
+      "title": "누가 사고 있습니까",
+      "all": "계약 {n}건 모두 보기",
+      "from": "판매: {seller}",
+      "signed": "서명됨"
+    },
+    "sub": {
+      "label": "시장 더 보기",
+      "prices": {
+        "title": "가격 추이",
+        "body": "{year}년 이후 {n}배 넘게 올랐습니다(로그 눈금).",
+        "cta": "그래프 보기"
+      },
+      "supply": {
+        "title": "공급과 수요",
+        "body": "지금 가스가 어디서 나오고 누가 필요로 하는지 보여 줍니다.",
+        "cta": "숫자 보기"
+      },
+      "companies": {
+        "title": "기업 {n}곳",
+        "body": "판매자, 구매자, 착륙선 기업, 핵융합 연구소입니다.",
+        "cta": "누가 무엇을 하는지 보기"
+      }
     }
   },
   "learn": {

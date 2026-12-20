@@ -1,22 +1,20 @@
 ---
 import Cite from '@/components/Cite.astro';
 import Confidence from '@/components/Confidence.astro';
-import SectionHead from './SectionHead.astro';
 import FlowNotes from './FlowNotes.astro';
-import type { T } from '@/i18n/t';
-import type { marketFor } from '@/data/market';
+import type { MarketCtx } from './ctx';
 import { toBars, widthOf, type Bar } from './flows';
 /** Supply and demand as horizontal bars on one scale. Claims and potentials are hatched; every bar has its own label. */
-interface Props { t: T; m: ReturnType<typeof marketFor>; num: (n: number) => string; cite: (ids?: string[]) => Array<{ id: string; n: number }> }
-const { t, m, num, cite } = Astro.props;
+interface Props { c: MarketCtx }
+const { t, m, num, cite } = Astro.props.c;
 const supply = toBars(m.supply, (s) => s.name);
 const demand = [...toBars(m.contracts, (c) => t('market.flows.deal', { buyer: c.buyer, seller: c.seller })), ...toBars(m.demand, (d) => d.use)];
 const width = widthOf([...supply, ...demand]);
 const groups = [{ id: 'supply', label: t('market.flows.supply'), bars: supply }, { id: 'demand', label: t('market.flows.demand'), bars: demand }];
 const tag = (b: Bar) => t(`market.bar.${b.kind}`, { year: b.spec.year ?? '', from: b.spec.from ?? '' });
 ---
-<section id="flows" class="flows card" aria-labelledby="flows-title">
-  <SectionHead kicker={t('market.tabs.flows')} title={t('market.flows.title')} id="flows-title" />
+<section id="flows" class="flows" aria-labelledby="flows-title">
+  <h2 id="flows-title">{t('market.flows.title')}</h2>
   {groups.map((g) => (
     <div class="group">
       <h3 class="label-mono">{g.label}</h3>
@@ -35,20 +33,20 @@ const tag = (b: Bar) => t(`market.bar.${b.kind}`, { year: b.spec.year ?? '', fro
     </div>
   ))}
   <p class="foot">{t('market.flows.note')}</p>
-  <FlowNotes t={t} m={m} cite={cite} />
+  <FlowNotes c={Astro.props.c} />
 </section>
 <style>
-  .flows { padding: var(--s-6); }
-  .group + .group { margin-top: var(--s-5); }
-  h3 { color: var(--text-2); font-weight: 400; margin: 0 0 var(--s-2); }
+  h2 { font-family: var(--display); font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.02em; margin: 0 0 var(--s-6); }
+  .group + .group { margin-top: var(--s-7); }
+  h3 { color: var(--text-2); font-weight: 400; margin: 0 0 var(--s-3); padding-bottom: var(--s-2); border-bottom: 1px solid var(--line); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
   .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-4); align-items: baseline; }
   .name { font-size: var(--fs-ui); color: var(--text); }
   .tag { font-family: var(--mono); font-size: var(--fs-label); color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; grid-column: 1 / -1; }
   .val { font-family: var(--mono); font-size: var(--fs-small); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 9ch; text-align: end; }
-  .track { height: 8px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.06); margin-top: 6px; }
-  .track span { display: block; height: 100%; border-radius: inherit; background: var(--ok); }
-  .demand .track span { background: var(--info); }
-  .hatched .track span { background: repeating-linear-gradient(135deg, var(--accent) 0 4px, color-mix(in srgb, var(--accent) 15%, transparent) 4px 8px); }
-  .foot { margin: var(--s-5) 0 0; font-size: var(--fs-small); color: var(--text-2); max-width: 70ch; }
+  .track { height: 8px; border-radius: var(--r-pill); background: var(--bg-3); margin-top: 6px; }
+  .track span { display: block; height: 100%; border-radius: inherit; background: var(--text); }
+  .demand .track span { background: var(--text-2); }
+  .hatched .track span { background: repeating-linear-gradient(135deg, var(--text-2) 0 3px, transparent 3px 7px); }
+  .foot { margin: var(--s-6) 0 var(--s-4); font-size: var(--fs-small); color: var(--text-2); max-width: 70ch; }
 </style>

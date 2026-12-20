@@ -303,24 +303,20 @@
     }
   },
   "market": {
-    "title": "Helium-3 market",
-    "lead": "Who makes it, who buys it, what it costs. Every number has a source, with its date or the day we read it.",
+    "title": "The helium-3 market",
+    "lead": "Buyers are signing deals for helium-3 from the Moon before anyone has collected any. Here is what it costs, who is buying, and what happens next.",
     "updated": "Updated {date}",
     "priceNow": "Price today",
     "priceHistory": "Price over time",
     "supply": "Where it comes from today",
     "demand": "What it is used for",
     "contracts": "Deals",
-    "companies": "Companies",
-    "missions": "Missions to watch",
-    "timeline": "Timeline",
     "sources": "Sources",
     "confidence": {
       "verified": "Verified",
       "secondary": "Reported",
       "uncertain": "Unconfirmed"
     },
-    "perLiter": "per liter of gas",
     "litersYear": "L/yr",
     "trend": {
       "up": "Growing",
@@ -353,38 +349,19 @@
       "note": "Note"
     },
     "accessed": "accessed {date}",
-    "since": {
-      "title": "Since your last visit"
-    },
-    "tabs": {
-      "label": "On this page",
-      "overview": "Overview",
-      "flows": "Supply and demand",
-      "sources": "Sources ({n})"
-    },
     "pc": {
-      "noOfficial": "no official price is published",
       "scale": "Reported price range {range} per liter, on a scale from 0 to {max}",
-      "why": "Where this range comes from",
-      "asOf": "sources up to {date}"
+      "why": "Where this range comes from"
     },
     "stat": {
-      "supply": "Known supply on Earth",
       "liters": "{n} L",
       "supplyNote": "a year from US tritium decay ({year} estimate)",
-      "demand": "Signed demand",
       "upTo": "Up to {n} L",
-      "demandNote": "a year from {year}, one buyer ({buyer}), signed {date}",
-      "delivered": "Delivered from the Moon",
-      "deliveredNote": "so far. The first delivery is due by {date}."
+      "demandNote": "a year from {year}, one buyer ({buyer}), signed {date}"
     },
-    "legend": "How to read the labels",
     "tl": {
-      "title": "From first deals to first delivery",
-      "order": "What to watch, then what happened",
       "happened": "What happened",
       "watch": "What to watch",
-      "earlier": "Earlier events ({n}, since {year})",
       "calendar": "Add to calendar",
       "feed": "Follow (RSS)",
       "eventCal": "Add to calendar: {title}"
@@ -412,7 +389,6 @@
     "deals": {
       "title": "{n} signed agreements"
     },
-    "sourcesTitle": "{n} sources",
     "co": {
       "kicker": "Who is involved",
       "title": "{n} companies and labs",
@@ -430,8 +406,9 @@
       "equipment": "Equipment"
     },
     "next": {
-      "title": "How sure is the map? Check the science.",
-      "body": "The {n} calibration sites, the formula and every data file."
+      "title": "How sure is the map?",
+      "body": "The {n} calibration sites, the formula and every data file.",
+      "cta": "Check the science"
     },
     "cal": {
       "name": "Helunar: helium-3 market dates",
@@ -449,6 +426,42 @@
       "lead": "Every timeline event, deal and supply source as a file, in English, with its confidence and source links. Free to reuse under CC BY 4.0.",
       "csv": "Download CSV",
       "json": "Download JSON"
+    },
+    "three": {
+      "label": "The market in three numbers",
+      "priceKind": "Claimed · industry reports",
+      "priceUnit": "per liter of gas today",
+      "official": "Official"
+    },
+    "dates": {
+      "kicker": "What happens next",
+      "title": "Three dates to watch",
+      "remind": "Get a reminder a week before each date",
+      "all": "All dates"
+    },
+    "buy": {
+      "title": "Who is buying",
+      "all": "All {n} deals",
+      "from": "from {seller}",
+      "signed": "Signed"
+    },
+    "sub": {
+      "label": "More on the market",
+      "prices": {
+        "title": "Price history",
+        "body": "Up more than {n} times since {year}, on a log scale.",
+        "cta": "See the chart"
+      },
+      "supply": {
+        "title": "Supply and demand",
+        "body": "Where the gas comes from today and who needs it.",
+        "cta": "See the numbers"
+      },
+      "companies": {
+        "title": "{n} companies",
+        "body": "Sellers, buyers, landers and fusion labs.",
+        "cta": "See who is who"
+      }
     }
   },
   "learn": {

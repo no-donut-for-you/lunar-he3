@@ -59,9 +59,9 @@ const props = { rows, current, fmt, describe, label: L.title, today: yearOf(toda
   .legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--fs-small); color: var(--text-2); margin: var(--s-3) 0 0; }
   .legend li { display: inline-flex; align-items: center; gap: var(--s-2); }
   .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .sw.official { background: var(--ok); } .sw.reported { background: var(--info); }
-  .sw.estimate { border: 1.5px dashed var(--accent); }
-  .sw.today { width: 2px; height: 12px; border-radius: 0; background: var(--accent); }
+  .sw.official { background: var(--text); } .sw.reported { background: var(--text-2); }
+  .sw.estimate { border: 1.5px dashed var(--muted); }
+  .sw.today { width: 2px; height: 12px; border-radius: 0; background: var(--text); }
   .stage { position: relative; }
   .stage :global(svg) { width: 100%; height: auto; display: block; font-family: var(--font); overflow: visible; }
   .stage :global(.narrow) { display: none; }
@@ -70,22 +70,22 @@ const props = { rows, current, fmt, describe, label: L.title, today: yearOf(toda
   .stage :global(.grid .base) { stroke: var(--line-2); }
   .stage :global(.grid text) { fill: var(--text-2); font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
   .stage :global(.hatch) { stroke: rgba(255, 255, 255, 0.07); stroke-width: 2; }
-  .stage :global(.grid .today) { stroke: var(--accent); stroke-dasharray: 3 3; }
-  .stage :global(.grid .today-t) { fill: var(--accent); }
+  .stage :global(.grid .today) { stroke: var(--text); stroke-dasharray: 3 3; }
+  .stage :global(.grid .today-t) { fill: var(--text); }
   .stage :global(.hit) { fill: transparent; }
-  .stage :global(.official .bar) { fill: var(--ok); }
-  .stage :global(.reported .bar) { fill: var(--info); }
+  .stage :global(.official .bar) { fill: var(--text); }
+  .stage :global(.reported .bar) { fill: var(--text-2); }
   .stage :global(.span .bar) { fill-opacity: 0.3; stroke-width: 1.5; }
-  .stage :global(.official.span .bar) { stroke: var(--ok); }
-  .stage :global(.reported.span .bar) { stroke: var(--info); }
-  .stage :global(.estimate .bar) { fill: color-mix(in srgb, var(--accent) 18%, transparent); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .stage :global(.official.span .bar) { stroke: var(--text); }
+  .stage :global(.reported.span .bar) { stroke: var(--text-2); }
+  .stage :global(.estimate .bar) { fill: rgba(255, 255, 255, 0.06); stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 4 3; }
   .stage :global(.mark) { outline: none; cursor: default; }
-  .stage :global(.mark:is(:hover, :focus-visible) .bar) { stroke: var(--text); stroke-width: 2; }
-  .tip { position: absolute; transform: translate(-50%, calc(-100% - 10px)); max-width: 240px; padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); background: var(--panel-solid); border: 1px solid var(--line-2); box-shadow: var(--shadow-1); font-size: var(--fs-small); color: var(--text); pointer-events: none; z-index: 2; }
+  .stage :global(.mark:is(:hover, :focus-visible) .bar) { stroke: var(--accent-2); stroke-width: 2; }
+  .tip { position: absolute; transform: translate(-50%, calc(-100% - 10px)); max-width: 240px; padding: var(--s-2) var(--s-3); background: var(--bg); border-top: 1px solid var(--line-2); font-size: var(--fs-small); color: var(--text); pointer-events: none; z-index: 2; }
   figcaption { font-size: var(--fs-small); color: var(--muted); margin-top: var(--s-2); }
   .gap-note { color: var(--text-2); }
   .as-table { margin-top: var(--s-3); font-size: var(--fs-small); }
-  .as-table summary { justify-content: flex-start; color: var(--info); width: fit-content; min-height: 44px; }
+  .as-table summary { justify-content: flex-start; color: var(--text); width: fit-content; min-height: 44px; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.3em; }
   .as-table table { width: 100%; border-collapse: collapse; margin-top: var(--s-2); }
   .as-table th, .as-table td { text-align: start; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text-2); }
   .as-table th { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }

@@ -1,7 +1,8 @@
 ---
 import type { T } from '@/i18n/t';
-/** Kind of number (copy-rules §4): measured (lab result), modelled (our map or a published model), claimed (company or press), orbit (measured from orbit). */
-interface Props { t: T; kind: 'measured' | 'modelled' | 'claimed' | 'orbit' }
-const { t, kind } = Astro.props;
+/** Kind of number (copy-rules §4): measured (lab result), modelled (our map or a published model), claimed (company or press), orbit (measured from orbit).
+ * `label` and `hint` replace the default words when a page names the kind more precisely (for example "Claimed · industry reports"). */
+interface Props { t: T; kind: 'measured' | 'modelled' | 'claimed' | 'orbit'; label?: string; hint?: string }
+const { t, kind, label, hint } = Astro.props;
 ---
-<span class={`kind kind-${kind}`} title={t(`kind.hint.${kind}`)}>{t(`kind.${kind}`)}</span>
+<span class={`kind kind-${kind}`} title={hint ?? t(`kind.hint.${kind}`)}>{label ?? t(`kind.${kind}`)}</span>

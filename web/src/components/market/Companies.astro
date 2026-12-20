@@ -4,7 +4,7 @@ import Confidence from '@/components/Confidence.astro';
 import SectionHead from './SectionHead.astro';
 import type { T } from '@/i18n/t';
 import { ext } from '@/lib/external';
-/** Companies and labs in a 4-column grid with role chips. The role filter needs JS; without it every card stays visible. */
+/** Companies and labs as thin rows in two columns, roles in plain text. The role filter needs JS; without it every row stays visible. */
 interface Co { id: string; name: string; country: string; role: string; roles: string[]; url?: string | null; note?: string; confidence?: string; sources?: string[] }
 interface Props { t: T; items: Co[]; cite: (ids?: string[]) => Array<{ id: string; n: number }> }
 const { t, items, cite } = Astro.props;
@@ -21,10 +21,10 @@ const roles = ORDER.filter((r) => items.some((c) => c.roles.includes(r)));
   <p class="sr-only" aria-live="polite" data-count data-tpl={t('market.co.shown', { n: '{n}' })}></p>
   <ul class="grid">
     {items.map((c) => (
-      <li class="card co" data-roles={c.roles.join(' ')}>
+      <li class="co" data-roles={c.roles.join(' ')}>
         <div class="head">
           <h3>{c.url ? <a href={c.url} {...ext(c.url, 'nofollow')}>{c.name}<span class="sr-only"> ({t('market.external')})</span></a> : c.name}</h3>
-          <span class="roles">{c.roles.map((r) => <span class="role label-mono">{t(`market.role.${r}`)}</span>)}</span>
+          <span class="roles">{c.roles.map((r) => t(`market.role.${r}`)).join(' · ')}</span>
         </div>
         <p class="country">{c.country}</p>
         <p class="what">{c.role}</p>
@@ -53,26 +53,23 @@ const roles = ORDER.filter((r) => items.some((c) => c.roles.includes(r)));
   }
 </script>
 <style>
-  .filter { display: flex; flex-wrap: wrap; gap: 6px; }
-  .filter button { min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-pill); border: 1px solid var(--line-2); background: transparent; color: var(--text-2); font-size: var(--fs-small); cursor: pointer; }
-  .filter button:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.3); }
-  .filter button[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+  .filter { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+  .filter button { min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-2); font-size: var(--fs-ui); cursor: pointer; }
+  .filter button:hover { color: var(--text); }
+  .filter button[aria-pressed='true'] { color: var(--text); border-bottom-color: var(--text); }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-7); border-top: 1px solid var(--line); }
   .grid [hidden] { display: none; }
-  .co { padding: var(--s-4) var(--s-5); border-radius: var(--r-md); display: flex; flex-direction: column; gap: 4px; }
-  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-2); }
-  h3 { margin: 0; font-size: var(--fs-ui); line-height: 1.35; }
-  h3 a { text-decoration: none; }
-  h3 a:hover { color: var(--accent-2); text-decoration: underline; }
-  .roles { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
-  .role { padding: 2px 8px; border-radius: 6px; background: var(--bg-3); color: var(--text-2); text-transform: none; letter-spacing: 0.02em; white-space: nowrap; }
+  .co { padding-block: var(--s-4); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
+  h3 { margin: 0; font-size: var(--fs-body); font-weight: 500; line-height: 1.35; }
+  h3 a { text-decoration-color: var(--line-2); }
+  h3 a:hover { text-decoration-color: currentColor; }
+  .roles { font-size: var(--fs-small); color: var(--muted); text-align: end; }
   p { margin: 0; font-size: var(--fs-small); }
-  .country { color: var(--text-2); }
-  .what { color: var(--text); margin-top: var(--s-2); }
-  details { margin-top: auto; padding-top: 2px; }
-  summary { min-height: 44px; justify-content: flex-start; color: var(--info); width: fit-content; font-size: var(--fs-small); }
-  details p { color: var(--text-2); }
-  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .country { color: var(--muted); }
+  .what { color: var(--text-2); font-size: var(--fs-ui); }
+  details { margin-top: 2px; }
+  summary { min-height: 44px; justify-content: flex-start; color: var(--text); width: fit-content; font-size: var(--fs-small); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.3em; }
+  details p { color: var(--text-2); max-width: 70ch; }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

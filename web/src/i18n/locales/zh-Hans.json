@@ -304,23 +304,19 @@
   },
   "market": {
     "title": "氦-3市场",
-    "lead": "谁在生产，谁在购买，价格多少。每个数字都注明来源，并附上发布日期或我们查阅的日期。",
+    "lead": "还没有人采集过月球上的氦-3，买家已经在签约了。这里是它的价格、谁在购买，以及接下来会发生什么。",
     "updated": "更新于 {date}",
     "priceNow": "当前价格",
     "priceHistory": "价格走势",
     "supply": "目前的来源",
     "demand": "用途",
     "contracts": "交易",
-    "companies": "公司",
-    "missions": "值得关注的任务",
-    "timeline": "时间线",
     "sources": "资料来源",
     "confidence": {
       "verified": "已核实",
       "secondary": "有报道",
       "uncertain": "未证实"
     },
-    "perLiter": "每升气体",
     "litersYear": "升/年",
     "trend": {
       "up": "增长",
@@ -353,38 +349,19 @@
       "note": "说明"
     },
     "accessed": "{date}访问",
-    "since": {
-      "title": "自您上次访问以来"
-    },
-    "tabs": {
-      "label": "本页内容",
-      "overview": "概览",
-      "flows": "供应与需求",
-      "sources": "来源（{n}）"
-    },
     "pc": {
-      "noOfficial": "没有公布官方价格",
       "scale": "报道的价格范围为每升{range}，刻度从0到{max}",
-      "why": "这个范围从何而来",
-      "asOf": "来源截至{date}"
+      "why": "这个范围从何而来"
     },
     "stat": {
-      "supply": "地球上已知的供应",
       "liters": "{n}升",
       "supplyNote": "每年来自美国氚的衰变（{year}年估算）",
-      "demand": "已签署的需求",
       "upTo": "最多{n}升",
-      "demandNote": "每年，自{year}年起，一个买方（{buyer}），签署于{date}",
-      "delivered": "从月球运回的量",
-      "deliveredNote": "迄今为止。首次交付的期限是{date}。"
+      "demandNote": "每年，自{year}年起，一个买方（{buyer}），签署于{date}"
     },
-    "legend": "如何理解这些标签",
     "tl": {
-      "title": "从最初的协议到首次交付",
-      "order": "先看即将发生的，再看已经发生的",
       "happened": "已经发生",
       "watch": "即将发生",
-      "earlier": "更早的事件（{n}项，自{year}年起）",
       "calendar": "添加到日历",
       "feed": "关注（RSS）",
       "eventCal": "添加到日历：{title}"
@@ -412,7 +389,6 @@
     "deals": {
       "title": "{n}项已签署的协议"
     },
-    "sourcesTitle": "{n}个来源",
     "co": {
       "kicker": "参与者",
       "title": "{n}家公司和研究机构",
@@ -430,8 +406,9 @@
       "equipment": "设备"
     },
     "next": {
-      "title": "这张地图有多可靠？看看背后的科学。",
-      "body": "{n}个校准地点、公式和全部数据文件。"
+      "title": "地图有多可靠？",
+      "body": "{n}个校准地点、公式和全部数据文件。",
+      "cta": "查看科学依据"
     },
     "cal": {
       "name": "Helunar：氦-3市场日程",
@@ -449,6 +426,42 @@
       "lead": "时间线上的每个事件、每笔交易和每个供应来源都整理成文件，英文，附可信度和来源链接。可按CC BY 4.0自由复用。",
       "csv": "下载CSV",
       "json": "下载JSON"
+    },
+    "three": {
+      "label": "三个数字看市场",
+      "priceKind": "声称 · 行业报告",
+      "priceUnit": "目前每升气体",
+      "official": "官方"
+    },
+    "dates": {
+      "kicker": "接下来",
+      "title": "值得关注的三个日期",
+      "remind": "在每个日期前一周收到提醒",
+      "all": "全部日期"
+    },
+    "buy": {
+      "title": "谁在购买",
+      "all": "全部{n}项交易",
+      "from": "卖方：{seller}",
+      "signed": "已签署"
+    },
+    "sub": {
+      "label": "更多市场信息",
+      "prices": {
+        "title": "价格历史",
+        "body": "自{year}年以来上涨了{n}倍以上（对数刻度）。",
+        "cta": "查看图表"
+      },
+      "supply": {
+        "title": "供应与需求",
+        "body": "如今气体从哪里来，谁需要它。",
+        "cta": "查看数字"
+      },
+      "companies": {
+        "title": "{n}家公司",
+        "body": "卖方、买方、着陆器公司和核聚变实验室。",
+        "cta": "看看谁做什么"
+      }
     }
   },
   "learn": {

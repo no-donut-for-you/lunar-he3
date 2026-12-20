@@ -1,88 +1,24 @@
 ---
-import Base from '@/layouts/Base.astro';
-import MarketHead from '@/components/market/MarketHead.astro';
-import MarketTabs from '@/components/market/MarketTabs.astro';
-import PriceCard from '@/components/market/PriceCard.astro';
-import StatCards from '@/components/market/StatCards.astro';
-import Timeline from '@/components/market/Timeline.astro';
-import Flows from '@/components/market/Flows.astro';
-import PriceHistory from '@/components/market/PriceHistory.astro';
-import Deals from '@/components/market/Deals.astro';
-import Companies from '@/components/market/Companies.astro';
-import Sources from '@/components/market/Sources.astro';
-import NextStep from '@/components/ui/NextStep.astro';
-import { recentPast } from '@/components/market/timeline';
-import { dateFormatter, dateKey } from '@/components/market/format';
+import MarketPage from '@/components/market/MarketPage.astro';
+import MarketNumbers from '@/components/market/MarketNumbers.astro';
+import ThreeDates from '@/components/market/ThreeDates.astro';
+import BuyerList from '@/components/market/BuyerList.astro';
+import MarketLinks from '@/components/market/MarketLinks.astro';
+import { citedIds, marketCtx } from '@/components/market/ctx';
 import { fitSites } from '@/story/data';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
-import { translator } from '@/i18n/t';
 import { href } from '@/i18n/paths';
-import { marketFor, sourceIndex } from '@/data/market';
-import { withSlugs } from '@/components/market/subscribe';
-import { feedUrls } from '@/components/market/feeds';
 
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
-const t = translator(locale);
-const m = marketFor(locale.code);
-const cite = sourceIndex(m);
-const money = new Intl.NumberFormat(locale.code, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-const fmt = (n: number) => money.format(n);
-const num = new Intl.NumberFormat(locale.code);
-const range = (a: string, b: string) => t('inspect.range', { low: a, high: b });
-const date = dateFormatter(locale.code);
-const dayMonth = (d: string) => new Intl.DateTimeFormat(locale.code, { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
-const today = new Date().toISOString().slice(0, 10);
-const cur = m.price.current;
-// The price is a claim: show the date of the newest dated source behind it.
-const priceDate = cur.sources.map((id) => m.sources.find((s) => s.id === id)?.date).filter((d): d is string => !!d).sort((a, b) => dateKey(b).localeCompare(dateKey(a)))[0];
-const urls = feedUrls(locale);
-const tabs = [
-  { id: 'overview', label: t('market.tabs.overview') }, { id: 'timeline', label: t('market.timeline') }, { id: 'flows', label: t('market.tabs.flows') },
-  { id: 'deals', label: t('market.contracts') }, { id: 'companies', label: t('market.companies') }, { id: 'sources', label: t('market.tabs.sources', { n: m.sources.length }) },
-];
+const c = marketCtx(locale);
+const { t, m } = c;
+const sources = citedIds([m.price.current], m.supply, m.contracts, m.timeline);
+const next = { title: t('market.next.title'), body: t('market.next.body', { n: fitSites() }), href: href(locale, 'learn/method'), cta: t('market.next.cta') };
 ---
-<Base locale={locale} title={t('market.title')} description={t('market.lead')}>
-  <link slot="head" rel="alternate" type="application/atom+xml" title={t('market.feed.title')} href={urls.feed} />
-  <div class="wrap wide market">
-    <MarketHead t={t} updated={t('market.updated', { date: date(m.updated) })} updatedIso={m.updated} recent={recentPast(m.timeline, today)} date={date} />
-    <MarketTabs label={t('market.tabs.label')} items={tabs} />
-
-    <section id="overview" class="overview" aria-labelledby="overview-title">
-      <h2 id="overview-title" class="sr-only">{t('market.tabs.overview')}</h2>
-      <PriceCard t={t} current={cur} asOf={priceDate ? t('market.pc.asOf', { date: date(priceDate) }) : ''} fmt={fmt} range={range} refs={cite(cur.sources)} />
-      <StatCards t={t} m={m} num={(n) => num.format(n)} date={date} cite={cite} />
-    </section>
-
-    <Timeline t={t} items={withSlugs(m.timeline)} urls={{ ...urls, predictions: href(locale, "learn/predictions") }} date={date} dayMonth={dayMonth} today={today} cite={cite} />
-
-    <div class="pair">
-      <Flows t={t} m={m} num={(n) => num.format(n)} cite={cite} />
-      <PriceHistory t={t} rows={m.price.history} current={cur} today={today} fmt={fmt} range={range} />
-    </div>
-
-    <Deals t={t} items={m.contracts} date={date} cite={cite} />
-    <Companies t={t} items={m.companies} cite={cite} />
-    <Sources t={t} items={m.sources} date={date} />
-    <NextStep kicker={`${t('nextStep')} · 04`} title={t('market.next.title')} body={t('market.next.body', { n: fitSites() })} href={href(locale, 'learn/method')} cta={t('learn.method')} />
-  </div>
-</Base>
-<style>
-  .market { padding-bottom: var(--s-8); }
-  .market > :global(section), .pair, .market > :global(.next-step) { margin-top: var(--s-5); scroll-margin-top: calc(var(--header-h) + 72px); }
-  .market > :global(#deals), .market > :global(#companies), .market > :global(#sources), .market > :global(.next-step) { margin-top: var(--s-8); }
-  .market :global(section[id]) { scroll-margin-top: calc(var(--header-h) + 72px); }
-  .overview { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: 0 !important; }
-  .overview > :global(.price) { grid-row: span 2; }
-  .overview > :global(.legend) { grid-column: 2 / -1; }
-  .pair { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s-3); align-items: start; }
-  @media (max-width: 1100px) {
-    .overview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .overview > :global(.price), .overview > :global(.legend) { grid-column: 1 / -1; grid-row: auto; }
-    .pair { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 700px) {
-    .overview { grid-template-columns: minmax(0, 1fr); }
-    .market > :global(#deals), .market > :global(#companies), .market > :global(#sources), .market > :global(.next-step) { margin-top: var(--s-7); }
-  }
-</style>
+<MarketPage locale={locale} c={c} title={t('market.title')} lead={t('market.lead')} sources={sources} next={next}>
+  <MarketNumbers c={c} />
+  <ThreeDates c={c} predictions={href(locale, 'learn/predictions')} />
+  <BuyerList c={c} all={`${c.sub('companies')}#deals`} />
+  <MarketLinks c={c} />
+</MarketPage>

@@ -1,6 +1,6 @@
 import { LOCALES, type Locale } from './config';
 
-export const PAGES = ['', 'atlas', 'story', 'market', 'learn', 'learn/method', 'learn/predictions', 'learn/glossary', 'learn/faq', 'learn/data', 'learn/about'] as const;
+export const PAGES = ['', 'atlas', 'story', 'market', 'market/prices', 'market/supply', 'market/companies', 'learn', 'learn/method', 'learn/predictions', 'learn/glossary', 'learn/faq', 'learn/data', 'learn/about'] as const;
 export type Page = (typeof PAGES)[number];
 
 export function href(locale: Locale, page: Page | string = ''): string {

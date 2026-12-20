@@ -303,24 +303,20 @@
     }
   },
   "market": {
-    "title": "Helium-3-Markt",
-    "lead": "Wer es herstellt, wer es kauft, was es kostet. Jede Zahl hat eine Quelle, mit deren Datum oder dem Tag, an dem wir sie gelesen haben.",
+    "title": "Der Helium-3-Markt",
+    "lead": "Käufer unterschreiben Verträge über Helium-3 vom Mond, bevor irgendjemand welches gesammelt hat. Hier sehen Sie, was es kostet, wer kauft und was als Nächstes passiert.",
     "updated": "Stand {date}",
     "priceNow": "Preis heute",
     "priceHistory": "Preisverlauf",
     "supply": "Woher es heute kommt",
     "demand": "Wofür es gebraucht wird",
     "contracts": "Verträge",
-    "companies": "Unternehmen",
-    "missions": "Missionen im Blick",
-    "timeline": "Chronik",
     "sources": "Quellen",
     "confidence": {
       "verified": "Belegt",
       "secondary": "Berichtet",
       "uncertain": "Unbestätigt"
     },
-    "perLiter": "pro Liter Gas",
     "litersYear": "L/Jahr",
     "trend": {
       "up": "Wachsend",
@@ -353,38 +349,19 @@
       "note": "Hinweis"
     },
     "accessed": "abgerufen am {date}",
-    "since": {
-      "title": "Seit Ihrem letzten Besuch"
-    },
-    "tabs": {
-      "label": "Auf dieser Seite",
-      "overview": "Überblick",
-      "flows": "Angebot und Nachfrage",
-      "sources": "Quellen ({n})"
-    },
     "pc": {
-      "noOfficial": "kein offizieller Preis veröffentlicht",
       "scale": "Berichtete Preisspanne {range} pro Liter, auf einer Skala von 0 bis {max}",
-      "why": "Woher diese Spanne kommt",
-      "asOf": "Quellen bis {date}"
+      "why": "Woher diese Spanne kommt"
     },
     "stat": {
-      "supply": "Bekanntes Angebot auf der Erde",
       "liters": "{n} L",
       "supplyNote": "pro Jahr aus dem Zerfall von US-Tritium (Schätzung von {year})",
-      "demand": "Vertraglich vereinbarte Nachfrage",
       "upTo": "Bis zu {n} L",
-      "demandNote": "pro Jahr ab {year}, ein Käufer ({buyer}), unterzeichnet am {date}",
-      "delivered": "Vom Mond geliefert",
-      "deliveredNote": "bisher. Die erste Lieferung ist bis {date} fällig."
+      "demandNote": "pro Jahr ab {year}, ein Käufer ({buyer}), unterzeichnet am {date}"
     },
-    "legend": "So lesen Sie die Kennzeichen",
     "tl": {
-      "title": "Von den ersten Verträgen zur ersten Lieferung",
-      "order": "Was kommt, danach was geschah",
       "happened": "Was geschah",
       "watch": "Was kommt",
-      "earlier": "Frühere Ereignisse ({n}, seit {year})",
       "calendar": "Zum Kalender hinzufügen",
       "feed": "Folgen (RSS)",
       "eventCal": "Zum Kalender hinzufügen: {title}"
@@ -412,7 +389,6 @@
     "deals": {
       "title": "{n} unterzeichnete Verträge"
     },
-    "sourcesTitle": "{n} Quellen",
     "co": {
       "kicker": "Wer beteiligt ist",
       "title": "{n} Firmen und Labore",
@@ -430,8 +406,9 @@
       "equipment": "Ausrüstung"
     },
     "next": {
-      "title": "Wie sicher ist die Karte? Prüfen Sie die Wissenschaft.",
-      "body": "Die {n} Kalibrierorte, die Formel und alle Datendateien."
+      "title": "Wie sicher ist die Karte?",
+      "body": "Die {n} Kalibrierorte, die Formel und alle Datendateien.",
+      "cta": "Die Wissenschaft prüfen"
     },
     "cal": {
       "name": "Helunar: Termine im Helium-3-Markt",
@@ -449,6 +426,42 @@
       "lead": "Jedes Ereignis der Zeitleiste, jeder Vertrag und jede Bezugsquelle als Datei, auf Englisch, mit Verlässlichkeit und Quellenlinks. Frei nutzbar unter CC BY 4.0.",
       "csv": "CSV herunterladen",
       "json": "JSON herunterladen"
+    },
+    "three": {
+      "label": "Der Markt in drei Zahlen",
+      "priceKind": "Behauptet · Branchenberichte",
+      "priceUnit": "pro Liter Gas, heute",
+      "official": "Offiziell"
+    },
+    "dates": {
+      "kicker": "Was als Nächstes passiert",
+      "title": "Drei Termine im Blick",
+      "remind": "Erinnerung eine Woche vor jedem Termin",
+      "all": "Alle Termine"
+    },
+    "buy": {
+      "title": "Wer kauft",
+      "all": "Alle {n} Verträge",
+      "from": "von {seller}",
+      "signed": "Unterschrieben"
+    },
+    "sub": {
+      "label": "Mehr zum Markt",
+      "prices": {
+        "title": "Preisverlauf",
+        "body": "Seit {year} mehr als {n}-mal so teuer, auf logarithmischer Skala.",
+        "cta": "Zur Grafik"
+      },
+      "supply": {
+        "title": "Angebot und Nachfrage",
+        "body": "Woher das Gas heute kommt und wer es braucht.",
+        "cta": "Zu den Zahlen"
+      },
+      "companies": {
+        "title": "{n} Unternehmen",
+        "body": "Verkäufer, Käufer, Mondlander und Fusionslabore.",
+        "cta": "Wer ist wer"
+      }
     }
   },
   "learn": {

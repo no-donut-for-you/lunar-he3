@@ -304,23 +304,19 @@
   },
   "market": {
     "title": "Le marché de l’hélium 3",
-    "lead": "Qui le produit, qui l’achète, combien il coûte. Chaque chiffre a une source, avec sa date ou le jour où nous l’avons consultée.",
+    "lead": "Des acheteurs signent des contrats pour de l’hélium 3 lunaire avant que quiconque en ait collecté. Voici ce qu’il coûte, qui achète et ce qui vient ensuite.",
     "updated": "Mis à jour le {date}",
     "priceNow": "Prix actuel",
     "priceHistory": "Évolution du prix",
     "supply": "D’où il vient aujourd’hui",
     "demand": "À quoi il sert",
     "contracts": "Contrats",
-    "companies": "Entreprises",
-    "missions": "Missions à suivre",
-    "timeline": "Chronologie",
     "sources": "Sources",
     "confidence": {
       "verified": "Vérifié",
       "secondary": "Rapporté",
       "uncertain": "Non confirmé"
     },
-    "perLiter": "par litre de gaz",
     "litersYear": "L/an",
     "trend": {
       "up": "En hausse",
@@ -353,38 +349,19 @@
       "note": "Remarque"
     },
     "accessed": "consulté le {date}",
-    "since": {
-      "title": "Depuis votre dernière visite"
-    },
-    "tabs": {
-      "label": "Sur cette page",
-      "overview": "Aperçu",
-      "flows": "Offre et demande",
-      "sources": "Sources ({n})"
-    },
     "pc": {
-      "noOfficial": "aucun prix officiel n’est publié",
       "scale": "Fourchette de prix rapportée de {range} par litre, sur une échelle de 0 à {max}",
-      "why": "D’où vient cette fourchette",
-      "asOf": "sources jusqu’à {date}"
+      "why": "D’où vient cette fourchette"
     },
     "stat": {
-      "supply": "Offre connue sur Terre",
       "liters": "{n} L",
       "supplyNote": "par an, issus de la désintégration du tritium américain (estimation de {year})",
-      "demand": "Demande signée",
       "upTo": "Jusqu’à {n} L",
-      "demandNote": "par an à partir de {year}, un acheteur ({buyer}), signé le {date}",
-      "delivered": "Livré depuis la Lune",
-      "deliveredNote": "à ce jour. La première livraison est due d’ici {date}."
+      "demandNote": "par an à partir de {year}, un acheteur ({buyer}), signé le {date}"
     },
-    "legend": "Comment lire les étiquettes",
     "tl": {
-      "title": "Des premiers accords à la première livraison",
-      "order": "Ce qui vient, puis ce qui s’est passé",
       "happened": "Ce qui s’est passé",
       "watch": "Ce qui vient",
-      "earlier": "Événements antérieurs ({n}, depuis {year})",
       "calendar": "Ajouter au calendrier",
       "feed": "Suivre (RSS)",
       "eventCal": "Ajouter au calendrier : {title}"
@@ -412,7 +389,6 @@
     "deals": {
       "title": "{n} accords signés"
     },
-    "sourcesTitle": "{n} sources",
     "co": {
       "kicker": "Qui est impliqué",
       "title": "{n} entreprises et laboratoires",
@@ -430,8 +406,9 @@
       "equipment": "Équipement"
     },
     "next": {
-      "title": "Quelle confiance accorder à la carte ? Vérifiez la science.",
-      "body": "Les {n} sites de calibration, la formule et tous les fichiers de données."
+      "title": "Quelle confiance accorder à la carte ?",
+      "body": "Les {n} sites de calibration, la formule et tous les fichiers de données.",
+      "cta": "Vérifier la science"
     },
     "cal": {
       "name": "Helunar : dates du marché de l’hélium 3",
@@ -449,6 +426,42 @@
       "lead": "Chaque événement de la chronologie, accord et source d’approvisionnement dans un fichier, en anglais, avec son niveau de confiance et les liens vers les sources. Libre de réutilisation sous CC BY 4.0.",
       "csv": "Télécharger le CSV",
       "json": "Télécharger le JSON"
+    },
+    "three": {
+      "label": "Le marché en trois chiffres",
+      "priceKind": "Annoncé · rapports du secteur",
+      "priceUnit": "par litre de gaz aujourd’hui",
+      "official": "Officiel"
+    },
+    "dates": {
+      "kicker": "Ce qui vient ensuite",
+      "title": "Trois dates à suivre",
+      "remind": "Recevoir un rappel une semaine avant chaque date",
+      "all": "Toutes les dates"
+    },
+    "buy": {
+      "title": "Qui achète",
+      "all": "Les {n} contrats",
+      "from": "auprès de {seller}",
+      "signed": "Signé"
+    },
+    "sub": {
+      "label": "Plus sur le marché",
+      "prices": {
+        "title": "Historique des prix",
+        "body": "Plus de {n} fois plus cher depuis {year}, sur une échelle logarithmique.",
+        "cta": "Voir le graphique"
+      },
+      "supply": {
+        "title": "Offre et demande",
+        "body": "D’où vient le gaz aujourd’hui et qui en a besoin.",
+        "cta": "Voir les chiffres"
+      },
+      "companies": {
+        "title": "{n} entreprises",
+        "body": "Vendeurs, acheteurs, atterrisseurs et laboratoires de fusion.",
+        "cta": "Voir qui fait quoi"
+      }
     }
   },
   "learn": {

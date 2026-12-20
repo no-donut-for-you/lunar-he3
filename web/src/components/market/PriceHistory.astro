@@ -1,27 +1,23 @@
 ---
 import PriceChart from '@/components/PriceChart.astro';
-import SectionHead from './SectionHead.astro';
-import type { T } from '@/i18n/t';
-import { span, type PriceRow } from './chartGeom';
-/** "Price over time": the log chart in a card, titled with how far today's lowest price is above the oldest highest one. */
-interface Props { t: T; rows: PriceRow[]; current: Omit<PriceRow, 'period'>; today: string; fmt: (n: number) => string; range: (a: string, b: string) => string }
-const { t, rows, current, today, fmt, range } = Astro.props;
-const first = rows[0];
-// Conservative ratio: today's low against the oldest high, rounded down to the tens.
-const times = first ? Math.floor(current.low / first.high / 10) * 10 : 0;
-const title = times >= 10 ? t('market.history.title', { n: times, year: span(first.period)[1] }) : t('market.priceHistory');
+import type { MarketCtx } from './ctx';
+/** "Price over time": the log chart, titled with how far today's lowest price is above the oldest highest one. */
+interface Props { c: MarketCtx }
+const { t, m, today, fmt, range, priceGrowth: g } = Astro.props.c;
+const title = g.times >= 10 ? t('market.history.title', { n: g.times, year: g.year }) : t('market.priceHistory');
 const labels = {
   official: t('market.chart.official'), reported: t('market.chart.reported'), estimate: t('market.chart.estimate'), axis: t('market.chart.axis'),
   table: t('market.chart.table'), period: t('market.chart.period'), price: t('market.chart.price'), note: t('market.chart.note'), title,
   today: t('market.chart.today'), gap: (from: number, to: number) => t('market.history.gap', { from, to }),
 };
 ---
-<section id="history" class="history card" aria-labelledby="history-title">
-  <SectionHead kicker={t('market.priceHistory')} title={title} id="history-title" />
+<section id="history" class="history" aria-labelledby="history-title">
+  <h2 id="history-title">{title}</h2>
   <p class="lead">{t('market.history.lead')}</p>
-  <PriceChart rows={rows} current={{ ...current, period: t('market.chart.today') }} today={today} fmt={fmt} range={range} labels={labels} />
+  <PriceChart rows={m.price.history} current={{ ...m.price.current, period: t('market.chart.today') }} today={today} fmt={fmt} range={range} labels={labels} />
 </section>
 <style>
-  .history { padding: var(--s-6); }
-  .lead { margin: calc(-1 * var(--s-3)) 0 0; font-size: var(--fs-small); color: var(--text-2); max-width: 60ch; }
+  .history { max-width: 920px; }
+  h2 { font-family: var(--display); font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+  .lead { margin: var(--s-2) 0 0; font-size: var(--fs-ui); color: var(--text-2); max-width: 60ch; }
 </style>

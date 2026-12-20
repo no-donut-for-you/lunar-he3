@@ -1,31 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import market from '../../data/market.json';
-import { placeTimeline, recentPast } from './timeline';
+import { allDates, threeDates } from './timeline';
 import { toBars, widthOf } from './flows';
 import { gapYears, kindOf } from './chartGeom';
 
 const ev = (date: string) => ({ date, title: date, detail: '' });
 
-describe('placeTimeline', () => {
-  const items = ['2020', '2021-05', '2022', '2023-01-02', '2024', '2025', '2026-12', '2027-01', '2028', '2029-04'].map(ev);
-  const p = placeTimeline(items, '2026-12-19', 4);
+describe('threeDates', () => {
+  const items = ['2020', '2021-05', '2022', '2023-01-02', '2024', '2025', '2026-12', '2027-01', '2028', '2029-04', '2030'].map(ev);
   it('splits at today, partial dates in the current month count as past', () => {
-    expect(p.before.map((e) => e.date)).toEqual(['2023-01-02', '2024', '2025', '2026-12']);
-    expect(p.after.map((e) => e.date)).toEqual(['2027-01', '2028', '2029-04']);
-    expect(p.earlier.map((e) => e.date)).toEqual(['2020', '2021-05', '2022']);
+    const p = threeDates(items, '2026-12-19');
+    expect(p.past.map((e) => e.date)).toEqual(['2024', '2025', '2026-12']);
+    expect(p.future.map((e) => e.date)).toEqual(['2027-01', '2028', '2029-04']);
   });
-  it('spaces by order: one column each, TODAY between, one spare column', () => {
-    expect(p.before.map((e) => e.col)).toEqual([1, 2, 3, 4]);
-    expect(p.todayCol).toBe(5);
-    expect(p.after.map((e) => e.col)).toEqual([6, 7, 8]);
-    expect(p.cols).toBe(9);
-  });
-  it('alternates tiers outward from TODAY, so same-tier labels are two columns apart', () => {
-    expect(p.before.map((e) => e.tier)).toEqual(['far', 'near', 'far', 'near']);
-    expect(p.after.map((e) => e.tier)).toEqual(['near', 'far', 'near']);
-  });
-  it('lists recent past newest first', () => {
-    expect(recentPast(items, '2026-12-19', 2).map((e) => e.date)).toEqual(['2026-12', '2025']);
+  it('lists every date newest first on each side of today', () => {
+    const a = allDates(items, '2026-12-19');
+    expect(a.future.map((e) => e.date)).toEqual(['2030', '2029-04', '2028', '2027-01']);
+    expect(a.past[0].date).toBe('2026-12');
   });
 });
 

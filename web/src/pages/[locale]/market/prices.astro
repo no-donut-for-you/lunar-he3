@@ -1,0 +1,27 @@
+---
+import MarketPage from '@/components/market/MarketPage.astro';
+import PriceNow from '@/components/market/PriceNow.astro';
+import PriceHistory from '@/components/market/PriceHistory.astro';
+import Accordion from '@/components/ui/Accordion.astro';
+import { citedIds, linkText, marketCtx } from '@/components/market/ctx';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const c = marketCtx(locale);
+const { t, m } = c;
+const self = linkText(c, 'prices');
+const next = linkText(c, 'supply');
+---
+<MarketPage locale={locale} c={c} title={self.title} crumb={self.title} lead={self.body} sources={citedIds([m.price.current], m.price.history)} next={{ ...next, href: c.sub('supply') }}>
+  <section class="mn mn-one" aria-label={t('market.priceNow')}>
+    <div class="mn-item"><PriceNow c={c} /></div>
+  </section>
+  <div class="why"><Accordion id="price-why" title={t('market.pc.why')}><p>{m.price.current.note}</p></Accordion></div>
+  <PriceHistory c={c} />
+</MarketPage>
+<style>
+  .mn-one { grid-template-columns: minmax(0, 1fr); }
+  .why { margin-top: 0 !important; }
+  .why :global(p) { max-width: 72ch; }
+</style>

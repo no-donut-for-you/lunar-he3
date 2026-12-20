@@ -1,0 +1,16 @@
+---
+import MarketPage from '@/components/market/MarketPage.astro';
+import Flows from '@/components/market/Flows.astro';
+import { citedIds, linkText, marketCtx } from '@/components/market/ctx';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const c = marketCtx(locale);
+const { m } = c;
+const self = linkText(c, 'supply');
+const next = linkText(c, 'companies');
+---
+<MarketPage locale={locale} c={c} title={self.title} crumb={self.title} lead={self.body} sources={citedIds(m.supply, m.demand, m.contracts)} next={{ ...next, href: c.sub('companies') }}>
+  <Flows c={c} />
+</MarketPage>

@@ -1,0 +1,28 @@
+---
+import NumberKind from '@/components/ui/NumberKind.astro';
+import PriceNow from './PriceNow.astro';
+import type { MarketCtx } from './ctx';
+import './market.css';
+/** Three numbers between thin lines (screen 07): the reported price on its scale, what Earth makes a year, what is already signed. */
+interface Props { c: MarketCtx }
+const { t, m, num, date } = Astro.props.c;
+const supply = m.supply.find((s) => s.bar?.kind === 'estimate' && s.litersPerYear != null);
+const deal = m.contracts.find((c) => c.bar?.kind === 'upTo');
+---
+<section class="mn" aria-label={t('market.three.label')}>
+  <div class="mn-item"><PriceNow c={Astro.props.c} /></div>
+  {supply && (
+    <div class="mn-item">
+      <NumberKind t={t} kind="measured" label={t('market.three.official')} hint={t('market.confidenceHint.verified')} />
+      <p class="mn-value">{t('market.stat.liters', { n: num(supply.litersPerYear ?? 0) })}</p>
+      <p class="mn-label">{t('market.stat.supplyNote', { year: supply.bar?.year ?? '' })}</p>
+    </div>
+  )}
+  {deal && (
+    <div class="mn-item">
+      <NumberKind t={t} kind="claimed" />
+      <p class="mn-value">{t('market.stat.upTo', { n: num(deal.bar?.liters ?? 0) })}</p>
+      <p class="mn-label">{t('market.stat.demandNote', { year: deal.bar?.from ?? '', buyer: deal.buyer, date: date(deal.date) })}</p>
+    </div>
+  )}
+</section>

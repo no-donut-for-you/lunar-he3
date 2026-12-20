@@ -303,24 +303,20 @@
     }
   },
   "market": {
-    "title": "Mercado de hélio-3",
-    "lead": "Quem produz, quem compra, quanto custa. Cada número tem fonte, com a data dela ou o dia em que a consultamos.",
+    "title": "O mercado de hélio-3",
+    "lead": "Compradores estão fechando contratos de hélio-3 da Lua antes que alguém tenha coletado qualquer quantidade. Veja quanto custa, quem está comprando e o que vem depois.",
     "updated": "Atualizado em {date}",
     "priceNow": "Preço hoje",
     "priceHistory": "Histórico de preços",
     "supply": "De onde vem hoje",
     "demand": "Para que é usado",
     "contracts": "Contratos",
-    "companies": "Empresas",
-    "missions": "Missões para acompanhar",
-    "timeline": "Linha do tempo",
     "sources": "Fontes",
     "confidence": {
       "verified": "Verificado",
       "secondary": "Noticiado",
       "uncertain": "Não confirmado"
     },
-    "perLiter": "por litro de gás",
     "litersYear": "L/ano",
     "trend": {
       "up": "Em alta",
@@ -353,38 +349,19 @@
       "note": "Observação"
     },
     "accessed": "acessado em {date}",
-    "since": {
-      "title": "Desde a sua última visita"
-    },
-    "tabs": {
-      "label": "Nesta página",
-      "overview": "Visão geral",
-      "flows": "Oferta e demanda",
-      "sources": "Fontes ({n})"
-    },
     "pc": {
-      "noOfficial": "não há preço oficial publicado",
       "scale": "Faixa de preço relatada de {range} por litro, numa escala de 0 a {max}",
-      "why": "De onde vem esta faixa",
-      "asOf": "fontes até {date}"
+      "why": "De onde vem esta faixa"
     },
     "stat": {
-      "supply": "Oferta conhecida na Terra",
       "liters": "{n} L",
       "supplyNote": "por ano, do decaimento do trítio dos EUA (estimativa de {year})",
-      "demand": "Demanda assinada",
       "upTo": "Até {n} L",
-      "demandNote": "por ano a partir de {year}, um comprador ({buyer}), assinado em {date}",
-      "delivered": "Entregue da Lua",
-      "deliveredNote": "até agora. A primeira entrega vence até {date}."
+      "demandNote": "por ano a partir de {year}, um comprador ({buyer}), assinado em {date}"
     },
-    "legend": "Como ler os rótulos",
     "tl": {
-      "title": "Dos primeiros acordos à primeira entrega",
-      "order": "O que acompanhar, depois o que já aconteceu",
       "happened": "O que aconteceu",
       "watch": "O que acompanhar",
-      "earlier": "Eventos anteriores ({n}, desde {year})",
       "calendar": "Adicionar à agenda",
       "feed": "Seguir (RSS)",
       "eventCal": "Adicionar à agenda: {title}"
@@ -412,7 +389,6 @@
     "deals": {
       "title": "{n} acordos assinados"
     },
-    "sourcesTitle": "{n} fontes",
     "co": {
       "kicker": "Quem participa",
       "title": "{n} empresas e laboratórios",
@@ -430,8 +406,9 @@
       "equipment": "Equipamento"
     },
     "next": {
-      "title": "Quão confiável é o mapa? Confira a ciência.",
-      "body": "Os {n} locais de calibração, a fórmula e todos os arquivos de dados."
+      "title": "Quão confiável é o mapa?",
+      "body": "Os {n} locais de calibração, a fórmula e todos os arquivos de dados.",
+      "cta": "Conferir a ciência"
     },
     "cal": {
       "name": "Helunar: datas do mercado de hélio-3",
@@ -449,6 +426,42 @@
       "lead": "Cada evento da linha do tempo, acordo e fonte de oferta num arquivo, em inglês, com o grau de confiança e os links das fontes. Livre para reutilizar sob CC BY 4.0.",
       "csv": "Baixar CSV",
       "json": "Baixar JSON"
+    },
+    "three": {
+      "label": "O mercado em três números",
+      "priceKind": "Declarado · relatórios do setor",
+      "priceUnit": "por litro de gás hoje",
+      "official": "Oficial"
+    },
+    "dates": {
+      "kicker": "O que vem depois",
+      "title": "Três datas para acompanhar",
+      "remind": "Receba um lembrete uma semana antes de cada data",
+      "all": "Todas as datas"
+    },
+    "buy": {
+      "title": "Quem está comprando",
+      "all": "Os {n} contratos",
+      "from": "da {seller}",
+      "signed": "Assinado"
+    },
+    "sub": {
+      "label": "Mais sobre o mercado",
+      "prices": {
+        "title": "Histórico de preços",
+        "body": "Mais de {n} vezes mais caro desde {year}, em escala logarítmica.",
+        "cta": "Ver o gráfico"
+      },
+      "supply": {
+        "title": "Oferta e demanda",
+        "body": "De onde vem o gás hoje e quem precisa dele.",
+        "cta": "Ver os números"
+      },
+      "companies": {
+        "title": "{n} empresas",
+        "body": "Vendedores, compradores, módulos de pouso e laboratórios de fusão.",
+        "cta": "Ver quem é quem"
+      }
     }
   },
   "learn": {
