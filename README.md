@@ -52,7 +52,6 @@ Every model change follows the same path: rules written in [`decisions/log.md`](
 | [`data/`](data/) | Point-query grids and the manifest the site reads. Large products (GeoTIFFs, tiles, release packages) are served from the site. |
 | [`decisions/`](decisions/) | Pre-registered rules and every model decision, dated. |
 | [`research/`](research/) | Expert reviews, independent checks, plans for the next model. |
-| [`infra/`](infra/) | Terraform for hosting (S3, CloudFront, Route 53, mail) and the deploy script. |
 
 ### Run it
 

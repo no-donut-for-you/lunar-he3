@@ -4,4 +4,4 @@ The Helunar maps, grids, tables and site text (everything under `data/`, `conten
 
 Cite as shown in `CITATION.cff`, and also cite the source datasets listed in each release README (NASA LRO, Lunar Prospector, LOLA, Diviner, Kaguya, Chang'e and the sample papers). Source datasets keep their own terms.
 
-The code (`pipeline/`, `web/`, `infra/`) is under the MIT licence in `LICENSE`.
+The code (`pipeline/`, `web/`) is under the MIT licence in `LICENSE`.

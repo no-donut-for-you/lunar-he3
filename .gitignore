@@ -4,3 +4,6 @@
 *.pem
 data/candidate/
 data/tio2/
+
+# Hosting and deploy config, kept private (not in the public repo)
+infra/

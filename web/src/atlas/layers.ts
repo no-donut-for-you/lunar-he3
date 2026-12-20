@@ -37,7 +37,7 @@ export function gridFor(manifest: Manifest | null, id: string): GridLayer | null
 export type TileVersions = Record<string, string>;
 
 /**
- * Tile URL template. Tiles are cached for a year as immutable (infra/deploy.sh); `?v=` changes with their content, so a
+ * Tile URL template. Tiles are cached for a year as immutable (set by the deploy); `?v=` changes with their content, so a
  * new model release is fetched fresh while unchanged tiles stay in the phone's cache.
  */
 export function tileUrl(layer: Pick<GridLayer, 'id' | 'tiles'>, versions?: TileVersions): string {
