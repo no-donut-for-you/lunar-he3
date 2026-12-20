@@ -1,7 +1,7 @@
 {
   "price": {
     "current": {
-      "note": "Nenhum preço oficial é publicado. Fontes do setor falam em cerca de 1.900 a 2.600 dólares por litro (PostQuantum, 1.900 a 2.600, maio de 2026; Pulsar Helium, 2.000 a 2.500, citando vendas do DOE em 2024 e 2025), e o Edelgas Group, em cerca de 2.500. A Interlune, empresa que planeja vendê-lo, dá um valor próprio de 20 milhões de dólares por quilograma, cerca de 2.700 dólares por litro; esse valor não entra na nossa faixa."
+      "note": "Nenhum preço oficial é publicado: o DOE Isotope Program dos EUA, que vende hélio-3, não divulga preço por litro. Fontes do setor falam em cerca de 1.900 a 2.600 dólares por litro (PostQuantum, 1.900 a 2.600, maio de 2026; Pulsar Helium, 2.000 a 2.500, citando como fonte o DOE Isotope Program dos EUA), e o Edelgas Group, em cerca de 2.500 (relatório de 2024). O litro aqui é de gás em temperatura e pressão padrão; 1 quilograma dá cerca de 7.400 a 7.500 litros. Em maio de 2025, o DOE aceitou comprar 3 litros da Interlune a um preço próximo ao preço comercial de mercado da época, mas o valor não foi divulgado. A Interlune, empresa que planeja vendê-lo, dá um valor próprio de 20 milhões de dólares por quilograma, cerca de 2.700 dólares por litro; esse valor não entra na nossa faixa."
     }
   },
   "history": {

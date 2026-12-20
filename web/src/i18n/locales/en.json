@@ -215,7 +215,7 @@
     "area": "Area: circle radius",
     "recoverableNote": "Wisconsin miner assumptions from the 1990s, never tested on the Moon. Not a reserve.",
     "price": "Price on Earth today",
-    "priceValue": "{low} to {high} USD per liter ({lowKg} to {highKg} million USD per kg)",
+    "priceValue": "{low} to {high} USD per liter of gas ({lowKg} to {highKg} million USD per kg)",
     "perKm2": "Per km², digging the whole circle to 3 m",
     "rangeLabel": "Central {c} ppb, range {low} to {high} ppb",
     "howSure": "How sure",
@@ -345,12 +345,12 @@
       "axis": "US dollars per liter of gas, log scale. Hover or focus a bar for details.",
       "table": "Show as a table",
       "period": "Period",
-      "price": "Price per liter",
+      "price": "Price per liter of gas",
       "note": "Note"
     },
     "accessed": "accessed {date}",
     "pc": {
-      "scale": "Reported price range {range} per liter, on a scale from 0 to {max}",
+      "scale": "Reported price range {range} per liter of gas, on a scale from 0 to {max}",
       "why": "Where this range comes from"
     },
     "stat": {

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "delivered": { "liters": 0, "due": "2029-04", "contract": "doe-interlune" },
   "notes": {
     "units": "Prices and volumes are liters of helium-3 gas at standard temperature and pressure. 1 liter weighs about 0.1345 grams, so 1 kilogram is about 7,430 liters.",
@@ -11,12 +11,14 @@
       "high": 2600,
       "unit": "USD/L",
       "label": "estimate",
-      "note": "No official price is published. Industry sources report about 1,900 to 2,600 dollars per liter (PostQuantum 1,900 to 2,600, May 2026; Pulsar Helium 2,000 to 2,500, citing DOE sales in 2024 and 2025), and the Edelgas Group about 2,500. Interlune, a company that plans to sell it, gives its own figure of 20 million dollars per kilogram, about 2,700 dollars per liter; that figure is not part of our range.",
+      "note": "No official price is published: the US DOE Isotope Program, which sells helium-3, lists no price per liter. Industry sources report about 1,900 to 2,600 dollars per liter (PostQuantum 1,900 to 2,600, May 2026; Pulsar Helium 2,000 to 2,500, citing the US DOE Isotope Program as its source), and the Edelgas Group about 2,500 (2024 report). A liter here means a liter of gas at standard temperature and pressure; 1 kilogram is about 7,400 to 7,500 liters. In May 2025 DOE agreed to buy 3 liters from Interlune at about the commercial market price of the time, but the price was not disclosed. Interlune, a company that plans to sell it, gives its own figure of 20 million dollars per kilogram, about 2,700 dollars per liter; that figure is not part of our range.",
       "confidence": "uncertain",
       "sources": [
         "postquantum-cryo",
         "pulsar-about-he3",
-        "cim-helium-2025"
+        "cim-helium-2025",
+        "doe-isotopes-he3",
+        "leonarddavid-doe-interlune-2026"
       ]
     },
     "history": [
@@ -1515,6 +1517,13 @@
       "publisher": "RuntimeWire",
       "url": "https://runtimewire.com/article/interlune-sold-single-investor-5m-safe-moon-helium",
       "date": "2026-09"
+    },
+    {
+      "id": "leonarddavid-doe-interlune-2026",
+      "title": "Helium-3 From the Moon: New U.S. Department of Energy Contract",
+      "publisher": "Inside Outer Space (Leonard David)",
+      "url": "https://www.leonarddavid.com/?p=48064",
+      "date": "2026-03-19"
     },
     {
       "id": "cim-helium-2025",

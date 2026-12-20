@@ -215,7 +215,7 @@
     "area": "范围：圆形半径",
     "recoverableNote": "采用20世纪90年代威斯康星大学采矿机的假设，从未在月球上验证。并非储量。",
     "price": "目前地球上的价格",
-    "priceValue": "每升 {low}至{high} 美元（每千克 {lowKg}至{highKg} 百万美元）",
+    "priceValue": "每升气体 {low}至{high} 美元（每千克 {lowKg}至{highKg} 百万美元）",
     "perKm2": "每平方千米（整个圆形区域挖至 3 米深）",
     "rangeLabel": "中心值 {c} ppb，范围 {low} 至 {high} ppb",
     "howSure": "可信程度",
@@ -345,12 +345,12 @@
       "axis": "每升气体的美元价格，对数刻度。悬停或聚焦柱条可查看详情。",
       "table": "以表格显示",
       "period": "时期",
-      "price": "每升价格",
+      "price": "每升气体价格",
       "note": "说明"
     },
     "accessed": "{date}访问",
     "pc": {
-      "scale": "报道的价格范围为每升{range}，刻度从0到{max}",
+      "scale": "报道的价格范围为每升气体{range}，刻度从0到{max}",
       "why": "这个范围从何而来"
     },
     "stat": {

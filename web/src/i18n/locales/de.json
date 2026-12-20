@@ -215,7 +215,7 @@
     "area": "Fläche: Kreisradius",
     "recoverableNote": "Annahmen des Wisconsin-Abbaugeräts aus den 1990er-Jahren, nie auf dem Mond erprobt. Keine Reserve.",
     "price": "Preis heute auf der Erde",
-    "priceValue": "{low} bis {high} US-Dollar pro Liter ({lowKg} bis {highKg} Millionen US-Dollar pro kg)",
+    "priceValue": "{low} bis {high} US-Dollar pro Liter Gas ({lowKg} bis {highKg} Millionen US-Dollar pro kg)",
     "perKm2": "Pro km², wenn der ganze Kreis bis 3 m abgetragen wird",
     "rangeLabel": "Zentral {c} ppb, Spanne {low} bis {high} ppb",
     "howSure": "Wie sicher",
@@ -345,12 +345,12 @@
       "axis": "US-Dollar pro Liter Gas, logarithmische Skala. Zeigen oder fokussieren Sie einen Balken für Details.",
       "table": "Als Tabelle zeigen",
       "period": "Zeitraum",
-      "price": "Preis pro Liter",
+      "price": "Preis pro Liter Gas",
       "note": "Hinweis"
     },
     "accessed": "abgerufen am {date}",
     "pc": {
-      "scale": "Berichtete Preisspanne {range} pro Liter, auf einer Skala von 0 bis {max}",
+      "scale": "Berichtete Preisspanne {range} pro Liter Gas, auf einer Skala von 0 bis {max}",
       "why": "Woher diese Spanne kommt"
     },
     "stat": {

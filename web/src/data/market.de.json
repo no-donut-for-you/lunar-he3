@@ -1,7 +1,7 @@
 {
   "price": {
     "current": {
-      "note": "Es wird kein offizieller Preis veröffentlicht. Branchenquellen nennen etwa 1900 bis 2600 Dollar pro Liter (PostQuantum 1900 bis 2600, Mai 2026; Pulsar Helium 2000 bis 2500, mit Verweis auf DOE-Verkäufe 2024 und 2025), die Edelgas Group etwa 2500. Interlune, ein Unternehmen, das das Gas verkaufen will, nennt eine eigene Zahl von 20 Millionen Dollar pro Kilogramm, etwa 2700 Dollar pro Liter; diese Zahl gehört nicht zu unserer Spanne."
+      "note": "Es wird kein offizieller Preis veröffentlicht: Das DOE Isotope Program der USA, das Helium-3 verkauft, nennt keinen Preis pro Liter. Branchenquellen nennen etwa 1900 bis 2600 Dollar pro Liter (PostQuantum 1900 bis 2600, Mai 2026; Pulsar Helium 2000 bis 2500, mit dem DOE Isotope Program der USA als Quelle), die Edelgas Group etwa 2500 (Bericht von 2024). Gemeint ist ein Liter Gas bei Normalbedingungen (Standardtemperatur und Standarddruck); 1 Kilogramm sind etwa 7400 bis 7500 Liter. Im Mai 2025 vereinbarte das DOE, 3 Liter von Interlune zu etwa dem damaligen kommerziellen Marktpreis zu kaufen; der Preis wurde nicht genannt. Interlune, ein Unternehmen, das das Gas verkaufen will, nennt eine eigene Zahl von 20 Millionen Dollar pro Kilogramm, etwa 2700 Dollar pro Liter; diese Zahl gehört nicht zu unserer Spanne."
     }
   },
   "history": {

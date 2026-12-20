@@ -215,7 +215,7 @@
     "area": "Área: raio do círculo",
     "recoverableNote": "Premissas da mineradora de Wisconsin dos anos 1990, nunca testadas na Lua. Não é uma reserva.",
     "price": "Preço hoje na Terra",
-    "priceValue": "{low} a {high} dólares por litro ({lowKg} a {highKg} milhões de dólares por kg)",
+    "priceValue": "{low} a {high} dólares por litro de gás ({lowKg} a {highKg} milhões de dólares por kg)",
     "perKm2": "Por km², escavando todo o círculo até 3 m",
     "rangeLabel": "Central {c} ppb, faixa de {low} a {high} ppb",
     "howSure": "Grau de certeza",
@@ -345,12 +345,12 @@
       "axis": "Dólares americanos por litro de gás, escala logarítmica. Passe o mouse ou foque uma barra para ver detalhes.",
       "table": "Ver como tabela",
       "period": "Período",
-      "price": "Preço por litro",
+      "price": "Preço por litro de gás",
       "note": "Observação"
     },
     "accessed": "acessado em {date}",
     "pc": {
-      "scale": "Faixa de preço relatada de {range} por litro, numa escala de 0 a {max}",
+      "scale": "Faixa de preço relatada de {range} por litro de gás, numa escala de 0 a {max}",
       "why": "De onde vem esta faixa"
     },
     "stat": {

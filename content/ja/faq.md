@@ -59,7 +59,7 @@ questions:
   - id: price
     q: "どれくらいの価値がありますか？"
     a: >
-      公開された市場価格はありません。業界の推定は、ガス1リットルあたり約1,900から2,600米ドルです。採掘と販売を計画している企業Interluneは、1キログラムあたり約2,000万ドルとしており、これは1リットルあたり約2,700ドルにあたります。この数字は同社自身のものです。これらは推定値と企業の主張であり、市場データではありません。
+      公開された市場価格はありません。業界の推定は、ガス1リットルあたり約1,900から2,600米ドルです。これは標準の温度と圧力でのガス1リットルで、1キログラムは約7,400から7,500リットルにあたります。ヘリウム3を販売している米国エネルギー省は、1リットルあたりの価格を公表していません。2025年5月、同省はInterluneから3リットルを当時の市場価格とほぼ同じ価格で買うことに合意しましたが、その価格は明らかにしていません。採掘と販売を計画している企業Interluneは、1キログラムあたり約2,000万ドルとしており、これは1リットルあたり約2,700ドルにあたります。この数字は同社自身のものです。これらは推定値と企業の主張であり、市場データではありません。
     sources: [S16, S17]
 
   - id: power-earth
@@ -135,7 +135,7 @@ M1、E1、S1、S2、S3、S5、S9、S10、S22、S23、S25、S48はstory.mdに、S
 
 - **S7** Johnson, J. R., Swindle, T. D. and Lucey, P. G. (1999). *Geophysical Research Letters* 26(3), 385 to 388. <https://doi.org/10.1029/1998GL900305>（裏側の海とチタンの多い表側の海で最高値）。
 - **S16** Interluneプレスリリース（2025-05-07）。US Department of Energy buys helium-3 from Interlune. <https://www.interlune.space/press-release/u-s-department-of-energy-buys-helium-3-from-u-s-space-resources-company-interlune-in-historic-agreement> 。1キログラムあたり2,000万ドルという価格はInterluneの発言です（CEO Rob Meyerson、CIM Magazineが報道、2025-09-25）：<https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/>。2,000万 ÷ 1 kgあたり7,430リットルで、1リットルあたり約2,700ドルです。
-- **S17** バルク価格の推定：1リットルあたり1,900から2,600ドル（PostQuantum、2026-05-23）、<https://postquantum.com/building-quantum-computers/quantum-cryogenic-infrastructure-helium3/> ; 1リットルあたり2,000から2,500ドル（Pulsar Helium、2024年と2025年のDOEの販売を引用、日付なし、2026-12-19閲覧）、<https://pulsarhelium.com/he-hub/about-he/> ; 1リットルあたり約2,500ドル（Edelgas Group、CIM Magazine、2025-09-25）、<https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/>。「推定」と表示しています。
+- **S17** バルク価格の推定：1リットルあたり1,900から2,600ドル（PostQuantum、2026-05-23）、<https://postquantum.com/building-quantum-computers/quantum-cryogenic-infrastructure-helium3/> ; 1リットルあたり2,000から2,500ドル（Pulsar Helium、出典として米国のDOE同位体プログラムを挙げる、日付なし、2026-12-19閲覧）、<https://pulsarhelium.com/he-hub/about-he/> ; 1リットルあたり約2,500ドル（Edelgas Group、CIM Magazine、2025-09-25）、<https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/> ; DOE同位体プログラムは1リットルあたりの価格を公表していません（2026-12-20閲覧）、<https://www.isotopes.gov/Supply-and-Demand-of-Helium-3> ; DOEは2025年5月、Interluneから3リットルを「at approximately today's commercial market price」で買うことに合意、価格は非公表（Inside Outer Space、2026-03-19）、<https://www.leonarddavid.com/?p=48064>。標準の温度と圧力でのガスのリットルで、1キログラムあたり約7,400から7,500リットル。「推定」と表示しています。
 - **S18** 宇宙条約（1967年）第2条。国連宇宙部（UNOOSA）。<https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html>
 - **S19** 米国商業宇宙打ち上げ競争力法、Public Law 114-90（2015年）、Title IV、51 U.S.C. 51303。<https://www.congress.gov/bill/114th-congress/house-bill/2262>
 - **S20** NASA、アルテミス合意。<https://www.nasa.gov/artemis-accords/>（2026-12-13付のNASA発表によれば署名国は79か国）。

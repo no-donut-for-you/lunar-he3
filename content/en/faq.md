@@ -83,7 +83,11 @@ questions:
     q: "How much is it worth?"
     a: >
       There is no public market price. Industry estimates are about 1,900 to
-      2,600 US dollars per liter of gas. Interlune, a company that plans to
+      2,600 US dollars per liter of gas at standard temperature and pressure;
+      1 kilogram is about 7,400 to 7,500 liters. The US Department of Energy,
+      which sells helium-3, publishes no price per liter. In May 2025 it agreed
+      to buy 3 liters from Interlune at about the market price of the time,
+      without saying what that price was. Interlune, a company that plans to
       mine and sell it, puts the price at about 20 million dollars per
       kilogram, which is about 2,700 dollars per liter; that figure is its
       own. These are estimates and company claims, not market data.
@@ -178,7 +182,7 @@ Ids M1, E1, S1, S2, S3, S5, S9, S10, S22, S23, S25 and S48 are listed in story.m
 
 - **S7** Johnson, J. R., Swindle, T. D. and Lucey, P. G. (1999). *Geophysical Research Letters* 26(3), 385 to 388. https://doi.org/10.1029/1998GL900305 (highest values in far side maria and high-Ti near side maria).
 - **S16** Interlune press release (2025-05-07). US Department of Energy buys helium-3 from Interlune. https://www.interlune.space/press-release/u-s-department-of-energy-buys-helium-3-from-u-s-space-resources-company-interlune-in-historic-agreement ; price of 20 million dollars per kilogram, an Interlune statement (CEO Rob Meyerson, reported by CIM Magazine, 2025-09-25): https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/. 20 million ÷ 7,430 liters per kg is about 2,700 dollars per liter.
-- **S17** Bulk price estimates: 1,900 to 2,600 dollars per liter (PostQuantum, 2026-05-23), https://postquantum.com/building-quantum-computers/quantum-cryogenic-infrastructure-helium3/ ; 2,000 to 2,500 dollars per liter (Pulsar Helium, citing DOE sales in 2024 and 2025, undated, read 2026-12-19), https://pulsarhelium.com/he-hub/about-he/ ; about 2,500 dollars per liter (Edelgas Group, CIM Magazine, 2025-09-25), https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/. Labelled "estimate".
+- **S17** Bulk price estimates: 1,900 to 2,600 dollars per liter (PostQuantum, 2026-05-23), https://postquantum.com/building-quantum-computers/quantum-cryogenic-infrastructure-helium3/ ; 2,000 to 2,500 dollars per liter (Pulsar Helium, citing the US DOE Isotope Program as its source, undated, read 2026-12-19), https://pulsarhelium.com/he-hub/about-he/ ; about 2,500 dollars per liter (Edelgas Group, CIM Magazine, 2025-09-25), https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/ ; the DOE Isotope Program publishes no price per liter (read 2026-12-20), https://www.isotopes.gov/Supply-and-Demand-of-Helium-3 ; DOE agreed in May 2025 to buy 3 liters from Interlune "at approximately today's commercial market price", price not disclosed (Inside Outer Space, 2026-03-19), https://www.leonarddavid.com/?p=48064 . Liters of gas at standard temperature and pressure, about 7,400 to 7,500 per kilogram. Labelled "estimate".
 - **S18** Outer Space Treaty (1967), Article II. United Nations Office for Outer Space Affairs. https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html
 - **S19** US Commercial Space Launch Competitiveness Act, Public Law 114-90 (2015), Title IV, 51 U.S.C. 51303. https://www.congress.gov/bill/114th-congress/house-bill/2262
 - **S20** NASA, Artemis Accords. https://www.nasa.gov/artemis-accords/ (79 signatories per a NASA release dated 2026-12-13).

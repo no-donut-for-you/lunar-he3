@@ -215,7 +215,7 @@
     "area": "영역: 원의 반지름",
     "recoverableNote": "1990년대 위스콘신 대학교 채굴기 설계의 가정이며, 달에서 시험한 적은 없습니다. 매장량이 아닙니다.",
     "price": "현재 지구에서의 가격",
-    "priceValue": "리터당 {low}에서 {high} 미국 달러 (kg당 {lowKg}에서 {highKg} 백만 미국 달러)",
+    "priceValue": "기체 1리터당 {low}에서 {high} 미국 달러 (kg당 {lowKg}에서 {highKg} 백만 미국 달러)",
     "perKm2": "km²당 (원 전체를 3 m 깊이까지 파는 경우)",
     "rangeLabel": "중앙 {c} ppb, 범위 {low}에서 {high} ppb",
     "howSure": "확실성",
@@ -345,12 +345,12 @@
       "axis": "기체 1리터당 미국 달러, 로그 척도. 막대에 마우스를 올리거나 초점을 맞추면 자세히 볼 수 있습니다.",
       "table": "표로 보기",
       "period": "기간",
-      "price": "리터당 가격",
+      "price": "기체 1리터당 가격",
       "note": "비고"
     },
     "accessed": "{date} 확인",
     "pc": {
-      "scale": "보도된 가격 범위는 리터당 {range}입니다 (0부터 {max}까지의 눈금)",
+      "scale": "보도된 가격 범위는 기체 1리터당 {range}입니다 (0부터 {max}까지의 눈금)",
       "why": "이 범위의 근거"
     },
     "stat": {

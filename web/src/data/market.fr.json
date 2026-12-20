@@ -1,7 +1,7 @@
 {
   "price": {
     "current": {
-      "note": "Aucun prix officiel n’est publié. Les sources du secteur font état d’environ 1 900 à 2 600 dollars le litre (PostQuantum, de 1 900 à 2 600, mai 2026 ; Pulsar Helium, de 2 000 à 2 500, d’après les ventes du DOE en 2024 et 2025), et l’Edelgas Group d’environ 2 500. Interlune, une entreprise qui prévoit de le vendre, avance son propre chiffre de 20 millions de dollars le kilogramme, soit environ 2 700 dollars le litre ; ce chiffre ne fait pas partie de notre fourchette."
+      "note": "Aucun prix officiel n’est publié : le programme Isotopes du DOE américain, qui vend l’hélium 3, n’indique aucun prix au litre. Les sources du secteur font état d’environ 1 900 à 2 600 dollars le litre (PostQuantum, de 1 900 à 2 600, mai 2026 ; Pulsar Helium, de 2 000 à 2 500, qui cite comme source le programme Isotopes du DOE américain), et l’Edelgas Group d’environ 2 500 (rapport de 2024). Il s’agit d’un litre de gaz aux conditions normales de température et de pression ; 1 kilogramme correspond à environ 7 400 à 7 500 litres. En mai 2025, le DOE a accepté d’acheter 3 litres à Interlune à peu près au prix commercial du marché de l’époque, sans que ce prix soit rendu public. Interlune, une entreprise qui prévoit de le vendre, avance son propre chiffre de 20 millions de dollars le kilogramme, soit environ 2 700 dollars le litre ; ce chiffre ne fait pas partie de notre fourchette."
     }
   },
   "history": {

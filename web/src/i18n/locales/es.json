@@ -215,7 +215,7 @@
     "area": "Área: radio del círculo",
     "recoverableNote": "Supuestos de la excavadora de Wisconsin de los años noventa, nunca probados en la Luna. No es una reserva.",
     "price": "Precio actual en la Tierra",
-    "priceValue": "{low} a {high} USD por litro ({lowKg} a {highKg} millones de USD por kg)",
+    "priceValue": "{low} a {high} USD por litro de gas ({lowKg} a {highKg} millones de USD por kg)",
     "perKm2": "Por km², excavando todo el círculo hasta 3 m",
     "rangeLabel": "Central {c} ppb, rango de {low} a {high} ppb",
     "howSure": "Qué tan seguro",
@@ -345,12 +345,12 @@
       "axis": "Dólares estadounidenses por litro de gas, escala logarítmica. Pasa el cursor o enfoca una barra para ver los detalles.",
       "table": "Ver como tabla",
       "period": "Periodo",
-      "price": "Precio por litro",
+      "price": "Precio por litro de gas",
       "note": "Nota"
     },
     "accessed": "consultado el {date}",
     "pc": {
-      "scale": "Rango de precio informado de {range} por litro, en una escala de 0 a {max}",
+      "scale": "Rango de precio informado de {range} por litro de gas, en una escala de 0 a {max}",
       "why": "De dónde sale este rango"
     },
     "stat": {

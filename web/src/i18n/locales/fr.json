@@ -215,7 +215,7 @@
     "area": "Zone : rayon du cercle",
     "recoverableNote": "Hypothèses du projet d’engin minier de l’université du Wisconsin, années 1990, jamais testées sur la Lune. Ce n’est pas une réserve.",
     "price": "Prix actuel sur Terre",
-    "priceValue": "de {low} à {high} USD le litre (de {lowKg} à {highKg} millions d’USD le kg)",
+    "priceValue": "de {low} à {high} USD le litre de gaz (de {lowKg} à {highKg} millions d’USD le kg)",
     "perKm2": "Par km², en creusant tout le cercle sur 3 m",
     "rangeLabel": "Central {c} ppb, fourchette de {low} à {high} ppb",
     "howSure": "Fiabilité",
@@ -345,12 +345,12 @@
       "axis": "Dollars américains par litre de gaz, échelle logarithmique. Survolez ou sélectionnez une barre pour le détail.",
       "table": "Afficher en tableau",
       "period": "Période",
-      "price": "Prix au litre",
+      "price": "Prix au litre de gaz",
       "note": "Remarque"
     },
     "accessed": "consulté le {date}",
     "pc": {
-      "scale": "Fourchette de prix rapportée de {range} par litre, sur une échelle de 0 à {max}",
+      "scale": "Fourchette de prix rapportée de {range} par litre de gaz, sur une échelle de 0 à {max}",
       "why": "D’où vient cette fourchette"
     },
     "stat": {

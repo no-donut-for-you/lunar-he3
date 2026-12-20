@@ -67,7 +67,7 @@ questions:
   - id: price
     q: "가치는 얼마나 되나요?"
     a: >
-      공개된 시장 가격은 없습니다. 업계 추정값은 기체 1리터당 약 1,900에서 2,600 미국 달러입니다. 헬륨-3를 채굴해 팔 계획인 기업 Interlune은 킬로그램당 약 2,000만 달러로 보는데, 이는 리터당 약 2,700달러입니다. 이 수치는 Interlune 자체의 것입니다. 이 수치는 시장 데이터가 아니라 추정값과 기업의 주장입니다.
+      공개된 시장 가격은 없습니다. 업계 추정값은 기체 1리터당 약 1,900에서 2,600 미국 달러입니다. 여기서 1리터는 표준 온도와 압력에서 기체 1리터이며, 1킬로그램은 약 7,400에서 7,500리터입니다. 헬륨-3를 판매하는 미국 에너지부는 리터당 가격을 공개하지 않습니다. 2025년 5월 미국 에너지부는 Interlune에서 3리터를 당시 시장 가격과 비슷한 가격에 사기로 합의했지만, 그 가격은 밝히지 않았습니다. 헬륨-3를 채굴해 팔 계획인 기업 Interlune은 킬로그램당 약 2,000만 달러로 보는데, 이는 리터당 약 2,700달러입니다. 이 수치는 Interlune 자체의 것입니다. 이 수치는 시장 데이터가 아니라 추정값과 기업의 주장입니다.
     sources: [S16, S17]
 
   - id: power-earth
@@ -148,7 +148,7 @@ M1, E1, S1, S2, S3, S5, S9, S10, S22, S23, S25, S48은 story.md에, S4, S6, S8, 
 
 - **S7** Johnson, J. R., Swindle, T. D. and Lucey, P. G. (1999). *Geophysical Research Letters* 26(3), 385 to 388. https://doi.org/10.1029/1998GL900305 (뒷면 월해와 티타늄이 많은 앞면 월해에서 가장 높은 값).
 - **S16** Interlune 보도자료 (2025-05-07). US Department of Energy buys helium-3 from Interlune. https://www.interlune.space/press-release/u-s-department-of-energy-buys-helium-3-from-u-s-space-resources-company-interlune-in-historic-agreement ; 킬로그램당 2,000만 달러라는 가격은 Interlune의 발언입니다 (CEO Rob Meyerson, CIM Magazine 보도, 2025-09-25): https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/. 2,000만 ÷ kg당 7,430리터는 리터당 약 2,700달러입니다.
-- **S17** 대량 가격 추정: 리터당 1,900에서 2,600달러 (PostQuantum, 2026-05-23), https://postquantum.com/building-quantum-computers/quantum-cryogenic-infrastructure-helium3/ ; 리터당 2,000에서 2,500달러 (Pulsar Helium, 2024년과 2025년 DOE 판매 인용, 날짜 없음, 2026-12-19 확인), https://pulsarhelium.com/he-hub/about-he/ ; 리터당 약 2,500달러 (Edelgas Group, CIM Magazine, 2025-09-25), https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/. "추정"으로 표시.
+- **S17** 대량 가격 추정: 리터당 1,900에서 2,600달러 (PostQuantum, 2026-05-23), https://postquantum.com/building-quantum-computers/quantum-cryogenic-infrastructure-helium3/ ; 리터당 2,000에서 2,500달러 (Pulsar Helium, 출처로 미국 DOE 동위원소 프로그램을 듦, 날짜 없음, 2026-12-19 확인), https://pulsarhelium.com/he-hub/about-he/ ; 리터당 약 2,500달러 (Edelgas Group, CIM Magazine, 2025-09-25), https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/ ; DOE 동위원소 프로그램은 리터당 가격을 공개하지 않음 (2026-12-20 확인), https://www.isotopes.gov/Supply-and-Demand-of-Helium-3 ; DOE는 2025년 5월 Interlune에서 3리터를 "at approximately today's commercial market price"에 사기로 합의, 가격 비공개 (Inside Outer Space, 2026-03-19), https://www.leonarddavid.com/?p=48064 . 표준 온도와 압력에서 기체의 리터, 킬로그램당 약 7,400에서 7,500리터. "추정"으로 표시.
 - **S18** 우주조약 (Outer Space Treaty, 1967), 제2조. United Nations Office for Outer Space Affairs. https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html
 - **S19** US Commercial Space Launch Competitiveness Act, Public Law 114-90 (2015), Title IV, 51 U.S.C. 51303. https://www.congress.gov/bill/114th-congress/house-bill/2262
 - **S20** NASA, Artemis Accords. https://www.nasa.gov/artemis-accords/ (2026-12-13자 NASA 발표 기준 서명국 79개국).

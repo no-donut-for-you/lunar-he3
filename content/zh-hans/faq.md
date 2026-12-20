@@ -45,7 +45,7 @@ questions:
   - id: price
     q: "它值多少钱？"
     a: >
-      目前没有公开的市场价格。行业估算约为每升气体1,900至2,600美元。计划开采并出售氦-3的公司Interlune给出的价格约为每千克2,000万美元，相当于每升约2,700美元；这个数字是该公司自己的。这些都是估算和公司说法，并非市场数据。
+      目前没有公开的市场价格。行业估算约为每升气体1,900至2,600美元。这里的一升指标准温度和压力下的一升气体，1千克约合7,400至7,500升。出售氦-3的美国能源部没有公布每升价格。2025年5月，美国能源部同意以接近当时市场价格的价格从Interlune购买3升，但没有说明价格是多少。计划开采并出售氦-3的公司Interlune给出的价格约为每千克2,000万美元，相当于每升约2,700美元；这个数字是该公司自己的。这些都是估算和公司说法，并非市场数据。
     sources: [S16, S17]
 
   - id: power-earth
@@ -103,7 +103,7 @@ M1、E1、S1、S2、S3、S5、S9、S10、S22、S23、S25和S48列于story.md；S
 
 - **S7** Johnson, J. R., Swindle, T. D. and Lucey, P. G. (1999). *Geophysical Research Letters* 26(3), 385 to 388. <https://doi.org/10.1029/1998GL900305>（最高值出现在月球背面月海和月球正面高钛月海）。
 - **S16** Interlune新闻稿（2025-05-07）。US Department of Energy buys helium-3 from Interlune. <https://www.interlune.space/press-release/u-s-department-of-energy-buys-helium-3-from-u-s-space-resources-company-interlune-in-historic-agreement> ；每千克2,000万美元的价格为Interlune的说法（首席执行官Rob Meyerson，CIM Magazine报道，2025-09-25）：<https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/>。2,000万 ÷ 每千克7,430升，约为每升2,700美元。
-- **S17** 批量价格估算：每升1,900至2,600美元（PostQuantum，2026-05-23），<https://postquantum.com/building-quantum-computers/quantum-cryogenic-infrastructure-helium3/> ；每升2,000至2,500美元（Pulsar Helium，引用美国能源部2024年和2025年的销售，未注明日期，2026-12-19查阅），<https://pulsarhelium.com/he-hub/about-he/> ；每升约2,500美元（Edelgas Group，CIM Magazine，2025-09-25），<https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/>。标注为“估算”。
+- **S17** 批量价格估算：每升1,900至2,600美元（PostQuantum，2026-05-23），<https://postquantum.com/building-quantum-computers/quantum-cryogenic-infrastructure-helium3/> ；每升2,000至2,500美元（Pulsar Helium，其来源为美国能源部同位素计划，未注明日期，2026-12-19查阅），<https://pulsarhelium.com/he-hub/about-he/> ；每升约2,500美元（Edelgas Group，CIM Magazine，2025-09-25），<https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/> ；美国能源部同位素计划没有公布每升价格（2026-12-20查阅），<https://www.isotopes.gov/Supply-and-Demand-of-Helium-3> ；2025年5月，美国能源部同意以“at approximately today's commercial market price”从Interlune购买3升，价格未公开（Inside Outer Space，2026-03-19），<https://www.leonarddavid.com/?p=48064>。标准温度和压力下气体的升数，每千克约7,400至7,500升。标注为“估算”。
 - **S18** 《外层空间条约》（1967），第二条。联合国外层空间事务厅。<https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html>
 - **S19** 美国《商业航天发射竞争法》，公法114-90（2015），第四编，51 U.S.C. 51303。<https://www.congress.gov/bill/114th-congress/house-bill/2262>
 - **S20** NASA，《阿尔忒弥斯协定》。<https://www.nasa.gov/artemis-accords/>（据NASA 2026-12-13发布的消息，共79个签署国）。
