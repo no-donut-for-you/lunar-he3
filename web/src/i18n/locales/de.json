@@ -71,7 +71,6 @@
   "atlas": {
     "title": "Atlas",
     "layers": "Karte",
-    "loading": "Mond wird geladen",
     "tapHint": "Tippen Sie auf den Mond",
     "search": "Ort suchen",
     "missions": "Missionen",
@@ -217,7 +216,7 @@
     "recoverableNote": "Annahmen des Wisconsin-Abbaugeräts aus den 1990er-Jahren, nie auf dem Mond erprobt. Keine Reserve.",
     "price": "Preis heute auf der Erde",
     "priceValue": "{low} bis {high} US-Dollar pro Liter Gas ({lowKg} bis {highKg} Millionen US-Dollar pro kg)",
-    "perKm2": "Pro km², wenn der ganze Kreis bis 3 m abgetragen wird",
+    "perKm2": "Pro km², wenn der ganze Kreis bis 3 m abgetragen wird",
     "rangeLabel": "Zentral {c} ppb, Spanne {low} bis {high} ppb",
     "howSure": "Wie sicher",
     "howSureLead": "Wie sicher:",
@@ -244,7 +243,7 @@
     "more": "Voller Bericht",
     "amounts": "Mengen in einem Gebiet",
     "mini": {
-      "km2": "pro km², obere 3 m",
+      "km2": "pro km², obere 3 m",
       "gram": "Boden für 1 Gramm",
       "slope": {
         "flat": "Neigung, flach",

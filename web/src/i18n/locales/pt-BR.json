@@ -71,7 +71,6 @@
   "atlas": {
     "title": "Atlas",
     "layers": "Mapa",
-    "loading": "Carregando a Lua",
     "tapHint": "Toque em qualquer ponto da Lua",
     "search": "Buscar um lugar",
     "missions": "Missões",
@@ -217,7 +216,7 @@
     "recoverableNote": "Premissas da mineradora de Wisconsin dos anos 1990, nunca testadas na Lua. Não é uma reserva.",
     "price": "Preço hoje na Terra",
     "priceValue": "{low} a {high} dólares por litro de gás ({lowKg} a {highKg} milhões de dólares por kg)",
-    "perKm2": "Por km², escavando todo o círculo até 3 m",
+    "perKm2": "Por km², escavando todo o círculo até 3 m",
     "rangeLabel": "Central {c} ppb, faixa de {low} a {high} ppb",
     "howSure": "Grau de certeza",
     "howSureLead": "Grau de certeza:",
@@ -244,7 +243,7 @@
     "more": "Relatório completo",
     "amounts": "Quantidades numa área",
     "mini": {
-      "km2": "por km², primeiros 3 m",
+      "km2": "por km², primeiros 3 m",
       "gram": "de solo para 1 grama",
       "slope": {
         "flat": "declive, plano",

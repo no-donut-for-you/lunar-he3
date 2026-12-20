@@ -5,8 +5,8 @@ import type { Point } from './types';
 const FINE = '(hover: hover) and (pointer: fine)';
 const EVERY_MS = 60;
 
-/** Throttled readout under a mouse pointer (never on touch). `read` turns a surface point into values. */
-export function useHover(pointAt: (x: number, y: number) => Point | null, read: (p: Point) => Record<string, number | null>, onFirst: () => void) {
+/** Throttled point under a mouse pointer (never on touch); its values are read when drawn, so they follow the grids as they load. */
+export function useHover(pointAt: (x: number, y: number) => Point | null, onFirst: () => void) {
   const [hover, setHover] = useState<Hover | null>(null);
   const last = useRef(0);
   const first = useRef(false);
@@ -25,7 +25,7 @@ export function useHover(pointAt: (x: number, y: number) => Point | null, read: 
     cancelAnimationFrame(frame.current);
     frame.current = requestAnimationFrame(() => {
       const p = pointAt(clientX, clientY);
-      setHover(p ? { x: clientX - r.left, y: clientY - r.top, w: r.width, h: r.height, p, v: read(p) } : null);
+      setHover(p ? { x: clientX - r.left, y: clientY - r.top, w: r.width, h: r.height, p } : null);
     });
   };
   return { hover, onMove, onLeave: () => { cancelAnimationFrame(frame.current); setHover(null); } };

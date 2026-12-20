@@ -33,9 +33,11 @@ export function lightLayer(manifest: Manifest, id: LayerId): LightLayer | null {
 /**
  * The atlas globe in two steps. First the light globe (light/): the whole-globe images on a small WebGL2 canvas, in the
  * same framing as the server-rendered poster, so the reader can turn, zoom a little, switch layers and pick at once.
- * Cesium loads behind it once the reader pauses (or at once when they zoom past what the images show, open a deep
- * link or screen sites), is put on the light globe's camera and replaces it when its tiles for that view are drawn
- * (swap.ts). Before either globe is up, a tap or Enter on the poster already picks the point under it.
+ * Cesium loads behind it once the reader has used the globe and pauses (or at once when they zoom past what the images
+ * show, choose a layer without a whole-globe image or screen sites), is put on the light globe's camera and replaces it
+ * when its tiles for that view are drawn (swap.ts). A reader who only looks, or reads a deep-linked place, never pays
+ * for Cesium's seconds of main-thread work on a phone. Before either globe is up, a tap or Enter on the poster already
+ * picks the point under it.
  */
 export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manifest | null, state: ViewState, missions: Mission[], onPick: (p: Point) => void, eager: boolean, versions?: TileVersions, needCesium = false) {
   const globe = useRef<Globe | null>(null);
@@ -47,7 +49,9 @@ export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manife
   const opening = useRef<View | null>(null);
   // a view closer than the light globe can show, flown to once Cesium has taken over
   const pending = useRef<View | null>(null);
-  const forced = useRef(eager);
+  const forced = useRef(false);
+  // the reader has touched, dragged, wheeled, typed or moved a mouse over the globe, or flown somewhere (cesiumWhen)
+  const used = useRef(false);
   const [lightOn, setLightOn] = useState(false);
   const [noLight, setNoLight] = useState(false);
   const [wanted, setWanted] = useState(false);
@@ -63,11 +67,21 @@ export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manife
   if (needCesium) forced.current = true;
 
   const tall = () => !!ref.current && framingOf(ref.current.clientWidth, ref.current.clientHeight) === 'tall';
-  const openingView = (): View => {
+  const posterView = (): View => ({ p: START, km: START_KM[tall() ? 'tall' : 'wide'] });
+  const deepView = (): View | null => {
     const lift = sheetLift();
-    const deep = eager && state.pick ? { p: state.pick, km: lift ? 1200 : tall() ? 3200 : 2500, lift } : null;
-    return opening.current ?? deep ?? { p: START, km: START_KM[tall() ? 'tall' : 'wide'] };
+    return eager && state.pick ? { p: state.pick, km: lift ? 1200 : tall() ? 3200 : 2500, lift } : null;
   };
+  const openingView = (): View => opening.current ?? deepView() ?? posterView();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const use = (e: Event) => { if (e.type !== 'pointermove' || (e as PointerEvent).pointerType === 'mouse') used.current = true; };
+    const kinds = ['pointerdown', 'pointermove', 'wheel', 'keydown'];
+    kinds.forEach((k) => el.addEventListener(k, use, { capture: true, passive: true }));
+    return () => kinds.forEach((k) => el.removeEventListener(k, use, { capture: true }));
+  }, []);
 
   // 1. The light globe, as soon as the manifest is in (its images were fetched ahead by AtlasLoader).
   useEffect(() => {
@@ -83,24 +97,33 @@ export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manife
       });
     } catch { setNoLight(true); return; }
     light.current = lg;
-    const v = openingView();
+    // A deep link opens in the poster's framing (the poster is the first paint) and flies to the place once drawn.
+    // Closer than the images allow, the rest of the way waits for Cesium (`pending`), which the reader's first gesture starts.
+    const deep = opening.current ? null : deepView();
+    const v = deep ? posterView() : openingView();
     lg.setView(v.p, Math.max(v.km, lg.limitKm), v.lift);
     if (v.km < lg.limitKm) { pending.current = v; force(); }
+    if (deep && deep.km < lg.limitKm) pending.current = deep;
     if (!layer) force();
     let alive = true;
     Promise.all([lg.setBase(lightUrl('basemap')), layer ? lg.setLayer(layer) : null]).then(() => {
-      if (alive) requestAnimationFrame(() => { if (alive) { performance.mark('helunar-light'); setLightOn(true); } });
+      if (alive) requestAnimationFrame(() => {
+        if (!alive) return;
+        performance.mark('helunar-light');
+        setLightOn(true);
+        if (deep && !opening.current && !used.current) lg.flyTo(deep.p, Math.max(deep.km, lg.limitKm), deep.lift);
+      });
     }).catch(() => { if (alive) { lg.destroy(); light.current = null; setNoLight(true); } });
     return () => { alive = false; lg.destroy(); light.current = null; };
   }, [manifest]);
 
-  // 2. Cesium: downloaded once the light globe is up, started when the reader pauses or needs more.
+  // 2. Cesium: downloaded once the light globe is up, started when the reader has used the globe and pauses, or needs more.
   useEffect(() => {
     if (wanted || failed || !(lightOn || noLight)) return;
     const downloaded = prefetchGlobe();
     if (noLight) { setWanted(true); return; }
     const ctl = new AbortController();
-    cesiumWhen(() => !!light.current?.busy, () => forced.current, ctl.signal, downloaded).then(() => setWanted(true));
+    cesiumWhen(() => !!light.current?.busy, () => forced.current, ctl.signal, downloaded, () => used.current).then(() => setWanted(true));
     return () => ctl.abort();
   }, [lightOn, noLight, failed]);
 
@@ -180,6 +203,7 @@ export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manife
 
   /** `framed`: the place is being picked, so on phones it is shown above the report sheet. */
   const flyTo = (p: Point, km = 1500, framed = false) => {
+    used.current = true;
     const lift = framed ? sheetLift() : 0;
     if (painted && globe.current) { globe.current.flyTo(p, km, lift); return; }
     const lg = light.current;
@@ -190,8 +214,8 @@ export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manife
 
   return {
     ready, painted, lightOn, failed, detail, onKey, onClick,
-    /** Cesium is still on its way (its code, then its first tiles): bulk downloads such as whole grids can wait. */
-    fetching: !painted && !failed && !cesiumOff,
+    /** Cesium is on its way (its code, then its first tiles): bulk downloads such as whole grids can wait. */
+    fetching: wanted && !painted && !failed && !cesiumOff,
     flyTo: (p: Point, km?: number) => flyTo(p, km),
     /** Flies to a place that is being picked (framed above the phone sheet). */
     flyToPick: (p: Point, km?: number) => flyTo(p, km, true),

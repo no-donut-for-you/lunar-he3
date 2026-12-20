@@ -71,7 +71,6 @@
   "atlas": {
     "title": "Atlas",
     "layers": "Map",
-    "loading": "Loading the Moon",
     "tapHint": "Tap anywhere on the Moon",
     "search": "Find a place",
     "missions": "Missions",
@@ -217,7 +216,7 @@
     "recoverableNote": "Wisconsin miner assumptions from the 1990s, never tested on the Moon. Not a reserve.",
     "price": "Price on Earth today",
     "priceValue": "{low} to {high} USD per liter of gas ({lowKg} to {highKg} million USD per kg)",
-    "perKm2": "Per km², digging the whole circle to 3 m",
+    "perKm2": "Per km², digging the whole circle to 3 m",
     "rangeLabel": "Central {c} ppb, range {low} to {high} ppb",
     "howSure": "How sure",
     "howSureLead": "How sure:",
@@ -244,7 +243,7 @@
     "more": "Full report",
     "amounts": "Amounts over an area",
     "mini": {
-      "km2": "per km², top 3 m",
+      "km2": "per km², top 3 m",
       "gram": "soil for 1 gram",
       "slope": {
         "flat": "slope, flat",

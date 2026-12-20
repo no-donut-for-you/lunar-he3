@@ -71,7 +71,6 @@
   "atlas": {
     "title": "지도",
     "layers": "지도",
-    "loading": "달을 불러오는 중",
     "tapHint": "달의 아무 곳이나 누르세요",
     "search": "장소 찾기",
     "missions": "탐사 임무",
@@ -217,7 +216,7 @@
     "recoverableNote": "1990년대 위스콘신 대학교 채굴기 설계의 가정이며, 달에서 시험한 적은 없습니다. 매장량이 아닙니다.",
     "price": "현재 지구에서의 가격",
     "priceValue": "기체 1리터당 {low}에서 {high} 미국 달러 (kg당 {lowKg}에서 {highKg} 백만 미국 달러)",
-    "perKm2": "km²당 (원 전체를 3 m 깊이까지 파는 경우)",
+    "perKm2": "km²당 (원 전체를 3 m 깊이까지 파는 경우)",
     "rangeLabel": "중앙 {c} ppb, 범위 {low}에서 {high} ppb",
     "howSure": "확실성",
     "howSureLead": "확실성:",
@@ -244,7 +243,7 @@
     "more": "전체 보고서",
     "amounts": "지역 안의 양",
     "mini": {
-      "km2": "km²당, 표층 3 m",
+      "km2": "km²당, 표층 3 m",
       "gram": "1그램에 필요한 토양",
       "slope": {
         "flat": "경사, 평평함",

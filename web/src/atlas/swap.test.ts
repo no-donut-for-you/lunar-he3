@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { Handover } from './swap';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Handover, IDLE_START_MS, cesiumWhen } from './swap';
 
 /** A light globe and a Cesium globe as the hand-over sees them. */
 function rig() {
@@ -58,5 +58,38 @@ describe('light globe to Cesium hand-over', () => {
     h.cancel();
     await h.poke();
     expect(s.commits).toBe(0);
+  });
+});
+
+describe('when Cesium starts', () => {
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+  const started = (used: () => boolean, forced: () => boolean = () => false) => {
+    vi.useFakeTimers();
+    vi.stubGlobal('window', globalThis);
+    let on = false;
+    void cesiumWhen(() => false, forced, new AbortController().signal, Promise.resolve(), used).then(() => { on = true; });
+    return () => on;
+  };
+
+  it('waits for the reader to use the globe, then for a pause', async () => {
+    let used = false;
+    const on = started(() => used);
+    await vi.advanceTimersByTimeAsync(10 * IDLE_START_MS);
+    expect(on()).toBe(false);
+    used = true;
+    await vi.advanceTimersByTimeAsync(IDLE_START_MS / 2);
+    expect(on()).toBe(false);
+    await vi.advanceTimersByTimeAsync(IDLE_START_MS + 200);
+    expect(on()).toBe(true);
+  });
+
+  it('starts at once when forced, used or not', async () => {
+    let forced = false;
+    const on = started(() => false, () => forced);
+    await vi.advanceTimersByTimeAsync(500);
+    expect(on()).toBe(false);
+    forced = true;
+    await vi.advanceTimersByTimeAsync(150);
+    expect(on()).toBe(true);
   });
 });

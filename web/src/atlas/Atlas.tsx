@@ -54,13 +54,15 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const screening = sheet === 'screen';
   const site = state.site ? sites.find((s) => s.id === state.site) ?? null : null;
   const nearR = Math.max(state.radiusKm, site?.radiusKm ?? 0);
-  // A first pick reads the blocks around the place (useNearGrids); the whole grids follow, then replace them.
-  // On a phone the ~10 MB of whole grids would hold Cesium back for a minute: while the panel summary is all that is
-  // open, they also wait for Cesium to take over.
+  // A first pick reads the blocks around the place (useNearGrids); the whole grids follow, then replace them. The panel
+  // summary needs only the He-3 grids (its rank on the Moon); every point grid comes with the full report or compare.
+  // On a phone whole grids would hold Cesium back: while it is loading and the panel is all that is open, they wait
+  // for it (not under a mouse, whose readout reads them).
   const [nearDone, setNearDone] = useState('');
-  const [globeFetching, setGlobeFetching] = useState(true);
-  const hold = !!state.pick && (nearDone !== nearKey(state.pick, nearR) || (globeFetching && sheet === 'panel'));
-  const { manifest, grids, loading, groundLoading } = useAtlasData(state.pick || sheet === 'compare' ? 2 : hovered || screening ? 1 : 0, sheet === 'report' || sheet === 'compare' || screening, screening ? SCREEN_EXTRA : NO_EXTRA, hold);
+  const [globeFetching, setGlobeFetching] = useState(false);
+  const hold = !!state.pick && (nearDone !== nearKey(state.pick, nearR) || (globeFetching && sheet === 'panel' && !hovered));
+  const level = sheet === 'compare' || (state.pick && sheet === 'report') ? 2 : state.pick || hovered || screening ? 1 : 0;
+  const { manifest, grids, loading, groundLoading } = useAtlasData(level, sheet === 'report' || sheet === 'compare' || screening, screening ? SCREEN_EXTRA : NO_EXTRA, hold);
   const near = useNearGrids(manifest, state.pick, nearR, grids, facts.blockVersions);
   useEffect(() => setNearDone(near.done), [near.done]);
   const pickGrids = useMemo(() => ({ ...near.grids, ...grids }), [near.grids, grids]);
@@ -68,7 +70,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const pick = (p: Point, s: Site | null = siteAt(sites, p)) => { track('atlas_pick', { site: s?.id ?? 'point', layer: state.layer }); update({ pick: p, site: s?.id ?? null, radiusKm: s?.radiusKm ?? 50 }); setSheet('panel'); setView(null); };
   const globe = useGlobe(v.container, manifest, state, missions, (p) => pick(p), deepLink, facts.tileVersions, screening);
   useEffect(() => setGlobeFetching(globe.fetching), [globe.fetching]);
-  const hover = useHover(globe.pointAt, (p) => readPoint(manifest, grids, p), () => setHovered(true));
+  const hover = useHover(globe.pointAt, () => setHovered(true));
 
   const layers = available(manifest);
   const activeGrid = gridFor(manifest, state.layer);
@@ -135,7 +137,6 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
           onKeyDown={globe.onKey} onClick={globe.onClick} onPointerMove={hover.onMove} onPointerLeave={hover.onLeave} />
         {globe.failed && <NoGL t={t} places={order} />}
         <div class="map-fade" aria-hidden="true" />
-        {deepLink && !globe.lightOn && !globe.painted && !globe.failed && <div class="globe-msg" role="status">{t('atlas.loading')}</div>}
         {globe.detail && <p class="globe-detail" role="status">{t('atlas.loadingDetail')}</p>}
         <MapTop t={t} f={f} sites={searchSites} he3={he3Of} missions={missions} inputRef={v.search} layerId={state.layer} manifest={manifest}
           layersOpen={sheet === 'layers'} onLayers={() => setSheet(sheet === 'layers' ? 'none' : 'layers')} onSite={goSite} onPoint={(p) => { pick(p); globe.flyToPick(p); }} />
@@ -150,7 +151,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
           </Richest>
         )}
         <MapLegend t={t} f={f} id={state.layer} layer={activeGrid} />
-        {hover.hover && <HoverTip t={t} f={f} hover={hover.hover} polar={Math.abs(hover.hover.p.lat) > HE3_MAX_LAT} lowBelow={gridFor(manifest, 'he3')?.lowBand?.below} />}
+        {hover.hover && <HoverTip t={t} f={f} hover={hover.hover} v={readPoint(manifest, pickGrids, hover.hover.p)} polar={Math.abs(hover.hover.p.lat) > HE3_MAX_LAT} lowBelow={gridFor(manifest, 'he3')?.lowBand?.below} />}
         {v.toast && <div class="toast" role="status">{v.toast}</div>}
       </div>
       {open && sum && (

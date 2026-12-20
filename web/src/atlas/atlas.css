@@ -25,7 +25,6 @@ main:has(.atlas.light-on) .atlas-poster { visibility: hidden; }
 .globe .cesium-widget { position: relative; display: block; overflow: hidden; }
 .globe .cesium-widget, .globe canvas { width: 100%; height: 100%; touch-action: none; }
 .globe .cesium-widget-credits { display: none; }
-.globe-msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-2); padding: 24px; text-align: center; pointer-events: none; }
 .map-fade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(var(--bg), transparent 150px), linear-gradient(to top, var(--bg), transparent 150px); }
 

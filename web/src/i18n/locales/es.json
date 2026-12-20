@@ -71,7 +71,6 @@
   "atlas": {
     "title": "Atlas",
     "layers": "Mapa",
-    "loading": "Cargando la Luna",
     "tapHint": "Toca cualquier punto de la Luna",
     "search": "Buscar un lugar",
     "missions": "Misiones",
@@ -217,7 +216,7 @@
     "recoverableNote": "Supuestos de la excavadora de Wisconsin de los años noventa, nunca probados en la Luna. No es una reserva.",
     "price": "Precio actual en la Tierra",
     "priceValue": "{low} a {high} USD por litro de gas ({lowKg} a {highKg} millones de USD por kg)",
-    "perKm2": "Por km², excavando todo el círculo hasta 3 m",
+    "perKm2": "Por km², excavando todo el círculo hasta 3 m",
     "rangeLabel": "Central {c} ppb, rango de {low} a {high} ppb",
     "howSure": "Qué tan seguro",
     "howSureLead": "Qué tan seguro:",
@@ -244,7 +243,7 @@
     "more": "Informe completo",
     "amounts": "Cantidades en un área",
     "mini": {
-      "km2": "por km², primeros 3 m",
+      "km2": "por km², primeros 3 m",
       "gram": "de suelo para 1 gramo",
       "slope": {
         "flat": "pendiente, llano",

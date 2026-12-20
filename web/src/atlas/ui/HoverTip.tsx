@@ -3,11 +3,10 @@ import type { Format } from '../format';
 import { formatCoord } from '../geo';
 import type { Point } from '../types';
 
-export interface Hover { x: number; y: number; w: number; h: number; p: Point; v: Record<string, number | null> }
+export interface Hover { x: number; y: number; w: number; h: number; p: Point }
 
 /** Desktop readout under the cursor: He-3 value and range, coordinates. Visual only: the same numbers open with a click. */
-export function HoverTip({ t, f, hover, polar, lowBelow }: { t: ClientT; f: Format; hover: Hover; polar: boolean; lowBelow?: number }) {
-  const { v } = hover;
+export function HoverTip({ t, f, hover, v, polar, lowBelow }: { t: ClientT; f: Format; hover: Hover; v: Record<string, number | null>; polar: boolean; lowBelow?: number }) {
   return (
     <div class="hover-tip" aria-hidden="true" style={{ transform: `translate(${Math.round(hover.x > hover.w - 280 ? hover.x - 268 : hover.x + 18)}px, ${Math.round(hover.y > hover.h - 120 ? hover.y - 104 : hover.y + 18)}px)` }}>
       <span class="ht-k">{t('atlas.hover')}</span>

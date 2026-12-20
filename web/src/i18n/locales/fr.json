@@ -71,7 +71,6 @@
   "atlas": {
     "title": "Atlas",
     "layers": "Carte",
-    "loading": "Chargement de la Lune",
     "tapHint": "Touchez un point de la Lune",
     "search": "Chercher un lieu",
     "missions": "Missions",
@@ -217,7 +216,7 @@
     "recoverableNote": "Hypothèses du projet d’engin minier de l’université du Wisconsin, années 1990, jamais testées sur la Lune. Ce n’est pas une réserve.",
     "price": "Prix actuel sur Terre",
     "priceValue": "de {low} à {high} USD le litre de gaz (de {lowKg} à {highKg} millions d’USD le kg)",
-    "perKm2": "Par km², en creusant tout le cercle sur 3 m",
+    "perKm2": "Par km², en creusant tout le cercle sur 3 m",
     "rangeLabel": "Central {c} ppb, fourchette de {low} à {high} ppb",
     "howSure": "Fiabilité",
     "howSureLead": "Fiabilité :",
@@ -244,7 +243,7 @@
     "more": "Rapport complet",
     "amounts": "Quantités sur une zone",
     "mini": {
-      "km2": "par km², 3 premiers mètres",
+      "km2": "par km², 3 premiers mètres",
       "gram": "de sol pour 1 gramme",
       "slope": {
         "flat": "pente, plat",

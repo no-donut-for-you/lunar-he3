@@ -38,11 +38,13 @@ export class Handover {
 export const IDLE_START_MS = 1200;
 
 /**
- * Resolves when Cesium should start: at once when `forced()` turns true (zoom past the light globe, deep link,
- * site screening), else once its code is `downloaded`, the light globe has been idle IDLE_START_MS and the main
- * thread is idle (starting Cesium is one long task on a phone: never in the middle of a drag).
+ * Resolves when Cesium should start: at once when `forced()` turns true (zoom past the light globe, a layer without a
+ * whole-globe image, site screening), else once its code is `downloaded`, the reader has `used()` the globe (touched,
+ * dragged, wheeled, typed or moved a mouse over it: until then the light globe shows all they look at), it has been
+ * idle IDLE_START_MS and the main thread is idle (starting Cesium is seconds of main-thread work on a phone: never in
+ * the middle of a drag, and never while the page is still loading for a reader who only reads).
  */
-export function cesiumWhen(busy: () => boolean, forced: () => boolean, signal: AbortSignal, downloaded: Promise<void> = Promise.resolve()): Promise<void> {
+export function cesiumWhen(busy: () => boolean, forced: () => boolean, signal: AbortSignal, downloaded: Promise<void> = Promise.resolve(), used: () => boolean = () => true): Promise<void> {
   let ready = false;
   void downloaded.then(() => { ready = true; });
   return new Promise((resolve) => {
@@ -52,8 +54,8 @@ export function cesiumWhen(busy: () => boolean, forced: () => boolean, signal: A
     timer = window.setInterval(() => {
       if (signal.aborted) { clearInterval(timer); return; }
       if (forced()) { done(); return; }
-      if (busy() || !ready) { quietSince = performance.now(); return; }
-      if (performance.now() - quietSince >= IDLE_START_MS) { clearInterval(timer); idle(() => (busy() && !forced() ? cesiumWhen(busy, forced, signal).then(resolve) : done())); }
+      if (busy() || !ready || !used()) { quietSince = performance.now(); return; }
+      if (performance.now() - quietSince >= IDLE_START_MS) { clearInterval(timer); idle(() => (busy() && !forced() ? cesiumWhen(busy, forced, signal, downloaded, used).then(resolve) : done())); }
     }, 100);
   });
 }

@@ -9,7 +9,7 @@ export type Grids = Record<string, Int16Array>;
 const HE3_LAYERS = ['he3', 'he3_low', 'he3_high', 'he3_quality'];
 const POINT_LAYERS = [...HE3_LAYERS, 'tio2', 'feo', 'elevation', 'slope', 'temp_max', 'temp_min', 'illumination'];
 
-/** 0: none yet; 1: the He-3 grids (hover readout); 2: every point grid (a pick, compare). */
+/** 0: none yet; 1: the He-3 grids (hover readout, the panel of a pick); 2: every point grid (full report, compare). */
 export type DataLevel = 0 | 1 | 2;
 
 /**
@@ -62,5 +62,5 @@ export function useAtlasData(level: DataLevel, ground = false, extra: string[] =
     fetchInto(ids, manifest, () => {}, () => true);
   }, [extraKey, manifest]);
 
-  return { manifest, grids, error, loading: level === 2 && done < 2, groundLoading: ground && !groundDone };
+  return { manifest, grids, error, loading: level > 0 && done < level, groundLoading: ground && !groundDone };
 }
