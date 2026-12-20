@@ -56,6 +56,11 @@ LAYERS = {
                         ramp=None, vmin=None, vmax=None, grid=(1.0, 0.0), zmax=None, agg="mode",
                         note="Majority code per cell: 0 = WAC TiO2 >= 2 wt%, 1 = Lunar Prospector TiO2 "
                              "(WAC below detection limit, range +1 ppb); no data above 70 deg"),
+    # From LHA-1.3 on (pipeline/promote_lha13.py); not built by layers/he3.py, so no LHA-1.2 manifest has it.
+    "he3_sigma": dict(mask_above_lat=70, title="Helium-3, one-sigma uncertainty of the central", units="ppb",
+                      source=HE3, ramp=None, vmin=None, vmax=None, grid=(0.01, 0.0), zmax=None,
+                      note="s, with s^2 = tau^2 + Var(a + b T) + b^2 sigma_T^2 + s_struct^2; low/high = central -/+ "
+                           "1.645 s (low not below the floor); no data above 70 deg"),
 }
 
 # Operational layers for site screening (research/operational-layers.md). kind: measured from orbit / modelled.

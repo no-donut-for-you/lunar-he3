@@ -81,11 +81,12 @@ def compute(cal):
     outs = None
 
 
-def cog(name):
+def cog(name, src=None):
+    src = src or VALUE[name]
     out = COG / f"{name}.tif"
-    if not done(out, VALUE[name]):
+    if not done(out, src):
         q = name.endswith("quality")
-        gdal.Translate(str(out), str(VALUE[name]), format="COG", outputSRS=MOON_LL,
+        gdal.Translate(str(out), str(src), format="COG", outputSRS=MOON_LL,
                        outputType=gdal.GDT_Byte if q else gdal.GDT_Float32, noData=255 if q else None,
                        creationOptions=["COMPRESS=DEFLATE", f"PREDICTOR={2 if q else 3}", "OVERVIEWS=AUTO",
                                         "BIGTIFF=IF_SAFER", f"RESAMPLING={'MODE' if q else 'AVERAGE'}"])
@@ -97,6 +98,9 @@ def mb(paths):
 
 
 def run():
+    live = json.loads(MANIFEST.read_text()).get("model")
+    if live and live != he3_model.VERSION:
+        raise SystemExit(f"live model is {live}: he3_fine here builds {he3_model.VERSION}; see pipeline/promote_lha13.py")
     cal = he3.calibration()
     compute(cal)
     cogs = {k: cog(k) for k in OUTPUTS}

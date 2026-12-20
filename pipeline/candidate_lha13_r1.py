@@ -7,6 +7,9 @@ alone (a403970) before this ran. Implements research/lha-1.3-review.md items 1 t
 - TiO2 ensemble rebuilt with WAC 1.0 = no data, s0 with sites counted once, Clementine disc enlarged by its offset.
 - Gate on the product published: g4 values at all sites (global grid, inventory) and fine values (nearside box),
   against LHA-1.2 and the LHA-1.2 form refitted on T*v2.
+Release check (research/lha-1.3-review.md, "R1 decision", required change 1): the whole gate is rerun with the
+Shorty glass (Apollo 17 orange soil 74220, and the 74001/74002 core, already out as cores) removed from the He-3 fit
+set (earlier rules 3 and 4); it lands in candidate.json `sensitivityNoShortyGlass` and must pass (a), (b), (c).
 Writes only data/candidate/lha-1.3-r1/. Run: pipeline/.venv/bin/python -m pipeline.candidate_lha13_r1 [fine]
 """
 import csv
@@ -38,6 +41,9 @@ DROP_LAB = re.compile(r"no discrimination correction", re.I)
 HUBNER = "Hubner, Kirsten and Kiko 1975"
 PX76_KM = te.MOON_RADIUS_M / 1000 * math.pi / 180 / 76
 RNG_SEED = 20261220
+NO_SHORTY = ("74220", "74001", "74002")   # Apollo 17 Shorty orange/black glass: soil 74220 and the 74001/2 core
+FIT_EXCLUDE = ()                          # samples left out of the He-3 fit set (sensitivity runs only)
+BOX = (-90, -60, 90, 60)                  # nearside box, west south east north
 
 
 # ---------------------------------------------------------------- truth T*v2 (R1 items 1 to 7)
@@ -155,7 +161,7 @@ def hubner_ratio(samples):
 
 # ---------------------------------------------------------------- He-3 relations (R1 items 8 to 10)
 def fit_samples(samples, sites):
-    s = [x for x in surface(samples, sites) if x["tio2"] is not None]
+    s = [x for x in surface(samples, sites) if x["tio2"] is not None and x["sample"] not in FIT_EXCLUDE]
     return (s, np.array([x["he3"] for x in s]), np.array([x["tio2"] for x in s]), np.array([x["site"] for x in s]))
 
 
@@ -228,6 +234,26 @@ def masked_wac():
             d.GetRasterBand(1).WriteArray(a, 0, y0)
         d = None
     out["g4"] = tp.warp(out["src"], TOUT / "wac_4_r1.tif", 4)
+    return out
+
+
+def wac_censored_share():
+    """Share of valid WAC TiO2 pixels at the 1.0 wt% censoring value: global 64 ppd source and the 76 ppd box."""
+    out = {}
+    for key, src in (("global64ppd", WORK / "tio2_64.tif"), ("nearsideBox76ppd", PROD / "wac_76.tif")):
+        d = gdal.Open(str(src))
+        gt, w, h = d.GetGeoTransform(), d.RasterXSize, d.RasterYSize
+        c0 = max(0, int((BOX[0] - gt[0]) / gt[1])) if key.startswith("nearside") else 0
+        c1 = min(w, int((BOX[2] - gt[0]) / gt[1])) if key.startswith("nearside") else w
+        r0 = max(0, int((gt[3] - BOX[3]) / -gt[5])) if key.startswith("nearside") else 0
+        r1 = min(h, int((gt[3] - BOX[1]) / -gt[5])) if key.startswith("nearside") else h
+        n_ok = n_one = 0
+        for y0 in range(r0, r1, 1024):
+            a = d.GetRasterBand(1).ReadAsArray(c0, y0, c1 - c0, min(1024, r1 - y0)).astype(np.float32)
+            ok = np.isfinite(a) & (a >= 0) & (a <= 40)
+            n_ok += int(ok.sum())
+            n_one += int((ok & (np.abs(a - 1.0) <= 1e-3)).sum())
+        out[key] = round(n_one / n_ok, 4)
     return out
 
 
@@ -441,6 +467,7 @@ def score(pred, truth, sig=None, sites=None):
         lo, hi = widen(p, sig[s]) if sig else (p["lo"], p["hi"])
         rows.append({"site": s, "truth": round(y, 3), "sigmaTruth": round(sig[s], 3) if sig else 0.0,
                      "central": round(p["c"], 3), "low": round(lo, 3), "high": round(hi, 3),
+                     "productLow": round(p["lo"], 3), "productHigh": round(p["hi"], 3),
                      "err": round(p["c"] - y, 3), "inside": bool(lo <= y <= hi), "is": round(v2.score(lo, hi, y, y), 3)})
     k = len(sites)
     e = np.array([r["err"] for r in rows[:k]])
@@ -450,9 +477,11 @@ def score(pred, truth, sig=None, sites=None):
     return {"rows": rows, "losoRmse": round(float(np.sqrt(np.mean(e ** 2))), 3),
             "coverage": f"{cov}/{k}", "coverageCI95": clopper(cov, k),
             "meanIS10": round(float(np.mean([r["is"] for r in rows])), 3),
+            "meanIS9Sites": round(float(np.mean([r["is"] for r in rows[:k]])), 3),
             "meanIS11": round(float(np.mean([r["is"] for r in rows] + [is5])), 3),
             "meanWidth": round(float(np.mean([r["high"] - r["low"] for r in rows])), 3),
-            "ce6": {k_: rows[-1][k_] for k_ in ("central", "low", "high", "err", "is", "inside")},
+            "ce6": {k_: rows[-1][k_] for k_ in ("central", "low", "high", "productLow", "productHigh", "err", "is",
+                                                 "inside")},
             "ce5": {"central": round(p5["c"], 2), "low": round(p5["lo"], 2), "high": round(p5["hi"], 2), "is": round(is5, 2),
                     "overlapsSpan": bool(p5["lo"] <= CE5_SPAN[1] and p5["hi"] >= CE5_SPAN[0])}}
 
@@ -476,7 +505,8 @@ def set_scale(pts, mode):
 
 
 # ---------------------------------------------------------------- grids and inventory
-def band(full, t, sig, lat, rel="between"):
+def band(full, t, sig, lat, rel="between", floor=None):
+    floor = full.floor if floor is None else floor
     R = full.rel[rel]
     a, b = R["beta"]
     Cv = R["cov"]
@@ -486,7 +516,7 @@ def band(full, t, sig, lat, rel="between"):
     s = np.sqrt(R["tau2"] + Cv[0, 0] + 2 * Cv[0, 1] * t + Cv[1, 1] * t * t + (b * sig) ** 2 + st ** 2)
     polar = np.broadcast_to(np.abs(lat) > m.UNCONSTRAINED_ABOVE_LAT, t.shape)
     mask = lambda x: np.where(polar | ~np.isfinite(t), np.nan, x)
-    return {"he3": mask(c), "he3_low": mask(np.maximum(full.floor, c - Z * s)), "he3_high": mask(c + Z * s),
+    return {"he3": mask(c), "he3_low": mask(np.maximum(floor, c - Z * s)), "he3_high": mask(c + Z * s),
             "he3_sigma": mask(s), "he3_struct_sigma": mask(np.broadcast_to(st, t.shape)),
             "tio2_input": mask(t), "tio2_sigma": mask(np.broadcast_to(sig, t.shape))}
 
@@ -507,7 +537,7 @@ def input_grid(kind, full, blend):
     return np.where(ok, mi, e), np.where(ok, full.t.f["g4"]["miSigma"], es), lat4, 4
 
 
-def totals(full, blend, kinds, chosen):
+def totals(full, blend, kinds, chosen, folds=None):
     tons, layers = {}, None
     for kind in kinds:
         t, sig, lat, ppd = input_grid(kind, full, blend)
@@ -520,6 +550,18 @@ def totals(full, blend, kinds, chosen):
                 layers = {k: (v1.to_grid(v)[1] if ppd != 4 else v) for k, v in L.items()}
         c = [tons[kind][r]["he3"] for r in ("between", "reml", "siteOls")]
         tons[kind]["centralRangeOverRelations"] = [min(c), max(c)]
+        if kind == chosen:
+            tons[kind]["lowWithoutFloor"] = inventory.tonnes(band(full, t, sig, lat, "between", 0.0)["he3_low"], kg)
+            if folds:
+                # leave-one-site-out spread of the totals (review weak point 4): each fold's relation and floor
+                # on the full-fit TiO2 grid
+                tons[kind]["leaveOneSiteOut"] = {
+                    rel: {s: {k: inventory.tonnes(v, kg) for k, v in band(f, t, sig, lat, rel).items()
+                              if k in ("he3_low", "he3", "he3_high")} for s, f in folds.items()}
+                    for rel in ("between", "reml")}
+                tons[kind]["leaveOneSiteOutCentralRange"] = {
+                    rel: [min(v["he3"] for v in d.values()), max(v["he3"] for v in d.values())]
+                    for rel, d in tons[kind]["leaveOneSiteOut"].items()}
     return tons, layers
 
 
@@ -541,6 +583,39 @@ def rel_json(R):
 
 
 def run():
+    """Primary R1 run (writes layers and candidate.json), then the no-Shorty-glass release check."""
+    global FIT_EXCLUDE
+    res = core(write=True)
+    FIT_EXCLUDE = NO_SHORTY
+    try:
+        sres = core(write=False)
+    finally:
+        FIT_EXCLUDE = ()
+    res["sensitivityNoShortyGlass"] = shorty_summary(sres)
+    res["tio2"]["wacCensoredShare"] = wac_censored_share()
+    (OUT / "candidate.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
+    summary(res)
+    print("no Shorty glass:", json.dumps(res["sensitivityNoShortyGlass"], indent=1))
+    return res
+
+
+def shorty_summary(s):
+    ch = s["chosenInput"]
+    g4 = s["products"]["g4"]["scores"]
+    inv = s["tonnesTop3mBelow70"][ch]
+    return {"excludedFromFit": list(NO_SHORTY), "nFitSamples": s["relationsFull"]["nFitSamples"],
+            "chosenInput": ch, "choiceRule": s["choiceRule"], "bootstrapWinRate": s["bootstrapWinRate"],
+            "gate": {m: {k: v for k, v in s["gate"][m].items() if k != "refit"} for m in ("g4", "fine")},
+            "passesAll": all(s["gate"][m]["verdict"].startswith("pass") for m in ("g4", "fine")),
+            "scores": {m: {k: {x: s["products"][m]["scores"][k][x] for x in ("losoRmse", "meanIS10", "meanIS9Sites",
+                                                                              "coverage", "ce6")}
+                           for k in C.INPUTS + ["LHA-1.2", "LHA-1.2 form refit on T*v2"]} for m in ("g4", "fine")},
+            "relationBetween": s["relationsFull"]["between"]["beta"], "relationReml": s["relationsFull"]["reml"]["beta"],
+            "tonnesChosen": {k: inv[k] for k in ("between", "reml", "pooled", "siteOls", "centralRangeOverRelations")},
+            "marginOverRefitIS10": round(g4["LHA-1.2 form refit on T*v2"]["meanIS10"] - g4[ch]["meanIS10"], 3)}
+
+
+def core(write=True):
     OUT.mkdir(parents=True, exist_ok=True)
     rows, dropped = rows_r1()
     samples = samples_r1(rows)
@@ -579,7 +654,9 @@ def run():
     for mode in ("g4", "fine"):
         set_scale(pts, mode)
         pred = {kind: {s: fold_of(s).predict(pts[s], kind) for s in TESTS} for kind in C.INPUTS}
-        alt = {f"C-ens, {rel}": {s: fold_of(s).predict(pts[s], "C-ens", rel) for s in TESTS} for rel in RELATIONS[1:]}
+        # rule 9 structural alternatives on every input (review "R1 decision", required change 2)
+        alt = {f"{kind}, {rel}": {s: fold_of(s).predict(pts[s], kind, rel) for s in TESTS}
+               for kind in C.INPUTS for rel in RELATIONS[1:]}
         allpred = {**pred, **alt, **comp}
         sc = {k: score(p, tv, sig) for k, p in allpred.items()}
         extra = {"noSigmaTruth": {k: score(p, tv) for k, p in allpred.items()},
@@ -627,16 +704,21 @@ def run():
             verdict = "refit ships: LHA-1.2 form refitted on T*v2 (beats LHA-1.2, chosen input does not beat the refit)"
         else:
             verdict = "fail: LHA-1.2 stays for this product"
-        gate[mode] = {"a_isLowerThanLHA12": a_l, "a_isLowerThanRefit": a_r, "b_ce6NotWorse": b_, "c_inSample": cc,
+        margin = {"IS10": round(R["meanIS10"] - B["meanIS10"], 3), "IS9Sites": round(R["meanIS9Sites"] - B["meanIS9Sites"], 3),
+                  "note": "refit minus chosen; IS9Sites = mean over the 9 LOSO sites, without Chang'e-6"}
+        gate[mode] = {"marginOverRefit": margin, "marginOverLHA12IS10": round(L["meanIS10"] - B["meanIS10"], 3),
+                      "a_isLowerThanLHA12": a_l, "a_isLowerThanRefit": a_r, "b_ce6NotWorse": b_, "c_inSample": cc,
                       "c_ok": c_, "refit": {"isLowerThanLHA12": bool(R["meanIS10"] < L["meanIS10"]), "ce6NotWorse": rf_b,
                                             "inSample": rf_c, "meetsFallback": rf_ok},
                       "verdict": verdict}
     # grids at g4 (global product) and inventory over relations
     TOUT.mkdir(parents=True, exist_ok=True)
-    gp = {k: {"g4": P[k]["g4"]} for k in C.G4_NAMES}
-    te.write_grid(gp, ens["g4"]["_full"], "g4", TOUT / "ensemble_tio2_r1.tif", TOUT / "ensemble_tio2_sigma_r1.tif")
-    tons, layers = totals(full, blend, C.INPUTS, chosen)
-    write_layers(layers)
+    if write:   # the TiO2 ensemble does not depend on the He-3 fit set; sensitivity runs reuse it
+        gp = {k: {"g4": P[k]["g4"]} for k in C.G4_NAMES}
+        te.write_grid(gp, ens["g4"]["_full"], "g4", TOUT / "ensemble_tio2_r1.tif", TOUT / "ensemble_tio2_sigma_r1.tif")
+    tons, layers = totals(full, blend, C.INPUTS, chosen, folds)
+    if write:
+        write_layers(layers)
     old12 = json.loads((DATA / "candidate" / "lha-1.2-v2" / "candidate.json").read_text())["tonnesTop3mBelow70"]
     tons["LHA-1.2"] = {k: old12["candidateV2"][k] for k in ("he3_low", "he3", "he3_high")}
     clean = lambda P_: {k: {s: {kk: round(float(vv), 3) for kk, vv in v.items()} for s, v in p.items()} for k, p in P_.items()}
@@ -649,7 +731,8 @@ def run():
                      "droppedRows": dropped, "hubnerRatio": hr, "hubnerShared": hr_rows,
                      "thin": ["Apollo 12", "Apollo 14", "Apollo 15"], "lunaOnSlyuta": ["Luna 16", "Luna 24"],
                      "stationValues": {f"{a}|{b}": round(v, 3) for (a, b), v in sorted(station_val.items())}},
-           "relationsFull": {k: rel_json(v) for k, v in full.rel.items()},
+           "relationsFull": {**{k: rel_json(v) for k, v in full.rel.items()},
+                             "nFitSamples": len(fit_samples(samples, APOLLO)[0])},
            "floorPpb": round(full.floor, 3), "floorStation": min(station_val, key=station_val.get),
            "tio2": {"clementineOffsets": offsets, "ensemble": {k: strip(v) for k, v in ens.items()},
                     "blendCorrection": [float(x) for x in full.t.bc], "blendSigma": full.t.blend_sigma,
@@ -661,8 +744,6 @@ def run():
            "tonnesTop3mBelow70": tons,
            "files": sorted(p.name for p in OUT.glob("*") if p.suffix in (".tif", ".i16")),
            "grid": "0.25 deg, 1440 x 720; i16 = Int16 LE x 0.01, nodata -32768; NaN above 70 deg"}
-    (OUT / "candidate.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
-    summary(res)
     return res
 
 

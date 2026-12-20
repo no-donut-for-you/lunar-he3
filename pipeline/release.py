@@ -100,21 +100,30 @@ def cell(tif, lat, lon):
     return float(a[int((90 - lat) / 0.25), int((lon + 180) / 0.25)])
 
 
+def sources_table(public, model):
+    used = {}
+    for name in public:
+        used.setdefault(LAYERS[name]["source"], []).append(name)
+    rows = []
+    for key, names in used.items():
+        s = SOURCES.get(key, {"title": model["central"], "credit": model["credit"], "citation": "this release"})
+        rows.append(f"| {', '.join(names)} | {s['title']} | {s['credit']}; {s.get('citation', '')} | {LICENCE[key]} |")
+    return rows
+
+
+def files_table(public, fine):
+    rows = [f"| `{n}.tif` | {LAYERS[n]['title']} ({LAYERS[n]['units']}) |" for n in public]
+    return rows + [f"| `fine/{n}.tif` | {title} ({units}); not in the zip |" for n, (title, units) in fine.items()]
+
+
 def docs(manifest, out):
     he3 = manifest["layers"]["he3"]
     model, fit = manifest["he3Model"], he3["fit"]
-    used = {}
-    for name in PUBLIC:
-        used.setdefault(LAYERS[name]["source"], []).append(name)
-    sources = []
-    for key, names in used.items():
-        s = SOURCES.get(key, {"title": model["central"], "credit": model["credit"], "citation": "this release"})
-        sources.append(f"| {', '.join(names)} | {s['title']} | {s['credit']}; {s.get('citation', '')} | {LICENCE[key]} |")
+    sources = sources_table(PUBLIC, model)
     lp = SOURCES["lp"]
     sources.append(f"| (He-3 TiO2 input below the WAC detection limit) | {lp['title']} | {lp['credit']}; "
                    f"{lp['citation']} | {LICENCE['lp']} |")
-    files = [f"| `{n}.tif` | {LAYERS[n]['title']} ({LAYERS[n]['units']}) |" for n in PUBLIC]
-    files += [f"| `fine/{n}.tif` | {title} ({units}); not in the zip |" for n, (title, units) in FINE.items()]
+    files = files_table(PUBLIC, FINE)
     inv = he3["inventory"]
     t, sens = inv["tonnesTop3m"], inv["interceptSensitivity"]
     sites = {v["name"]: v for v in he3["validation"] if v["independent"]}
@@ -159,24 +168,36 @@ def docs(manifest, out):
 
 
 def run():
+    manifest = json.loads((GRIDS / "manifest.json").read_text())
+    if manifest.get("model") != he3_model.VERSION:
+        raise SystemExit(f"live model is {manifest.get('model')}, this release code builds {he3_model.VERSION}; "
+                         "an earlier release is never rebuilt from newer grids (see pipeline/promote_lha13.py)")
     out = DATA / "release" / f"lha-{he3_model.VERSION.split('-')[1].lower()}"
     # Only this release's own folder is ever replaced; earlier releases (lha-1.1, ...) stay byte-identical.
     assert out.parent == DATA / "release" and out.name == f"lha-{RELEASE.split('-')[1].lower()}", out
+    files_into(out, PUBLIC, FINE, "Same model as he3, on WAC TiO2 at about 400 m; 60 S to 60 N, 90 W to 90 E; the "
+                                  "uncertainty is not smaller than at 0.25 deg")
+    sites_csv(manifest, out / "sites.csv")
+    docs(manifest, out)
+    finish(out)
+
+
+def files_into(out, public, fine, fine_note):
+    """(Re)create a release folder with the 0.25 deg COGs, Int16 grids, fine COGs and the manifest."""
     if out.exists():
         shutil.rmtree(out)
     (out / "grids").mkdir(parents=True)
-    for name in PUBLIC:
+    for name in public:
         geotiff(name, out / f"{name}.tif")
         shutil.copy2(GRIDS / f"{name}.i16", out / "grids")
     (out / "fine").mkdir()
-    for name, (title, units) in FINE.items():
-        cog(COG / f"{name}.tif", out / "fine" / f"{name}.tif", name, title, units,
-            "Same model as he3, on WAC TiO2 at about 400 m; 60 S to 60 N, 90 W to 90 E; the uncertainty is not "
-            "smaller than at 0.25 deg", LICENCE[HE3])
-    manifest = json.loads((GRIDS / "manifest.json").read_text())
+    for name, (title, units) in fine.items():
+        cog(COG / f"{name}.tif", out / "fine" / f"{name}.tif", name, title, units, fine_note, LICENCE[HE3])
     shutil.copy2(GRIDS / "manifest.json", out / "grids")
-    sites_csv(manifest, out / "sites.csv")
-    docs(manifest, out)
+
+
+def finish(out):
+    """SHA256SUMS over every file, then one zip without the fine COGs."""
     files = sorted(p for p in out.rglob("*") if p.is_file())
     sums = [f"{sha256(p)}  {p.relative_to(out)}" for p in files]
     (out / "SHA256SUMS").write_text("\n".join(sums) + "\n")

@@ -45,6 +45,25 @@ def masked(value, above_lat):
 
 
 def publish(name, prod, with_tiles=True):
+    entry = publish_base(name, prod, with_tiles)
+    meta = LAYERS[name]
+    if meta["source"] == HE3:
+        entry["model"] = he3_model.VERSION
+        entry["he3UnconstrainedAboveLat"] = he3_model.UNCONSTRAINED_ABOVE_LAT
+        entry["rangeWidenPpb"] = he3.calibration()["rangeWidenPpb"]
+        entry["lowTiExtraPpb"] = he3_model.LOW_TI_EXTRA
+    if name == "he3":
+        cal = he3.calibration()
+        entry["legend"]["overflowAbove"] = he3_model.OVERFLOW_ABOVE
+        entry["fit"] = he3_model.meta(cal)["fit"]
+        entry["validation"] = cal["sites"]
+        entry["validationLoo"] = cal["looValidation"]
+        entry["inventory"] = inventory.summary(he3.PATHS, cal, he3.FLOOR_ALT)
+    return entry
+
+
+def publish_base(name, prod, with_tiles=True):
+    """COG, Int16 grid, legend, colour tiles and images of one layer; no model-specific keys."""
     meta = LAYERS[name]
     src = source_info(meta["source"])
     entry = {"title": meta["title"], "units": meta["units"], "note": meta.get("note"),
@@ -70,19 +89,14 @@ def publish(name, prod, with_tiles=True):
                           "maximumLevel": meta["zmax"]}
     if meta.get("mask_above_lat"):
         entry["maskAboveLat"] = meta["mask_above_lat"]
-    if meta["source"] == HE3:
-        entry["model"] = he3_model.VERSION
-        entry["he3UnconstrainedAboveLat"] = he3_model.UNCONSTRAINED_ABOVE_LAT
-        entry["rangeWidenPpb"] = he3.calibration()["rangeWidenPpb"]
-        entry["lowTiExtraPpb"] = he3_model.LOW_TI_EXTRA
-    if name == "he3":
-        cal = he3.calibration()
-        entry["legend"]["overflowAbove"] = he3_model.OVERFLOW_ABOVE
-        entry["fit"] = he3_model.meta(cal)["fit"]
-        entry["validation"] = cal["sites"]
-        entry["validationLoo"] = cal["looValidation"]
-        entry["inventory"] = inventory.summary(he3.PATHS, cal, he3.FLOOR_ALT)
     return entry
+
+
+def frozen_model(manifest):
+    """The live model id if it is not the one he3_model builds (set by a promotion such as promote_lha13), else None.
+    Then the He-3 layers and model keys of the manifest are left as promoted."""
+    live = manifest.get("model")
+    return live if live and live != he3_model.VERSION else None
 
 
 def run(step, names=None):
@@ -93,14 +107,19 @@ def run(step, names=None):
     for mod in MODULES:
         products.update(mod.prepare())
     values = {k: p["value"] for k, p in products.items()}
-    products.update(he3.prepare(values))
+    frozen = frozen_model(manifest)
+    if frozen:
+        print(f"live model {frozen} was promoted from its candidate: He-3 layers and model keys kept as they are")
+    else:
+        products.update(he3.prepare(values))
     for name, prod in products.items():
         if not names or name in names:
             old[name] = publish(name, prod, with_tiles)
+    if not frozen:
+        manifest.update({"model": he3_model.VERSION, "modelDate": he3_model.DATE, "previousModel": he3_model.PREVIOUS,
+                         "he3Model": he3_model.meta(he3.calibration())})
     manifest.update({
         "product": "Helunar", "generated": datetime.date.today().isoformat(),
-        "model": he3_model.VERSION, "modelDate": he3_model.DATE, "previousModel": he3_model.PREVIOUS,
-        "he3Model": he3_model.meta(he3.calibration()),
         "he3UnconstrainedAboveLat": he3_model.UNCONSTRAINED_ABOVE_LAT,
         "grid": grid_header(),
         "tiles": {"scheme": "geodetic (equirectangular) XYZ, 2x1 tiles at level 0, 256 px, y=0 at north",

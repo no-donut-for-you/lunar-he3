@@ -18,6 +18,7 @@ pipeline/.venv/bin/python -m pipeline grids [layer ...]  # values, COGs, grids, 
 pipeline/.venv/bin/python -m pipeline layers [layer ...] # same plus tiles
 pipeline/.venv/bin/python -m pipeline fine               # he3_fine: LHA-1.2 on 400 m WAC TiO2, near-side box
 pipeline/.venv/bin/python -m pipeline release            # data/release/lha-1.2/ (never touches earlier releases)
+pipeline/.venv/bin/python -m pipeline.promote_lha13 [check|layers|fine|release]  # LHA-1.3 from data/candidate/lha-1.3-r1 (prepared, not run)
 ```
 
 Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finished steps are skipped (output newer than inputs); delete a file in `data/work/` or `data/tiles/<layer>/.done` to redo it. Raw downloads are about 7.0 GB (4.0 GB of them for the operational layers: Diviner rock abundance and LOLA LDEM_128).
@@ -38,6 +39,8 @@ Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finis
 | `candidate_lha12.py`, `candidate_lha12_v2.py` | the LHA-1.2 candidates and the nested leave-one-out test (reused by `layers/he3.py` for `validationLoo`); LHA-1.1 inputs kept in `data/work/lha11/` |
 | `he3_fine.py`, `fine_check.py` | he3_fine: LHA-1.2 unchanged on native 400 m WAC TiO2, 60S-60N x 90W-90E, COGs, tiles z4-6, check against the 0.25 deg grid, manifest key `he3_fine` (research/he3-fine.md) |
 | `grids.py` | Int16 grids and their manifest entries |
+| `candidate_lha13.py`, `candidate_lha13_r1.py` | LHA-1.3 candidate and amendment R1 (gate, no-Shorty-glass release check), outputs in `data/candidate/lha-1.3-r1/` |
+| `promote_lha13.py` | promotes the R1 candidate (C-MI) to the live grids, COGs, tiles, manifest and `data/release/lha-1.3/`; afterwards `build`, `fine` and `release` leave the He-3 layers alone |
 | `build.py` | runs everything and writes the manifest |
 
 ## Sources and what was done to them
