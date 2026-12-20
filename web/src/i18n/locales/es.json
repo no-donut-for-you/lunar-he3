@@ -843,7 +843,7 @@
     "qgis4": "Usa Identificar objetos y haz clic en una celda para leer su valor.",
     "verifyTitle": "Comprueba tu descarga",
     "verify": "En la carpeta con los archivos, este comando compara cada archivo con su suma SHA-256:",
-    "citeText": "{authors} ({year}). {title}, model {version}.",
+    "citeText": "{authors} ({year}). {title}, model {version}. DOI: {doi}.",
     "changelog": "Registro de cambios",
     "changelogEnglish": "El registro de cambios está en inglés.",
     "changelogMissing": "El registro de cambios aparecerá aquí con la versión.",

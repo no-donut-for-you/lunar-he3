@@ -843,7 +843,7 @@
     "qgis4": "Use Identificar feições e clique em uma célula para ler o valor.",
     "verifyTitle": "Confira seu download",
     "verify": "Na pasta com os arquivos, este comando compara cada arquivo com sua soma SHA-256:",
-    "citeText": "{authors} ({year}). {title}, model {version}.",
+    "citeText": "{authors} ({year}). {title}, model {version}. DOI: {doi}.",
     "changelog": "Registro de mudanças",
     "changelogEnglish": "O registro de mudanças está em inglês.",
     "changelogMissing": "O registro de mudanças aparece aqui junto com a versão.",

@@ -843,7 +843,7 @@
     "qgis4": "Use Identify Features and click a cell to read its value.",
     "verifyTitle": "Check your download",
     "verify": "In the folder with the files, this command compares every file with its SHA-256 checksum:",
-    "citeText": "{authors} ({year}). {title}, model {version}.",
+    "citeText": "{authors} ({year}). {title}, model {version}. DOI: {doi}.",
     "changelog": "Change log",
     "changelogEnglish": "The change log is written in English.",
     "changelogMissing": "The change log will appear here with the release.",

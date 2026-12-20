@@ -843,7 +843,7 @@
     "qgis4": "Mit „Objekte abfragen“ und einem Klick auf eine Zelle lesen Sie ihren Wert.",
     "verifyTitle": "Download prüfen",
     "verify": "Im Ordner mit den Dateien vergleicht dieser Befehl jede Datei mit ihrer SHA-256-Prüfsumme:",
-    "citeText": "{authors} ({year}). {title}, model {version}.",
+    "citeText": "{authors} ({year}). {title}, model {version}. DOI: {doi}.",
     "changelog": "Änderungen",
     "changelogEnglish": "Die Liste der Änderungen ist auf Englisch.",
     "changelogMissing": "Die Änderungen erscheinen hier mit der Veröffentlichung.",

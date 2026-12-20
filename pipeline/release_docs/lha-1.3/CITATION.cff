@@ -3,6 +3,7 @@ message: "If you use this dataset, please cite it as below, and cite the source 
 type: dataset
 title: "Helunar lunar helium-3 atlas"
 version: "$cff_version"
+doi: "10.5281/zenodo.25450716"
 date-released: "$date"
 license: CC-BY-4.0
 authors:

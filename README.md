@@ -2,6 +2,8 @@
 
 **An open, versioned helium-3 atlas of the Moon, with error ranges.**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25450716.svg)](https://doi.org/10.5281/zenodo.25450716)
+
 [helunar.com](https://helunar.com) · [Atlas](https://helunar.com/en/atlas/) · [Method](https://helunar.com/en/learn/method/) · [Predictions](https://helunar.com/en/learn/predictions/) · [Data](https://helunar.com/en/learn/data/)
 
 Helium-3 is almost absent on Earth. It cools the dilution refrigerators behind quantum computers, it is used in neutron detectors, and it might one day fuel fusion. On the Moon it sits in the top few metres of dust, implanted by the solar wind over billions of years, at a few parts per billion.
@@ -65,7 +67,7 @@ pipeline/.venv/bin/python -m pipeline build
 
 ## Cite
 
-Use [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button). Please also cite the source datasets listed in each release README: NASA LRO (WAC, LOLA, Diviner), Lunar Prospector, Kaguya (including the Yang et al. 2023 and Zhang et al. 2023 titanium maps), and the Apollo, Luna and Chang'e sample papers. A Zenodo DOI comes with release v1.3.0.
+Use [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button). Please also cite the source datasets listed in each release README: NASA LRO (WAC, LOLA, Diviner), Lunar Prospector, Kaguya (including the Yang et al. 2023 and Zhang et al. 2023 titanium maps), and the Apollo, Luna and Chang'e sample papers. The concept DOI [10.5281/zenodo.25450716](https://doi.org/10.5281/zenodo.25450716) always resolves to the latest version; v1.3.0 is [10.5281/zenodo.25450717](https://doi.org/10.5281/zenodo.25450717).
 
 ## Contribute
 

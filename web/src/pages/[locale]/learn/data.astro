@@ -29,7 +29,7 @@ const id = modelInfo().version;
 const version = cff.version ? `${id}, v${cff.version}` : id;
 const date = cff.date ?? r.date ?? '';
 const url = new URL(href(locale, 'learn/data'), 'https://helunar.com').toString();
-const citation = t('downloads.citeText', { authors: cff.authors.join(', ') || 'Helunar contributors', year: date.slice(0, 4) || '2026', title: cff.title ?? 'Helunar lunar helium-3 atlas', version, url });
+const citation = t('downloads.citeText', { authors: cff.authors.join(', ') || 'Helunar contributors', year: date.slice(0, 4) || '2026', title: cff.title ?? 'Helunar lunar helium-3 atlas', version, url, doi: cff.doi ?? t('place.doiPending') });
 const ld = datasetLd(r, cff, { name: `${cff.title ?? 'Helunar lunar helium-3 atlas'} ${id}`, description: t('downloads.ldDescription'), url, citation });
 const meta = date ? t('downloads.meta', { id, date: localDate(date, locale) }) : t('downloads.release', { id });
 // The six grids most people want first, then the rest in release order.

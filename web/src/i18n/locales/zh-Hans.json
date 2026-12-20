@@ -843,7 +843,7 @@
     "qgis4": "用“识别要素”工具点击网格，即可读取数值。",
     "verifyTitle": "核对下载",
     "verify": "在文件所在的文件夹中运行此命令，会把每个文件与其 SHA-256 校验值比对：",
-    "citeText": "{authors} ({year}). {title}, model {version}.",
+    "citeText": "{authors} ({year}). {title}, model {version}. DOI: {doi}.",
     "changelog": "更新记录",
     "changelogEnglish": "更新记录以英文撰写。",
     "changelogMissing": "更新记录将随版本发布显示在这里。",

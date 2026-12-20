@@ -3,6 +3,7 @@ message: "If you use Helunar, please cite it as below, and cite the source datas
 type: software
 title: "Helunar: an open, versioned helium-3 atlas of the Moon"
 version: "1.3.0"
+doi: "10.5281/zenodo.25450716"
 date-released: "2026-12-20"
 license: [MIT, CC-BY-4.0]
 url: "https://helunar.com"

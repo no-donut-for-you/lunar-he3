@@ -843,7 +843,7 @@
     "qgis4": "Utilisez Identifier les entités et cliquez sur une cellule pour lire sa valeur.",
     "verifyTitle": "Vérifier votre téléchargement",
     "verify": "Dans le dossier des fichiers, cette commande compare chaque fichier à sa somme SHA-256 :",
-    "citeText": "{authors} ({year}). {title}, model {version}.",
+    "citeText": "{authors} ({year}). {title}, model {version}. DOI: {doi}.",
     "changelog": "Historique des versions",
     "changelogEnglish": "L’historique des versions est rédigé en anglais.",
     "changelogMissing": "L’historique des versions apparaîtra ici avec la publication.",

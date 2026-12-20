@@ -843,7 +843,7 @@
     "qgis4": "「地物情報表示」でセルをクリックすると値が読めます。",
     "verifyTitle": "ダウンロードの確認",
     "verify": "ファイルのあるフォルダーで次のコマンドを実行すると、各ファイルをSHA-256チェックサムと照合します。",
-    "citeText": "{authors} ({year}). {title}, model {version}.",
+    "citeText": "{authors} ({year}). {title}, model {version}. DOI: {doi}.",
     "changelog": "変更履歴",
     "changelogEnglish": "変更履歴は英語で書かれています。",
     "changelogMissing": "変更履歴はリリースと同時にここに表示します。",
