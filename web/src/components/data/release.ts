@@ -3,9 +3,9 @@ import { basename, join } from 'node:path';
 import { createHash } from 'node:crypto';
 
 /** Build-time reader for a data release in data/release/<id>/, served at /downloads/<id>/. Every part may be missing. */
-export const RELEASE = 'lha-1.3';
+export const RELEASE = 'lha-1.3.1';
 /** Earlier releases, newest first, kept byte-identical and downloadable. */
-export const PREVIOUS = ['lha-1.2', 'lha-1.1'];
+export const PREVIOUS = ['lha-1.3', 'lha-1.2', 'lha-1.1'];
 const ROOT = join(process.cwd(), '..', 'data', 'release');
 
 interface Layer { title?: string; units?: string; credit?: string; cog?: string; source?: { credit?: string; licence?: string } }

@@ -19,7 +19,7 @@ import re
 import sys
 import numpy as np
 from osgeo import gdal
-from . import calibrate as cb, he3_model as m, inventory, tio2_products as tp
+from . import calibrate as cb, he3_model as m, inventory, mi_fill as mf, tio2_products as tp
 from . import candidate_lha12 as v1, candidate_lha12_v2 as v2, candidate_lha13 as C, tio2_ensemble as te
 from .calibration_analysis import read, fnum
 from .config import DATA, WORK
@@ -532,9 +532,10 @@ def input_grid(kind, full, blend):
     lat4 = (90 - (np.arange(720) + 0.5) / 4)[:, None]
     if kind == "C-ens":
         return e, es, lat4, 4
-    mi = np.nanmean(np.stack([read_tif(PROD / f"{k}_4.tif") for k in C.MI]), axis=0)
-    ok = np.isfinite(mi)
-    return np.where(ok, mi, e), np.where(ok, full.t.f["g4"]["miSigma"], es), lat4, 4
+    # C-MI: joint MI mean; elsewhere the gap ensemble shifted by the local gap-edge step (pipeline/mi_fill.py)
+    eg, egs = read_tif(TOUT / "ensemble_gap_tio2_r1.tif"), read_tif(TOUT / "ensemble_gap_tio2_sigma_r1.tif")
+    t, ok = mf.fill4(read_tif(TOUT / "mi_joint_4.tif"), eg, lat4)
+    return t, np.where(ok, full.t.f["g4"]["miSigma"], egs), lat4, 4
 
 
 def totals(full, blend, kinds, chosen, folds=None):
@@ -716,6 +717,7 @@ def core(write=True):
     if write:   # the TiO2 ensemble does not depend on the He-3 fit set; sensitivity runs reuse it
         gp = {k: {"g4": P[k]["g4"]} for k in C.G4_NAMES}
         te.write_grid(gp, ens["g4"]["_full"], "g4", TOUT / "ensemble_tio2_r1.tif", TOUT / "ensemble_tio2_sigma_r1.tif")
+        mf.write_g4(PROD, TOUT, gp, ens["g4"]["_full"], te)
     tons, layers = totals(full, blend, C.INPUTS, chosen, folds)
     if write:
         write_layers(layers)
@@ -778,6 +780,8 @@ def fine():
     assert abs(full_t["s0"] - ens["s0SitesOnce"]) < 1e-3
     gp = {k: {"g76": P[k]["g76"]} for k in C.FINE_NAMES}
     te.write_grid(gp, full_t, "g76", TOUT / "ensemble_tio2_76_r1.tif", TOUT / "ensemble_tio2_sigma_76_r1.tif")
+    if kind == "C-MI":
+        mf.write_fine(PROD, TOUT, gp, full_t, te)
     Rb, Rr = r["relationsFull"]["between"], r["relationsFull"]["reml"]
     a, b = Rb["beta"]
     Cv = np.array(Rb["cov"]).reshape(2, 2)
@@ -788,6 +792,9 @@ def fine():
     ref = e_src[0]
     w, h = ref.RasterXSize, ref.RasterYSize
     gt = ref.GetGeoTransform()
+    if kind == "C-MI":
+        e_src = [gdal.Open(str(TOUT / f"ensemble_gap_tio2{x}_76_r1.tif")) for x in ("", "_sigma")]
+        off_rows = mf.offset_fine(mi_src, e_src, hf.PPD, gt)
     dst = OUT / "fine"
     dst.mkdir(parents=True, exist_ok=True)
     names = ("he3_fine", "he3_fine_low", "he3_fine_high", "he3_fine_sigma")
@@ -805,9 +812,8 @@ def fine():
         rd = lambda ds: ds.GetRasterBand(1).ReadAsArray(0, y0, w, n_).astype(np.float64)
         t, sig = rd(e_src[0]), rd(e_src[1])
         if kind == "C-MI":
-            mi = np.nanmean(np.stack([rd(x) for x in mi_src]), axis=0)
-            ok = np.isfinite(mi)
-            t, sig = np.where(ok, mi, t), np.where(ok, r["tio2"]["miSigmaFine"], sig)
+            t, ok = mf.fill_fine(rd(mi_src[0]), rd(mi_src[1]), t, off_rows(y0, n_))
+            sig = np.where(ok, r["tio2"]["miSigmaFine"], sig)
         elif kind == "C-blend":
             raise SystemExit("C-blend fine path not built")
         lat = (gt[3] + (y0 + np.arange(n_) + 0.5) * gt[5])[:, None]

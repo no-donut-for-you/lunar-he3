@@ -10,7 +10,11 @@ rasters (no refit here: every value comes from data/candidate/lha-1.3-r1/):
                                                                   tiles/he3 z0-3, images, manifest (model keys too)
     pipeline/.venv/bin/python -m pipeline.promote_lha13 fine      1/76 deg box: data/cog/he3_fine*.tif,
                                                                   tiles/he3_fine z4-6, manifest he3_fine
-    pipeline/.venv/bin/python -m pipeline.promote_lha13 release   data/release/lha-1.3/ (lha-1.1, lha-1.2 verified)
+    pipeline/.venv/bin/python -m pipeline.promote_lha13 release   data/release/lha-1.3.1/ (earlier releases verified)
+
+Dataset 1.3.1 (decisions/log.md, 2026-12-20, "LHA-1.3 data 1.3.1: MI orbit gaps"): same model and scores; the C-MI
+TiO2 grid uses the joint MI coverage and the shifted ensemble fill of pipeline/mi_fill.py. `layers` then runs on top
+of the live LHA-1.3 manifest, with the LHA-1.2 manifest saved before the first promotion as the previous model.
 
 Run the steps in this order, one at a time (each refuses to start while another gdal or pipeline job runs).
 Layer names stay those of LHA-1.2, so the atlas keeps working: he3 = between-site central, he3_alt_a = the
@@ -34,14 +38,17 @@ from .gdalutil import colorize, new_like, tiles
 from .ramps import gdaldem_file
 
 gdal.UseExceptions()
-VERSION, DATE, CFF_VERSION = "LHA-1.3", "2026-12-20", "1.3.0"   # DATE: set to the promotion day before running
+VERSION, DATE, CFF_VERSION = "LHA-1.3", "2026-12-20", "1.3.1"   # DATE: set to the promotion day before running
+DATASET = "lha-1.3.1"                       # release folder; lha-1.3 (dataset 1.3.0) stays byte-identical
 CAND = DATA / "candidate" / "lha-1.3-r1"
 PROD = DATA / "tio2" / "products"
 REL = DATA / "release"
-OUT = REL / "lha-1.3"
-KEEP = ("lha-1.1", "lha-1.2")
+OUT = REL / DATASET
+KEEP = ("lha-1.1", "lha-1.2", "lha-1.3")
+LHA12_MANIFEST = WORK / "manifest_lha12_before_promotion.json"
+MI_JOINT = CAND / "tio2" / "mi_joint_4.tif"
 MANIFEST = GRIDS / "manifest.json"
-DOCS = release.DOCS / "lha-1.3"
+DOCS = release.DOCS / DATASET
 INPUT = "C-MI"
 CE6 = "Chang'e-6"
 BOX, PPD, ZOOMS = (-90, -60, 90, 60), 76, (4, 6)
@@ -51,7 +58,7 @@ FINE = {"he3_fine": ("Helium-3 central, near-side detail (about 400 m)", "ppb"),
         "he3_fine_low": ("Helium-3 low end of the range, near-side detail", "ppb"),
         "he3_fine_high": ("Helium-3 high end of the range, near-side detail", "ppb"),
         "he3_fine_sigma": ("Helium-3 one-sigma uncertainty, near-side detail", "ppb"),
-        "he3_fine_quality": ("TiO2 source code, near-side detail (0 = Kaguya MI mean, 1 = TiO2 ensemble)", "code")}
+        "he3_fine_quality": ("TiO2 source code, near-side detail (0 = Kaguya MI mean, 1 = TiO2 ensemble fill)", "code")}
 FINE_VALUE = {k: CAND / "fine" / f"{k}.tif" for k in FINE if k != "he3_fine_quality"}
 FINE_VALUE["he3_fine_quality"] = WORK / "he3_fine_quality_lha13_76.tif"
 PUBLIC = release.PUBLIC + ["he3_sigma"]
@@ -62,7 +69,8 @@ TRUTH_SOURCE = {
     "Luna 20": "Eugster et al. (1975) Proc. LSC 6, 1989-2007, L2010 bulk, one aliquot",
     "Slyuta": "Slyuta, Abdrakhimov and Galimov (2007) LPSC XXXVIII abstract 2175 (no other bulk value available)"}
 QUALITY = {0: "TiO2 from the mean of the Kaguya MI maps (Yang et al. 2023, Zhang et al. 2023)",
-           1: "TiO2 from the R1 TiO2 ensemble (65 to 70 deg, where the MI maps have no data)",
+           1: "TiO2 from the R1 TiO2 ensemble where the two MI maps do not both have data: 65 to 70 deg, and the MI "
+              "orbit gaps, where it is shifted by the local MI step at the gap edges (pipeline/mi_fill.py)",
            "nodata": "above 70 deg latitude: no estimate (model unconstrained)"}
 HIGHLAND = "TiO2 input below 2 wt% (a low-titanium proxy for highlands; it also takes in the lowest-Ti mare)"
 LAYER_META = {
@@ -78,8 +86,8 @@ LAYER_META = {
                       note="2.286 + 0.691 TiO2 on the same TiO2: the within-site relation, top of the range of "
                            "central totals; it also widens the range (s_struct)"),
     "he3_quality": dict(title="He-3 TiO2 input source",
-                        note="Majority code per cell: 0 = mean of the Kaguya MI TiO2 maps, 1 = TiO2 ensemble "
-                             "(65 to 70 deg); no data above 70 deg"),
+                        note="Code per cell: 0 = mean of the Kaguya MI TiO2 maps (both maps on at least half the "
+                             "cell), 1 = TiO2 ensemble fill (65 to 70 deg and MI orbit gaps); no data above 70 deg"),
 }
 
 
@@ -109,7 +117,7 @@ def check(strict=True):
     s = r.get("sensitivityNoShortyGlass")
     if not s or not s["passesAll"]:
         errs.append("no-Shorty-glass release check missing or failed (research/lha-1.3-review.md, required change 1)")
-    for p in [CAND / f"{k}.tif" for k in ("he3", "he3_low", "he3_high", "he3_sigma", "tio2_input")] + \
+    for p in [CAND / f"{k}.tif" for k in ("he3", "he3_low", "he3_high", "he3_sigma", "tio2_input")] + [MI_JOINT] + \
              list(FINE_VALUE.values())[:4] + [PROD / f"{k}_{x}.tif" for k in C.MI for x in (4, 76)]:
         if not p.exists():
             errs.append(f"missing {p}")
@@ -156,7 +164,7 @@ def set_live_ids():
 def write_values(r):
     t = read(CAND / "tio2_input.tif")
     ar, br = r["relationsFull"]["reml"]["beta"]
-    mi = np.nanmean(np.stack([read(PROD / f"{k}_4.tif") for k in C.MI]), axis=0)
+    mi = read(MI_JOINT)                         # joint MI mean (pipeline/mi_fill.py); NaN = ensemble fill
     he3 = read(CAND / "he3.tif")
     keep = np.isfinite(he3)
     arrays = {"he3": he3, "he3_low": read(CAND / "he3_low.tif"), "he3_high": read(CAND / "he3_high.tif"),
@@ -279,7 +287,8 @@ def model_meta(r, live):
         "fit": {**r["relationsFull"], "truth": "T*v2", "rules": r["rules"]},
         "tio2": "mean of Yang et al. (2023, figshare 24081438) and Zhang et al. (2023, Zenodo 7264329) Kaguya MI "
                 f"TiO2, as published; sigma_T {r['tio2']['miSigmaG4']:.2f} wt% (0.25 deg), "
-                f"{r['tio2']['miSigmaFine']:.2f} wt% (400 m box); 65-70 deg: R1 TiO2 ensemble with its own sigma",
+                f"{r['tio2']['miSigmaFine']:.2f} wt% (400 m box), where both maps have data; elsewhere (65-70 deg, MI orbit "
+                "gaps) the R1 TiO2 ensemble with its own sigma, in the gaps shifted by the local MI step at the gap edges",
         "tio2Caveat": "Both MI maps were trained by their producers on Apollo and Luna soils (Zhang 2023 also on "
                       "Chang'e-5): the leave-one-site-out scores are not out of sample for TiO2; Chang'e-6 is the "
                       "only clean TiO2 test",
@@ -313,10 +322,11 @@ def previous(live):
 def layers():
     r = check()
     live = json.loads(MANIFEST.read_text())
-    if live.get("model") != "LHA-1.2":
-        raise SystemExit("layers runs once, on top of the live LHA-1.2 manifest")
-    shutil.copy2(MANIFEST, WORK / "manifest_lha12_before_promotion.json")   # the way back: copy it over manifest.json
-    old = json.loads(MANIFEST.read_text())
+    if live.get("model") == "LHA-1.2":
+        shutil.copy2(MANIFEST, LHA12_MANIFEST)  # the way back: copy it over manifest.json
+    elif live.get("model") != VERSION or not LHA12_MANIFEST.exists():
+        raise SystemExit("layers runs on top of the live LHA-1.2 manifest, or again on LHA-1.3 (dataset update)")
+    old = json.loads(LHA12_MANIFEST.read_text())
     set_live_ids()
     a = write_values(r)
     entries = {}
@@ -329,13 +339,14 @@ def layers():
     h = entries["he3"]
     h["legend"]["overflowAbove"] = he3_model.OVERFLOW_ABOVE
     h["fit"] = model_meta(r, old)["fit"]
-    h["validation"] = validation13(r, live["layers"]["he3"]["validation"])
-    h["validationLoo"] = validation_loo13(r, live["layers"]["he3"]["validationLoo"])
+    h["validation"] = validation13(r, old["layers"]["he3"]["validation"])
+    h["validationLoo"] = validation_loo13(r, old["layers"]["he3"]["validationLoo"])
     h["inventory"] = inventory13(r, a)
     order = list(catalog.LAYERS)
     merged = {**live["layers"], **entries}
     live["layers"] = {k: merged[k] for k in order if k in merged}
-    live.update({"model": VERSION, "modelDate": DATE, "previousModel": previous(old), "he3Model": model_meta(r, old)})
+    live.update({"model": VERSION, "modelDate": DATE, "dataset": CFF_VERSION, "previousModel": previous(old),
+                 "he3Model": model_meta(r, old)})
     MANIFEST.write_text(json.dumps(live, indent=2) + "\n")
     print(json.dumps(h["inventory"]["tonnesTop3m"]), "written", MANIFEST)
 
@@ -349,7 +360,7 @@ def fine_quality():
     for y0 in range(0, h, 760):
         n = min(760, h - y0)
         rd = lambda ds: ds.GetRasterBand(1).ReadAsArray(0, y0, w, n).astype(np.float32)
-        mi = np.isfinite(rd(ys)) | np.isfinite(rd(zs))
+        mi = np.isfinite(rd(ys)) & np.isfinite(rd(zs))      # joint MI coverage, as in pipeline/mi_fill.py
         d.GetRasterBand(1).WriteArray(np.where(np.isfinite(rd(ref)), np.where(mi, 0, 1), 255).astype(np.float32), 0, y0)
     d.GetRasterBand(1).SetNoDataValue(255)      # he3_fine.cog writes quality as Byte with nodata 255
     d = None
@@ -389,7 +400,8 @@ def fine():
                   "countByZoom": {z: len(list((dest / str(z)).rglob("*.webp"))) for z in range(ZOOMS[0], ZOOMS[1] + 1)}},
         "sizes": {"cogMB": he3_fine.mb(list(cogs.values())), "tilesMB": he3_fine.mb(tile_files), "tiles": len(tile_files)},
         "inputs": {"tio2": f"mean of the Yang 2023 and Zhang 2023 MI TiO2 at 1/76 deg; sigma_T "
-                           f"{r['tio2']['miSigmaFine']:.2f} wt%; R1 ensemble where MI has no data",
+                           f"{r['tio2']['miSigmaFine']:.2f} wt%, where both maps have data; elsewhere the R1 "
+                           "ensemble, in the MI orbit gaps shifted by the local MI step at the gap edges",
                    "calibration": live["he3Model"]["central"] + ", from the full R1 fit, not refitted"},
         "quality": "he3_fine_quality: 0 = Kaguya MI mean, 1 = TiO2 ensemble",
         "limits": ["the low/high range is the model's; a 400 m pixel does not have a 400 m-scale error",
@@ -464,7 +476,7 @@ def docs13(manifest, out, r):
         fine_mean=manifest["he3_fine"]["meanPpb"]["he3_fine"])
     for doc in ("README.md", "CITATION.cff"):
         (out / doc).write_text(Template((DOCS / doc).read_text()).substitute(values))
-    history = (REL / "lha-1.2" / "CHANGELOG.md").read_text().split("\n", 1)[1].lstrip("\n")
+    history = (REL / KEEP[-1] / "CHANGELOG.md").read_text().split("\n", 1)[1].lstrip("\n")
     entry = Template((DOCS / "CHANGELOG_entry.md").read_text()).substitute(values)
     (out / "CHANGELOG.md").write_text(f"# Changelog\n\n{entry.rstrip()}\n\n{history}")
 
@@ -476,7 +488,7 @@ def release_():
         raise SystemExit("run `layers` and `fine` first")
     set_live_ids()
     before = {k: tree_sums(REL / k) for k in KEEP}
-    assert OUT.parent == REL and OUT.name == "lha-1.3" and OUT.name not in KEEP
+    assert OUT.parent == REL and OUT.name == DATASET and OUT.name not in KEEP
     release.files_into(OUT, PUBLIC, FINE, f"Same model as he3 ({VERSION}), on the Kaguya MI TiO2 mean at about 400 m; "
                                          "60 S to 60 N, 90 W to 90 E; the uncertainty is not smaller than at 0.25 deg")
     sites_csv13(manifest, OUT / "sites.csv")
@@ -484,7 +496,7 @@ def release_():
     release.finish(OUT)
     after = {k: tree_sums(REL / k) for k in KEEP}
     assert before == after, "an earlier release changed"
-    print("lha-1.1 and lha-1.2 unchanged:", {k: len(v) for k, v in after.items()}, "files")
+    print("earlier releases unchanged:", {k: len(v) for k, v in after.items()}, "files")
 
 
 if __name__ == "__main__":
