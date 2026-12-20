@@ -7,8 +7,8 @@ import { splitEm } from '@/story/page';
 import type { StoryView } from '@/story/StoryGlobe';
 import type { LegendSpec } from '@/story/Legend';
 /** Home hero (design v2): title with the orange end, one line, the atlas button and the story link; the whole Moon on the right with its legend under it. */
-interface Props { t: T; locale: Locale; minutes: number; view: StoryView; images: Record<string, string>; legends: Record<string, LegendSpec> }
-const { t, locale, minutes, view, images, legends } = Astro.props;
+interface Props { t: T; locale: Locale; minutes: number; view: StoryView; images: Record<string, string>; legend?: LegendSpec }
+const { t, locale, minutes, view, images, legend } = Astro.props;
 const [pre, em, post] = splitEm(t('home.title'), t('home.titleEm'));
 ---
 <section class="home-hero">
@@ -22,7 +22,7 @@ const [pre, em, post] = splitEm(t('home.title'), t('home.titleEm'));
     </div>
   </div>
   <div class="hh-globe">
-    <StoryGlobe client:idle views={[view]} images={images} label={t('meta.tagline')} legends={legends} centered />
+    <StoryGlobe client:idle view={view} images={images} label={t('meta.tagline')} legend={legend} />
   </div>
 </section>
 <style>

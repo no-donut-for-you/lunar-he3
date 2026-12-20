@@ -34,8 +34,6 @@
     "kicker": "The helium-3 atlas of the Moon",
     "title": "Buyers have already signed for a gas nobody has collected.",
     "start": "Start the story",
-    "end": "Now explore it yourself",
-    "endLead": "An open, versioned helium-3 reference that anyone in the race can use without a rocket, updated as missions report. Tap anywhere on the Moon to see what is there.",
     "legend": {
       "he3": "Helium-3, ppb",
       "tio2": "Titanium dioxide, wt%",
@@ -47,10 +45,8 @@
     "progress": "Story chapters",
     "ogTitle": "Where the Moon keeps its helium-3",
     "sources": "Sources",
-    "sourcesTitle": "Sources for the story",
     "inMethod": "Also in the method sources",
     "titleEm": "nobody has collected",
-    "duration": "About {min} minutes, {n} chapters",
     "three": {
       "title": "In three numbers",
       "he3Value": "About {n} t",
@@ -62,8 +58,6 @@
       "priceLabel": "per liter of gas on Earth today, industry reports",
       "priceNote": "No official price is published"
     },
-    "nextChapter": "Next: chapter {n}, {title}",
-    "endEm": "yourself",
     "openAtlas": "Open the atlas",
     "leadShort": "Helium-3 cools quantum computers and might one day fuel fusion. On the Moon it sits in the dust, spread thin. Helunar maps where, and how sure we are.",
     "readStory": "Read the story · {min} min",
@@ -920,11 +914,9 @@
   },
   "nextStep": "Next step",
   "story": {
-    "chapterOf": "Chapter {n} / {total}",
+    "chapterOf": "Chapter {n} of {total}",
     "minRead": "{n} min read",
-    "railTitle": "The story · {n} chapters",
     "minLeft": "{n} min left",
-    "keyFigure": "The key figure",
     "rangeTitle": "Our range, and what others published",
     "legend": {
       "central": "Central",
@@ -934,39 +926,35 @@
       "measured": "Measured soil"
     },
     "why": {
-      "title": "Why a range and not one number?",
+      "title": "Why this is uncertain",
       "body": "Nobody has measured helium-3 across the whole Moon. We show the low, central and high estimate everywhere, so you never read a guess as a fact."
     },
     "map": {
-      "title": "See it on the map",
-      "place": "Open the atlas on {place}",
-      "whole": "Open the whole Moon in the atlas"
+      "place": "See {place} in the atlas",
+      "whole": "See it in the atlas"
     },
     "prevChapter": "Previous chapter",
-    "nextChapter": "Next chapter",
-    "chip": "Story {n}/{total}",
-    "readProgress": "Reading progress",
-    "toEnd": "Where to go next",
     "end": {
-      "done": "Story done · {n} of {total}",
-      "know": "What you now know",
-      "kicker": "Step 1 of 4 complete",
       "step": "Step {n}",
-      "recommended": "Recommended",
-      "atlasTitle": "Explore the atlas",
-      "atlasBody": "Tap anywhere on the Moon to see the estimate, its range and what was measured nearby.",
-      "atlasCta": "Start at {place}",
-      "marketTitle": "Follow the market",
-      "marketBody": "Price, buyers, deals and the dates to watch. Every number has a source and a date.",
-      "marketCta": "Price and milestones",
-      "learnTitle": "Check the science",
-      "learnBody": "The formula, the {n} calibration sites and the data files, so you can judge it yourself."
+      "marketTitle": "Follow the market"
     },
-    "ahead": {
-      "kicker": "What happens next",
-      "title": "The next dates that could change this map",
-      "model": "Model {model}"
-    }
+    "index": {
+      "title": "Helium-3 on the Moon, in {min} minutes.",
+      "lead": "One idea per chapter, with the number behind it and how sure we are.",
+      "on": "You are on chapter {n}.",
+      "continue": "Continue chapter {n}",
+      "startOver": "Start over",
+      "nextKicker": "Next"
+    },
+    "minShort": "{n} min",
+    "state": {
+      "read": "Read",
+      "continue": "Continue"
+    },
+    "acc": {
+      "more": "Read the whole chapter"
+    },
+    "next": "Next: {title}"
   },
   "method": {
     "model": "Model {model}",

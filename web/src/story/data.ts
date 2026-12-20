@@ -4,12 +4,13 @@ import { manifest } from './legends';
 /** Build-time story data: reading time, key figures resolved from the grids manifest, rounding. */
 export type Kind = 'measured' | 'modelled' | 'claimed';
 export interface KeyIn {
-  short?: string; kind: Kind; ref?: string; format?: string; unit?: string; caption?: string; rangeCaption?: string; measured?: string;
+  short?: string; kind: Kind; ref?: string; format?: string; unit?: string; rangeCaption?: string; measured?: string;
   range?: { low: number; central: number; high: number; min?: number; max?: number };
   marks?: Mark[];
 }
 export interface ChapterIn {
-  id: string; title: string; body: string;
+  /** claim: the chapter's finding as its page title; lead: two sentences; keyLabel: a short name for the key figure. */
+  id: string; title: string; body: string; claim?: string; lead?: string; keyLabel?: string;
   figure?: { value: string; label: string; sources?: string[] };
   key?: KeyIn;
   map?: { site?: string; at?: string; layer?: string; label?: string };
@@ -17,11 +18,10 @@ export interface ChapterIn {
 }
 export interface Range { low: number; central: number; high: number; min?: number; max?: number; marks: Mark[] }
 export interface KeyFigure {
-  kind: Kind; value: string; unit?: string; caption: string; short: string; rangeCaption?: string;
+  kind: Kind; value: string; unit?: string; label: string; short: string; rangeCaption?: string;
   /** True when the range is ours (from the grids), false for a published span. */
   ours: boolean;
   range?: Range & { lowLabel: string; highLabel: string; label: string };
-  extra?: { value: string; label: string };
 }
 
 interface Inventory { tonnesTop3m: { low: number; central: number; high: number }; shareHighland: number; medianPpb: Record<string, number> }
@@ -48,12 +48,13 @@ export function formatTonnes(n: number, locale: string) {
 }
 
 const CJK = /[぀-ヿ㐀-鿿가-힯]/g;
-/** Seconds to read a chapter: words at 200 a minute (CJK characters at 450), plus 15 s for the figure and the globe. */
+/** Seconds to read a chapter's open page (lead and figure; the long text waits in an accordion): words at 200 a minute
+ * (CJK characters at 450), plus 30 s for the figure, the range and the globe. */
 export function readSeconds(c: ChapterIn, locale: string) {
-  const text = [c.body, c.figure?.value, c.figure?.label, c.key?.caption].filter(Boolean).join(' ');
+  const text = [c.lead, c.figure?.value, c.figure?.label].filter(Boolean).join(' ');
   const cjk = /^(ja|zh)/.test(locale) ? (text.match(CJK) ?? []).length : 0;
   const words = text.replace(CJK, ' ').split(/\s+/).filter(Boolean).length;
-  return (words / 200 + cjk / 450) * 60 + 15;
+  return (words / 200 + cjk / 450) * 60 + 30;
 }
 
 function resolveRange(k: KeyIn): Range | undefined {
@@ -84,9 +85,8 @@ export function keyFigure(c: ChapterIn, locale: string, rangeText: (low: string,
     label: `${fmt(r.central)}; ${rangeText(fmt(r.low), fmt(r.high))}${r.marks.map((m) => `; ${m.label ?? ''} ${fmt(m.value)}`).join('')}`,
   };
   return {
-    kind: k.kind, ours: !!k.ref, value, unit: own ? k.unit : undefined, caption: k.caption ?? c.figure?.label ?? '',
+    kind: k.kind, ours: !!k.ref, value, unit: own ? k.unit : undefined, label: c.keyLabel ?? c.figure?.label ?? '',
     short: k.short ?? (own ? fmt(r.central) : value), rangeCaption: k.rangeCaption, range,
-    extra: own && c.figure ? c.figure : undefined,
   };
 }
 

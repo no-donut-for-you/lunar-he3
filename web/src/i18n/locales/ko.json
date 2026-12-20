@@ -34,8 +34,6 @@
     "kicker": "달의 헬륨-3 지도",
     "title": "아직 아무도 모으지 않은 기체에 이미 구매자가 있습니다.",
     "start": "이야기 시작하기",
-    "end": "이제 직접 살펴보세요",
-    "endLead": "로켓 없이도 이 경쟁에 나선 누구나 쓸 수 있도록 버전을 매겨 공개하는 헬륨-3 참고 자료입니다. 탐사 결과가 나올 때마다 갱신합니다. 달의 아무 곳이나 눌러 무엇이 있는지 확인하세요.",
     "legend": {
       "he3": "헬륨-3, ppb",
       "tio2": "이산화티타늄, wt%",
@@ -47,10 +45,8 @@
     "progress": "이야기 단원",
     "ogTitle": "달은 헬륨-3를 어디에 품고 있을까",
     "sources": "출처",
-    "sourcesTitle": "이야기의 출처",
     "inMethod": "방법 페이지 출처에도 있습니다",
     "titleEm": "아직 아무도 모으지 않은",
-    "duration": "약 {min}분, {n}개 장",
     "three": {
       "title": "세 개의 숫자로",
       "he3Value": "약 {n}톤",
@@ -62,8 +58,6 @@
       "priceLabel": "오늘 지구에서 기체 1리터당, 업계 보고",
       "priceNote": "공식 가격은 발표되지 않습니다"
     },
-    "nextChapter": "다음: {n}장, {title}",
-    "endEm": "직접",
     "openAtlas": "아틀라스 열기",
     "leadShort": "헬륨-3는 양자 컴퓨터를 냉각하는 데 쓰이고, 언젠가 핵융합 연료가 될 수도 있습니다. 달에서는 먼지 속에 아주 얇게 퍼져 있습니다. Helunar는 그것이 어디에 있는지, 얼마나 확실한지 보여 줍니다.",
     "readStory": "이야기 읽기 · {min}분",
@@ -920,11 +914,9 @@
   },
   "nextStep": "다음 단계",
   "story": {
-    "chapterOf": "{n}장 / {total}",
+    "chapterOf": "{total}장 중 {n}장",
     "minRead": "{n}분 분량",
-    "railTitle": "이야기 · {n}개 장",
     "minLeft": "{n}분 남음",
-    "keyFigure": "핵심 숫자",
     "rangeTitle": "우리 범위와 다른 연구의 발표값",
     "legend": {
       "central": "중앙",
@@ -934,39 +926,35 @@
       "measured": "측정된 토양"
     },
     "why": {
-      "title": "왜 숫자 하나가 아니라 범위일까요?",
+      "title": "왜 불확실한가",
       "body": "달 전체에서 헬륨-3을 측정한 사람은 없습니다. 어디서나 낮은 추정, 중앙 추정, 높은 추정을 보여 주므로 추측을 사실로 읽을 일이 없습니다."
     },
     "map": {
-      "title": "지도에서 보기",
-      "place": "지도에서 {place} 열기",
-      "whole": "지도에서 달 전체 열기"
+      "place": "아틀라스에서 {place} 보기",
+      "whole": "아틀라스에서 보기"
     },
     "prevChapter": "이전 장",
-    "nextChapter": "다음 장",
-    "chip": "이야기 {n}/{total}",
-    "readProgress": "읽기 진행률",
-    "toEnd": "다음에 갈 곳",
     "end": {
-      "done": "이야기 완료 · {total}개 중 {n}개",
-      "know": "이제 알게 된 것",
-      "kicker": "4단계 중 1단계 완료",
       "step": "{n}단계",
-      "recommended": "추천",
-      "atlasTitle": "지도 살펴보기",
-      "atlasBody": "달의 아무 곳이나 누르면 추정값, 그 범위, 근처에서 측정된 값을 볼 수 있습니다.",
-      "atlasCta": "{place}에서 시작",
-      "marketTitle": "시장 따라가기",
-      "marketBody": "가격, 구매자, 계약, 지켜볼 날짜. 모든 숫자에 출처와 날짜가 있습니다.",
-      "marketCta": "가격과 주요 일정",
-      "learnTitle": "과학 확인하기",
-      "learnBody": "공식, {n}곳의 보정 지점, 데이터 파일로 직접 판단할 수 있습니다."
+      "marketTitle": "시장 따라가기"
     },
-    "ahead": {
-      "kicker": "앞으로 일어날 일",
-      "title": "이 지도를 바꿀 수 있는 다음 날짜",
-      "model": "모델 {model}"
-    }
+    "index": {
+      "title": "달의 헬륨-3, {min}분 안에.",
+      "lead": "한 장에 한 가지 생각, 그 뒤의 숫자와 얼마나 확실한지를 함께 보여 줍니다.",
+      "on": "지금 {n}장을 읽고 있습니다.",
+      "continue": "{n}장 이어 읽기",
+      "startOver": "처음부터 읽기",
+      "nextKicker": "다음"
+    },
+    "minShort": "{n}분",
+    "state": {
+      "read": "읽음",
+      "continue": "이어 읽기"
+    },
+    "acc": {
+      "more": "이 장 전체 읽기"
+    },
+    "next": "다음: {title}"
   },
   "method": {
     "model": "모델 {model}",

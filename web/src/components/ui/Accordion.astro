@@ -1,0 +1,40 @@
+---
+/** Closed-by-default section (design v2: notes, sources and technical detail wait one tap away). A real button with
+ * aria-expanded; the panel is hidden="until-found", so find-in-page and crawlers still reach the text. */
+interface Props { id: string; title: string; count?: number }
+const { id, title, count } = Astro.props;
+---
+<div class="acc">
+  <h2 class="acc-h">
+    <button type="button" class="acc-b" aria-expanded="false" aria-controls={id} data-acc>
+      <span>{title}{count !== undefined && <span class="acc-n"> · {count}</span>}</span>
+      <span class="acc-i" aria-hidden="true"></span>
+    </button>
+  </h2>
+  <div id={id} class="acc-p" hidden="until-found"><slot /></div>
+</div>
+<script>
+  const toggle = (b: HTMLButtonElement, open = b.getAttribute('aria-expanded') !== 'true') => {
+    b.setAttribute('aria-expanded', String(open));
+    const p = document.getElementById(b.getAttribute('aria-controls') ?? '');
+    if (open) p?.removeAttribute('hidden'); else p?.setAttribute('hidden', 'until-found');
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-acc]').forEach((b) => {
+    b.addEventListener('click', () => toggle(b));
+    document.getElementById(b.getAttribute('aria-controls') ?? '')?.addEventListener('beforematch', () => toggle(b, true));
+  });
+</script>
+<style>
+  .acc { border-bottom: 1px solid var(--line); }
+  .acc-h { margin: 0; font: inherit; }
+  .acc-b { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 64px; padding: 0; background: none; border: 0; color: var(--text); font-size: 1.0625rem; font-weight: 500; text-align: start; cursor: pointer; }
+  .acc-n { color: var(--muted); }
+  .acc-i { position: relative; flex: none; width: 14px; height: 14px; }
+  .acc-i::before, .acc-i::after { content: ""; position: absolute; inset: 6px 0 auto; height: 1.5px; background: var(--text-2); transition: transform var(--t-med) var(--ease-out); }
+  .acc-i::after { transform: rotate(90deg); }
+  .acc-b[aria-expanded='true'] .acc-i::after { transform: rotate(0deg); }
+  .acc-b:hover .acc-i::before, .acc-b:hover .acc-i::after { background: var(--text); }
+  .acc-p { color: var(--text-2); font-size: var(--fs-ui); }
+  .acc-p:not([hidden]) { padding-bottom: var(--s-5); }
+  .acc-p :global(p) { margin: 0 0 var(--s-3); }
+</style>

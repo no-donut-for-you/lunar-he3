@@ -1,0 +1,51 @@
+---
+import Base from '@/layouts/Base.astro';
+import StoryGlobe from '@/story/StoryGlobe';
+import ChapterBar from '@/story/ChapterBar.astro';
+import Chapter from '@/story/Chapter.astro';
+import { globeFor, minutes } from '@/story/page';
+import { loadStory } from '@/story/load';
+import { DEFAULT_LOCALE, LOCALES, localeByPath } from '@/i18n/config';
+import { getDoc } from '@/i18n/docs';
+import { translator } from '@/i18n/t';
+
+export async function getStaticPaths() {
+  const total = (await getDoc(DEFAULT_LOCALE, 'story'))?.data.chapters?.length ?? 0;
+  return LOCALES.flatMap((l) => Array.from({ length: total }, (_, i) => ({ params: { locale: l.path, n: String(i + 1) } })));
+}
+const locale = localeByPath(Astro.params.locale as string);
+const t = translator(locale);
+const { chapters, sources } = await loadStory(locale, t);
+const n = Number(Astro.params.n);
+const c = chapters[n - 1];
+const globe = globeFor(c.view, t, locale);
+const minLeft = minutes(chapters.slice(n - 1).reduce((s, x) => s + x.secs, 0));
+---
+<Base locale={locale} title={c.claim} description={c.lead}>
+  <ChapterBar t={t} n={n} total={chapters.length} minLeft={minLeft} />
+  <div class="chp" data-chapter={n} data-total={chapters.length}>
+    <Chapter t={t} locale={locale} c={c} prev={chapters[n - 2]} next={chapters[n]} sources={sources} />
+    <aside class="chp-globe">
+      <StoryGlobe client:media="(min-width: 861px)" view={globe.view} images={globe.images} label={t('meta.tagline')} legend={globe.legend} align="start" />
+      <a class="btn btn-arrow chp-map" href={c.map.href}>{c.map.text}</a>
+    </aside>
+  </div>
+</Base>
+<script>
+  import { openChapter } from '@/story/progress';
+  const el = document.querySelector<HTMLElement>('[data-chapter]');
+  if (el) openChapter(Number(el.dataset.chapter), Number(el.dataset.total));
+</script>
+<style>
+  .chp { max-width: 1440px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) clamp(16px, 6.6vw, 96px) var(--s-8); display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .chp-globe { position: sticky; top: calc(var(--header-h) + var(--s-6)); display: grid; }
+  .chp-globe :global(.sg-stage) { width: min(100%, 560px, calc(100dvh - var(--header-h) - 220px)); }
+  .chp-map { justify-self: end; margin-top: calc(-1 * var(--s-6)); }
+  @media (min-width: 1800px) { .chp { max-width: 2000px; padding-inline: 80px; grid-template-columns: minmax(0, 720px) minmax(0, 1fr); } .chp-globe :global(.sg-stage) { width: min(100%, 900px, calc(100dvh - var(--header-h) - 220px)); } }
+  @media (max-width: 860px) {
+    .chp { grid-template-columns: minmax(0, 1fr); padding-top: var(--s-5); gap: var(--s-5); }
+    .chp-globe { position: static; }
+    .chp-globe :global(.sg) { display: none; }
+    .chp-map { justify-self: start; margin-top: 0; }
+  }
+</style>

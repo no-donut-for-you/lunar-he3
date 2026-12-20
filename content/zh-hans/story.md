@@ -9,6 +9,9 @@ updated: 2026-12-20
 chapters:
   - id: sun-to-soil
     title: "从太阳到月壤"
+    claim: "数十亿年来，太阳一直把氦送进月球的尘土里。"
+    lead: "太阳风直接打在没有保护的月面上，被困在尘土中。它的氦原子中约每2,400个就有1个是稀有的轻氦，也就是氦-3。"
+    keyLabel: "太阳风中每个氦-4原子对应的氦-3"
     view: { layer: basemap, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "约2,400分之一"
@@ -25,6 +28,9 @@ chapters:
 
   - id: why-titanium
     title: "为什么钛很重要"
+    claim: "最能留住氦的，是一种深色矿物。"
+    lead: "富含钛的钛铁矿留住的氦，比其他常见月球矿物多10至100倍。卫星能从轨道上测量钛，因此没人着陆过的地方也能估算氦-3。"
+    keyLabel: "钛铁矿与其他矿物相比"
     view: { layer: tio2, lat: 8.5, lon: 31.4, zoom: 2 }
     figure:
       value: "10至100倍"
@@ -39,6 +45,9 @@ chapters:
 
   - id: old-soil
     title: "越古老的月壤，含量越高"
+    claim: "月壤在太阳风中待得越久，含量越高。"
+    lead: "古老的月壤比年轻撞击坑的新鲜岩石收集氦的时间更长。小型撞击把它混入表层几米。"
+    keyLabel: "气体含量大致相同的深度（阿波罗钻芯）"
     view: { layer: basemap, lat: 9.6, lon: -20.1, zoom: 2.2 }
     figure:
       value: "2至3米"
@@ -53,6 +62,9 @@ chapters:
 
   - id: best-spots
     title: "最佳地点在哪里"
+    claim: "最富集的平原约为{{med.proc0}}至{{med.tranq0}} ppb（按质量计的十亿分之一）。"
+    lead: "正面有两片富钛的暗色平原格外突出：静海和风暴洋。这些是我们的估算，每个点的范围更宽。"
+    keyLabel: "最富集平原的中位数"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "约{{med.proc0}}至{{med.tranq0}} ppb"
@@ -71,6 +83,9 @@ chapters:
 
   - id: how-much
     title: "总量有多少"
+    claim: "约{{t.central}}吨，分布得非常稀薄。"
+    lead: "这是我们对月球表层3米的中心估算。即使在最富集的地方，挖1平方千米、深3米，也只有50至100千克。"
+    keyLabel: "氦-3，纬度70°以内的整个月球"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "每平方千米约50至100千克"
@@ -81,7 +96,6 @@ chapters:
       ref: inventory
       format: "{n}吨"
       unit: "吨"
-      caption: "纬度70°以下月球表层3米内的氦-3，中心估算值"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
@@ -89,6 +103,9 @@ chapters:
 
   - id: getting-it-out
     title: "如何把它取出来"
+    claim: "1克需要约{{dig.tranq}}吨月壤。"
+    lead: "需要铲起松散的月壤，加热到约700 °C，再收集释放出的气体。难点在于规模：极少的产量需要海量的月壤。"
+    keyLabel: "获得1克氦-3需挖掘的月壤"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
       value: "约{{dig.tranq}}吨"
@@ -103,6 +120,9 @@ chapters:
 
   - id: who-wants-it
     title: "谁需要它，为什么"
+    claim: "还没人采集过，买家就已签约。"
+    lead: "如今的需求来自量子计算机和实验室使用的超低温制冷机，而不是发电厂。地球上每年只能获得几千升。"
+    keyLabel: "已约定的采购：Bluefors向Interlune购买"
     view: { layer: basemap, lat: 15, lon: -20, zoom: 1.2 }
     figure:
       value: "每年最多10,000升"
@@ -117,6 +137,9 @@ chapters:
 
   - id: fusion-power
     title: "它能为地球供电吗？"
+    claim: "一种可能的燃料，用于一种还没人造出来的反应堆。"
+    lead: "氦-3聚变产生的放射性废物很少，但还没有反应堆用它发过电。要提供全球十分之一的电力，每年需要挖掘数百平方千米。"
+    keyLabel: "为全球10%电力每年需挖掘的富集月壤"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "每年约500平方千米"
@@ -131,6 +154,9 @@ chapters:
 
   - id: unknowns
     title: "我们仍不知道的事"
+    claim: "这张地图只依据{{fitN}}个地点的月壤。"
+    lead: "依次把每个地点排除在拟合之外检验，范围在{{cov.calN}}次中命中{{cov.cal}}次。两极和最富集的地点从未采样。"
+    keyLabel: "用来校准地图的着陆点"
     view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
     figure:
       value: "9个地点"

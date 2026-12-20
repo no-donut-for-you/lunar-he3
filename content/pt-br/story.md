@@ -9,6 +9,9 @@ updated: 2026-12-20
 chapters:
   - id: sun-to-soil
     title: "Do Sol para o solo"
+    claim: "Há bilhões de anos, o Sol leva hélio para a poeira da Lua."
+    lead: "O vento solar atinge a Lua desprotegida e fica preso na poeira. Cerca de 1 em cada 2.400 dos seus átomos de hélio é a forma leve e rara, o hélio-3."
+    keyLabel: "Hélio-3 para cada átomo de hélio-4, vento solar"
     view: { layer: basemap, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "cerca de 1 em 2.400"
@@ -30,6 +33,9 @@ chapters:
 
   - id: why-titanium
     title: "Por que o titânio importa"
+    claim: "Um mineral escuro segura melhor o hélio."
+    lead: "A ilmenita, rica em titânio, guarda de 10 a 100 vezes mais hélio que outros minerais comuns da Lua. Satélites medem o titânio da órbita, então dá para estimar o hélio-3 onde ninguém pousou."
+    keyLabel: "Ilmenita comparada a outros minerais"
     view: { layer: tio2, lat: 8.5, lon: 31.4, zoom: 2 }
     figure:
       value: "de 10 a 100 vezes"
@@ -50,6 +56,9 @@ chapters:
 
   - id: old-soil
     title: "Solo antigo guarda mais"
+    claim: "Quanto mais tempo o solo fica no vento solar, mais ele guarda."
+    lead: "O solo antigo junta hélio há mais tempo que a rocha nova das crateras jovens. Pequenos impactos misturam esse hélio nos primeiros metros."
+    keyLabel: "Profundidade com quase o mesmo gás, testemunhos da Apollo"
     view: { layer: basemap, lat: 9.6, lon: -20.1, zoom: 2.2 }
     figure:
       value: "de 2 a 3 m"
@@ -68,6 +77,9 @@ chapters:
 
   - id: best-spots
     title: "Onde estão os melhores pontos"
+    claim: "As planícies mais ricas têm cerca de {{med.proc0}} a {{med.tranq0}} partes por bilhão."
+    lead: "Duas planícies escuras e ricas em titânio se destacam no lado visível: o Mar da Tranquilidade e o Oceano das Tempestades. São estimativas nossas, e a faixa em cada ponto é mais larga."
+    keyLabel: "Mediana nas planícies mais ricas"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "cerca de {{med.proc0}} a {{med.tranq0}} ppb"
@@ -98,6 +110,9 @@ chapters:
 
   - id: how-much
     title: "Quanto existe"
+    claim: "Cerca de {{t.central}} toneladas, muito espalhadas."
+    lead: "Essa é a nossa estimativa central para os 3 metros de cima da Lua. Mesmo nos lugares mais ricos, um quilômetro quadrado escavado a 3 metros guarda só 50 a 100 quilos."
+    keyLabel: "Hélio-3, Lua inteira abaixo de 70°"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "cerca de 50 a 100 kg por km²"
@@ -108,7 +123,6 @@ chapters:
       ref: inventory
       format: "{n} t"
       unit: "t"
-      caption: "hélio-3 nos 3 m superiores, Lua abaixo de 70° de latitude, estimativa central"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
@@ -129,6 +143,9 @@ chapters:
 
   - id: getting-it-out
     title: "Como seria a extração"
+    claim: "Cerca de {{dig.tranq}} toneladas de solo para um grama."
+    lead: "Seria preciso recolher solo solto, aquecer a cerca de 700 °C e capturar o gás que sai. O difícil é a escala: muito solo para um rendimento mínimo."
+    keyLabel: "Solo a escavar para 1 grama de hélio-3"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
       value: "cerca de {{dig.tranq}} toneladas"
@@ -148,6 +165,9 @@ chapters:
 
   - id: who-wants-it
     title: "Quem quer e por quê"
+    claim: "Compradores já assinaram, e ninguém coletou nada ainda."
+    lead: "Hoje a demanda vem de refrigeradores superfrios para computadores quânticos e laboratórios, não de usinas. Na Terra, só alguns milhares de litros ficam disponíveis por ano."
+    keyLabel: "Compra acordada, Bluefors com a Interlune"
     view: { layer: basemap, lat: 15, lon: -20, zoom: 1.2 }
     figure:
       value: "até 10.000 litros por ano"
@@ -162,6 +182,9 @@ chapters:
 
   - id: fusion-power
     title: "Ele poderia abastecer a Terra?"
+    claim: "Um possível combustível para um reator que ninguém construiu."
+    lead: "A fusão com hélio-3 deixaria pouco lixo radioativo, mas nenhum reator gerou energia com ela até hoje. Um décimo da eletricidade do mundo exigiria escavar centenas de quilômetros quadrados por ano."
+    keyLabel: "Solo rico a escavar por ano para 10% da eletricidade mundial"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "cerca de 500 km² por ano"
@@ -182,6 +205,9 @@ chapters:
 
   - id: unknowns
     title: "O que ainda não sabemos"
+    claim: "O mapa se apoia em solo de só {{fitN}} lugares."
+    lead: "Tirando cada lugar do ajuste, um de cada vez, a faixa acertou {{cov.cal}} de {{cov.calN}} vezes. Os polos e os pontos mais ricos nunca foram amostrados."
+    keyLabel: "Locais de pouso usados para ajustar o mapa"
     view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
     figure:
       value: "9 locais"

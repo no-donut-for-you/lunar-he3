@@ -34,8 +34,6 @@
     "kicker": "El atlas del helio-3 de la Luna",
     "title": "Ya hay compradores para un gas que nadie ha recogido.",
     "start": "Empezar la historia",
-    "end": "Ahora explóralo tú",
-    "endLead": "Una referencia abierta y con versiones sobre el helio-3, que cualquiera en esta carrera puede usar sin cohete, actualizada a medida que las misiones dan resultados. Toca cualquier punto de la Luna para ver qué hay.",
     "legend": {
       "he3": "Helio-3, ppb",
       "tio2": "Dióxido de titanio, % en peso",
@@ -47,10 +45,8 @@
     "progress": "Capítulos de la historia",
     "ogTitle": "Dónde guarda la Luna su helio-3",
     "sources": "Fuentes",
-    "sourcesTitle": "Fuentes de la historia",
     "inMethod": "También en las fuentes del método",
     "titleEm": "nadie ha recogido",
-    "duration": "Unos {min} minutos, {n} capítulos",
     "three": {
       "title": "En tres números",
       "he3Value": "Unas {n} t",
@@ -62,8 +58,6 @@
       "priceLabel": "por litro de gas en la Tierra hoy, según la industria",
       "priceNote": "No se publica un precio oficial"
     },
-    "nextChapter": "Siguiente: capítulo {n}, {title}",
-    "endEm": "tú",
     "openAtlas": "Abrir el atlas",
     "leadShort": "El helio-3 enfría ordenadores cuánticos y algún día podría alimentar la fusión. En la Luna está en el polvo, muy disperso. Helunar muestra dónde está y qué tan seguros estamos.",
     "readStory": "Leer la historia · {min} min",
@@ -920,11 +914,9 @@
   },
   "nextStep": "Siguiente paso",
   "story": {
-    "chapterOf": "Capítulo {n} / {total}",
+    "chapterOf": "Capítulo {n} de {total}",
     "minRead": "{n} min de lectura",
-    "railTitle": "La historia · {n} capítulos",
     "minLeft": "Quedan {n} min",
-    "keyFigure": "La cifra clave",
     "rangeTitle": "Nuestro rango y lo que otros publicaron",
     "legend": {
       "central": "Central",
@@ -934,39 +926,35 @@
       "measured": "Suelo medido"
     },
     "why": {
-      "title": "¿Por qué un rango y no un solo número?",
+      "title": "Por qué es incierto",
       "body": "Nadie ha medido el helio-3 en toda la Luna. Mostramos en todas partes la estimación baja, central y alta, para que nunca leas una suposición como un hecho."
     },
     "map": {
-      "title": "Míralo en el mapa",
-      "place": "Abrir el atlas: {place}",
-      "whole": "Abrir toda la Luna en el atlas"
+      "place": "Ver {place} en el atlas",
+      "whole": "Verlo en el atlas"
     },
     "prevChapter": "Capítulo anterior",
-    "nextChapter": "Capítulo siguiente",
-    "chip": "Historia {n}/{total}",
-    "readProgress": "Progreso de lectura",
-    "toEnd": "Adónde ir ahora",
     "end": {
-      "done": "Historia completa · {n} de {total}",
-      "know": "Lo que ya sabes",
-      "kicker": "Paso 1 de 4 completo",
       "step": "Paso {n}",
-      "recommended": "Recomendado",
-      "atlasTitle": "Explora el atlas",
-      "atlasBody": "Toca cualquier punto de la Luna para ver la estimación, su rango y lo que se midió cerca.",
-      "atlasCta": "Empieza en: {place}",
-      "marketTitle": "Sigue el mercado",
-      "marketBody": "Precio, compradores, acuerdos y las fechas a seguir. Cada número tiene una fuente y una fecha.",
-      "marketCta": "Precio e hitos",
-      "learnTitle": "Revisa la ciencia",
-      "learnBody": "La fórmula, los {n} lugares de calibración y los archivos de datos, para que lo juzgues tú."
+      "marketTitle": "Sigue el mercado"
     },
-    "ahead": {
-      "kicker": "Lo que viene",
-      "title": "Las próximas fechas que podrían cambiar este mapa",
-      "model": "Modelo {model}"
-    }
+    "index": {
+      "title": "Helio-3 en la Luna, en {min} minutos.",
+      "lead": "Una idea por capítulo, con el número que la respalda y qué tan seguros estamos.",
+      "on": "Vas en el capítulo {n}.",
+      "continue": "Seguir con el capítulo {n}",
+      "startOver": "Empezar de nuevo",
+      "nextKicker": "Lo siguiente"
+    },
+    "minShort": "{n} min",
+    "state": {
+      "read": "Leído",
+      "continue": "Seguir"
+    },
+    "acc": {
+      "more": "Leer el capítulo completo"
+    },
+    "next": "Siguiente: {title}"
   },
   "method": {
     "model": "Modelo {model}",

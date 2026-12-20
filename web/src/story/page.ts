@@ -1,43 +1,44 @@
 import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
 import { href } from '@/i18n/paths';
+import type { LegendSpec } from './Legend';
+import type { StoryView } from './StoryGlobe';
 import { layerImage, storyLegends } from './legends';
 import { keyFigure, mapQuery, readSeconds, type ChapterIn, type KeyFigure } from './data';
 
 export interface StoryChapter {
-  n: number; id: string; title: string; body: string; secs: number; key?: KeyFigure; sources: string[];
+  n: number; id: string; title: string; claim: string; lead: string; body: string; secs: number; key?: KeyFigure;
+  figure?: ChapterIn['figure']; sources: string[]; view: StoryView;
   map: { href: string; text: string };
 }
 
 const LAYER: Record<string, string> = { 'he3-concentration': 'he3', 'he3-inventory': 'he3', maturity: 'tio2', uncertainty: 'illumination' };
 
-/** The chapter whose globe view the hero shows. */
+/** The chapter whose view the home hero shows (the coloured helium-3 globe of "Where the best spots are"). */
 export const HERO_CHAPTER = 'best-spots';
 
-/** Globe views and textures: the hero (view 0) and one view per chapter. */
-export function globeSetup(chapters: ChapterIn[], t: T, locale: Locale) {
-  const images: Record<string, string> = { basemap: '/images/basemap_2048.webp' };
-  for (const l of ['he3', 'tio2', 'illumination']) { const p = layerImage(l); if (p) images[l] = p; }
-  const layerOf = (l = '') => { const k = LAYER[l] ?? l; return images[k] ? k : 'basemap'; };
-  const views = chapters.map((c) => ({ ...c.view, layer: layerOf(c.view?.layer) }));
-  // The hero opens on the coloured helium-3 globe of "Where the best spots are" (chapter 4), on phones too.
-  const at = chapters.findIndex((c) => c.id === HERO_CHAPTER);
-  const hero = views[at] ?? views.find((v) => v.layer === 'he3') ?? { layer: 'basemap', lat: 6, lon: 12, zoom: 1 };
-  views.unshift(hero);
-  const legends = storyLegends(t, (n) => new Intl.NumberFormat(locale.code).format(n));
-  return { images, views, legends };
+/** A globe on one view: the view (layer resolved to an existing image), the textures it needs and its legend. */
+export function globeFor(v: StoryView | undefined, t: T, locale: Locale) {
+  const k = LAYER[v?.layer ?? ''] ?? v?.layer ?? 'basemap';
+  const overlay = k !== 'basemap' ? layerImage(k) : undefined;
+  const layer = overlay ? k : 'basemap';
+  const images: Record<string, string> = { basemap: '/images/basemap_2048.webp', ...(overlay ? { [layer]: overlay } : {}) };
+  const legends: Record<string, LegendSpec> = storyLegends(t, (n) => new Intl.NumberFormat(locale.code).format(n));
+  return { view: { ...v, layer }, images, legend: legends[layer] };
 }
 
-/** Chapters with reading time, key figure, sources and the "See it on the map" link, ready to render. */
+/** Chapters with reading time, key figure, sources and the atlas link, ready to render. */
 export function storyChapters(chapters: ChapterIn[], t: T, locale: Locale): StoryChapter[] {
   const range = (low: string, high: string) => t('inspect.range', { low, high });
   return chapters.map((c, i) => {
     const place = c.map?.site ? t(`sites.${c.map.site}.name`) : c.map?.label;
     return {
-      n: i + 1, id: c.id, title: c.title, body: c.body,
+      n: i + 1, id: c.id, title: c.title, claim: c.claim ?? c.title, lead: c.lead ?? '', body: c.body,
       secs: readSeconds(c, locale.code),
       key: keyFigure(c, locale.code, range),
+      figure: c.figure,
       sources: c.figure?.sources ?? [],
+      view: c.view ?? {},
       map: {
         href: href(locale, 'atlas') + mapQuery(c.map),
         text: place ? t('story.map.place', { place }) : t('story.map.whole'),
@@ -46,6 +47,8 @@ export function storyChapters(chapters: ChapterIn[], t: T, locale: Locale): Stor
   });
 }
 
+/** Path of chapter n's page. */
+export const chapterHref = (locale: Locale, n: number) => href(locale, `story/${n}`);
 export const minutes = (secs: number) => Math.max(1, Math.round(secs / 60));
 export const pad2 = (n: number) => String(n).padStart(2, '0');
 

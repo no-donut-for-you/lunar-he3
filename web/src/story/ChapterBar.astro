@@ -1,0 +1,22 @@
+---
+import type { T } from '@/i18n/t';
+/** Under the site bar on a chapter page: "Chapter N of 9", one dash per chapter (white up to this one) and the time left. */
+interface Props { t: T; n: number; total: number; minLeft: number }
+const { t, n, total, minLeft } = Astro.props;
+---
+<div class="cbar"><div class="cbar-in">
+  <p>{t('story.chapterOf', { n, total })}</p>
+  <ol aria-hidden="true">{Array.from({ length: total }, (_, i) => <li class:list={{ on: i < n }} />)}</ol>
+  <p class="cbar-left">{t('story.minLeft', { n: minLeft })}</p>
+</div></div>
+<style>
+  .cbar { border-bottom: 1px solid var(--line); font-size: var(--fs-ui); color: var(--text-2); }
+  .cbar-in { display: flex; align-items: center; gap: var(--s-5); height: 58px; max-width: 1440px; margin: 0 auto; padding-inline: clamp(16px, 6.6vw, 96px); }
+  .cbar p { margin: 0; white-space: nowrap; }
+  .cbar-left { color: var(--muted); }
+  .cbar ol { flex: 1; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .cbar li { height: 3px; border-radius: 2px; background: var(--line-2); }
+  .cbar li.on { background: var(--text); }
+  @media (min-width: 1800px) { .cbar-in { max-width: 2000px; padding-inline: 80px; } }
+  @media (max-width: 860px) { .cbar { font-size: var(--fs-small); } .cbar-in { height: 44px; gap: var(--s-3); } .cbar-left { display: none; } }
+</style>

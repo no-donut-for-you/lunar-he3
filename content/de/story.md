@@ -9,6 +9,9 @@ updated: 2026-12-20
 chapters:
   - id: sun-to-soil
     title: "Von der Sonne in den Boden"
+    claim: "Seit Milliarden Jahren trägt die Sonne Helium in den Mondstaub."
+    lead: "Der Sonnenwind trifft auf den ungeschützten Mond und bleibt im Staub stecken. Etwa 1 von 2400 seiner Heliumatome ist die seltene leichte Form, Helium-3."
+    keyLabel: "Helium-3 je Helium-4-Atom im Sonnenwind"
     view: { layer: basemap, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "etwa 1 zu 2400"
@@ -30,6 +33,9 @@ chapters:
 
   - id: why-titanium
     title: "Warum Titan wichtig ist"
+    claim: "Ein dunkles Mineral hält das Helium am besten."
+    lead: "Ilmenit, reich an Titan, hält 10- bis 100-mal mehr Helium als andere häufige Mondminerale. Satelliten kartieren Titan aus der Umlaufbahn, so lässt sich Helium-3 auch dort schätzen, wo niemand gelandet ist."
+    keyLabel: "Ilmenit im Vergleich zu anderen Mineralen"
     view: { layer: tio2, lat: 8.5, lon: 31.4, zoom: 2 }
     figure:
       value: "10- bis 100-mal"
@@ -49,6 +55,9 @@ chapters:
 
   - id: old-soil
     title: "Alter Boden enthält mehr"
+    claim: "Je länger der Boden im Sonnenwind liegt, desto mehr enthält er."
+    lead: "Alter Boden sammelt Helium schon länger als frisches Gestein aus jungen Kratern. Kleine Einschläge mischen es in die oberen Meter."
+    keyLabel: "Tiefe mit etwa gleich viel Gas, Apollo-Bohrkerne"
     view: { layer: basemap, lat: 9.6, lon: -20.1, zoom: 2.2 }
     figure:
       value: "2 bis 3 m"
@@ -67,6 +76,9 @@ chapters:
 
   - id: best-spots
     title: "Wo die besten Stellen liegen"
+    claim: "Die reichsten Ebenen enthalten etwa {{med.proc0}} bis {{med.tranq0}} Teile pro Milliarde."
+    lead: "Zwei dunkle, titanreiche Ebenen auf der Vorderseite fallen auf: Mare Tranquillitatis und Oceanus Procellarum. Das sind unsere Schätzungen, und die Spanne an jedem Punkt ist breiter."
+    keyLabel: "Median auf den reichsten Ebenen"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "etwa {{med.proc0}} bis {{med.tranq0}} ppb"
@@ -98,6 +110,9 @@ chapters:
 
   - id: how-much
     title: "Wie viel es gibt"
+    claim: "Etwa {{t.central}} Tonnen, sehr dünn verteilt."
+    lead: "Das ist unsere zentrale Schätzung für die oberen 3 Meter des Mondes. Selbst an den reichsten Stellen enthält ein Quadratkilometer, 3 Meter tief abgetragen, nur 50 bis 100 Kilogramm."
+    keyLabel: "Helium-3, ganzer Mond unter 70°"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "etwa 50 bis 100 kg pro km²"
@@ -108,7 +123,6 @@ chapters:
       ref: inventory
       format: "{n} t"
       unit: "t"
-      caption: "Helium-3 in den obersten 3 m, Mond unterhalb von 70° Breite, zentrale Schätzung"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
@@ -127,6 +141,9 @@ chapters:
 
   - id: getting-it-out
     title: "Wie man es gewinnen würde"
+    claim: "Etwa {{dig.tranq}} Tonnen Boden für ein Gramm."
+    lead: "Man würde losen Boden aufnehmen, ihn auf etwa 700 °C erhitzen und das austretende Gas auffangen. Schwierig ist die Menge: riesige Bodenmengen für einen winzigen Ertrag."
+    keyLabel: "Boden für 1 Gramm Helium-3"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
       value: "etwa {{dig.tranq}} Tonnen"
@@ -146,6 +163,9 @@ chapters:
 
   - id: who-wants-it
     title: "Wer es will und warum"
+    claim: "Käufer haben unterschrieben, bevor jemand etwas gesammelt hat."
+    lead: "Die Nachfrage kommt heute von sehr kalten Kühlgeräten für Quantencomputer und Labore, nicht von Kraftwerken. Auf der Erde werden jährlich nur einige tausend Liter verfügbar."
+    keyLabel: "Vereinbarter Kauf, Bluefors von Interlune"
     view: { layer: basemap, lat: 15, lon: -20, zoom: 1.2 }
     figure:
       value: "bis zu 10.000 Liter im Jahr"
@@ -160,6 +180,9 @@ chapters:
 
   - id: fusion-power
     title: "Könnte es die Erde mit Energie versorgen?"
+    claim: "Ein möglicher Brennstoff für einen Reaktor, den es noch nicht gibt."
+    lead: "Fusion mit Helium-3 würde wenig radioaktiven Abfall erzeugen, doch noch kein Reaktor hat damit Strom erzeugt. Ein Zehntel des Weltstroms hieße, jedes Jahr Hunderte Quadratkilometer abzutragen."
+    keyLabel: "Reicher Boden pro Jahr für 10 % des Weltstroms"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "etwa 500 km² im Jahr"
@@ -179,6 +202,9 @@ chapters:
 
   - id: unknowns
     title: "Was wir noch nicht wissen"
+    claim: "Die Karte beruht auf Boden von nur {{fitN}} Orten."
+    lead: "Wurde jeder Ort der Reihe nach aus der Anpassung genommen, traf die Spanne {{cov.cal}} von {{cov.calN}} Mal. Die Pole und die reichsten Stellen wurden nie beprobt."
+    keyLabel: "Landestellen, auf die die Karte abgestimmt ist"
     view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
     figure:
       value: "9 Orte"

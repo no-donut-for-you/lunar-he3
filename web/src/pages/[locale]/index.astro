@@ -4,7 +4,7 @@ import HomeHero from '@/home/HomeHero.astro';
 import ThreeNumbers from '@/home/ThreeNumbers.astro';
 import StoryGrid from '@/home/StoryGrid.astro';
 import NextStep from '@/components/ui/NextStep.astro';
-import { globeSetup, minutes, storyChapters } from '@/story/page';
+import { globeFor, HERO_CHAPTER, minutes, storyChapters } from '@/story/page';
 import type { ChapterIn } from '@/story/data';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { translator } from '@/i18n/t';
@@ -17,24 +17,23 @@ const t = translator(locale);
 const story = await getDoc(locale, 'story');
 const raw = (story?.data.chapters ?? []) as ChapterIn[];
 const chapters = storyChapters(raw, t, locale);
-const { images, views, legends } = globeSetup(raw, t, locale);
 // The whole Moon, not the chapter's zoom: the hero shows the full disc.
-const hero = { ...views[0], zoom: 1 };
-const heroImages = Object.fromEntries(Object.entries(images).filter(([k]) => k === 'basemap' || k === hero.layer));
+const hero = globeFor({ ...chapters.find((c) => c.id === HERO_CHAPTER)?.view, zoom: 1 }, t, locale);
 const totalMin = minutes(chapters.reduce((s, c) => s + c.secs, 0));
 const atlas = href(locale, 'atlas');
 ---
 <Base locale={locale}>
   <div class="wrap wide home">
-    <HomeHero t={t} locale={locale} minutes={totalMin} view={hero} images={heroImages} legends={{ [hero.layer]: legends[hero.layer] }} />
+    <HomeHero t={t} locale={locale} minutes={totalMin} view={hero.view} images={hero.images} legend={hero.legend} />
     <ThreeNumbers t={t} locale={locale} />
     <StoryGrid t={t} locale={locale} chapters={chapters} />
     <NextStep kicker={t('home.next.kicker')} title={t('home.openAtlas')} body={t('home.next.body')} href={atlas} cta={t('home.openAtlas')} />
   </div>
 </Base>
 <script is:inline data-story={href(locale, 'story')}>
-  // The story moved to its own page: old links to /#chapter-N land on that chapter there.
-  if (/^#chapter-\d+$/.test(location.hash)) location.replace(document.currentScript.dataset.story + location.hash);
+  // Each chapter has its own page: old links to /#chapter-N land on /story/N/.
+  var m = /^#chapter-(\d)$/.exec(location.hash);
+  if (m) location.replace(document.currentScript.dataset.story + m[1] + '/');
 </script>
 <style>
   .wrap.home { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }

@@ -34,8 +34,6 @@
     "kicker": "月球氦-3图集",
     "title": "一种还没有人采集过的气体，已经有人签约购买。",
     "start": "开始阅读",
-    "end": "现在请亲自探索",
-    "endLead": "这是一份开放、按版本发布的氦-3参考资料，这场竞赛中的任何人都能使用，不需要火箭，并会随着各项任务公布结果而更新。点击月球上任意位置，查看那里的情况。",
     "legend": {
       "he3": "氦-3，ppb",
       "tio2": "二氧化钛，wt%",
@@ -47,10 +45,8 @@
     "progress": "故事章节",
     "ogTitle": "月球的氦-3藏在哪里",
     "sources": "资料来源",
-    "sourcesTitle": "本故事的资料来源",
     "inMethod": "方法页的来源中也有此条",
     "titleEm": "还没有人采集过",
-    "duration": "约{min}分钟，共{n}章",
     "three": {
       "title": "三个数字",
       "he3Value": "约{n}吨",
@@ -62,8 +58,6 @@
       "priceLabel": "目前地球上每升气体的价格，据行业报告",
       "priceNote": "没有公布官方价格"
     },
-    "nextChapter": "下一章：第{n}章，{title}",
-    "endEm": "亲自",
     "openAtlas": "打开地图集",
     "leadShort": "氦-3用于量子计算机制冷，将来也许能成为核聚变的燃料。在月球上，它藏在尘土里，分布得非常稀薄。Helunar 标出它在哪里，以及我们有多确定。",
     "readStory": "阅读故事 · {min} 分钟",
@@ -920,11 +914,9 @@
   },
   "nextStep": "下一步",
   "story": {
-    "chapterOf": "第{n}章 / 共{total}章",
+    "chapterOf": "第{n}章，共{total}章",
     "minRead": "阅读约{n}分钟",
-    "railTitle": "故事 · 共{n}章",
     "minLeft": "还剩{n}分钟",
-    "keyFigure": "关键数字",
     "rangeTitle": "我们的范围，以及其他研究的已发表数值",
     "legend": {
       "central": "中心值",
@@ -934,39 +926,35 @@
       "measured": "实测月壤"
     },
     "why": {
-      "title": "为什么给出范围，而不是一个数字？",
+      "title": "为什么不确定",
       "body": "还没有人在整个月球上测量过氦-3。我们在每个地方都给出低、中心和高三个估算值，让您不会把推测当成事实。"
     },
     "map": {
-      "title": "在地图上查看",
-      "place": "在图集中打开{place}",
-      "whole": "在图集中查看整个月球"
+      "place": "在地图集中查看{place}",
+      "whole": "在地图集中查看"
     },
     "prevChapter": "上一章",
-    "nextChapter": "下一章",
-    "chip": "故事 {n}/{total}",
-    "readProgress": "阅读进度",
-    "toEnd": "接下来去哪里",
     "end": {
-      "done": "故事已读完 · {n}/{total}",
-      "know": "您现在知道了",
-      "kicker": "第1步已完成，共4步",
       "step": "第{n}步",
-      "recommended": "推荐",
-      "atlasTitle": "探索图集",
-      "atlasBody": "点击月球上的任意位置，查看估算值、范围以及附近的实测值。",
-      "atlasCta": "从{place}开始",
-      "marketTitle": "关注市场",
-      "marketBody": "价格、买家、协议和值得关注的日期。每个数字都有来源和日期。",
-      "marketCta": "价格与里程碑",
-      "learnTitle": "查看科学依据",
-      "learnBody": "公式、{n}个校准地点和数据文件，方便您自行判断。"
+      "marketTitle": "关注市场"
     },
-    "ahead": {
-      "kicker": "接下来会发生什么",
-      "title": "可能改变这张地图的下一批日期",
-      "model": "模型 {model}"
-    }
+    "index": {
+      "title": "月球上的氦-3，{min}分钟读完。",
+      "lead": "每章一个观点，附上背后的数字，以及我们有多确定。",
+      "on": "您读到了第{n}章。",
+      "continue": "继续阅读第{n}章",
+      "startOver": "从头开始",
+      "nextKicker": "下一步"
+    },
+    "minShort": "{n}分钟",
+    "state": {
+      "read": "已读",
+      "continue": "继续"
+    },
+    "acc": {
+      "more": "阅读本章全文"
+    },
+    "next": "下一章：{title}"
   },
   "method": {
     "model": "模型 {model}",

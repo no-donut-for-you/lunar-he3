@@ -34,8 +34,6 @@
     "kicker": "O atlas do hélio-3 da Lua",
     "title": "Já tem comprador para um gás que ninguém coletou.",
     "start": "Começar a história",
-    "end": "Agora explore você mesmo",
-    "endLead": "Uma referência aberta e versionada sobre o hélio-3, que qualquer um nessa corrida pode usar sem foguete, atualizada conforme as missões trazem resultados. Toque em qualquer ponto da Lua para ver o que há ali.",
     "legend": {
       "he3": "Hélio-3, ppb",
       "tio2": "Dióxido de titânio, % em massa",
@@ -47,10 +45,8 @@
     "progress": "Capítulos da história",
     "ogTitle": "Onde a Lua guarda seu hélio-3",
     "sources": "Fontes",
-    "sourcesTitle": "Fontes da história",
     "inMethod": "Também nas fontes do método",
     "titleEm": "ninguém coletou",
-    "duration": "Cerca de {min} minutos, {n} capítulos",
     "three": {
       "title": "Em três números",
       "he3Value": "Cerca de {n} t",
@@ -62,8 +58,6 @@
       "priceLabel": "por litro de gás na Terra hoje, segundo a indústria",
       "priceNote": "Nenhum preço oficial é publicado"
     },
-    "nextChapter": "Próximo: capítulo {n}, {title}",
-    "endEm": "você mesmo",
     "openAtlas": "Abrir o atlas",
     "leadShort": "O hélio-3 resfria computadores quânticos e um dia pode alimentar a fusão. Na Lua, ele fica na poeira, muito espalhado. O Helunar mostra onde ele está e quanta certeza temos.",
     "readStory": "Ler a história · {min} min",
@@ -920,11 +914,9 @@
   },
   "nextStep": "Próximo passo",
   "story": {
-    "chapterOf": "Capítulo {n} / {total}",
+    "chapterOf": "Capítulo {n} de {total}",
     "minRead": "{n} min de leitura",
-    "railTitle": "A história · {n} capítulos",
     "minLeft": "Faltam {n} min",
-    "keyFigure": "O número-chave",
     "rangeTitle": "Nossa faixa e o que outros publicaram",
     "legend": {
       "central": "Central",
@@ -934,39 +926,35 @@
       "measured": "Solo medido"
     },
     "why": {
-      "title": "Por que uma faixa e não um número só?",
+      "title": "Por que isto é incerto",
       "body": "Ninguém mediu o hélio-3 na Lua inteira. Mostramos em todo lugar a estimativa baixa, central e alta, para você nunca ler um palpite como fato."
     },
     "map": {
-      "title": "Veja no mapa",
-      "place": "Abrir o atlas: {place}",
-      "whole": "Abrir a Lua inteira no atlas"
+      "place": "Ver {place} no atlas",
+      "whole": "Ver no atlas"
     },
     "prevChapter": "Capítulo anterior",
-    "nextChapter": "Próximo capítulo",
-    "chip": "História {n}/{total}",
-    "readProgress": "Progresso da leitura",
-    "toEnd": "Para onde ir agora",
     "end": {
-      "done": "História concluída · {n} de {total}",
-      "know": "O que você já sabe",
-      "kicker": "Passo 1 de 4 concluído",
       "step": "Passo {n}",
-      "recommended": "Recomendado",
-      "atlasTitle": "Explore o atlas",
-      "atlasBody": "Toque em qualquer ponto da Lua para ver a estimativa, sua faixa e o que foi medido perto.",
-      "atlasCta": "Começar: {place}",
-      "marketTitle": "Acompanhe o mercado",
-      "marketBody": "Preço, compradores, acordos e as datas para acompanhar. Todo número tem fonte e data.",
-      "marketCta": "Preço e marcos",
-      "learnTitle": "Confira a ciência",
-      "learnBody": "A fórmula, os {n} locais de calibração e os arquivos de dados, para você julgar."
+      "marketTitle": "Acompanhe o mercado"
     },
-    "ahead": {
-      "kicker": "O que vem a seguir",
-      "title": "As próximas datas que podem mudar este mapa",
-      "model": "Modelo {model}"
-    }
+    "index": {
+      "title": "Hélio-3 na Lua, em {min} minutos.",
+      "lead": "Uma ideia por capítulo, com o número por trás dela e o quanto temos certeza.",
+      "on": "Você está no capítulo {n}.",
+      "continue": "Continuar o capítulo {n}",
+      "startOver": "Começar de novo",
+      "nextKicker": "Próximo passo"
+    },
+    "minShort": "{n} min",
+    "state": {
+      "read": "Lido",
+      "continue": "Continuar"
+    },
+    "acc": {
+      "more": "Ler o capítulo inteiro"
+    },
+    "next": "Próximo: {title}"
   },
   "method": {
     "model": "Modelo {model}",

@@ -9,6 +9,9 @@ updated: 2026-12-20
 chapters:
   - id: sun-to-soil
     title: "太陽から月の土へ"
+    claim: "太陽は数十億年かけて、月の砂にヘリウムを届けてきました。"
+    lead: "太陽風はむき出しの月面にぶつかり、砂の中に閉じ込められます。そのヘリウム原子の約2,400個に1個が、希少な軽いヘリウム3です。"
+    keyLabel: "太陽風のヘリウム4原子1個あたりのヘリウム3"
     view: { layer: basemap, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "約2,400個に1個"
@@ -29,6 +32,9 @@ chapters:
 
   - id: why-titanium
     title: "なぜチタンが重要なのか"
+    claim: "ヘリウムを最もよく保つのは、ある黒い鉱物です。"
+    lead: "チタンを多く含むイルメナイトは、ほかの一般的な月の鉱物より10倍から100倍多くヘリウムを保ちます。衛星は軌道からチタンを測れるので、誰も着陸していない場所でもヘリウム3を推定できます。"
+    keyLabel: "ほかの鉱物と比べたイルメナイト"
     view: { layer: tio2, lat: 8.5, lon: 31.4, zoom: 2 }
     figure:
       value: "10倍から100倍"
@@ -47,6 +53,9 @@ chapters:
 
   - id: old-soil
     title: "古い土ほど多く含む"
+    claim: "太陽風に長くさらされた土ほど、多くを含みます。"
+    lead: "古い土は、若いクレーターの新しい岩よりも長くヘリウムを集めてきました。小さな衝突が、それを表面から数メートルまで混ぜ込みます。"
+    keyLabel: "ガスの量がほぼ同じ深さ（アポロの掘削コア）"
     view: { layer: basemap, lat: 9.6, lon: -20.1, zoom: 2.2 }
     figure:
       value: "2 mから3 m"
@@ -64,6 +73,9 @@ chapters:
 
   - id: best-spots
     title: "最も有望な場所はどこか"
+    claim: "最も豊かな平原では、約{{med.proc0}}から{{med.tranq0}} ppb（質量で10億分の1）です。"
+    lead: "表側では、チタンに富む暗い平原、静かの海と嵐の大洋が目立ちます。これは私たちの推定値で、各地点の幅はもっと広くなります。"
+    keyLabel: "最も豊かな平原での中央値"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "約{{med.proc0}}から{{med.tranq0}} ppb"
@@ -89,6 +101,9 @@ chapters:
 
   - id: how-much
     title: "どれくらいあるのか"
+    claim: "約{{t.central}}トン。ただし、ごく薄く広がっています。"
+    lead: "これは月の表面から3メートルまでの、私たちの中心推定値です。最も豊かな場所でも、1平方キロメートルを3メートル掘って得られるのは50から100キログラムだけです。"
+    keyLabel: "ヘリウム3、緯度70°未満の月全体"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "1 km²あたり約50から100 kg"
@@ -99,7 +114,6 @@ chapters:
       ref: inventory
       format: "{n}トン"
       unit: "トン"
-      caption: "緯度70°未満の月の表層3 mにあるヘリウム3、中央推定値"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
@@ -115,6 +129,9 @@ chapters:
 
   - id: getting-it-out
     title: "どうやって取り出すのか"
+    claim: "1グラムのために、約{{dig.tranq}}トンの土が必要です。"
+    lead: "ゆるい土をすくい、約700 °Cに加熱して、出てくるガスを集めます。難しいのは規模で、わずかな量のために膨大な土が必要です。"
+    keyLabel: "ヘリウム3を1グラム得るために掘る土"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
       value: "約{{dig.tranq}}トン"
@@ -133,6 +150,9 @@ chapters:
 
   - id: who-wants-it
     title: "誰が、なぜ欲しがるのか"
+    claim: "まだ誰も集めていないのに、買い手はすでに契約しています。"
+    lead: "いまの需要は発電所ではなく、量子コンピューターや研究所の超低温冷凍機から来ています。地球で得られるのは年に数千リットルだけです。"
+    keyLabel: "合意された購入（BlueforsがInterluneから）"
     view: { layer: basemap, lat: 15, lon: -20, zoom: 1.2 }
     figure:
       value: "年間最大10,000リットル"
@@ -147,6 +167,9 @@ chapters:
 
   - id: fusion-power
     title: "地球の電力をまかなえるのか"
+    claim: "まだ誰も作っていない炉のための、燃料の候補です。"
+    lead: "ヘリウム3の核融合は放射性廃棄物が少ないものの、これで発電した炉はまだありません。世界の電力の10分の1をまかなうには、毎年数百平方キロメートルを掘る必要があります。"
+    keyLabel: "世界の電力の10%のために毎年掘る豊かな土"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "年間約500 km²"
@@ -165,6 +188,9 @@ chapters:
 
   - id: unknowns
     title: "まだわかっていないこと"
+    claim: "この地図は、わずか{{fitN}}か所の土にもとづいています。"
+    lead: "各地点を順に当てはめから外して試すと、幅に収まったのは{{cov.calN}}回中{{cov.cal}}回でした。極域と最も豊かな場所は、まだ試料がとられていません。"
+    keyLabel: "地図の調整に使った着陸地点"
     view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
     figure:
       value: "9地点"

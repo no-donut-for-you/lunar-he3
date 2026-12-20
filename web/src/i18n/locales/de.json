@@ -34,8 +34,6 @@
     "kicker": "Der Helium-3-Atlas des Mondes",
     "title": "Käufer haben schon für ein Gas unterschrieben, das noch niemand gesammelt hat.",
     "start": "Geschichte starten",
-    "end": "Jetzt selbst erkunden",
-    "endLead": "Eine offene, versionierte Referenz zu Helium-3, die jeder im Wettlauf ohne eigene Rakete nutzen kann, aktualisiert, sobald Missionen Ergebnisse liefern. Tippen Sie auf eine beliebige Stelle des Mondes, um zu sehen, was dort ist.",
     "legend": {
       "he3": "Helium-3, ppb",
       "tio2": "Titandioxid, Gew.-%",
@@ -47,10 +45,8 @@
     "progress": "Kapitel",
     "ogTitle": "Wo der Mond sein Helium-3 aufbewahrt",
     "sources": "Quellen",
-    "sourcesTitle": "Quellen zur Geschichte",
     "inMethod": "Auch in den Quellen der Methode",
     "titleEm": "noch niemand gesammelt hat",
-    "duration": "Etwa {min} Minuten, {n} Kapitel",
     "three": {
       "title": "In drei Zahlen",
       "he3Value": "Etwa {n} t",
@@ -62,8 +58,6 @@
       "priceLabel": "pro Liter Gas auf der Erde heute, laut Branchenberichten",
       "priceNote": "Ein offizieller Preis wird nicht veröffentlicht"
     },
-    "nextChapter": "Weiter: Kapitel {n}, {title}",
-    "endEm": "selbst",
     "openAtlas": "Atlas öffnen",
     "leadShort": "Helium-3 kühlt Quantencomputer und könnte eines Tages die Fusion antreiben. Auf dem Mond steckt es im Staub, sehr dünn verteilt. Helunar zeigt, wo es liegt und wie sicher wir sind.",
     "readStory": "Die Geschichte lesen · {min} Min.",
@@ -920,11 +914,9 @@
   },
   "nextStep": "Nächster Schritt",
   "story": {
-    "chapterOf": "Kapitel {n} / {total}",
+    "chapterOf": "Kapitel {n} von {total}",
     "minRead": "{n} Min. Lesezeit",
-    "railTitle": "Die Geschichte · {n} Kapitel",
     "minLeft": "noch {n} Min.",
-    "keyFigure": "Die Schlüsselzahl",
     "rangeTitle": "Unsere Spanne und was andere veröffentlicht haben",
     "legend": {
       "central": "Zentral",
@@ -934,39 +926,35 @@
       "measured": "Gemessener Boden"
     },
     "why": {
-      "title": "Warum eine Spanne und nicht eine Zahl?",
+      "title": "Warum das unsicher ist",
       "body": "Niemand hat Helium-3 auf dem ganzen Mond gemessen. Wir zeigen überall die niedrige, zentrale und hohe Schätzung, damit Sie eine Vermutung nie für eine Tatsache halten."
     },
     "map": {
-      "title": "Auf der Karte ansehen",
-      "place": "Atlas öffnen: {place}",
-      "whole": "Den ganzen Mond im Atlas öffnen"
+      "place": "{place} im Atlas ansehen",
+      "whole": "Im Atlas ansehen"
     },
     "prevChapter": "Vorheriges Kapitel",
-    "nextChapter": "Nächstes Kapitel",
-    "chip": "Geschichte {n}/{total}",
-    "readProgress": "Lesefortschritt",
-    "toEnd": "Wie es weitergeht",
     "end": {
-      "done": "Geschichte fertig · {n} von {total}",
-      "know": "Was Sie jetzt wissen",
-      "kicker": "Schritt 1 von 4 erledigt",
       "step": "Schritt {n}",
-      "recommended": "Empfohlen",
-      "atlasTitle": "Den Atlas erkunden",
-      "atlasBody": "Tippen Sie irgendwo auf den Mond, um die Schätzung, ihre Spanne und die Messungen in der Nähe zu sehen.",
-      "atlasCta": "Start: {place}",
-      "marketTitle": "Dem Markt folgen",
-      "marketBody": "Preis, Käufer, Verträge und die wichtigen Termine. Jede Zahl hat eine Quelle und ein Datum.",
-      "marketCta": "Preis und Meilensteine",
-      "learnTitle": "Die Wissenschaft prüfen",
-      "learnBody": "Die Formel, die {n} Kalibrierorte und die Datendateien, damit Sie selbst urteilen können."
+      "marketTitle": "Dem Markt folgen"
     },
-    "ahead": {
-      "kicker": "Was als Nächstes kommt",
-      "title": "Die nächsten Termine, die diese Karte ändern könnten",
-      "model": "Modell {model}"
-    }
+    "index": {
+      "title": "Helium-3 auf dem Mond, in {min} Minuten.",
+      "lead": "Ein Gedanke pro Kapitel, mit der Zahl dahinter und wie sicher wir sind.",
+      "on": "Sie sind bei Kapitel {n}.",
+      "continue": "Weiter mit Kapitel {n}",
+      "startOver": "Von vorn beginnen",
+      "nextKicker": "Als Nächstes"
+    },
+    "minShort": "{n} Min.",
+    "state": {
+      "read": "Gelesen",
+      "continue": "Weiterlesen"
+    },
+    "acc": {
+      "more": "Das ganze Kapitel lesen"
+    },
+    "next": "Weiter: {title}"
   },
   "method": {
     "model": "Modell {model}",

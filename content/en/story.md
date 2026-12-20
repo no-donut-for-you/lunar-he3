@@ -9,6 +9,9 @@ updated: 2026-12-20
 chapters:
   - id: sun-to-soil
     title: "From the Sun to the soil"
+    claim: "For billions of years, the Sun has fed helium into the Moon's dust."
+    lead: "The solar wind hits the bare Moon and gets stuck in its dust. About 1 in 2,400 of its helium atoms is the rare light form, helium-3."
+    keyLabel: "Helium-3 for each helium-4 atom, solar wind"
     view: { layer: basemap, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "about 1 in 2,400"
@@ -30,6 +33,9 @@ chapters:
 
   - id: why-titanium
     title: "Why titanium matters"
+    claim: "One dark mineral holds the helium best."
+    lead: "Ilmenite, rich in titanium, keeps 10 to 100 times more helium than other common Moon minerals. Satellites map titanium from orbit, so we can estimate helium-3 where no one has landed."
+    keyLabel: "Ilmenite compared with other minerals"
     view: { layer: tio2, lat: 8.5, lon: 31.4, zoom: 2 }
     figure:
       value: "10 to 100 times"
@@ -49,6 +55,9 @@ chapters:
 
   - id: old-soil
     title: "Old soil holds more"
+    claim: "The longer soil sits in the solar wind, the more it holds."
+    lead: "Old soil has collected helium for longer than fresh rock from young craters. Small impacts mix it down through the top few meters."
+    keyLabel: "Depth with about the same gas, Apollo drill cores"
     view: { layer: basemap, lat: 9.6, lon: -20.1, zoom: 2.2 }
     figure:
       value: "2 to 3 m"
@@ -67,6 +76,9 @@ chapters:
 
   - id: best-spots
     title: "Where the best spots are"
+    claim: "The richest plains hold about {{med.proc0}} to {{med.tranq0}} parts per billion."
+    lead: "Two dark, titanium-rich plains on the near side stand out: Mare Tranquillitatis and Oceanus Procellarum. These are our estimates, and the range at each point is wider."
+    keyLabel: "Median on the richest plains"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "about {{med.proc0}} to {{med.tranq0}} ppb"
@@ -96,6 +108,9 @@ chapters:
 
   - id: how-much
     title: "How much is there"
+    claim: "About {{t.central}} tonnes, spread very thin."
+    lead: "That is our central estimate for the top 3 meters of the Moon. Even in the richest places, a square kilometer dug 3 meters deep holds only 50 to 100 kilograms."
+    keyLabel: "Helium-3, whole Moon below 70°"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "about 50 to 100 kg per km²"
@@ -106,7 +121,6 @@ chapters:
       ref: inventory
       format: "{n} t"
       unit: "t"
-      caption: "helium-3 in the top 3 m, Moon below 70° latitude, central estimate"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
@@ -125,6 +139,9 @@ chapters:
 
   - id: getting-it-out
     title: "How you would get it out"
+    claim: "About {{dig.tranq}} tonnes of soil for one gram."
+    lead: "You would scoop up loose soil, heat it to about 700 °C and catch the gas that comes out. The hard part is the scale: huge amounts of soil for a tiny yield."
+    keyLabel: "Soil to dig for 1 gram of helium-3"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
       value: "about {{dig.tranq}} tonnes"
@@ -143,6 +160,9 @@ chapters:
 
   - id: who-wants-it
     title: "Who wants it and why"
+    claim: "Buyers have signed before anyone has collected any."
+    lead: "Today the demand comes from super-cold refrigerators for quantum computers and labs, not from power plants. Earth makes only thousands of liters a year."
+    keyLabel: "Agreed purchase, Bluefors from Interlune"
     view: { layer: basemap, lat: 15, lon: -20, zoom: 1.2 }
     figure:
       value: "up to 10,000 liters a year"
@@ -163,6 +183,9 @@ chapters:
 
   - id: fusion-power
     title: "Could it power the Earth?"
+    claim: "A possible fuel for a reactor nobody has built."
+    lead: "Helium-3 fusion would make little radioactive waste, but no reactor has produced power from it yet. A tenth of the world's electricity would mean digging hundreds of square kilometers a year."
+    keyLabel: "Rich soil to dig each year for 10% of world electricity"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "about 500 km² a year"
@@ -182,6 +205,9 @@ chapters:
 
   - id: unknowns
     title: "What we still don't know"
+    claim: "The map rests on soil from only {{fitN}} places."
+    lead: "When each site was left out of the fit in turn, the range held it {{cov.cal}} times out of {{cov.calN}}. The poles and the richest spots have never been sampled."
+    keyLabel: "Landing sites the map is tuned to"
     view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
     figure:
       value: "9 sites"

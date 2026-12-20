@@ -9,6 +9,9 @@ updated: 2026-12-20
 chapters:
   - id: sun-to-soil
     title: "Del Sol al suelo"
+    claim: "Durante miles de millones de años, el Sol ha llevado helio al polvo de la Luna."
+    lead: "El viento solar choca con la Luna desprotegida y queda atrapado en su polvo. Cerca de 1 de cada 2400 de sus átomos de helio es la forma ligera y rara, el helio-3."
+    keyLabel: "Helio-3 por cada átomo de helio-4, viento solar"
     view: { layer: basemap, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "alrededor de 1 de cada 2400"
@@ -31,6 +34,9 @@ chapters:
 
   - id: why-titanium
     title: "Por qué importa el titanio"
+    claim: "Un mineral oscuro retiene mejor el helio."
+    lead: "La ilmenita, rica en titanio, guarda de 10 a 100 veces más helio que otros minerales comunes de la Luna. Los satélites miden el titanio desde la órbita, así que podemos estimar el helio-3 donde nadie ha aterrizado."
+    keyLabel: "Ilmenita frente a otros minerales"
     view: { layer: tio2, lat: 8.5, lon: 31.4, zoom: 2 }
     figure:
       value: "de 10 a 100 veces"
@@ -51,6 +57,9 @@ chapters:
 
   - id: old-soil
     title: "El suelo antiguo guarda más"
+    claim: "Cuanto más tiempo pasa el suelo bajo el viento solar, más guarda."
+    lead: "El suelo antiguo lleva más tiempo acumulando helio que la roca fresca de los cráteres jóvenes. Los pequeños impactos lo mezclan en los primeros metros."
+    keyLabel: "Profundidad con casi el mismo gas, núcleos del Apolo"
     view: { layer: basemap, lat: 9.6, lon: -20.1, zoom: 2.2 }
     figure:
       value: "de 2 a 3 m"
@@ -69,6 +78,9 @@ chapters:
 
   - id: best-spots
     title: "Dónde están los mejores lugares"
+    claim: "Las llanuras más ricas tienen unas {{med.proc0}} a {{med.tranq0}} partes por mil millones."
+    lead: "Dos llanuras oscuras y ricas en titanio destacan en la cara visible: Mare Tranquillitatis y Oceanus Procellarum. Son estimaciones nuestras, y el intervalo en cada punto es más amplio."
+    keyLabel: "Mediana en las llanuras más ricas"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "unos {{med.proc0}} a {{med.tranq0}} ppb"
@@ -100,6 +112,9 @@ chapters:
 
   - id: how-much
     title: "Cuánto hay"
+    claim: "Unas {{t.central}} toneladas, muy repartidas."
+    lead: "Es nuestra estimación central para los 3 metros superiores de la Luna. Incluso en los mejores lugares, un kilómetro cuadrado excavado a 3 metros guarda solo de 50 a 100 kilogramos."
+    keyLabel: "Helio-3, toda la Luna por debajo de 70°"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "unos 50 a 100 kg por km²"
@@ -110,7 +125,6 @@ chapters:
       ref: inventory
       format: "{n} t"
       unit: "t"
-      caption: "helio-3 en los 3 m superiores, Luna por debajo de 70° de latitud, estimación central"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
@@ -131,6 +145,9 @@ chapters:
 
   - id: getting-it-out
     title: "Cómo se extraería"
+    claim: "Unas {{dig.tranq}} toneladas de suelo por cada gramo."
+    lead: "Habría que recoger suelo suelto, calentarlo a unos 700 °C y capturar el gas que sale. Lo difícil es la escala: enormes cantidades de suelo para un rendimiento mínimo."
+    keyLabel: "Suelo a excavar por 1 gramo de helio-3"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
       value: "unas {{dig.tranq}} toneladas"
@@ -150,6 +167,9 @@ chapters:
 
   - id: who-wants-it
     title: "Quién lo quiere y por qué"
+    claim: "Ya hay compradores con contrato, y nadie ha recogido nada."
+    lead: "Hoy la demanda viene de refrigeradores muy fríos para computadoras cuánticas y laboratorios, no de centrales eléctricas. En la Tierra solo se obtienen miles de litros al año."
+    keyLabel: "Compra acordada, Bluefors a Interlune"
     view: { layer: basemap, lat: 15, lon: -20, zoom: 1.2 }
     figure:
       value: "hasta 10.000 litros al año"
@@ -164,6 +184,9 @@ chapters:
 
   - id: fusion-power
     title: "¿Podría dar energía a la Tierra?"
+    claim: "Un posible combustible para un reactor que nadie ha construido."
+    lead: "La fusión con helio-3 dejaría pocos residuos radiactivos, pero ningún reactor ha producido energía con él. Un décimo de la electricidad mundial exigiría excavar cientos de kilómetros cuadrados al año."
+    keyLabel: "Suelo rico a excavar al año para el 10 % de la electricidad mundial"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "unos 500 km² al año"
@@ -184,6 +207,9 @@ chapters:
 
   - id: unknowns
     title: "Lo que aún no sabemos"
+    claim: "El mapa se basa en suelo de solo {{fitN}} lugares."
+    lead: "Al dejar fuera del ajuste cada lugar por turno, el intervalo acertó {{cov.cal}} de {{cov.calN}} veces. Los polos y los puntos más ricos nunca se han muestreado."
+    keyLabel: "Sitios de alunizaje con los que se ajusta el mapa"
     view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
     figure:
       value: "9 lugares"

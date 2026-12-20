@@ -7,7 +7,7 @@ const kind = z.enum(['measured', 'modelled', 'claimed']);
 /** Story key figure: kind, a short line for the rail, and a range (inline, or ref: inventory | site:<validation name>). */
 const key = z.object({
   short: z.string().optional(), kind, ref: z.string().optional(), format: z.string().optional(), unit: z.string().optional(),
-  caption: z.string().optional(), rangeCaption: z.string().optional(), measured: z.string().optional(),
+  rangeCaption: z.string().optional(), measured: z.string().optional(),
   range: z.object({ low: z.number(), central: z.number(), high: z.number(), min: z.number().optional(), max: z.number().optional() }).optional(),
   marks: z.array(z.object({ value: z.number(), kind: z.enum(['measured', 'published', 'mean']), label: z.string().optional() })).optional(),
 });
@@ -25,7 +25,7 @@ const docs = defineCollection({
     // YAML reads 2026-12-19 as a Date; keep it as the ISO day, never Date.toString().
     updated: z.union([z.date(), z.string()]).transform((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v)).optional(),
     chapters: z.array(z.object({
-      id: z.string(), title: z.string(), body: z.string(),
+      id: z.string(), title: z.string(), body: z.string(), claim: z.string(), lead: z.string(), keyLabel: z.string(),
       view: z.object({ layer: z.string(), lat: z.number(), lon: z.number(), zoom: z.number() }).partial().optional(),
       figure: z.object({ value: z.string(), label: z.string(), sources: src }).optional(),
       key: key.optional(), map: map.optional(),

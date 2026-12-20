@@ -9,6 +9,9 @@ updated: 2026-12-20
 chapters:
   - id: sun-to-soil
     title: "Du Soleil jusqu’au sol"
+    claim: "Depuis des milliards d’années, le Soleil dépose de l’hélium dans la poussière lunaire."
+    lead: "Le vent solaire frappe la Lune sans protection et reste piégé dans sa poussière. Environ 1 de ses atomes d’hélium sur 2 400 est la forme légère et rare, l’hélium 3."
+    keyLabel: "Hélium 3 par atome d’hélium 4, vent solaire"
     view: { layer: basemap, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "environ 1 sur 2 400"
@@ -31,6 +34,9 @@ chapters:
 
   - id: why-titanium
     title: "Pourquoi le titane compte"
+    claim: "Un minéral sombre retient le mieux l’hélium."
+    lead: "L’ilménite, riche en titane, garde 10 à 100 fois plus d’hélium que les autres minéraux lunaires courants. Les satellites cartographient le titane depuis l’orbite : on peut donc estimer l’hélium 3 là où personne ne s’est posé."
+    keyLabel: "L’ilménite face aux autres minéraux"
     view: { layer: tio2, lat: 8.5, lon: 31.4, zoom: 2 }
     figure:
       value: "de 10 à 100 fois"
@@ -51,6 +57,9 @@ chapters:
 
   - id: old-soil
     title: "Un sol ancien en contient plus"
+    claim: "Plus un sol reste exposé au vent solaire, plus il en contient."
+    lead: "Un sol ancien accumule l’hélium depuis plus longtemps que la roche fraîche des cratères jeunes. De petits impacts le mélangent sur les premiers mètres."
+    keyLabel: "Profondeur avec à peu près autant de gaz, carottes Apollo"
     view: { layer: basemap, lat: 9.6, lon: -20.1, zoom: 2.2 }
     figure:
       value: "de 2 à 3 m"
@@ -70,6 +79,9 @@ chapters:
 
   - id: best-spots
     title: "Où sont les meilleurs endroits"
+    claim: "Les plaines les plus riches contiennent environ {{med.proc0}} à {{med.tranq0}} parties par milliard."
+    lead: "Deux plaines sombres et riches en titane ressortent sur la face visible : la mer de la Tranquillité et l’océan des Tempêtes. Ce sont nos estimations, et la fourchette en chaque point est plus large."
+    keyLabel: "Médiane sur les plaines les plus riches"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "environ {{med.proc0}} à {{med.tranq0}} ppb"
@@ -101,6 +113,9 @@ chapters:
 
   - id: how-much
     title: "Quelle quantité"
+    claim: "Environ {{t.central}} tonnes, très dispersées."
+    lead: "C’est notre estimation centrale pour les 3 premiers mètres de la Lune. Même aux meilleurs endroits, un kilomètre carré creusé sur 3 mètres n’en contient que 50 à 100 kilogrammes."
+    keyLabel: "Hélium 3, toute la Lune sous 70°"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "environ 50 à 100 kg par km²"
@@ -111,7 +126,6 @@ chapters:
       ref: inventory
       format: "{n} t"
       unit: "t"
-      caption: "hélium 3 dans les 3 premiers mètres, Lune en deçà de 70° de latitude, estimation centrale"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
@@ -132,6 +146,9 @@ chapters:
 
   - id: getting-it-out
     title: "Comment l’extraire"
+    claim: "Environ {{dig.tranq}} tonnes de sol pour un gramme."
+    lead: "Il faudrait ramasser le sol meuble, le chauffer à environ 700 °C et capter le gaz qui s’en échappe. Le plus dur, c’est l’échelle : d’énormes quantités de sol pour un rendement minuscule."
+    keyLabel: "Sol à creuser pour 1 gramme d’hélium 3"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
       value: "environ {{dig.tranq}} tonnes"
@@ -152,6 +169,9 @@ chapters:
 
   - id: who-wants-it
     title: "Qui le veut, et pourquoi"
+    claim: "Des acheteurs ont signé avant que quiconque en ait récolté."
+    lead: "Aujourd’hui, la demande vient de réfrigérateurs très froids pour les ordinateurs quantiques et les laboratoires, pas des centrales. Sur Terre, seuls quelques milliers de litres sont disponibles chaque année."
+    keyLabel: "Achat convenu, Bluefors auprès d’Interlune"
     view: { layer: basemap, lat: 15, lon: -20, zoom: 1.2 }
     figure:
       value: "jusqu’à 10 000 litres par an"
@@ -166,6 +186,9 @@ chapters:
 
   - id: fusion-power
     title: "Pourrait-il alimenter la Terre ?"
+    claim: "Un combustible possible pour un réacteur que personne n’a construit."
+    lead: "La fusion à l’hélium 3 produirait peu de déchets radioactifs, mais aucun réacteur n’en a encore tiré d’électricité. Un dixième de l’électricité mondiale demanderait de creuser des centaines de kilomètres carrés par an."
+    keyLabel: "Sol riche à creuser par an pour 10 % de l’électricité mondiale"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "environ 500 km² par an"
@@ -186,6 +209,9 @@ chapters:
 
   - id: unknowns
     title: "Ce que nous ignorons encore"
+    claim: "La carte repose sur le sol de seulement {{fitN}} sites."
+    lead: "En retirant chaque site de l’ajustement tour à tour, la fourchette l’a contenu {{cov.cal}} fois sur {{cov.calN}}. Les pôles et les zones les plus riches n’ont jamais été échantillonnés."
+    keyLabel: "Sites d’atterrissage sur lesquels la carte est calée"
     view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
     figure:
       value: "9 sites"

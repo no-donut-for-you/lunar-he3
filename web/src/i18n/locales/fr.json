@@ -34,8 +34,6 @@
     "kicker": "L’atlas de l’hélium 3 sur la Lune",
     "title": "Des acheteurs ont déjà signé pour un gaz que personne n’a récolté.",
     "start": "Lire le récit",
-    "end": "À vous d’explorer",
-    "endLead": "Une référence ouverte et versionnée sur l’hélium 3, que chacun dans cette course peut utiliser sans fusée, mise à jour à mesure que les missions livrent leurs résultats. Touchez n’importe quel point de la Lune pour voir ce qui s’y trouve.",
     "legend": {
       "he3": "Hélium 3, ppb",
       "tio2": "Dioxyde de titane, % en masse",
@@ -47,10 +45,8 @@
     "progress": "Chapitres du récit",
     "ogTitle": "Où la Lune garde son hélium 3",
     "sources": "Sources",
-    "sourcesTitle": "Sources du récit",
     "inMethod": "Aussi dans les sources de la méthode",
     "titleEm": "personne n’a récolté",
-    "duration": "Environ {min} minutes, {n} chapitres",
     "three": {
       "title": "En trois chiffres",
       "he3Value": "Environ {n} t",
@@ -62,8 +58,6 @@
       "priceLabel": "par litre de gaz sur Terre aujourd’hui, selon le secteur",
       "priceNote": "Aucun prix officiel n’est publié"
     },
-    "nextChapter": "Suivant : chapitre {n}, {title}",
-    "endEm": "explorer",
     "openAtlas": "Ouvrir l’atlas",
     "leadShort": "L’hélium-3 refroidit les ordinateurs quantiques et pourrait un jour alimenter la fusion. Sur la Lune, il se trouve dans la poussière, très dispersé. Helunar montre où, et avec quelle certitude.",
     "readStory": "Lire le récit · {min} min",
@@ -920,11 +914,9 @@
   },
   "nextStep": "Étape suivante",
   "story": {
-    "chapterOf": "Chapitre {n} / {total}",
+    "chapterOf": "Chapitre {n} sur {total}",
     "minRead": "{n} min de lecture",
-    "railTitle": "Le récit · {n} chapitres",
     "minLeft": "Encore {n} min",
-    "keyFigure": "Le chiffre clé",
     "rangeTitle": "Notre fourchette, et ce que d’autres ont publié",
     "legend": {
       "central": "Centrale",
@@ -934,39 +926,35 @@
       "measured": "Sol mesuré"
     },
     "why": {
-      "title": "Pourquoi une fourchette et pas un seul chiffre ?",
+      "title": "Pourquoi c’est incertain",
       "body": "Personne n’a mesuré l’hélium 3 sur toute la Lune. Nous montrons partout l’estimation basse, centrale et haute, pour que vous ne preniez jamais une hypothèse pour un fait."
     },
     "map": {
-      "title": "Voir sur la carte",
-      "place": "Ouvrir l’atlas : {place}",
-      "whole": "Ouvrir toute la Lune dans l’atlas"
+      "place": "Voir {place} dans l’atlas",
+      "whole": "Voir dans l’atlas"
     },
     "prevChapter": "Chapitre précédent",
-    "nextChapter": "Chapitre suivant",
-    "chip": "Récit {n}/{total}",
-    "readProgress": "Progression de la lecture",
-    "toEnd": "Où aller ensuite",
     "end": {
-      "done": "Récit terminé · {n} sur {total}",
-      "know": "Ce que vous savez maintenant",
-      "kicker": "Étape 1 sur 4 terminée",
       "step": "Étape {n}",
-      "recommended": "Recommandé",
-      "atlasTitle": "Explorer l’atlas",
-      "atlasBody": "Touchez n’importe quel point de la Lune pour voir l’estimation, sa fourchette et ce qui a été mesuré à proximité.",
-      "atlasCta": "Commencer : {place}",
-      "marketTitle": "Suivre le marché",
-      "marketBody": "Prix, acheteurs, contrats et dates à surveiller. Chaque chiffre a une source et une date.",
-      "marketCta": "Prix et étapes clés",
-      "learnTitle": "Vérifier la science",
-      "learnBody": "La formule, les {n} sites de calibration et les fichiers de données, pour juger par vous-même."
+      "marketTitle": "Suivre le marché"
     },
-    "ahead": {
-      "kicker": "La suite",
-      "title": "Les prochaines dates qui pourraient changer cette carte",
-      "model": "Modèle {model}"
-    }
+    "index": {
+      "title": "L’hélium 3 sur la Lune, en {min} minutes.",
+      "lead": "Une idée par chapitre, avec le chiffre qui la soutient et notre degré de certitude.",
+      "on": "Vous en êtes au chapitre {n}.",
+      "continue": "Reprendre au chapitre {n}",
+      "startOver": "Recommencer",
+      "nextKicker": "Ensuite"
+    },
+    "minShort": "{n} min",
+    "state": {
+      "read": "Lu",
+      "continue": "Reprendre"
+    },
+    "acc": {
+      "more": "Lire tout le chapitre"
+    },
+    "next": "Suivant : {title}"
   },
   "method": {
     "model": "Modèle {model}",

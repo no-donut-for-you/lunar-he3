@@ -1,56 +1,63 @@
 ---
 import Base from '@/layouts/Base.astro';
-import StoryGlobe from '@/story/StoryGlobe';
-import Rail from '@/story/Rail';
-import Hero from '@/story/Hero.astro';
-import Chapter from '@/story/Chapter.astro';
-import StoryBar from '@/story/StoryBar.astro';
-import End from '@/story/End.astro';
-import { globeSetup, minutes, storyChapters } from '@/story/page';
-import { fitSites, type ChapterIn } from '@/story/data';
-import { sourceIds, storySources } from '@/story/sources';
+import NextStep from '@/components/ui/NextStep.astro';
+import ChapterList from '@/story/ChapterList.astro';
+import { chapterHref, minutes } from '@/story/page';
+import { loadStory } from '@/story/load';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { translator } from '@/i18n/t';
 import { href } from '@/i18n/paths';
-import { getDoc } from '@/i18n/docs';
-import '@/story/chapter.css';
 
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
-const story = await getDoc(locale, 'story');
-const raw = (story?.data.chapters ?? []) as ChapterIn[];
-const chapters = storyChapters(raw, t, locale);
-const { images, views, legends } = globeSetup(raw, t, locale);
-const total = chapters.length;
+const { chapters } = await loadStory(locale, t);
 const totalMin = minutes(chapters.reduce((s, c) => s + c.secs, 0));
-const methodHref = href(locale, 'learn/method');
-const methodDoc = await getDoc(locale, 'methodology');
-const sources = storySources(story?.rendered?.html ?? '', { ids: sourceIds(methodDoc?.rendered?.html ?? ''), href: methodHref, label: t('home.inMethod') });
-const rail = chapters.map((c) => ({ n: c.n, title: c.title, short: c.key?.short ?? '', secs: c.secs }));
+const first = chapterHref(locale, 1);
 ---
 <Base locale={locale} title={t('nav.home')} description={t('nav.desc.story')}>
-  <StoryBar t={t} total={total} />
-  <section id="story" class="story">
-    <div class="globe-col">
-      <StoryGlobe client:idle views={views} images={images} label={t('meta.tagline')} legends={legends} />
-    </div>
-    <Hero t={t} chapters={chapters} minutes={totalMin} />
-    <aside class="rail-col">
-      <Rail items={rail} title={t('story.railTitle', { n: total })} leftTpl={t('story.minLeft', { n: '{n}' })} label={t('story.railTitle', { n: total })} />
-    </aside>
-    <ol class="chapters">
-      {chapters.map((c, i) => <Chapter t={t} c={c} total={total} prev={chapters[i - 1]} next={chapters[i + 1]} known={sources.ids} methodHref={methodHref} />)}
-    </ol>
-  </section>
-  <End t={t} locale={locale} chapters={chapters} sites={fitSites()} />
-  {sources.html && (
-    <section class="story-sources wrap" aria-labelledby="story-sources">
-      <h2 id="story-sources">{t('home.sourcesTitle')}</h2>
-      <div class="list" set:html={sources.html} />
-    </section>
-  )}
+  <div class="wrap wide sx">
+    <header class="sx-head" data-story-index data-total={chapters.length}>
+      <p class="sx-kicker">{t('home.storyKicker')}</p>
+      <h1 class="display sx-title">{t('story.index.title', { min: totalMin })}</h1>
+      <p class="sx-lead">{t('story.index.lead')}<br /><span data-on data-tpl={t('story.index.on', { n: '{n}' })}></span></p>
+      <div class="sx-cta">
+        <a class="btn btn-primary btn-arrow" href={first} data-start>{t('home.start')}</a>
+        <a class="btn btn-accent btn-arrow" href={first} data-continue data-tpl={t('story.index.continue', { n: '{n}' })} data-href={`${href(locale, 'story')}{n}/`} hidden></a>
+        <a class="btn" href={first} data-over hidden>{t('story.index.startOver')}</a>
+      </div>
+    </header>
+    <ChapterList t={t} locale={locale} chapters={chapters} />
+    <NextStep kicker={t('story.index.nextKicker')} title={t('home.openAtlas')} body={t('home.next.body')} href={href(locale, 'atlas')} cta={t('home.openAtlas')} />
+  </div>
 </Base>
-<script>
-  import '@/story/progress';
+<script is:inline>
+  // Old links to /story/#chapter-N land on the chapter's own page.
+  var m = /^#chapter-(\d)$/.exec(location.hash);
+  if (m) location.replace(m[1] + '/');
 </script>
+<script>
+  import { loadProgress, resetProgress, stateOf } from '@/story/progress';
+  const p = loadProgress();
+  document.querySelectorAll<HTMLElement>('[data-row]').forEach((el) => { el.dataset.state = stateOf(p, Number(el.dataset.row)); });
+  if (p.at) {
+    const $ = (s: string) => document.querySelector<HTMLElement>(s);
+    const cont = $('[data-continue]') as HTMLAnchorElement | null, on = $('[data-on]');
+    const fill = (s = '') => s.replace('{n}', String(p.at));
+    if (cont) { cont.textContent = fill(cont.dataset.tpl); cont.href = fill(cont.dataset.href); cont.hidden = false; }
+    if (on) on.textContent = fill(on.dataset.tpl);
+    $('[data-start]')?.setAttribute('hidden', '');
+    const over = $('[data-over]');
+    if (over) { over.hidden = false; over.addEventListener('click', resetProgress); }
+  }
+</script>
+<style>
+  .wrap.sx { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
+  .sx-head { padding-block: clamp(48px, 5.5vw, 80px) var(--s-7); }
+  .sx-kicker { font-size: var(--fs-small); color: var(--text-2); margin: 0 0 var(--s-3); }
+  .sx-title { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem); margin: 0 0 var(--s-5); }
+  .sx-lead { color: var(--text-2); font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); max-width: 60ch; margin: 0; }
+  .sx-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-6); }
+  .sx-cta [hidden] { display: none; }
+  @media (min-width: 1800px) { .wrap.sx { max-width: 2000px; padding-inline: 80px; } }
+</style>

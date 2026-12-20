@@ -9,6 +9,9 @@ updated: 2026-12-20
 chapters:
   - id: sun-to-soil
     title: "태양에서 흙으로"
+    claim: "수십억 년 동안 태양은 달의 먼지에 헬륨을 쌓아 왔습니다."
+    lead: "태양풍은 보호막 없는 달 표면에 부딪혀 먼지 속에 갇힙니다. 그 헬륨 원자 약 2,400개 중 1개가 희귀한 가벼운 형태인 헬륨-3입니다."
+    keyLabel: "태양풍의 헬륨-4 원자 1개당 헬륨-3"
     view: { layer: basemap, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "약 2,400개 중 1개"
@@ -29,6 +32,9 @@ chapters:
 
   - id: why-titanium
     title: "티타늄이 중요한 이유"
+    claim: "헬륨을 가장 잘 붙잡는 것은 어두운 광물입니다."
+    lead: "티타늄이 풍부한 일메나이트는 다른 흔한 달 광물보다 헬륨을 10배에서 100배 더 잘 붙잡습니다. 위성이 궤도에서 티타늄을 측정하므로, 아무도 착륙하지 않은 곳의 헬륨-3도 추정할 수 있습니다."
+    keyLabel: "다른 광물과 비교한 일메나이트"
     view: { layer: tio2, lat: 8.5, lon: 31.4, zoom: 2 }
     figure:
       value: "10배에서 100배"
@@ -48,6 +54,9 @@ chapters:
 
   - id: old-soil
     title: "오래된 흙일수록 더 많습니다"
+    claim: "태양풍을 오래 받은 흙일수록 더 많이 담고 있습니다."
+    lead: "오래된 흙은 젊은 크레이터의 새 암석보다 더 오래 헬륨을 모았습니다. 작은 충돌이 이를 표면 아래 몇 미터까지 섞습니다."
+    keyLabel: "가스 양이 거의 같은 깊이, 아폴로 시추 코어"
     view: { layer: basemap, lat: 9.6, lon: -20.1, zoom: 2.2 }
     figure:
       value: "2에서 3 m"
@@ -65,6 +74,9 @@ chapters:
 
   - id: best-spots
     title: "가장 좋은 곳은 어디일까"
+    claim: "가장 풍부한 평원은 약 {{med.proc0}}에서 {{med.tranq0}} ppb(질량 기준 10억분의 1)입니다."
+    lead: "앞면에서는 티타늄이 풍부한 어두운 평원 두 곳, 고요의 바다와 폭풍의 대양이 두드러집니다. 이는 우리의 추정치이며, 각 지점의 범위는 더 넓습니다."
+    keyLabel: "가장 풍부한 평원의 중앙값"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "약 {{med.proc0}}에서 {{med.tranq0}} ppb"
@@ -92,6 +104,9 @@ chapters:
 
   - id: how-much
     title: "얼마나 있을까"
+    claim: "약 {{t.central}}톤, 아주 얇게 퍼져 있습니다."
+    lead: "달 표면 3미터 깊이까지에 대한 우리의 중심 추정치입니다. 가장 풍부한 곳에서도 1제곱킬로미터를 3미터 깊이로 파면 50에서 100킬로그램뿐입니다."
+    keyLabel: "헬륨-3, 위도 70° 아래 달 전체"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:
       value: "km²당 약 50에서 100 kg"
@@ -102,7 +117,6 @@ chapters:
       ref: inventory
       format: "{n}톤"
       unit: "톤"
-      caption: "위도 70° 아래 달의 표층 3 m 헬륨-3, 중앙 추정값"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
@@ -119,6 +133,9 @@ chapters:
 
   - id: getting-it-out
     title: "어떻게 꺼낼까"
+    claim: "1그램에 약 {{dig.tranq}}톤의 흙이 필요합니다."
+    lead: "느슨한 흙을 퍼 올려 약 700 °C로 가열하고, 나오는 가스를 모읍니다. 어려운 점은 규모로, 아주 적은 양을 위해 막대한 흙이 필요합니다."
+    keyLabel: "헬륨-3 1그램을 위해 파야 할 흙"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
       value: "약 {{dig.tranq}}톤"
@@ -137,6 +154,9 @@ chapters:
 
   - id: who-wants-it
     title: "누가, 왜 원할까"
+    claim: "아직 아무도 모으지 않았는데, 구매자들은 이미 계약했습니다."
+    lead: "오늘날 수요는 발전소가 아니라 양자컴퓨터와 연구실의 초저온 냉각기에서 나옵니다. 지구에서는 해마다 수천 리터만 얻을 수 있습니다."
+    keyLabel: "합의된 구매, Bluefors가 Interlune에서"
     view: { layer: basemap, lat: 15, lon: -20, zoom: 1.2 }
     figure:
       value: "연간 최대 10,000리터"
@@ -151,6 +171,9 @@ chapters:
 
   - id: fusion-power
     title: "지구에 전력을 공급할 수 있을까"
+    claim: "아직 아무도 만들지 않은 원자로를 위한 연료 후보입니다."
+    lead: "헬륨-3 핵융합은 방사성 폐기물이 적지만, 이것으로 전력을 생산한 원자로는 아직 없습니다. 세계 전력의 10분의 1을 공급하려면 해마다 수백 제곱킬로미터를 파야 합니다."
+    keyLabel: "세계 전력 10%를 위해 해마다 파야 할 풍부한 흙"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "연간 약 500 km²"
@@ -169,6 +192,9 @@ chapters:
 
   - id: unknowns
     title: "아직 모르는 것"
+    claim: "이 지도는 단 {{fitN}}곳의 흙에 기반합니다."
+    lead: "각 지점을 차례로 맞춤에서 빼고 시험했을 때, 범위는 {{cov.calN}}번 중 {{cov.cal}}번 맞았습니다. 극지방과 가장 풍부한 곳은 아직 시료를 채취한 적이 없습니다."
+    keyLabel: "지도를 맞춘 착륙 지점"
     view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
     figure:
       value: "9곳"

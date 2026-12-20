@@ -2,12 +2,10 @@
 import NumberKind from '@/components/ui/NumberKind.astro';
 import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
-import { href } from '@/i18n/paths';
-import { pad2, type StoryChapter } from '@/story/page';
+import { chapterHref, pad2, type StoryChapter } from '@/story/page';
 /** The nine chapters as a 3 x 3 grid without cards: line on top, number, kind mark, title, key figure. Each opens its chapter. */
 interface Props { t: T; locale: Locale; chapters: StoryChapter[] }
 const { t, locale, chapters } = Astro.props;
-const story = href(locale, 'story');
 ---
 <section class="story-grid" aria-labelledby="story-grid-title">
   <div class="sgr-head">
@@ -20,7 +18,7 @@ const story = href(locale, 'story');
   <ol class="sgr-list">
     {chapters.map((c) => (
       <li>
-        <a href={`${story}#chapter-${c.n}`}>
+        <a href={chapterHref(locale, c.n)}>
           <span class="sgr-top"><span class="sgr-n">{pad2(c.n)}</span>{c.key && <span class={`kind kind-${c.key.kind} sgr-kind`} title={t(`kind.hint.${c.key.kind}`)}><span class="sr-only">{t(`kind.${c.key.kind}`)}</span></span>}</span>
           <span class="sgr-title">{c.title}</span>
           {c.key && <span class="sgr-fig">{c.key.short}</span>}

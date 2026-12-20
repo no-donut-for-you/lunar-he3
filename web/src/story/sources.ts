@@ -6,18 +6,17 @@ export function sourceIds(html: string): Set<string> {
 }
 
 /**
- * The story's "# Sources" list as HTML with an anchor per source id (story-src-S3), plus the ids found.
- * Each id is listed once; when the method page lists the same source under the same id, the entry links there.
+ * The story's "# Sources" list, one entry (inner HTML, without the id) per source id, so each chapter lists its own.
+ * When the method page lists the same source under the same id, the entry links there.
  */
-export function storySources(html: string, method?: { ids: Set<string>; href: string; label: string }) {
+export function sourceEntries(html: string, method?: { ids: Set<string>; href: string; label: string }) {
   const at = html.search(/<h1[^>]*>/);
-  if (at < 0) return { html: '', ids: new Set<string>() };
-  const ids = new Set<string>();
-  const list = html.slice(at).replace(/<h1[^>]*>[\s\S]*?<\/h1>/, '').replace(ITEM, (_, id: string, rest: string) => {
-    if (ids.has(id)) return '';
-    ids.add(id);
+  const out = new Map<string, string>();
+  if (at < 0) return out;
+  for (const [, id, rest] of html.slice(at).matchAll(ITEM)) {
+    if (out.has(id)) continue;
     const link = method?.ids.has(id) ? ` <a class="in-method" href="${method.href}#src-${id}">${method.label}</a>` : '';
-    return `<li id="story-src-${id}"><strong>${id}</strong>${rest}${link}</li>`;
-  });
-  return { html: list, ids };
+    out.set(id, `${rest.trim()}${link}`);
+  }
+  return out;
 }

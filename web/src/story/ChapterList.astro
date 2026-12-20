@@ -1,0 +1,47 @@
+---
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { chapterHref, minutes, pad2, type StoryChapter } from './page';
+/** The nine chapters in thin rows: number, state mark, title, key figure, then "Read", "Continue" or the reading time.
+ * The state (data-state) comes from localStorage on the client; without it every row reads as next. */
+interface Props { t: T; locale: Locale; chapters: StoryChapter[] }
+const { t, locale, chapters } = Astro.props;
+---
+<ol class="cl">
+  {chapters.map((c) => (
+    <li data-row={c.n} data-state="next">
+      <a href={chapterHref(locale, c.n)}>
+        <span class="cl-n">{pad2(c.n)}</span>
+        <span class="cl-mark" aria-hidden="true"></span>
+        <span class="cl-t">{c.title}</span>
+        <span class="cl-f">{c.key?.short}</span>
+        <span class="cl-s">
+          <span class="s-next">{t('story.minShort', { n: minutes(c.secs) })}</span>
+          <span class="s-read">{t('story.state.read')}</span>
+          <span class="s-current">{t('story.state.continue')}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ol>
+<style>
+  .cl { list-style: none; margin: 0 0 var(--s-9); padding: 0; max-width: 1048px; border-top: 1px solid var(--line); }
+  .cl li { border-bottom: 1px solid var(--line); }
+  .cl a { display: grid; grid-template-columns: 56px 28px minmax(0, 1fr) minmax(0, 0.62fr) 88px; align-items: center; column-gap: var(--s-4); min-height: 68px; padding-inline: var(--s-4); text-decoration: none; color: var(--text); }
+  .cl a:hover .cl-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .cl-n { font-family: var(--mono); font-size: var(--fs-small); color: var(--muted); }
+  .cl-mark { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; }
+  .cl-t { font-family: var(--display); font-weight: 600; font-size: 1.3125rem; letter-spacing: -0.02em; line-height: 1.25; padding-block: var(--s-3); }
+  .cl-f { color: var(--text-2); font-size: var(--fs-ui); font-variant-numeric: tabular-nums; }
+  .cl-s { text-align: end; font-size: var(--fs-small); color: var(--muted); }
+  .cl-s > span { display: none; }
+  [data-state='next'] .s-next, [data-state='read'] .s-read, [data-state='current'] .s-current { display: inline; }
+  [data-state='read'] .cl-mark { background: var(--text); border-color: var(--text); }
+  [data-state='read'] .cl-mark::before { content: ""; width: 9px; height: 5px; border: solid var(--bg); border-width: 0 0 1.75px 1.75px; transform: translateY(-1px) rotate(-45deg); }
+  [data-state='current'] .cl-mark { border: 2px solid var(--accent); }
+  [data-state='current'] .s-current { color: var(--accent); }
+  @media (max-width: 760px) {
+    .cl a { grid-template-columns: 32px 24px minmax(0, 1fr) auto; grid-template-areas: 'n m t s' 'n m f s'; row-gap: 2px; padding-block: var(--s-3); padding-inline: 0; }
+    .cl-n { grid-area: n; } .cl-mark { grid-area: m; width: 20px; height: 20px; } .cl-t { grid-area: t; font-size: 1.125rem; padding: 0; } .cl-f { grid-area: f; font-size: var(--fs-small); } .cl-s { grid-area: s; }
+  }
+</style>
