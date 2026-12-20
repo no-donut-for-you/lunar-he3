@@ -1,0 +1,42 @@
+---
+import Base from '@/layouts/Base.astro';
+import HomeHero from '@/home/HomeHero.astro';
+import ThreeNumbers from '@/home/ThreeNumbers.astro';
+import StoryGrid from '@/home/StoryGrid.astro';
+import NextStep from '@/components/ui/NextStep.astro';
+import { globeSetup, minutes, storyChapters } from '@/story/page';
+import type { ChapterIn } from '@/story/data';
+import { localeByPath, localeStaticPaths } from '@/i18n/config';
+import { translator } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import { getDoc } from '@/i18n/docs';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = localeByPath(Astro.params.locale as string);
+const t = translator(locale);
+const story = await getDoc(locale, 'story');
+const raw = (story?.data.chapters ?? []) as ChapterIn[];
+const chapters = storyChapters(raw, t, locale);
+const { images, views, legends } = globeSetup(raw, t, locale);
+// The whole Moon, not the chapter's zoom: the hero shows the full disc.
+const hero = { ...views[0], zoom: 1 };
+const heroImages = Object.fromEntries(Object.entries(images).filter(([k]) => k === 'basemap' || k === hero.layer));
+const totalMin = minutes(chapters.reduce((s, c) => s + c.secs, 0));
+const atlas = href(locale, 'atlas');
+---
+<Base locale={locale}>
+  <div class="wrap wide home">
+    <HomeHero t={t} locale={locale} minutes={totalMin} view={hero} images={heroImages} legends={{ [hero.layer]: legends[hero.layer] }} />
+    <ThreeNumbers t={t} locale={locale} />
+    <StoryGrid t={t} locale={locale} chapters={chapters} />
+    <NextStep kicker={t('home.next.kicker')} title={t('home.openAtlas')} body={t('home.next.body')} href={atlas} cta={t('home.openAtlas')} />
+  </div>
+</Base>
+<script is:inline data-story={href(locale, 'story')}>
+  // The story moved to its own page: old links to /#chapter-N land on that chapter there.
+  if (/^#chapter-\d+$/.test(location.hash)) location.replace(document.currentScript.dataset.story + location.hash);
+</script>
+<style>
+  .wrap.home { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
+  @media (min-width: 1800px) { .wrap.home { max-width: 2000px; padding-inline: 80px; } }
+</style>

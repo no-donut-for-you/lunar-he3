@@ -29,13 +29,13 @@ const methodDoc = await getDoc(locale, 'methodology');
 const sources = storySources(story?.rendered?.html ?? '', { ids: sourceIds(methodDoc?.rendered?.html ?? ''), href: methodHref, label: t('home.inMethod') });
 const rail = chapters.map((c) => ({ n: c.n, title: c.title, short: c.key?.short ?? '', secs: c.secs }));
 ---
-<Base locale={locale}>
+<Base locale={locale} title={t('nav.home')} description={t('nav.desc.story')}>
   <StoryBar t={t} total={total} />
   <section id="story" class="story">
     <div class="globe-col">
       <StoryGlobe client:idle views={views} images={images} label={t('meta.tagline')} legends={legends} />
     </div>
-    <Hero t={t} locale={locale} chapters={chapters} minutes={totalMin} />
+    <Hero t={t} chapters={chapters} minutes={totalMin} />
     <aside class="rail-col">
       <Rail items={rail} title={t('story.railTitle', { n: total })} leftTpl={t('story.minLeft', { n: '{n}' })} label={t('story.railTitle', { n: total })} />
     </aside>

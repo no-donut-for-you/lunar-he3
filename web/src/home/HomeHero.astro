@@ -1,0 +1,46 @@
+---
+import StoryGlobe from '@/story/StoryGlobe';
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import { splitEm } from '@/story/page';
+import type { StoryView } from '@/story/StoryGlobe';
+import type { LegendSpec } from '@/story/Legend';
+/** Home hero (design v2): title with the orange end, one line, the atlas button and the story link; the whole Moon on the right with its legend under it. */
+interface Props { t: T; locale: Locale; minutes: number; view: StoryView; images: Record<string, string>; legends: Record<string, LegendSpec> }
+const { t, locale, minutes, view, images, legends } = Astro.props;
+const [pre, em, post] = splitEm(t('home.title'), t('home.titleEm'));
+---
+<section class="home-hero">
+  <div class="hh-text">
+    <p class="hh-kicker">{t('home.kicker')}</p>
+    <h1 class="display hh-title">{pre}{em && <em>{em}</em>}{post}</h1>
+    <p class="hh-lead">{t('home.leadShort')}</p>
+    <div class="hh-cta">
+      <a class="btn btn-primary btn-arrow" href={href(locale, 'atlas')}>{t('home.openAtlas')}</a>
+      <a class="btn" href={href(locale, 'story')}>{t('home.readStory', { min: minutes })}</a>
+    </div>
+  </div>
+  <div class="hh-globe">
+    <StoryGlobe client:idle views={[view]} images={images} label={t('meta.tagline')} legends={legends} centered />
+  </div>
+</section>
+<style>
+  .home-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 580px); align-items: center; gap: clamp(32px, 5vw, 96px); padding-block: clamp(48px, 7vw, 112px); }
+  .hh-kicker { font-size: var(--fs-small); color: var(--text-2); margin: 0 0 var(--s-5); }
+  .hh-title { font-size: clamp(2.5rem, 1.2rem + 4vw, 4.75rem); margin: 0 0 var(--s-6); max-width: 12ch; }
+  .hh-lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); color: var(--text-2); max-width: 46ch; margin: 0; }
+  .hh-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-6); }
+  .hh-cta .btn-primary { min-height: 52px; padding-inline: 1.6em; }
+  .hh-globe :global(.sg-stage) { width: min(580px, 100%); margin-inline: auto; }
+  :lang(ja) .hh-title, :lang(ko) .hh-title, :lang(zh-Hans) .hh-title { max-width: 16em; }
+  @media (max-width: 860px) {
+    .home-hero { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); padding-block: var(--s-6) var(--s-7); }
+    .hh-title { max-width: none; margin-bottom: var(--s-4); }
+    .hh-globe { order: 1; }
+    .hh-text { display: contents; }
+    .hh-kicker, .hh-title, .hh-lead { order: 0; }
+    .hh-cta { order: 2; flex-direction: column; align-items: stretch; margin-top: 0; text-align: center; }
+    .hh-globe :global(.sg-stage) { width: min(290px, 78vw); }
+  }
+</style>

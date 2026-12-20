@@ -30,10 +30,6 @@
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* display: titles and big numbers; CJK keep their sans */
   --display: "Inter Tight Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  /* number kinds (copy-rules §4) */
-  --kind-measured: var(--ok);
-  --kind-modelled: var(--accent);
-  --kind-claimed: var(--info);
   --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
   --fs-h1: clamp(2rem, 1.5rem + 2vw, 3rem);
   --fs-h2: clamp(1.5rem, 1.25rem + 1vw, 2rem);
@@ -139,9 +135,11 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .btn-arrow::after { content: "→"; margin-inline-start: 0.5em; }
 :dir(rtl) .btn-arrow::after { content: "←"; }
 
-/* Kind of number (copy-rules §4), shared by NumberKind.astro and the atlas */
-.kind { display: inline-flex; align-items: center; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.04em; border: 1px solid transparent; border-radius: 6px; padding: 2px 8px; white-space: nowrap; line-height: 1.5; cursor: help; }
-.kind-measured { color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); }
-.kind-modelled { color: var(--accent); border: 1px dashed color-mix(in srgb, var(--accent) 60%, transparent); }
-.kind-claimed { color: var(--info); background: color-mix(in srgb, var(--info) 10%, transparent); }
-.kind-orbit { color: var(--ok); border: 1px dashed color-mix(in srgb, var(--ok) 55%, transparent); }
+/* Kind of number (copy-rules §4), shared by NumberKind.astro and the atlas: an 8 px mark before the text, told apart by shape.
+   Measured: filled white dot. Modeled: orange ring. Claimed: dashed grey ring. Orbit: white ring. */
+.kind { display: inline-flex; align-items: center; gap: 7px; font-size: var(--fs-small); color: var(--text-2); white-space: nowrap; line-height: 1.4; cursor: help; }
+.kind::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; }
+.kind-measured::before { background: var(--text); }
+.kind-modelled::before { border: 1.5px solid var(--accent); }
+.kind-claimed::before { border: 1.5px dashed var(--muted); }
+.kind-orbit::before { border: 1.5px solid var(--text); }

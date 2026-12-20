@@ -33,7 +33,6 @@
   "home": {
     "kicker": "El atlas del helio-3 de la Luna",
     "title": "Ya hay compradores para un gas que nadie ha recogido.",
-    "lead": "El helio-3 casi no existe en la Tierra. Enfría ordenadores cuánticos y algún día podría servir de combustible para la fusión. En la Luna está en el polvo, muy disperso. Helunar es un mapa abierto y versionado de él, con rangos de error.",
     "start": "Empezar la historia",
     "end": "Ahora explóralo tú",
     "endLead": "Una referencia abierta y con versiones sobre el helio-3, que cualquiera en esta carrera puede usar sin cohete, actualizada a medida que las misiones dan resultados. Toca cualquier punto de la Luna para ver qué hay.",
@@ -51,11 +50,9 @@
     "sourcesTitle": "Fuentes de la historia",
     "inMethod": "También en las fuentes del método",
     "titleEm": "nadie ha recogido",
-    "openData": "Datos abiertos · CC BY 4.0",
     "duration": "Unos {min} minutos, {n} capítulos",
     "three": {
       "title": "En tres números",
-      "lead": "Cada número de Helunar viene con su rango y su fuente, para que puedas juzgarlo.",
       "he3Value": "Unas {n} t",
       "he3Label": "de helio-3 en los 3 m superiores de la Luna, por debajo de 70° de latitud",
       "he3Range": "Rango de {low} a {high} t",
@@ -68,10 +65,13 @@
     "nextChapter": "Siguiente: capítulo {n}, {title}",
     "endEm": "tú",
     "openAtlas": "Abrir el atlas",
-    "placesTitle": "Media de cada lugar",
-    "fact": {
-      "deal": "de helio-3 que Bluefors acordó comprar a Interlune, de 2028 a 2037",
-      "soil": "que excavar para 1 gramo de helio-3 en las llanuras más ricas, con recuperación realista"
+    "leadShort": "El helio-3 enfría ordenadores cuánticos y algún día podría alimentar la fusión. En la Luna está en el polvo, muy disperso. Helunar muestra dónde está y qué tan seguros estamos.",
+    "readStory": "Leer la historia · {min} min",
+    "storyKicker": "La historia",
+    "storyTitle": "{n} capítulos cortos, una idea cada uno",
+    "next": {
+      "kicker": "Empieza aquí",
+      "body": "Toca cualquier punto de la Luna para ver la estimación y su rango."
     }
   },
   "atlas": {

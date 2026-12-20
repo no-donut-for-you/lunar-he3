@@ -14,19 +14,20 @@ body:has(.story) { overflow-x: clip; }
 .sg-stage { position: relative; width: min(max(100%, 46vw), calc(86dvh - var(--header-h)), 900px); }
 .story-globe { width: 100%; aspect-ratio: 1; display: block; opacity: 0; transition: opacity 900ms var(--ease-out); }
 .story-globe.ready { opacity: 1; }
-.sg-legend { width: 240px; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-1); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); opacity: 0; transform: translateY(6px); transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); margin-top: var(--s-3); }
+.sg-legend { width: max-content; max-width: 100%; opacity: 0; transform: translateY(6px); transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); margin-top: var(--s-3); }
 /* StoryGlobe measures the free corner: "side" sits beside the disc (offset --lg-x past the stage edge), otherwise the legend sits under the globe. */
 .sg[data-legend='side'] .sg-legend { position: absolute; margin: 0; bottom: 0; inset-inline-start: calc(-1 * var(--lg-x, 0px)); }
+.sg[data-legend='center'] .sg-legend { margin-inline: auto; }
 .sg-legend.on { opacity: 1; transform: none; }
-.sg-legend-title { font-size: var(--fs-small); font-weight: 600; color: var(--text); }
-.sg-legend-bar { height: 10px; border-radius: 5px; margin-top: var(--s-2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); direction: ltr; }
-.sg-legend-scale { display: flex; justify-content: space-between; font-size: var(--fs-label); color: var(--text-2); margin-top: 4px; direction: ltr; }
-.sg-legend-caption { font-size: var(--fs-label); color: var(--text-2); margin-top: var(--s-1); }
+.sg-legend-row { display: flex; align-items: center; gap: var(--s-3); }
+.sg-legend-title { font-size: var(--fs-small); color: var(--text); }
+.sg-legend-bar { width: 96px; height: 4px; border-radius: 2px; direction: ltr; }
+.sg-legend-scale { font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); direction: ltr; }
+.sg-legend-caption { font-size: var(--fs-label); color: var(--muted); margin-top: var(--s-1); }
 
 /* Hero */
 .story .hero { min-height: calc(100dvh - var(--header-h) - 120px); display: flex; flex-direction: column; justify-content: center; padding-block: var(--s-8) var(--s-7); max-width: 720px; }
-.hero-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-5); }
-.hero-chip { color: var(--text-2); background: rgba(255, 255, 255, 0.06); border-radius: var(--r-pill); padding: 4px 10px; text-transform: none; letter-spacing: 0.04em; }
+.hero-kicker { font-size: var(--fs-small); color: var(--text-2); margin: 0 0 var(--s-5); }
 .hero-title { font-size: clamp(2.75rem, 1.6rem + 4.4vw, 5.75rem); margin: 0 0 var(--s-5); text-wrap: balance; }
 .story .hero .lead { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); color: var(--text-2); max-width: 46ch; margin: 0; }
 .story .hero .cta { display: flex; gap: var(--s-3); flex-wrap: wrap; align-items: center; margin-top: var(--s-6); }
@@ -67,23 +68,6 @@ body:has(.story) { overflow-x: clip; }
   .hero-next { text-align: start; }
 }
 
-/* Hero facts (two key figures of the story, with their kind) and the four places with their area mean. */
-.hero-facts { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); max-width: 640px; }
-.hero-facts a { display: grid; justify-items: start; align-content: start; gap: 4px; height: 100%; padding: var(--s-3) var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-2); text-decoration: none; color: var(--text-2); font-size: var(--fs-small); line-height: 1.4; }
-.hero-facts a:hover { border-color: var(--line-2); }
-.hero-facts strong { color: var(--text); font-size: var(--fs-ui); font-weight: 600; font-variant-numeric: tabular-nums; }
-.hero-places { margin: 0 0 var(--s-5); max-width: 640px; }
-.hero-places-h { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-2); color: var(--text-2); }
-.hero-places ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.hero-places a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--r-pill); text-decoration: none; color: var(--text); font-size: var(--fs-small); }
-.hero-places a:hover { border-color: var(--text-2); }
-.hero-places .num { font-family: var(--mono); color: var(--accent); }
-@media (max-width: 520px) {
-  .hero-facts { grid-template-columns: minmax(0, 1fr); }
-  .hero-places ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-places a { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px 14px; border-radius: var(--r-md); line-height: 1.3; height: 100%; }
-}
-
 /* Wide screens (1800px+): a 2000px container, hero text | whole Moon (5fr | 7fr), the rail only beside the chapters.
    The window edge is far away here, so the stage stays inside its column and the Moon is drawn whole. */
 @media (min-width: 1800px) {
@@ -96,5 +80,4 @@ body:has(.story) { overflow-x: clip; }
   .sg-stage { width: min(calc(100dvh - var(--header-h) - 160px), 100%, 1100px); }
   .hero-title { font-size: clamp(2.75rem, 1.4rem + 3.6vw, 5.75rem); } /* Inter Tight is wider than the old serif: keep four lines */
   .story .hero .lead { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem); max-width: 640px; }
-  .hero-places, .hero-facts { max-width: 640px; }
 }

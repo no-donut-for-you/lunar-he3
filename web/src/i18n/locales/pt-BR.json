@@ -33,7 +33,6 @@
   "home": {
     "kicker": "O atlas do hélio-3 da Lua",
     "title": "Já tem comprador para um gás que ninguém coletou.",
-    "lead": "O hélio-3 quase não existe na Terra. Ele resfria computadores quânticos e um dia pode servir de combustível para a fusão. Na Lua, ele fica na poeira, muito espalhado. O Helunar é um mapa aberto e versionado dele, com faixas de erro.",
     "start": "Começar a história",
     "end": "Agora explore você mesmo",
     "endLead": "Uma referência aberta e versionada sobre o hélio-3, que qualquer um nessa corrida pode usar sem foguete, atualizada conforme as missões trazem resultados. Toque em qualquer ponto da Lua para ver o que há ali.",
@@ -51,11 +50,9 @@
     "sourcesTitle": "Fontes da história",
     "inMethod": "Também nas fontes do método",
     "titleEm": "ninguém coletou",
-    "openData": "Dados abertos · CC BY 4.0",
     "duration": "Cerca de {min} minutos, {n} capítulos",
     "three": {
       "title": "Em três números",
-      "lead": "Todo número no Helunar vem com sua faixa e sua fonte, para você julgar.",
       "he3Value": "Cerca de {n} t",
       "he3Label": "de hélio-3 nos 3 m superiores da Lua, abaixo de 70° de latitude",
       "he3Range": "Faixa de {low} a {high} t",
@@ -68,10 +65,13 @@
     "nextChapter": "Próximo: capítulo {n}, {title}",
     "endEm": "você mesmo",
     "openAtlas": "Abrir o atlas",
-    "placesTitle": "Média de cada lugar",
-    "fact": {
-      "deal": "de hélio-3 que a Bluefors aceitou comprar da Interlune, de 2028 a 2037",
-      "soil": "a escavar para 1 grama de hélio-3 nas planícies mais ricas, com recuperação realista"
+    "leadShort": "O hélio-3 resfria computadores quânticos e um dia pode alimentar a fusão. Na Lua, ele fica na poeira, muito espalhado. O Helunar mostra onde ele está e quanta certeza temos.",
+    "readStory": "Ler a história · {min} min",
+    "storyKicker": "A história",
+    "storyTitle": "{n} capítulos curtos, uma ideia em cada",
+    "next": {
+      "kicker": "Comece aqui",
+      "body": "Toque em qualquer ponto da Lua para ver a estimativa e a faixa dela."
     }
   },
   "atlas": {

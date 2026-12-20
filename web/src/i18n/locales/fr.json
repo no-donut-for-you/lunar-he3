@@ -33,7 +33,6 @@
   "home": {
     "kicker": "L’atlas de l’hélium 3 sur la Lune",
     "title": "Des acheteurs ont déjà signé pour un gaz que personne n’a récolté.",
-    "lead": "L’hélium-3 est presque absent sur Terre. Il refroidit les ordinateurs quantiques et pourrait un jour servir de combustible à la fusion. Sur la Lune, il se trouve dans la poussière, très dispersé. Helunar en est une carte ouverte et versionnée, avec des marges d’erreur.",
     "start": "Lire le récit",
     "end": "À vous d’explorer",
     "endLead": "Une référence ouverte et versionnée sur l’hélium 3, que chacun dans cette course peut utiliser sans fusée, mise à jour à mesure que les missions livrent leurs résultats. Touchez n’importe quel point de la Lune pour voir ce qui s’y trouve.",
@@ -51,11 +50,9 @@
     "sourcesTitle": "Sources du récit",
     "inMethod": "Aussi dans les sources de la méthode",
     "titleEm": "personne n’a récolté",
-    "openData": "Données ouvertes · CC BY 4.0",
     "duration": "Environ {min} minutes, {n} chapitres",
     "three": {
       "title": "En trois chiffres",
-      "lead": "Chaque chiffre de Helunar est donné avec sa fourchette et sa source, pour que vous puissiez en juger.",
       "he3Value": "Environ {n} t",
       "he3Label": "d’hélium 3 dans les 3 premiers mètres de la Lune, en deçà de 70° de latitude",
       "he3Range": "Fourchette de {low} à {high} t",
@@ -68,10 +65,13 @@
     "nextChapter": "Suivant : chapitre {n}, {title}",
     "endEm": "explorer",
     "openAtlas": "Ouvrir l’atlas",
-    "placesTitle": "Moyenne de chaque lieu",
-    "fact": {
-      "deal": "d’hélium-3 que Bluefors a accepté d’acheter à Interlune, de 2028 à 2037",
-      "soil": "à extraire pour 1 gramme d'hélium-3 dans les plaines les plus riches, avec une récupération réaliste"
+    "leadShort": "L’hélium-3 refroidit les ordinateurs quantiques et pourrait un jour alimenter la fusion. Sur la Lune, il se trouve dans la poussière, très dispersé. Helunar montre où, et avec quelle certitude.",
+    "readStory": "Lire le récit · {min} min",
+    "storyKicker": "Le récit",
+    "storyTitle": "{n} chapitres courts, une idée chacun",
+    "next": {
+      "kicker": "Commencez ici",
+      "body": "Touchez un point de la Lune pour voir l’estimation et sa fourchette."
     }
   },
   "atlas": {

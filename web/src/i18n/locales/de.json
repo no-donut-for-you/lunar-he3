@@ -33,7 +33,6 @@
   "home": {
     "kicker": "Der Helium-3-Atlas des Mondes",
     "title": "Käufer haben schon für ein Gas unterschrieben, das noch niemand gesammelt hat.",
-    "lead": "Helium-3 gibt es auf der Erde fast nicht. Es kühlt Quantencomputer und könnte eines Tages Brennstoff für die Fusion sein. Auf dem Mond steckt es im Staub, sehr dünn verteilt. Helunar ist eine offene, versionierte Karte davon, mit Fehlerbereichen.",
     "start": "Geschichte starten",
     "end": "Jetzt selbst erkunden",
     "endLead": "Eine offene, versionierte Referenz zu Helium-3, die jeder im Wettlauf ohne eigene Rakete nutzen kann, aktualisiert, sobald Missionen Ergebnisse liefern. Tippen Sie auf eine beliebige Stelle des Mondes, um zu sehen, was dort ist.",
@@ -51,11 +50,9 @@
     "sourcesTitle": "Quellen zur Geschichte",
     "inMethod": "Auch in den Quellen der Methode",
     "titleEm": "noch niemand gesammelt hat",
-    "openData": "Offene Daten · CC BY 4.0",
     "duration": "Etwa {min} Minuten, {n} Kapitel",
     "three": {
       "title": "In drei Zahlen",
-      "lead": "Jede Zahl auf Helunar kommt mit ihrer Spanne und ihrer Quelle, damit Sie sie selbst beurteilen können.",
       "he3Value": "Etwa {n} t",
       "he3Label": "Helium-3 in den obersten 3 m des Mondes, unterhalb von 70° Breite",
       "he3Range": "Spanne {low} bis {high} t",
@@ -68,10 +65,13 @@
     "nextChapter": "Weiter: Kapitel {n}, {title}",
     "endEm": "selbst",
     "openAtlas": "Atlas öffnen",
-    "placesTitle": "Mittelwert je Ort",
-    "fact": {
-      "deal": "Helium-3, das Bluefors mit Interlune zu kaufen vereinbart hat, 2028 bis 2037",
-      "soil": "Abbau für 1 Gramm Helium-3 in den reichsten Ebenen, bei realistischer Ausbeute"
+    "leadShort": "Helium-3 kühlt Quantencomputer und könnte eines Tages die Fusion antreiben. Auf dem Mond steckt es im Staub, sehr dünn verteilt. Helunar zeigt, wo es liegt und wie sicher wir sind.",
+    "readStory": "Die Geschichte lesen · {min} Min.",
+    "storyKicker": "Die Geschichte",
+    "storyTitle": "{n} kurze Kapitel, je eine Idee",
+    "next": {
+      "kicker": "Hier beginnen",
+      "body": "Tippen Sie auf eine beliebige Stelle des Mondes, um die Schätzung und ihren Bereich zu sehen."
     }
   },
   "atlas": {

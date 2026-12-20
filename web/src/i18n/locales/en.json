@@ -33,7 +33,6 @@
   "home": {
     "kicker": "The helium-3 atlas of the Moon",
     "title": "Buyers have already signed for a gas nobody has collected.",
-    "lead": "Helium-3 is almost absent on Earth. It cools quantum computers and might one day fuel fusion. On the Moon it sits in the dust, spread very thin. Helunar is an open, versioned map of it, with error ranges.",
     "start": "Start the story",
     "end": "Now explore it yourself",
     "endLead": "An open, versioned helium-3 reference that anyone in the race can use without a rocket, updated as missions report. Tap anywhere on the Moon to see what is there.",
@@ -51,11 +50,9 @@
     "sourcesTitle": "Sources for the story",
     "inMethod": "Also in the method sources",
     "titleEm": "nobody has collected",
-    "openData": "Open data · CC BY 4.0",
     "duration": "About {min} minutes, {n} chapters",
     "three": {
       "title": "In three numbers",
-      "lead": "Every number on Helunar comes with its range and its source, so you can judge it.",
       "he3Value": "About {n} t",
       "he3Label": "helium-3 in the top 3 m of the Moon, below 70° latitude",
       "he3Range": "Range {low} to {high} t",
@@ -68,10 +65,13 @@
     "nextChapter": "Next: chapter {n}, {title}",
     "endEm": "yourself",
     "openAtlas": "Open the atlas",
-    "placesTitle": "Average over each place",
-    "fact": {
-      "deal": "of helium-3 that Bluefors agreed to buy from Interlune, 2028 to 2037",
-      "soil": "to dig for 1 gram of helium-3 on the richest plains, with realistic recovery"
+    "leadShort": "Helium-3 cools quantum computers and might one day fuel fusion. On the Moon it sits in the dust, spread thin. Helunar maps where, and how sure we are.",
+    "readStory": "Read the story · {min} min",
+    "storyKicker": "The story",
+    "storyTitle": "{n} short chapters, one idea each",
+    "next": {
+      "kicker": "Start here",
+      "body": "Tap anywhere on the Moon to see the estimate and its range."
     }
   },
   "atlas": {

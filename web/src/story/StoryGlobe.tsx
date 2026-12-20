@@ -5,13 +5,13 @@ import Legend, { type LegendSpec } from './Legend';
 import './story.css';
 
 export interface StoryView { layer?: string; lat?: number; lon?: number; zoom?: number }
-interface Props { views: StoryView[]; images: Record<string, string>; label: string; legends: Record<string, LegendSpec> }
+interface Props { views: StoryView[]; images: Record<string, string>; label: string; legends: Record<string, LegendSpec>; /** Legend always centred under the disc (the home hero), never measured into a corner. */ centered?: boolean }
 
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 const MIX: Record<string, number> = { he3: 0.92, tio2: 0.72, illumination: 0.85 };
 
 /** Sticky globe that follows the chapter in view (event "story:chapter" from progress.ts), with a legend for overlays. */
-export default function StoryGlobe({ views, images, label, legends }: Props) {
+export default function StoryGlobe({ views, images, label, legends, centered = false }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [layer, setLayer] = useState('basemap');
@@ -80,7 +80,7 @@ export default function StoryGlobe({ views, images, label, legends }: Props) {
       render(); setReady(true); activate(Number(document.getElementById('story')?.dataset.active ?? 0));
     });
     document.addEventListener('story:chapter', onChapter);
-    const ro = new ResizeObserver(() => { globe.resize(); render(); if (box.current) placeLegend(box.current, c); });
+    const ro = new ResizeObserver(() => { globe.resize(); render(); if (box.current && !centered) placeLegend(box.current, c); });
     ro.observe(c);
     // The legend is observed too: its height changes with the layer, and so does the offset that clears the disc.
     const lg = box.current?.querySelector('.sg-legend');
@@ -90,7 +90,7 @@ export default function StoryGlobe({ views, images, label, legends }: Props) {
   }
 
   return (
-    <div class="sg" ref={box}>
+    <div class="sg" ref={box} data-legend={centered ? 'center' : undefined}>
       <div class="sg-stage">
         <canvas ref={canvas} class={`story-globe${ready ? ' ready' : ''}`} role="img" aria-label={label} />
         <Legend spec={legends[layer]} />
