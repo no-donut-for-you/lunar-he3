@@ -7,7 +7,7 @@ export interface Globe { load(layer: string, url: string): Promise<void>; draw(v
 
 const RAD = Math.PI / 180;
 
-function compile(gl: WebGL2RenderingContext, type: number, src: string) {
+export function compile(gl: WebGL2RenderingContext, type: number, src: string) {
   const s = gl.createShader(type)!;
   gl.shaderSource(s, src);
   gl.compileShader(s);

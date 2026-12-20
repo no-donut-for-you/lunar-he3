@@ -180,7 +180,8 @@
       "nextLead": "下一个最富集的地点：",
       "next": "{name}，{v} ppb",
       "back": "返回摘要"
-    }
+    },
+    "loadingDetail": "正在加载更多细节"
   },
   "inspect": {
     "here": "所选位置",

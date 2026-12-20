@@ -180,7 +180,8 @@
       "nextLead": "次に豊富な場所：",
       "next": "{name}、{v} ppb",
       "back": "概要に戻る"
-    }
+    },
+    "loadingDetail": "より細かい表示を読み込んでいます"
   },
   "inspect": {
     "here": "選択した地点",

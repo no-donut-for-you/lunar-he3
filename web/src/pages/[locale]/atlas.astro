@@ -18,6 +18,8 @@ import { POSTER_SIZES, diameterFraction } from '@/atlas/poster';
 import { modelDate, placeValues, soilMedian } from '@/atlas/build/placeStats';
 import { fineTiles } from '@/atlas/build/fineTiles';
 import { tileVersions } from '@/atlas/build/tileVersions';
+import { blockVersions } from '@/atlas/build/gridBlocks';
+import { EARLY_SCRIPT } from '@/atlas/light/prefetch';
 import { fmtBytes, loadRelease } from '@/components/data/release';
 
 export const getStaticPaths = localeStaticPaths;
@@ -34,7 +36,7 @@ const wideSizes = `${(wide * 100).toFixed(2)}vw`;
 const zip = loadRelease().zip;
 const facts: AtlasFacts = {
   places: placeValues(sites as Site[]), median: soilMedian(), generated: modelDate(),
-  gridsHref: zip?.url ?? `${href(locale, 'learn/data')}#files`, gridsBytes: zip?.bytes ?? null, fineTiles: fineTiles(), tileVersions: tileVersions(),
+  gridsHref: zip?.url ?? `${href(locale, 'learn/data')}#files`, gridsBytes: zip?.bytes ?? null, fineTiles: fineTiles(), tileVersions: tileVersions(), blockVersions: blockVersions(),
 };
 const gridsSize = facts.gridsBytes != null ? fmtBytes(facts.gridsBytes, locale.code) : null;
 ---
@@ -48,6 +50,7 @@ const gridsSize = facts.gridsBytes != null ? fmtBytes(facts.gridsBytes, locale.c
       <img src="/images/atlas-wide-1024.webp" srcset={srcset('wide')} sizes={wideSizes} width="1024" height="1024" alt="" fetchpriority="high" decoding="async" />
     </picture>
   </div>
+  <script is:inline set:html={EARLY_SCRIPT} />
   <noscript>
     <div class="wrap">
       <p>{t('atlas.noscript')}</p>

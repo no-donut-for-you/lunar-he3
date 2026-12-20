@@ -180,7 +180,8 @@
       "nextLead": "다음으로 풍부한 곳:",
       "next": "{name}, {v} ppb",
       "back": "요약으로 돌아가기"
-    }
+    },
+    "loadingDetail": "더 자세한 지도를 불러오는 중"
   },
   "inspect": {
     "here": "선택한 지점",

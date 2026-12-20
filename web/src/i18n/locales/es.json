@@ -180,7 +180,8 @@
       "nextLead": "Siguiente más rico:",
       "next": "{name}, {v} ppb",
       "back": "Volver al resumen"
-    }
+    },
+    "loadingDetail": "Cargando más detalle"
   },
   "inspect": {
     "here": "Punto seleccionado",

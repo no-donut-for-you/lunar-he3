@@ -25,6 +25,8 @@ export interface GridLayer {
   sourceTitle?: string;
   placeholder?: boolean;
   kind?: LayerKind;
+  /** A whole-globe image exists (data/images/<id>_{1024,2048}.webp), so the light globe can draw the layer. */
+  images?: boolean;
   /** He-3 layer only: soil samples with a measured value (calibration sites and independent checks). */
   samples?: Sample[];
   /** He-3 layer only: values below `below` are left clear in the tiles; the client washes them with a faint tint at `alpha`. */
@@ -76,6 +78,8 @@ export interface AtlasFacts {
   fineTiles?: FineTiles;
   /** Content version per tile set (atlas/build/tileVersions.ts), added to tile URLs as `?v=`. */
   tileVersions?: Record<string, string>;
+  /** Content version per grid cut into blocks (atlas/build/gridBlocks.ts), part of the block URLs. */
+  blockVersions?: Record<string, string>;
 }
 
 /** Per zoom, a base64 bitmap over the tiles the fine rectangle touches (row-major, x fastest). */

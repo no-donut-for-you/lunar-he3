@@ -5,6 +5,7 @@ import {
 } from 'cesium';
 import type { Mission, Point, Rect } from './types';
 import { MOON_RADIUS_KM } from './geo';
+import { liftedCenter } from './light/camera';
 import { BASE_BRIGHTNESS, OVERLAY_ALPHA, type LowTint } from './layers';
 import { FADE_COLOR, FADE_CUT } from './fade';
 import { stitched } from './overlayTiles';
@@ -79,6 +80,8 @@ export class Globe {
     scene.globe.showGroundAtmosphere = false;
     scene.globe.enableLighting = false;
     scene.globe.baseColor = Color.fromCssColorString('#2a2a2e');
+    // the map background (#0E0F13, atlas.css), so the poster and the light globe hand over without the sky changing
+    scene.backgroundColor = Color.fromCssColorString('#0E0F13');
     if (scene.sun) scene.sun.show = false;
     if (scene.moon) scene.moon.show = false;
     scene.fog.enabled = false;
@@ -125,14 +128,19 @@ export class Globe {
     this.viewer.scene.requestRender();
   }
 
-  /** Resolves once the first view's tiles are on screen (or after 5 s), so the poster can hand over without a grey flash. */
-  whenPainted(): Promise<void> {
-    const g = this.viewer.scene.globe;
+  /**
+   * Resolves once the current view's tiles are on screen (or after `timeoutMs`), so the poster or the light globe can
+   * hand over without a grey flash. Also when nothing new had to load (the view was already drawn).
+   */
+  whenPainted(timeoutMs = 5000): Promise<void> {
+    const { scene } = this.viewer, g = scene.globe;
     return new Promise((resolve) => {
-      const done = () => { off(); clearTimeout(timer); resolve(); };
-      const off = g.tileLoadProgressEvent.addEventListener((queued: number) => { if (queued === 0 && g.tilesLoaded) requestAnimationFrame(() => requestAnimationFrame(done)); });
-      const timer = setTimeout(done, 5000);
-      this.viewer.scene.requestRender();
+      let settled = false;
+      const done = () => { if (settled) return; settled = true; offT(); offR(); clearTimeout(timer); requestAnimationFrame(() => requestAnimationFrame(() => resolve())); };
+      const offT = g.tileLoadProgressEvent.addEventListener((queued: number) => { if (queued === 0 && g.tilesLoaded) done(); });
+      const offR = scene.postRender.addEventListener(() => { if (g.tilesLoaded) done(); });
+      const timer = setTimeout(done, timeoutMs);
+      scene.requestRender();
     });
   }
 
@@ -145,18 +153,11 @@ export class Globe {
     this.viewer.camera.setView({ destination: this.above(p, heightKm, liftPx) });
   }
 
-  /**
-   * Camera position looking straight down so that p shows `liftPx` above the screen centre (on phones, the middle of the
-   * globe left above the report sheet). The camera moves south by the central angle that puts p at that view angle.
-   */
+  /** Camera position looking straight down so that p shows `liftPx` above the screen centre (light/camera.ts liftedCenter). */
   private above(p: Point, heightKm: number, liftPx: number): Cartesian3 {
-    const canvas = this.viewer.scene.canvas;
-    const fovy = (this.viewer.camera.frustum as { fovy?: number }).fovy;
-    if (!liftPx || !fovy || !canvas.clientHeight) return Cartesian3.fromDegrees(p.lon, p.lat, heightKm * 1000, MOON);
-    const R = MOON_RADIUS_KM, D = R + heightKm;
-    const alpha = Math.atan((liftPx / (canvas.clientHeight / 2)) * Math.tan(fovy / 2));
-    const theta = Math.asin(Math.min(1, (D * Math.sin(alpha)) / R)) - alpha;
-    return Cartesian3.fromDegrees(p.lon, Math.max(-89.9, p.lat - CMath.toDegrees(theta)), heightKm * 1000, MOON);
+    const fovy = (this.viewer.camera.frustum as { fovy?: number }).fovy ?? 0;
+    const c = liftedCenter(p, heightKm, liftPx, this.viewer.scene.canvas.clientHeight, fovy);
+    return Cartesian3.fromDegrees(c.lon, c.lat, heightKm * 1000, MOON);
   }
 
   zoom(factor: number) {

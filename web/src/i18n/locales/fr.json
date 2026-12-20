@@ -180,7 +180,8 @@
       "nextLead": "Suivant par richesse :",
       "next": "{name}, {v} ppb",
       "back": "Retour au résumé"
-    }
+    },
+    "loadingDetail": "Chargement des détails plus fins"
   },
   "inspect": {
     "here": "Point sélectionné",

@@ -4,6 +4,20 @@ in vec2 p;
 out vec2 v;
 void main() { v = p; gl_Position = vec4(p, 0.0, 1.0); }`;
 
+/** Equirectangular lookup with a mip level that never jumps at the date line (shared with the atlas light globe). */
+export const SAMPLE_EQ = `
+vec4 sampleEq(sampler2D t, float u, float w) {
+  // Two copies of u, one with the seam moved to the front, so mip selection never jumps at the date line.
+  float u2 = fract(u + 0.5) - 0.5;
+  vec2 d1 = vec2(dFdx(u), dFdy(u)), d2 = vec2(dFdx(u2), dFdy(u2));
+  vec2 dw = vec2(dFdx(w), dFdy(w));
+  bool useB = dot(d2, d2) < dot(d1, d1) - 1e-9;
+  float uu = useB ? u2 : u;
+  vec2 du = useB ? d2 : d1;
+  return textureGrad(t, vec2(uu, w), vec2(du.x, dw.x), vec2(du.y, dw.y));
+}
+`;
+
 export const FRAG = `#version 300 es
 precision highp float;
 in vec2 v;
@@ -23,16 +37,7 @@ const float SHADE_MIN = 0.55;
 const float SHADE_LAM = 0.5;
 const vec3 L = normalize(vec3(-0.55, 0.45, 0.70));
 
-vec4 sampleEq(sampler2D t, float u, float w) {
-  // Two copies of u, one with the seam moved to the front, so mip selection never jumps at the date line.
-  float u2 = fract(u + 0.5) - 0.5;
-  vec2 d1 = vec2(dFdx(u), dFdy(u)), d2 = vec2(dFdx(u2), dFdy(u2));
-  vec2 dw = vec2(dFdx(w), dFdy(w));
-  bool useB = dot(d2, d2) < dot(d1, d1) - 1e-9;
-  float uu = useB ? u2 : u;
-  vec2 du = useB ? d2 : d1;
-  return textureGrad(t, vec2(uu, w), vec2(du.x, dw.x), vec2(du.y, dw.y));
-}
+${SAMPLE_EQ}
 
 void main() {
   vec2 q = v / (0.94 * zoom);

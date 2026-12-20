@@ -19,6 +19,7 @@ import { compareCsv, downloadText, reportCsv } from './csv';
 import type { AtlasFacts, Mission, Point, Site } from './types';
 import { useAtlasData } from './useAtlasData';
 import { useAtlasView } from './useAtlasView';
+import { nearKey, useNearGrids } from './useNearGrids';
 import { useGlobe } from './useGlobe';
 import { useHover } from './useHover';
 import { LayerMenu } from './ui/LayerMenu';
@@ -49,10 +50,22 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const [hovered, setHovered] = useState(false);
   const [view, setView] = useState<ViewId | null>(state.pick ? null : 'near');
   const screening = sheet === 'screen';
-  const { manifest, grids, loading, groundLoading } = useAtlasData(state.pick || sheet === 'compare' ? 2 : hovered || screening ? 1 : 0, sheet === 'report' || sheet === 'compare' || screening, screening ? SCREEN_EXTRA : NO_EXTRA);
+  const site = state.site ? sites.find((s) => s.id === state.site) ?? null : null;
+  const nearR = Math.max(state.radiusKm, site?.radiusKm ?? 0);
+  // A first pick reads the blocks around the place (useNearGrids); the whole grids follow, then replace them.
+  // On a phone the ~10 MB of whole grids would hold Cesium back for a minute: while the panel summary is all that is
+  // open, they also wait for Cesium to take over.
+  const [nearDone, setNearDone] = useState('');
+  const [globeFetching, setGlobeFetching] = useState(true);
+  const hold = !!state.pick && (nearDone !== nearKey(state.pick, nearR) || (globeFetching && sheet === 'panel'));
+  const { manifest, grids, loading, groundLoading } = useAtlasData(state.pick || sheet === 'compare' ? 2 : hovered || screening ? 1 : 0, sheet === 'report' || sheet === 'compare' || screening, screening ? SCREEN_EXTRA : NO_EXTRA, hold);
+  const near = useNearGrids(manifest, state.pick, nearR, grids, facts.blockVersions);
+  useEffect(() => setNearDone(near.done), [near.done]);
+  const pickGrids = useMemo(() => ({ ...near.grids, ...grids }), [near.grids, grids]);
   const [deepLink] = useState(() => !!state.pick);
   const pick = (p: Point, s: Site | null = siteAt(sites, p)) => { track('atlas_pick', { site: s?.id ?? 'point', layer: state.layer }); update({ pick: p, site: s?.id ?? null, radiusKm: s?.radiusKm ?? 50 }); setSheet('panel'); setView(null); };
-  const globe = useGlobe(v.container, manifest, state, missions, (p) => pick(p), deepLink, facts.tileVersions);
+  const globe = useGlobe(v.container, manifest, state, missions, (p) => pick(p), deepLink, facts.tileVersions, screening);
+  useEffect(() => setGlobeFetching(globe.fetching), [globe.fetching]);
   const hover = useHover(globe.pointAt, (p) => readPoint(manifest, grids, p), () => setHovered(true));
 
   const layers = available(manifest);
@@ -70,9 +83,8 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const order = useMemo(() => richest(sites, facts.places), [sites, facts]);
   const searchSites = useMemo(() => [...order.map((o) => o.site), ...sites.filter((s) => !order.some((o) => o.site.id === s.id))], [order, sites]);
   const samples = manifest?.layers.he3?.samples ?? [];
-  const site = state.site ? sites.find((s) => s.id === state.site) ?? null : null;
-  const sum = useMemo(() => (state.pick ? summarize(manifest, grids, state.pick, site, state.radiusKm, samples) : null), [state.pick, site, state.radiusKm, manifest, grids]);
-  const region = useMemo(() => (state.pick ? readRegion(manifest, grids, state.pick, state.radiusKm) : {}), [state.pick, state.radiusKm, manifest, grids]);
+  const sum = useMemo(() => (state.pick ? summarize(manifest, pickGrids, state.pick, site, state.radiusKm, samples) : null), [state.pick, site, state.radiusKm, manifest, pickGrids]);
+  const region = useMemo(() => (state.pick ? readRegion(manifest, pickGrids, state.pick, state.radiusKm) : {}), [state.pick, state.radiusKm, manifest, pickGrids]);
   const ground = useMemo(() => (state.pick && sheet === 'report' ? groundOf(manifest, grids, state.pick, state.radiusKm) : null), [state.pick, state.radiusKm, sheet, manifest, grids]);
   // Share of the circle at most 10 degrees: from the 237 m workable10 layer, else from the 64 ppd mean-slope cells.
   const workable = useMemo(() => {
@@ -115,13 +127,14 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const nothingOpen = sheet === 'none' || sheet === 'layers';
 
   return (
-    <div class={`atlas${open || screening ? ' has-report' : ''}${sheet === 'compare' ? ' has-compare' : ''}${globe.painted ? ' live' : ''}${globe.failed ? ' nogl-on' : ''}`}>
+    <div class={`atlas${open || screening ? ' has-report' : ''}${sheet === 'compare' ? ' has-compare' : ''}${globe.lightOn ? ' light-on' : ''}${globe.painted ? ' live' : ''}${globe.failed ? ' nogl-on' : ''}`}>
       <div class="map">
         <div ref={v.container} class="globe" tabIndex={0} role="application" aria-roledescription="globe" aria-label={t('atlas.tapHint')}
           onKeyDown={globe.onKey} onClick={globe.onClick} onPointerMove={hover.onMove} onPointerLeave={hover.onLeave} />
         {globe.failed && <NoGL t={t} places={order} />}
         <div class="map-fade" aria-hidden="true" />
-        {deepLink && !globe.painted && !globe.failed && <div class="globe-msg" role="status">{t('atlas.loading')}</div>}
+        {deepLink && !globe.lightOn && !globe.painted && !globe.failed && <div class="globe-msg" role="status">{t('atlas.loading')}</div>}
+        {globe.detail && <p class="globe-detail" role="status">{t('atlas.loadingDetail')}</p>}
         <MapTop t={t} f={f} sites={searchSites} he3={he3Of} missions={missions} inputRef={v.search} layerId={state.layer} manifest={manifest}
           layersOpen={sheet === 'layers'} onLayers={() => setSheet(sheet === 'layers' ? 'none' : 'layers')} onSite={goSite} onPoint={(p) => { pick(p); globe.flyToPick(p); }} />
         {sheet === 'layers' && (
