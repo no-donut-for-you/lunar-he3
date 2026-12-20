@@ -38,20 +38,24 @@ LAYERS = {
     "psr": dict(title="Permanently shadowed regions (LOLA)", units="% of area", source="illum",
                 ramp="psr", vmin=0, vmax=100, grid=(0.01, 0.0), zmax=4,
                 note="Share of each cell in permanent shadow; only poleward of 65 deg"),
-    "he3": dict(mask_above_lat=70, title="Helium-3 surface concentration (LHA-1.1, central)", units="ppb", source=HE3,
+    "he3": dict(mask_above_lat=70, title="Helium-3 surface concentration (LHA-1.2, central)", units="ppb", source=HE3,
                 ramp="helio", vmin=0, vmax=18, grid=(0.01, 0.0), zmax=3,
-                note="Values above 18 ppb are extrapolation (highest bulk sample 17.9 ppb); "
-                     "model unconstrained above 70 deg latitude; see he3_quality"),
+                note="Central B = a + b TiO2. Values above 18 ppb are extrapolation (highest bulk sample 17.9 ppb); "
+                     "no data above 70 deg latitude, where no sample constrains the model; see he3_quality"),
     "he3_low": dict(mask_above_lat=70, title="Helium-3, low bound", units="ppb", source=HE3, ramp=None,
                     vmin=None, vmax=None, grid=(0.01, 0.0), zmax=None,
-                    note="max(0, min(A, B, C) - w); w = leave-one-out RMSE of A, +1 ppb where he3_quality >= 1"),
+                    note="min(A, max(0.85, min(A, B, C) - w)); w = larger leave-one-out RMSE of A and B, +1 ppb x "
+                         "Lunar Prospector share; 0.85 ppb floor is an assumption (alternative 0.47 ppb)"),
     "he3_high": dict(mask_above_lat=70, title="Helium-3, high bound", units="ppb", source=HE3, ramp=None,
                      vmin=None, vmax=None, grid=(0.01, 0.0), zmax=None,
-                     note="max(A, B, C) + w; w = leave-one-out RMSE of A, +1 ppb where he3_quality >= 1"),
-    "he3_quality": dict(title="He-3 input quality", units="code", source=HE3,
+                     note="max(A, B, C) + w; w = larger leave-one-out RMSE of A and B, +1 ppb x Lunar Prospector share"),
+    "he3_alt_a": dict(mask_above_lat=70, title="Helium-3, alternative A (with solar-wind fluence)", units="ppb",
+                      source=HE3, ramp=None, vmin=None, vmax=None, grid=(0.01, 0.0), zmax=None,
+                      note="A = (a + b TiO2) Fn / F_ref, the LHA-1.1 central, kept as the declared alternative"),
+    "he3_quality": dict(mask_above_lat=70, title="He-3 input quality", units="code", source=HE3,
                         ramp=None, vmin=None, vmax=None, grid=(1.0, 0.0), zmax=None, agg="mode",
                         note="Majority code per cell: 0 = WAC TiO2 >= 2 wt%, 1 = Lunar Prospector TiO2 "
-                             "(WAC below detection limit, range +1 ppb), 2 = above 70 deg, unconstrained"),
+                             "(WAC below detection limit, range +1 ppb); no data above 70 deg"),
 }
 
 # Operational layers for site screening (research/operational-layers.md). kind: measured from orbit / modelled.

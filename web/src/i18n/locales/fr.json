@@ -65,7 +65,7 @@
       "title": "En trois chiffres",
       "lead": "Chaque chiffre de Helunar est donné avec sa fourchette et sa source, pour que vous puissiez en juger.",
       "he3Value": "Environ {n} t",
-      "he3Label": "d’hélium 3 dans les 3 premiers mètres de la Lune",
+      "he3Label": "d’hélium 3 dans les 3 premiers mètres de la Lune, en deçà de 70° de latitude",
       "he3Range": "Fourchette de {low} à {high} t",
       "ppbValue": "{low} à {high} ppb",
       "ppbLabel": "sur les plaines sombres les plus riches, médiane de notre estimation",
@@ -172,7 +172,7 @@
     "hover": "Sous votre curseur",
     "hoverPolar": "Pas d'estimation au-delà de 70° de latitude",
     "clickReport": "cliquez pour le rapport",
-    "medianSoil": "{v} médiane de la carte, Lune entière",
+    "medianSoil": "{v} médiane de la carte, Lune en deçà de 70°",
     "poleNote": "Au-delà de {lat}° de latitude : pas d'estimation.",
     "whole": "Toute la Lune",
     "nextRichest": "Le plus riche suivant : {name}",
@@ -593,7 +593,7 @@
     "mission": "Un atlas ouvert de l’hélium 3 lunaire : où il pourrait se trouver, en quelle quantité, et ce qu’il faudrait pour l’obtenir.",
     "explore": "Explorer",
     "sources": "Données et crédits",
-    "license": "Données CC BY 4.0 · Modèle LHA-1.1",
+    "license": "Données CC BY 4.0 · Modèle {{model}}",
     "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO et travaux publiés.",
     "analytics": "Nous utilisons Google Analytics pour compter les visites et voir quelles pages sont consultées."
   },
@@ -656,7 +656,7 @@
     "aristarchus": {
       "name": "Plateau d’Aristarque",
       "iau": "Aristarchus",
-      "blurb": "L’un des points les plus brillants de la Lune, un cratère récent sur un terrain volcanique. La carte y indique environ 7,4 ppb, mais c’est sans doute trop : une grande partie du titane se trouve dans du verre volcanique, qui retient mal l’hélium, et les éjectas clairs et récents ont eu peu de temps pour en accumuler. La carte du titane ne fait pas la différence."
+      "blurb": "L’un des points les plus brillants de la Lune, un cratère récent sur un terrain volcanique. La carte y indique environ {{place.aristarchus}} ppb, mais c’est sans doute trop : une grande partie du titane se trouve dans du verre volcanique, qui retient mal l’hélium, et les éjectas clairs et récents ont eu peu de temps pour en accumuler. La carte du titane ne fait pas la différence."
     },
     "tycho": {
       "name": "Cratère Tycho",
@@ -721,7 +721,7 @@
     "change6": {
       "name": "Site d’alunissage de Chang'e-6",
       "iau": "bassin Apollo",
-      "blurb": "Le premier sol de la face cachée, prélevé en 2024. La carte n’a pas été calée sur lui et donne environ 2,2 fois l’hélium 3 mesuré."
+      "blurb": "Le premier sol de la face cachée, prélevé en 2024. La carte n’a pas été calée sur lui et donne environ {{s.ce6.ratio}} fois l’hélium 3 mesuré."
     },
     "reinergamma": {
       "name": "Reiner Gamma (alunissage prévu d’IM-3)",
@@ -761,7 +761,7 @@
     "who": "Qui fait ce site",
     "whoBody": "Helunar est un projet ouvert et indépendant. Il ne dépend d’aucune agence spatiale, université ou entreprise. La méthode et les données sont ouvertes, vous pouvez donc vérifier chaque chiffre.",
     "changes": "Historique des versions",
-    "changesBody": "Le modèle LHA-1.1 (19 décembre 2026) est calé sur les propres données de titane de la carte, utilise Lunar Prospector là où la carte de titane vue d’orbite ne voit pas les valeurs faibles, et masque la carte au-delà de 70° de latitude, où le modèle n’affirme rien. LHA-1.0, du même jour, était la première version.",
+    "changesBody": "Le modèle {{model}} ({{modelDate}}) suit le titane seul : la version qui donnait aussi plus de vent solaire à la face cachée, la carte centrale de {{prevModel}}, est conservée comme alternative, car le seul sol de la face cachée mesuré à ce jour ne la confirme pas. Le bas de la fourchette s’arrête désormais à {{floor}} ppb, une hypothèse que nous affichons, et toutes les couches d’hélium 3 sont vides au-delà de 70° de latitude. {{prevModel}} ({{prevDate}}) reste téléchargeable sans modification.",
     "changesLink": "Historique complet et téléchargements",
     "contactSoon": "Une adresse de contact sera publiée au lancement."
   },
@@ -836,7 +836,7 @@
     },
     "machine": "Machine",
     "process": "Procédé",
-    "notValidated": "Non validé. À Chang’e-6, laissé hors du calage, la carte indiquait environ 2,2 fois l’hélium 3 mesuré. À Chang’e-5, deux mesures publiées divergent (3,7 et 11,2 ppb) ; la carte (8,3 ppb) se situe entre les deux.",
+    "notValidated": "Non validé. À Chang’e-6, laissé hors du calage, la carte indique environ {{s.ce6.ratio}} fois l’hélium 3 mesuré. À Chang’e-5, deux mesures publiées divergent (3,7 et 11,2 ppb) ; la carte ({{s.ce5.c}} ppb) se situe entre les deux.",
     "unconstrained": "Pas d’estimation d’hélium 3 ici (au-delà de 70° de latitude), donc pas de score de prospection hélium 3.",
     "inputs": "Le terrain utilise la pente et la couverture rocheuse mesurées depuis l’orbite. L’épaisseur du sol ne pèse pas : le régolithe modélisé fait au moins 2,5 m partout, il ne distingue donc pas les lieux."
   },
@@ -851,7 +851,7 @@
     "apiTitle": "Pas encore d’API.",
     "api": "Les grilles sont l’API : chaque valeur affichée par l’atlas se lit dans ces fichiers en quelques lignes de code.",
     "files": "Fichiers",
-    "filesLead": "Chaque GeoTIFF couvre toute la Lune à 0,25° par cellule. Les tailles sont celles de chaque fichier ; le zip les contient tous.",
+    "filesLead": "Chaque GeoTIFF couvre toute la Lune à 0,25° par cellule ; les fichiers d’hélium 3 sont vides au-delà de 70° de latitude. Les tailles sont celles de chaque fichier ; le zip les contient tous.",
     "size": "Taille",
     "units": "Unités",
     "licence": "Licence",
@@ -873,10 +873,10 @@
     "changelogEnglish": "L’historique des versions est rédigé en anglais.",
     "changelogMissing": "L’historique des versions apparaîtra ici avec la publication.",
     "file": {
-      "he3": "Hélium 3, estimation centrale (LHA-1.1)",
+      "he3": "Hélium 3, estimation centrale ({{model}})",
       "he3_low": "Hélium 3, bas de la fourchette",
       "he3_high": "Hélium 3, haut de la fourchette",
-      "he3_quality": "Qualité de l’entrée hélium 3 (0 titane de la caméra, 1 titane de Lunar Prospector, 2 au-delà de 70°)",
+      "he3_quality": "Qualité de l’entrée hélium 3 (0 titane de la caméra, 1 titane de Lunar Prospector)",
       "tio2": "Dioxyde de titane",
       "feo": "Oxyde de fer",
       "omat": "Maturité du sol (indice de maturité optique)",
@@ -885,9 +885,13 @@
       "temp_max": "Température maximale de jour",
       "temp_min": "Température minimale de nuit",
       "illumination": "Part du temps au soleil (pôles)",
-      "psr": "Régions d’ombre permanente (pôles)"
+      "psr": "Régions d’ombre permanente (pôles)",
+      "he3_alt_a": "Hélium 3, version alternative avec l’exposition au vent solaire (la carte centrale de {{prevModel}})"
     },
-    "ldDescription": "Estimation ouverte de l’hélium 3 dans le sol lunaire (modèle LHA-1.1), avec sa fourchette basse et haute, la qualité de l’entrée et les couches de titane, fer, maturité, altitude, pente, température et ensoleillement qu’elle utilise, en grilles GeoTIFF globales à 0,25°, avec sommes de contrôle."
+    "ldDescription": "Estimation ouverte de l’hélium 3 dans le sol lunaire (modèle {{model}}), avec sa fourchette basse et haute, une version alternative, la qualité de l’entrée et les couches de titane, fer, maturité, altitude, pente, température et ensoleillement qu’elle utilise, en grilles GeoTIFF globales à 0,25°, avec sommes de contrôle. Les couches d’hélium 3 sont vides au-delà de 70° de latitude.",
+    "previousTitle": "Version précédente",
+    "previous": "{{prevModel}} ({{prevDate}}) reste disponible ici sans modification, avec ses propres sommes de contrôle, pour que les travaux qui la citent restent vérifiables.",
+    "previousZip": "Télécharger {{prevModel}} ({size})"
   },
   "kind": {
     "measured": "Mesuré",
@@ -967,12 +971,12 @@
       "technical": "Technique"
     },
     "short": {
-      "clues": "{n} indices",
-      "cluesBody": "Le titane vu depuis l’orbite, et la quantité de vent solaire qu’un lieu reçoit",
+      "cluesBody": "Le titane vu depuis l’orbite. L’exposition au vent solaire n’est gardée que dans une version alternative",
       "sites": "{n} sites",
       "sitesBody": "Sols d’Apollo et de Luna utilisés pour le calage, tous sur la face visible",
       "error": "environ {n} ppb",
-      "errorBody": "écart typique sur un site non utilisé pour le calage. Aucune affirmation au-delà de {lat}° de latitude"
+      "errorBody": "écart typique sur un site non utilisé pour le calage. Aucune affirmation au-delà de {lat}° de latitude",
+      "clue1": "1 indice"
     },
     "chart": {
       "fit": "R² {r2} · erreur leave-one-out {loo} ppb"
@@ -1020,7 +1024,7 @@
     "returnedTitle": "Sols rapportés : prévu et mesuré",
     "returnedLead": "Pour les neuf sols qui servent à caler la carte, chaque prévision vient d’un ajustement sur les huit autres (validation croisée en laissant un site de côté). Chang'e-5 et Chang'e-6 n’ont jamais servi à caler la carte.",
     "summary": "{loo} sur {looN} sites d’alunissage dans la fourchette (leave-one-out), {ind} sur {indN} valeurs indépendantes. Erreur en laissant un site de côté : {rmse} ppb.",
-    "rangeNote": "La fourchette d’un site laissé de côté est la fourchette de la carte à cet endroit, décalée avec la valeur centrale prévue sans lui. Les valeurs sont recalculées à partir de la table de validation du modèle {model} et retrouvent son erreur de {rmse} ppb.",
+    "rangeNote": "Chaque site laissé de côté reçoit la fourchette d’un ajustement sur les huit autres, largeurs comprises : le même test qui a décidé du modèle {model}. Erreur leave-one-out de l’estimation centrale : {rmse} ppb.",
     "registeredTitle": "Enregistrées le {date}, modèle {model}",
     "registeredLead": "Nos valeurs pour les prochaines missions, fixées avant l’alunissage. Elles ne seront jamais modifiées, seulement évaluées quand le sol de la zone sera mesuré. Un nouveau modèle ajoute des entrées ; il ne remplace jamais celles-ci.",
     "col": {
@@ -1034,7 +1038,8 @@
       "value": "Notre valeur",
       "measures": "Mesure l’hélium 3 ?",
       "score": "Comment elle sera évaluée",
-      "source": "Sources"
+      "source": "Sources",
+      "now": "{model} aujourd’hui"
     },
     "test": {
       "loo": "Laissé hors de l’ajustement",
@@ -1068,7 +1073,8 @@
       "change8": "Région du pôle Sud",
       "chandrayaan4": "Pôle Sud, près de Mons Mouton (site MM-4, vers 84° S)",
       "lupex": "Pôle Sud, crête entre les cratères Shackleton et de Gerlache"
-    }
+    },
+    "nowNote": "la carte actuelle, à titre de comparaison seulement ; c’est la valeur figée {frozen} ci-dessus qui est évaluée"
   },
   "place": {
     "listTitle": "Lieux avec leur propre page",

@@ -7,6 +7,8 @@ import NextStep from '@/components/ui/NextStep.astro';
 import { localDate, pageCitation } from '@/components/learn/cite';
 import { independentRows, looRows, registered, rmse, type ScoreRow } from '@/components/learn/predictions';
 import { manifest } from '@/story/legends';
+import { circleValues } from '@/atlas/build/placeStats';
+import { calibrationFacts } from '@/components/learn/calibration';
 import sites from '@/data/sites.json';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { translator } from '@/i18n/t';
@@ -20,7 +22,10 @@ const nm = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximu
 const model = String(manifest().model ?? registered.model);
 const loo = looRows();
 const ind = independentRows();
-const fitLoo = (manifest().layers?.he3 as { fit?: { A?: { looRmse?: number } } } | undefined)?.fit?.A?.looRmse ?? rmse(loo);
+const fitLoo = calibrationFacts().loo || rmse(loo);
+// The current model's area mean for each registered area, shown beside the frozen value and never written into it.
+const now = (p: { status: string; lat: number | null; lon: number | null; radiusKm: number | null }) =>
+  p.status === 'estimate' && p.lat != null && p.lon != null && p.radiusKm != null ? circleValues({ lat: p.lat, lon: p.lon }, p.radiusKm) : null;
 const siteOf = (name: string) => (sites as Array<{ id: string; sample?: string }>).find((s) => s.sample === name)?.id;
 const name = (n: string) => { const id = siteOf(n); return id ? t(`sites.${id}.name`) : n; };
 const placeHref = (n: string) => { const id = siteOf(n); return id ? href(locale, `place/${id}`) : null; };
@@ -87,6 +92,17 @@ const cite = pageCitation(t, locale, 'learn/predictions');
                   ) : <strong>{t(p.status === 'polar' ? 'predict.noEstimate' : 'predict.notPublic')}</strong>}
                 </dd>
               </div>
+              {(() => {
+                const v = now(p);
+                return (
+                  <div class="now">
+                    <dt>{t('predict.col.now', { model })}</dt>
+                    <dd>{v && v.central != null && v.low != null && v.high != null
+                      ? <><span class="num">{t('predict.valueRange', { c: n1.format(v.central), low: n1.format(v.low), high: n1.format(v.high) })}</span> <span class="muted sub">{t('predict.nowNote', { frozen: registered.model })}</span></>
+                      : <span class="muted">{t(p.status === 'polar' ? 'predict.noEstimate' : 'predict.notPublic')}</span>}</dd>
+                  </div>
+                );
+              })()}
               <div><dt>{t('predict.col.measures')}</dt><dd>{t(`predict.measures.${p.measures}`)}</dd></div>
               <div><dt>{t('predict.col.score')}</dt><dd>{t(p.status === 'estimate' ? (p.measures === 'none' ? 'predict.score.later' : 'predict.score.open') : 'predict.score.none')}</dd></div>
               <div>
@@ -132,6 +148,8 @@ const cite = pageCitation(t, locale, 'learn/predictions');
   dt { color: var(--text-2); }
   dd { margin: 2px 0 0; }
   .sub { display: block; font-size: var(--fs-label); }
+  .now { border-top: 1px dashed var(--line-2); border-bottom: 1px dashed var(--line-2); padding: 8px 0; }
+  .now dt { color: var(--text-2); }
   .srcs { margin: 0; padding-inline-start: 1.1em; }
   .srcs a, .pl { color: var(--info); overflow-wrap: anywhere; }
   .end { margin-top: var(--s-7); }

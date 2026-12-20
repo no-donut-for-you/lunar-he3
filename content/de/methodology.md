@@ -4,7 +4,7 @@ title: "So entsteht die Karte"
 lang: de
 status: draft
 updated: 2026-12-20
-model: "LHA-1.1"
+model: "{{model}}"
 ---
 
 # So entsteht die Karte
@@ -13,9 +13,9 @@ model: "LHA-1.1"
 
 Niemand hat Helium-3 auf dem ganzen Mond gemessen. Laborwerte von 9 Landestellen der Apollo- und Luna-Missionen dienen dazu, die Karte abzustimmen, alle auf der Seite, die der Erde zugewandt ist. Auch Böden von Chang'e-5 und Chang'e-6 wurden gemessen, ihre Werte stecken aber noch nicht in unserer Anpassung. Überall sonst schätzen wir.
 
-Unser Modell LHA-1.1 nutzt zwei Hinweise. Der erste ist Titan, aus der Umlaufbahn kartiert: Böden, die reich am Titanmineral Ilmenit sind, halten Helium am besten. Der zweite ist, wie viel Sonnenwind ein Ort abbekommt. In unserem Modell erhält die Mitte der Vorderseite etwa 65 % dessen, was die Rückseite bekommt, weil der Magnetschweif der Erde sie jeden Monat einige Tage lang abschirmt. Die Proben können das nicht bestätigen, und der bisher einzige gemessene Boden der Rückseite (Chang'e-6) deutet darauf hin, dass Helium dem Ilmenit folgt, nicht dem zusätzlichen Sonnenwind.
+Unser Modell {{model}} liest Helium-3 aus einem einzigen Hinweis: Titan, aus der Umlaufbahn kartiert. Böden, die reich am Titanmineral Ilmenit sind, halten Helium am besten. Die vorige Version, {{prevModel}}, nahm einen zweiten Hinweis hinzu, nämlich wie viel Sonnenwind ein Ort abbekommt, und gab der Rückseite dadurch mehr Helium als der Vorderseite. Die Proben haben das nie gestützt, und der bisher einzige gemessene Boden der Rückseite (Chang'e-6) enthält Helium im Gleichschritt mit seinem Ilmenit. Diese Version bleibt deshalb nur noch als Alternative und innerhalb der Spanne erhalten.
 
-An einem Ort, auf den das Modell nicht abgestimmt wurde, ist mit einem Fehler von etwa 3,3 ppb zu rechnen. Bei Chang'e-6, dessen Boden gemessen, aber nicht in die Anpassung aufgenommen wurde, zeigt die Karte etwa das 2,2-Fache des Messwerts. Für Chang'e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb), und die 8,3 ppb der Karte liegen dazwischen. Die gezeigte Spanne ist aus den 9 Kalibrierorten gebaut. Der faire Test: 7 von 9 Landestellen innerhalb der Spanne (Leave-one-out), 1 von 3 unabhängigen Werten. Oberhalb von 70° Breite treffen wir keine Aussage.
+An einem Ort, auf den das Modell nicht abgestimmt wurde, ist mit einem Fehler von etwa {{looB1}} ppb zu rechnen. Bei Chang'e-6, dessen Boden gemessen, aber nicht in die Anpassung aufgenommen wurde, zeigt die Karte etwa das {{s.ce6.ratio}}-Fache des Messwerts. Für Chang'e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb), und die {{s.ce5.c}} ppb der Karte liegen dazwischen. Die gezeigte Spanne ist aus den {{fitN}} Kalibrierorten gebaut. Der faire Test, bei dem jede Landestelle der Reihe nach aus der Anpassung herausgenommen wird: {{cov.cal}} von {{cov.calN}} Landestellen innerhalb der Spanne und {{cov.ind}} von {{cov.indN}} unabhängigen Orten (Chang'e-5 innerhalb, einmal gezählt als Spanne seiner beiden Messungen; Chang'e-6 außerhalb). Das untere Ende der Spanne fällt nie unter {{floor}} ppb, einen Wert, den wir annehmen. Oberhalb von 70° Breite zeigt die Karte nichts.
 
 ## Technische Beschreibung
 
@@ -25,17 +25,18 @@ An einem Ort, auf den das Modell nicht abgestimmt wurde, ist mit einem Fehler vo
 |---|---|---|
 | ³He-Konzentration im durchmischten oberen Regolith | C | ppb nach Masse (ng/g) |
 | Unteres und oberes Ende der Spanne | C_low, C_high | ppb nach Masse |
-| Qualitätscode (welche Titanquelle, eingegrenzt oder nicht) | Q | 0, 1, 2 |
+| Qualitätscode (welche Titanquelle) | Q | 0, 1 (leer oberhalb von 70°) |
+| Alternative Version A, mit Fluenz des Sonnenwinds | C_A | ppb nach Masse |
 | ³He pro Fläche bis 3 m Tiefe | I | g/m² (1 g/m² = 1 t/km²) |
 | Inventar einer Region | M = Σ I · A_cell | Tonnen |
 
-### 2. Modell LHA-1.1
+### 2. Modell {{model}}
 
-LHA-1 folgt dem Aufbau von Fa und Jin (2007) [S5] und Johnson et al. (1999) [S7]: ³He steigt linear mit TiO₂ und skaliert mit der Fluenz des Sonnenwinds, die ein Ort erhält. Die ursprünglichen Koeffizienten von Fa und Jin sind nicht frei verfügbar, daher passt LHA-1 eigene Koeffizienten an offene, veröffentlichte Werte der Landestellen an [S23]. Version 1.1 passt sie an das TiO₂ an, das die Karte selbst an jedem Probenort liest, sodass die folgenden Statistiken die Karte so beschreiben, wie sie veröffentlicht ist.
+LHA-1 ging vom Aufbau von Fa und Jin (2007) [S5] und Johnson et al. (1999) [S7] aus: ³He steigt linear mit TiO₂ und skaliert mit der Fluenz des Sonnenwinds, die ein Ort erhält. Die ursprünglichen Koeffizienten von Fa und Jin sind nicht frei verfügbar, daher passt LHA-1 eigene Koeffizienten an offene, veröffentlichte Werte der Landestellen an [S23], und zwar an das TiO₂, das die Karte selbst an jedem Probenort liest, sodass die folgenden Statistiken die Karte so beschreiben, wie sie veröffentlicht ist. Seit Version 1.2 ist die zentrale Karte die Anpassung ohne Fluenzterm (B); die Version mit Fluenz (A) bleibt als erklärte Alternative und als Teil der Spanne erhalten (Abschnitt 13).
 
-**Schritt 1. Titan, T (Gew.-%).** Eine Mischung aus LROC WAC TiO₂ [S26], gemittelt auf 16 Pixel pro Grad, und TiO₂ aus dem Gammaspektrometer von Lunar Prospector (Prettyman et al. 2006) [S28]. Unter 2 Gew.-% liefert das WAC-Produkt nur einen Platzhalter (seine Hersteller geben an, dass Schwankungen unterhalb dieser Nachweisgrenze nicht der tatsächlichen Häufigkeit entsprechen), daher verwendet die Mischung ab 2,5 Gew.-% nur WAC, bis 1,5 Gew.-% nur Lunar Prospector und dazwischen eine lineare Mischung, deren Gewicht leicht geglättet ist, damit keine Naht sichtbar wird. Zwischen 68° und 70° Breite geht sie in Lunar Prospector über, das oberhalb von 70° allein verwendet wird. Untergrenze 0,3 Gew.-%. Jede Zelle trägt einen Qualitätscode: 0 = überwiegend WAC, 1 = überwiegend Lunar Prospector (WAC nahe oder unter der Nachweisgrenze), 2 = oberhalb von 70° Breite.
+**Schritt 1. Titan, T (Gew.-%).** Eine Mischung aus LROC WAC TiO₂ [S26], gemittelt auf 16 Pixel pro Grad, und TiO₂ aus dem Gammaspektrometer von Lunar Prospector (Prettyman et al. 2006) [S28]. Unter 2 Gew.-% liefert das WAC-Produkt nur einen Platzhalter (seine Hersteller geben an, dass Schwankungen unterhalb dieser Nachweisgrenze nicht der tatsächlichen Häufigkeit entsprechen), daher verwendet die Mischung ab 2,5 Gew.-% nur WAC, bis 1,5 Gew.-% nur Lunar Prospector und dazwischen eine lineare Mischung, deren Gewicht leicht geglättet ist, damit keine Naht sichtbar wird. Zwischen 68° und 70° Breite geht sie in Lunar Prospector über. Untergrenze 0,3 Gew.-%. Jede Zelle trägt einen Qualitätscode: 0 = überwiegend WAC, 1 = überwiegend Lunar Prospector (WAC nahe oder unter der Nachweisgrenze). Oberhalb von 70° Breite ist jede Helium-3-Ebene leer, auch der Qualitätscode.
 
-**Schritt 2. Normierte Fluenz des Sonnenwinds, Fn (0 bis 1).** Es sei λ die Breite und p der Winkelabstand in Länge vom Meridian des subterrestrischen Punkts, also des Punkts, über dem die Erde im Zenit steht (0 bis π, im Bogenmaß). Nach Fa und Jin (2007), ausgeschrieben bei Shukla et al. (2020, Gl. 4) [S5, S24], ist der Anteil des nach Sonnenwinkel gewichteten Flusses einer Lunation, der nicht im Magnetschweif verloren geht, g(p)/2:
+**Schritt 2. Normierte Fluenz des Sonnenwinds, Fn (0 bis 1), nur für die Alternative A.** Es sei λ die Breite und p der Winkelabstand in Länge vom Meridian des subterrestrischen Punkts, also des Punkts, über dem die Erde im Zenit steht (0 bis π, im Bogenmaß). Nach Fa und Jin (2007), ausgeschrieben bei Shukla et al. (2020, Gl. 4) [S5, S24], ist der Anteil des nach Sonnenwinkel gewichteten Flusses einer Lunation, der nicht im Magnetschweif verloren geht, g(p)/2:
 
 ```
 g(p) = 2 + sin(p - fπ) - sin(p + fπ)    if p <= π(0.5 - f)
@@ -48,39 +49,41 @@ Fn   = cos(λ) · (2 - s · (2 - g(p))) / 2
 - s = 0,77: der Anteil des Flusses, den der Schweif abblockt, während der Mond darin steht (unsere eigene Herleitung, kein Wert von Hapgood). Im Schweif trifft der Mond noch etwa 25 der rund 108 Stunden auf die Plasmaschicht (Hapgood 2007 nennt 10 bis 40 Stunden pro Monat) [S44].
 - Die entfallenden Tage sind jene, an denen die Sonne hoch über der Mitte der Vorderseite steht, daher fallen sie in einer nach Sonnenwinkel gewichteten Summe stark ins Gewicht. Das Ergebnis ist Fn = 0,65 in der Mitte der Vorderseite und 1,00 am Äquator der Rückseite.
 
-Die Proben können diese Abschirmung nicht eingrenzen. Eine Neuanpassung mit s von 0 (keine Abschirmung) bis 1 (volle Abschirmung) ergibt Leave-one-out-Fehler von 2,68 bis 3,67 ppb, am besten ganz ohne Abschirmung. Wir behalten s = 0,77, weil die Physik des Magnetschweifs eine gewisse Abschirmung verlangt und weil die Version ohne Fluenz (B) Teil der Spanne ist. Der Boden von Chang'e-6 ist ein zweiter Hinweis gegen die zusätzliche Fluenz auf der Rückseite: Zhang et al. (2026) finden dort etwa 2,5-mal weniger Helium als in Boden von Chang'e-5 aus demselben Labor, passend zum Ilmenit (etwa 2,8-mal weniger) und nicht zum zusätzlichen Sonnenwind, den das Modell der Rückseite gibt (Abschnitt 12) [S46, S49].
+Die Proben können diese Abschirmung nicht eingrenzen. Eine Neuanpassung von A mit s von 0 (keine Abschirmung) bis 1 (volle Abschirmung) ergibt Leave-one-out-Fehler von 2,68 bis 3,67 ppb, am besten ganz ohne Abschirmung, und B, ganz ohne Fluenzterm, schneidet noch besser ab ({{looB}} ppb). Deshalb nutzt {{model}} B als zentrale Karte. A behält s = 0,77, weil die Physik des Magnetschweifs eine gewisse Abschirmung verlangt. Der Boden von Chang'e-6 ist ein zweiter Hinweis gegen die zusätzliche Fluenz auf der Rückseite: Zhang et al. (2026) finden dort etwa 2,5-mal weniger Helium als in Boden von Chang'e-5 aus demselben Labor, passend zum Ilmenit (etwa 2,8-mal weniger) und nicht zum zusätzlichen Sonnenwind, den das Modell der Rückseite gibt (Abschnitt 12) [S46, S49].
 
-**Schritt 3. Konzentration (Zentralwert, Kalibrierung A).**
+**Schritt 3. Konzentration (Zentralwert, Kalibrierung B).**
 
 ```
-C = (0.641 + 1.300 · T) · Fn / 0.649
+C = {{fx.B0}} + {{fx.B1}} · T
 ```
 
-0,649 ist das mittlere Fn der sechs Apollo-Landestellen, sodass die Klammer die Konzentration bei einer Exposition wie im Apollo-Mittel angibt.
+B hat keinen Term für Breite oder Fluenz. Es nimmt an, dass die Rückhaltung von Helium-3 zwischen 26° (Apollo 15, der höchste Probenort) und 70° nicht mit der Breite abnimmt. Keine Probe prüft das; die Alternative A fällt mit cos(Breite), und zwischen 60° und 70° liest B etwa das Doppelte von A (Abschnitt 8).
 
 **Schritt 4. Zwei alternative Versionen für die Spanne.**
 
 | Version | Formel | Grundlage |
 |---|---|---|
-| A, LHA-1.1 (zentral) | (0.641 + 1.300·T) · Fn / 0.649 | Angepasst an 9 Werte von Landestellen mit dem TiO₂ der Karte [S23] |
-| B, nur TiO₂ | 0.825 + 1.430·T | Dieselben 9 Orte, ohne Fluenzterm |
+| B, {{model}} (zentral) | {{fx.B0}} + {{fx.B1}}·T | Angepasst an {{fitN}} Werte von Landestellen mit dem TiO₂ der Karte [S23] |
+| A, mit Fluenz (zentral in {{prevModel}}) | ({{fx.A0}} + {{fx.A1}}·T) · Fn / {{fx.fRef}} | Dieselben {{fitN}} Orte; {{fx.fRef}} ist das mittlere Fn der sechs Apollo-Landestellen. Als eigene Ebene veröffentlicht, he3_alt_a |
 | C, Ding et al. 2023 | 1.379 + 1.072·T | Veröffentlichte Anpassung an Böden von Apollo 12, 14, 15, 16, 17, R² = 0,81 [S25] |
 
 **Schritt 5. Spanne.** In jeder Zelle:
 
 ```
-w      = 3.34 ppb + 1 ppb × L   (L = Anteil von Lunar Prospector an der TiO₂-Mischung, 0 bis 1)
-C_low  = max(0, min(A, B, C) - w)
+w      = {{w}} ppb + 1 ppb × L   (L = Anteil von Lunar Prospector an der TiO₂-Mischung, 0 bis 1)
+C_low  = min(A, max({{floor}}, min(A, B, C) - w))
 C_high = max(A, B, C) + w
 ```
 
-3,34 ppb ist die Wurzel des mittleren quadratischen Leave-one-out-Fehlers von Kalibrierung A an den 9 Orten (Abschnitt 5). Das zusätzliche ppb, voll dort, wo nur Lunar Prospector verwendet wird, spiegelt das grobe Titan von Lunar Prospector wider (etwa 60 km).
+{{w}} ppb ist der größere der beiden Leave-one-out-Fehler (Wurzel des mittleren Fehlerquadrats) an den {{fitN}} Orten (A {{looA}} ppb, B {{looB}} ppb, Abschnitt 5), damit die Spanne nicht schrumpft, nur weil die zentrale Version gewechselt hat. Das zusätzliche ppb, voll dort, wo nur Lunar Prospector verwendet wird, spiegelt das grobe Titan von Lunar Prospector wider (etwa 60 km). Das untere Ende schließt A immer ein.
 
-**Schritt 6. Reife.** Fa und Jin (2007) und Johnson et al. (1999) berücksichtigen die Reife des Bodens. Uns stand kein veröffentlichter Koeffizient zur Verfügung, daher lässt LHA-1.1 die Reife weg. Die Karte der optischen Reife (OMAT) wird nur als Kontext in einer eigenen Ebene gezeigt.
+**Die Untergrenze von {{floor}} ppb ist eine Annahme.** Ohne sie fiele das untere Ende in weiten Teilen des Hochlands auf 0 ppb, einen Wert, den kein Mondboden je gezeigt hat. {{floor}} ppb ist der niedrigste Wert eines Orts im Kalibrierdatensatz (Apollo 16, 1,4 ppb) mal das niedrigste Verhältnis einer einzelnen Gesamtbodenanalyse zum Mittel ihres Orts, das wir gefunden haben (Chang'e-5, 2,53 gegenüber 3,74 ppb, Li et al. 2023) [S23, S32]. Sie ist keine Messung. Das untere Ende liegt auf {{floorArea}} % der kartierten Fläche an der Untergrenze, und die Untergrenze macht {{floorShare}} % der niedrigen Gesamtmenge aus (Abschnitt 4). Mit dem Mittel beider Studien zu Chang'e-5 ergäben sich {{floorAlt}} ppb, und die niedrige Gesamtmenge fiele von {{t.low}} auf {{t.lowFloorAlt}} t. Chang'e-6, einer der Testorte, ist auch eines der verglichenen Verhältnisse.
+
+**Schritt 6. Reife.** Fa und Jin (2007) und Johnson et al. (1999) berücksichtigen die Reife des Bodens. Uns stand kein veröffentlichter Koeffizient zur Verfügung, daher lässt {{model}} die Reife weg. Die Karte der optischen Reife (OMAT) wird nur als Kontext in einer eigenen Ebene gezeigt.
 
 **Schritt 7. Markierungen.**
-- Werte über 18 ppb sind als Extrapolation markiert. Der höchste Wert für Gesamtboden, den wir gefunden haben, ist 17,9 ppb (eine Analyse des Apollo-11-Bodens 10084) [S22]. Die Werte werden nicht abgeschnitten. Nur wenige kleine Stellen liegen über 18 ppb (etwa 0,002 % der kartierten Fläche). Die höchste liegt bei etwa 22 ppb, nahe 6° N, 9° W. WAC-Titanwerte über 15 Gew.-% polwärts von 60° werden als Artefakte verworfen, weil die Hersteller der Titankarte davor warnen, Anomalien in hohen Breiten zu trauen.
-- Oberhalb von 70° Breite (Qualität 2) zeigt der Atlas das Modell als nicht eingegrenzt. Dort gibt es keine Proben, die WAC-Titankarte endet bei 70°, und niemand weiß, ob sehr kalter polarer Boden zusätzliches Helium hält (Abschnitt 8).
+- Werte über 18 ppb sind als Extrapolation markiert. Der höchste Wert für Gesamtboden, den wir gefunden haben, ist 17,9 ppb (eine Analyse des Apollo-11-Bodens 10084) [S22]. Die Werte werden nicht abgeschnitten. Nur wenige kleine Stellen liegen über 18 ppb (etwa {{over.share}} % der kartierten Fläche). Die höchste liegt bei etwa {{over.max}} ppb, nahe {{over.lat}}, {{over.lon}}. WAC-Titanwerte über 15 Gew.-% polwärts von 60° werden als Artefakte verworfen, weil die Hersteller der Titankarte davor warnen, Anomalien in hohen Breiten zu trauen.
+- Oberhalb von 70° Breite ist jede Helium-3-Ebene leer: in den Rastern, den GeoTIFFs, den Kartenkacheln und den Downloads. Dort gibt es keine Proben, die WAC-Titankarte endet bei 70°, und niemand weiß, ob sehr kalter polarer Boden zusätzliches Helium hält (Abschnitt 8). Die Gesamtmengen gelten für den Mond unterhalb von 70°.
 
 ### 3. Eingangsdaten
 
@@ -89,7 +92,7 @@ Das Analyseraster hat 0,25° (1440 × 720 Zellen), einfach zylindrisch, auf der 
 | Eingangsgröße | Datensatz | Ursprüngliche Auflösung und Abdeckung | Nachweis |
 |---|---|---|---|
 | TiO₂ in Gew.-% (allein ab 2,5 Gew.-%, gemischt von 1,5 bis 2,5 Gew.-%) | LROC WAC TiO₂ (Sato et al. 2017) [S26]. https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_TIO2/ | 400 m, 70° S bis 70° N. Werte über 15 Gew.-% kennzeichnen die Hersteller als unzuverlässig | NASA/GSFC/Arizona State University |
-| TiO₂ in Gew.-% (allein bis 1,5 Gew.-% und oberhalb von 70°, gemischt von 1,5 bis 2,5 Gew.-%) | TiO₂ aus dem Gammaspektrometer von Lunar Prospector (Prettyman et al. 2006) [S28]. https://pds-geosciences.wustl.edu/missions/lunarp/reduced_special.html | 2° (etwa 60 km), global | NASA/LANL Lunar Prospector GRS team |
+| TiO₂ in Gew.-% (allein bis 1,5 Gew.-%, gemischt von 1,5 bis 2,5 Gew.-%) | TiO₂ aus dem Gammaspektrometer von Lunar Prospector (Prettyman et al. 2006) [S28]. https://pds-geosciences.wustl.edu/missions/lunarp/reduced_special.html | 2° (etwa 60 km), global | NASA/LANL Lunar Prospector GRS team |
 | FeO und Reife (Kontextebenen) | Kaguya Multiband Imager FeO und optische Reife (Lemelin et al.) [S27]. https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_MI_mineral_maps/4ppd/ | 0,25°, 50° S bis 50° N | JAXA/SELENE; bereitgestellt von USGS Astrogeology |
 | Basiskarte | LROC WAC global mosaic, 64 Pixel pro Grad [S30] | etwa 474 m, global | NASA/GSFC/Arizona State University |
 | Höhe, Hangneigung | LOLA gridded data record LDEM_64 [S29] | etwa 474 m, global | NASA/GSFC LOLA Science Team |
@@ -97,14 +100,14 @@ Das Analyseraster hat 0,25° (1440 × 720 Zellen), einfach zylindrisch, auf der 
 | Temperatur | Bolometrisches Maximum und Minimum von Diviner (Williams et al. 2017) [S45] | 0,5°, global | NASA/GSFC/UCLA |
 | Kalibrierwerte | ³He-Werte der Landestellen (Abschnitt 5) | Punkt | siehe Abschnitt 5 |
 
-**Detailprodukt für die Vorderseite (he3_fine).** Eine zweite Helium-3-Karte nutzt dasselbe Modell (LHA-1.1, dieselben Koeffizienten, nicht neu angepasst), aber das WAC-Titan in seiner eigenen Pixelgröße von etwa 400 m (1/76°) statt gemittelt auf 0,25°. Sie deckt 60° S bis 60° N und 90° W bis 90° O ab, die Maria der Vorderseite, auf die Mondfirmen schauen. Der Ausschnitt hat keine Mare-Maske, daher wird auch das Hochland darin berechnet. Der Atlas zeichnet sie, wenn Sie dort hineinzoomen. Berichte und Standortsuche nehmen ihre Zahlen weiter aus dem 0,25°-Raster. Zurück auf 0,25°-Zellen gemittelt, stimmt sie in 99,99 % der Zellen auf 0,25 ppb mit dem veröffentlichten Raster überein. Sie gehört nicht zu den Release-Dateien. Ihre Grenzen:
+**Detailprodukt für die Vorderseite (he3_fine).** Eine zweite Helium-3-Karte nutzt dasselbe Modell ({{model}}, dieselben Koeffizienten, nicht neu angepasst), aber das WAC-Titan in seiner eigenen Pixelgröße von etwa 400 m (1/76°) statt gemittelt auf 0,25°. Sie deckt 60° S bis 60° N und 90° W bis 90° O ab, die Maria der Vorderseite, auf die Mondfirmen schauen. Der Ausschnitt hat keine Mare-Maske, daher wird auch das Hochland darin berechnet. Der Atlas zeichnet sie, wenn Sie dort hineinzoomen. Berichte und Standortsuche nehmen ihre Zahlen weiter aus dem 0,25°-Raster. Zurück auf 0,25°-Zellen gemittelt, stimmt sie in 99,99 % der Zellen auf 0,25 ppb mit dem veröffentlichten Raster überein. Sie gehört nicht zu den Release-Dateien. Ihre Grenzen:
 
-- Die Unsicherheit ist nicht kleiner. Die Spanne ist weiter die von LHA-1.1 (Leave-one-out-Fehler 3,34 ppb plus die Streuung der Versionen A, B und C), angepasst an 9 Stellen. Ein 400-m-Pixel hat keinen 400-m-Fehler.
+- Die Unsicherheit ist nicht kleiner. Die Spanne ist weiter die von {{model}} ({{w}} ppb plus die Streuung der Versionen A, B und C, mit der Untergrenze von {{floor}} ppb), angepasst an {{fitN}} Orte. Ein 400-m-Pixel hat keinen 400-m-Fehler.
 - Die Anpassung nutzte Titan, gemittelt über 0,25°-Zellen. Sie auf 400-m-Pixel anzuwenden setzt voraus, dass Helium-3 dem Titan auf beiden Skalen gleich folgt; das prüft bisher nichts.
 - WAC-Titan unter 2 Gew.-% ist ein Platzhalter der Hersteller mit 1 Gew.-%. Wo WAC die Mischung bestimmt, zeigen solche Pixel 1 Gew.-%.
 - Es gibt keinen Reifeterm. Frische Krater, die weniger Helium enthalten, werden also nicht abgewertet. Bei 400 m wiegt das schwerer als bei 7,6 km.
 - Werte über 18 ppb sind Extrapolation, wie auf der Hauptkarte. Ein einzelnes helles Pixel ist eher ein Fehler der Titankarte als reicher Boden.
-- Die Prüfungen an Chang'e-5 und Chang'e-6 gelten unverändert (an Chang'e-6 zeigt die Karte etwa das 2,2-Fache des Messwerts).
+- Die Prüfungen an Chang'e-5 und Chang'e-6 gelten unverändert (an Chang'e-6 zeigt die Karte etwa das {{s.ce6.ratio}}-Fache des Messwerts).
 
 ### 4. Von der Konzentration zum Inventar
 
@@ -116,20 +119,20 @@ I [g/m²] = C [ppb] × 1e-9 × ρ × d
 d = 3 m
 ```
 
-Das ergibt etwa 5 mg/m² pro ppb (5 kg pro km² pro ppb). Beim Median des Mare Tranquillitatis (11,3 ppb) sind das etwa 56 kg pro km²; bei 20 ppb, den höchsten veröffentlichten Modellschätzungen [S1, S5], etwa 100 kg pro km².
+Das ergibt etwa 5 mg/m² pro ppb (5 kg pro km² pro ppb). Beim Median des Mare Tranquillitatis ({{med.tranq}} ppb) sind das etwa {{kg.tranq}} kg pro km²; bei 20 ppb, den höchsten veröffentlichten Modellschätzungen [S1, S5], etwa 100 kg pro km².
 
-**Ergebnisse (LHA-1.1, oberste 3 m).**
+**Ergebnisse ({{model}}, oberste 3 m).**
 
 | Gebiet | Median ³He (ppb) | Gemessener Boden im Gebiet (ppb) |
 |---|---|---|
-| Mare Tranquillitatis | 11,3 | Apollo 11: 15,1 [S23] |
-| Westlicher Oceanus Procellarum | 10,3 | Chang'e-5: 3,7 und 11,2, zwei Studien [S32, S49] |
-| Hochland der Rückseite | 1,6 | keiner |
+| Mare Tranquillitatis | {{med.tranq}} | Apollo 11: 15,1 [S23] |
+| Westlicher Oceanus Procellarum | {{med.proc}} | Chang'e-5: 3,7 und 11,2, zwei Studien [S32, S49] |
+| Hochland der Rückseite | {{med.far}} | keiner |
 
-Globale Gesamtmenge bis 3 m, summiert aus der niedrigen, zentralen und hohen Ebene: etwa 67.000 t (niedrig), 423.000 t (zentral) und 1.320.000 t (hoch). Zum Vergleich: Fa und Jin (2007) geben etwa 650.000 t an [S5].
+Gesamtmenge bis 3 m für den Mond unterhalb von 70° Breite, summiert aus der niedrigen, zentralen und hohen Ebene: etwa {{t.low}} t (niedrig), {{t.central}} t (zentral) und {{t.high}} t (hoch). Die Alternative A ergibt etwa {{t.altA}} t. Zum Vergleich: Fa und Jin (2007) geben für den ganzen Mond etwa 650.000 t an [S5]. Oberhalb von 70° hat die Karte keine Schätzung und gibt dort daher auch keine Gesamtmenge an.
 
-- Etwa 61 % der zentralen Gesamtmenge liegen in titanarmen Zellen (Qualität 1, meist Hochland). Dort beruht der Wert vor allem auf dem Achsenabschnitt einer Anpassung an 9 Orte. Verschiebt man den Achsenabschnitt über seine Leave-one-out-Spanne, ergeben sich 241.000 bis 685.000 t.
-- Etwa 1 % liegt oberhalb von 70° Breite, wo der Atlas keine Aussage trifft. Ohne diesen Anteil beträgt die zentrale Gesamtmenge etwa 419.000 t.
+- Etwa {{highland}} % der zentralen Gesamtmenge liegen in titanarmen Zellen (Qualität 1, meist Hochland). Dort beruht der Wert vor allem auf dem Achsenabschnitt einer Anpassung an {{fitN}} Orte. Verschiebt man den Achsenabschnitt über seine Leave-one-out-Spanne, ergeben sich {{t.icptLow}} bis {{t.icptHigh}} t.
+- Die niedrige Gesamtmenge hängt von der Untergrenze von {{floor}} ppb ab (Abschnitt 2, Schritt 5): Sie macht {{floorShare}} % davon aus. Ohne Untergrenze läge die niedrige Gesamtmenge bei etwa {{t.lowNoFloor}} t, mit der Alternative von {{floorAlt}} ppb bei etwa {{t.lowFloorAlt}} t.
 
 Entscheidungen, die die Gesamtmenge verändern:
 - Eine tiefenabhängige Dichte (Profil nach Carrier) ergibt 5440 kg pro m² Säule bis 3 m statt 4980, etwa 9 % mehr [S33].
@@ -139,21 +142,23 @@ Deshalb unterscheiden sich veröffentlichte globale Gesamtmengen etwa um das Vie
 
 ### 5. Kalibrierung und Validierung
 
-**Daten.** Für jede Landestelle von Apollo und Luna verwenden wir den "repräsentativsten" ³He-Wert für Gesamtboden, den Slyuta et al. (2007) zusammengestellt haben [S23]. Slyuta et al. geben diese als Werte für stark gebundenes (implantiertes) ³He an; es ist ihre Auswahl aus früheren Laborstudien, keine neuen Messungen. Das Titan ist der Mittelwert, den die Karte in den 3 × 3 feinen Zellen (0,0625°, zusammen etwa 6 km breit) um jede Landestelle liest, und die Kartenwerte in dieser Tabelle und in Abschnitt 12 sind das Modell an diesem Punkt. Eine 0,25°-Zelle der herunterladbaren he3.tif deckt eine größere Fläche ab und kann um bis zu etwa 1 ppb abweichen (Apollo 11: 10,8 ppb in seiner Zelle, hier 11,1). Die Mediane der Gebiete in Abschnitt 4 (Mare Tranquillitatis 11,3 ppb) sind ein drittes, noch breiteres Maß.
+**Daten.** Für jede Landestelle von Apollo und Luna verwenden wir den "repräsentativsten" ³He-Wert für Gesamtboden, den Slyuta et al. (2007) zusammengestellt haben [S23]. Slyuta et al. geben diese als Werte für stark gebundenes (implantiertes) ³He an; es ist ihre Auswahl aus früheren Laborstudien, keine neuen Messungen. Das Titan ist der Mittelwert, den die Karte in den 3 × 3 feinen Zellen (0,0625°, zusammen etwa 6 km breit) um jede Landestelle liest, und die Kartenwerte in dieser Tabelle und in Abschnitt 12 sind das Modell an diesem Punkt. Eine 0,25°-Zelle der herunterladbaren he3.tif deckt eine größere Fläche ab und kann um bis zu etwa 1 ppb abweichen (Apollo 11: {{a11.cell}} ppb in seiner Zelle, hier {{s.a11.c}}). Die Mediane der Gebiete in Abschnitt 4 (Mare Tranquillitatis {{med.tranq}} ppb) sind ein drittes, noch breiteres Maß.
 
-**Karte im Vergleich mit den 9 Orten (LHA-1.1, wie veröffentlicht).**
+**Karte im Vergleich mit den {{fitN}} Orten ({{model}}, wie veröffentlicht, angepasst an alle {{fitN}}).**
 
 | Ort | Gemessenes ³He (ppb) | Karte zentral (ppb) | Spanne der Karte (ppb) | TiO₂ der Karte (Gew.-%) | Innerhalb der Spanne? |
 |---|---|---|---|---|---|
-| Apollo 11 | 15,1 | 11,1 | 6,3 bis 15,2 | 7,7 | ja, ganz am oberen Rand |
-| Apollo 12 | 7,1 | 3,7 | 0,3 bis 7,4 | 2,2 | ja |
-| Apollo 14 | 5,7 | 5,2 | 0,7 bis 10,1 | 3,5 | ja |
-| Apollo 15 | 4,4 | 2,9 | 0 bis 7,9 | 2,0 | ja |
-| Apollo 16 | 1,4 | 1,5 | 0 bis 6,4 | 0,6 | ja |
-| Apollo 17 | 8,0 | 8,9 | 4,6 bis 13,4 | 6,3 | ja |
-| Luna 16 | 7,9 | 10,9 | 4,8 bis 14,3 | 6,3 | ja |
-| Luna 20 | 3,1 | 4,0 | 0 bis 8,3 | 2,0 | ja |
-| Luna 24 | 3,4 | 6,4 | 1,7 bis 9,8 | 3,4 | ja |
+| Apollo 11 | 15,1 | {{s.a11.c}} | {{s.a11.lo}} bis {{s.a11.hi}} | {{s.a11.ti}} | ja, ganz am oberen Rand |
+| Apollo 12 | 7,1 | {{s.a12.c}} | {{s.a12.lo}} bis {{s.a12.hi}} | {{s.a12.ti}} | ja |
+| Apollo 14 | 5,7 | {{s.a14.c}} | {{s.a14.lo}} bis {{s.a14.hi}} | {{s.a14.ti}} | ja |
+| Apollo 15 | 4,4 | {{s.a15.c}} | {{s.a15.lo}} bis {{s.a15.hi}} | {{s.a15.ti}} | ja |
+| Apollo 16 | 1,4 | {{s.a16.c}} | {{s.a16.lo}} bis {{s.a16.hi}} | {{s.a16.ti}} | ja |
+| Apollo 17 | 8,0 | {{s.a17.c}} | {{s.a17.lo}} bis {{s.a17.hi}} | {{s.a17.ti}} | ja |
+| Luna 16 | 7,9 | {{s.l16.c}} | {{s.l16.lo}} bis {{s.l16.hi}} | {{s.l16.ti}} | ja |
+| Luna 20 | 3,1 | {{s.l20.c}} | {{s.l20.lo}} bis {{s.l20.hi}} | {{s.l20.ti}} | ja |
+| Luna 24 | 3,4 | {{s.l24.c}} | {{s.l24.lo}} bis {{s.l24.hi}} | {{s.l24.ti}} | ja |
+
+Innerhalb per Konstruktion: Die Spanne ist aus genau diesen Orten gebaut. Der faire Test ist der Leave-one-out-Test weiter unten.
 
 Apollo 11: Slyutas 15,1 ppb liegen über dem Mittel von 11 Analysen des Gesamtbodens 10084 (11,8 ppb, Spanne 9,2 bis 17,9) [S22]. Gemessen an 11,8 läge die Karte näher.
 
@@ -161,16 +166,18 @@ Apollo 11: Slyutas 15,1 ppb liegen über dem Mittel von 11 Analysen des Gesamtbo
 
 | Version | R² | RMSE | Leave-one-out-RMSE |
 |---|---|---|---|
-| A, LHA-1.1 (zentral) | 0,61 | 2,37 ppb | 3,34 ppb |
-| B, nur TiO₂ | 0,74 | 1,94 ppb | 2,76 ppb |
+| B, {{model}} (zentral) | {{r2B}} | {{rmseB}} ppb | {{looB}} ppb |
+| A, mit Fluenz (Alternative) | {{r2A}} | {{rmseA}} ppb | {{looA}} ppb |
 | C, Ding 2023 (hier nicht angepasst) | 0,65 | 2,26 ppb | |
 
+**Leave-one-out-Test der veröffentlichten Spanne.** Jede Landestelle wird aus einer Anpassung an die übrigen acht vorhergesagt, wobei Koeffizienten und Breite der Spanne ebenfalls neu angepasst werden; Chang'e-5 und Chang'e-6 werden nie angepasst. {{cov.cal}} von {{cov.calN}} Landestellen fallen in ihre Spanne und {{cov.ind}} von {{cov.indN}} unabhängigen Orten (Chang'e-5 einmal gezählt, als Spanne seiner beiden veröffentlichten Werte, 3,7 bis 11,2 ppb; als zwei getrennte Werte gezählt, {{cov12.ind}} von {{cov12.indN}}). Der mittlere Intervall-Score (Gneiting und Raftery 2007, Breite plus das 20-Fache jeder Verfehlung, niedriger ist besser) beträgt {{score}} gegenüber {{p.score}} für {{prevModel}} im selben Test ({{score12}} gegenüber {{p.score12}}, wenn Chang'e-5 doppelt gezählt wird). Beides waren Regeln, die vor dem Lauf festgelegt wurden: {{model}} sollte {{prevModel}} nur ersetzen, wenn es nicht schlechter abschneidet und alle {{fitN}} Orte in seiner veröffentlichten Spanne behält.
+
 **Was das konkret bedeutet.**
-- An einem Ort, auf den das Modell nicht abgestimmt wurde, beträgt der Fehler etwa 3,3 ppb (Leave-one-out-Fehler). Deshalb wird die Spanne um 3,34 ppb erweitert.
-- Die Karte liegt an den 9 Orten im Mittel um etwa 2,4 ppb daneben. Bei Apollo 11 ist sie zu niedrig (um 4,0 ppb; der Messwert liegt innerhalb der gezeigten Spanne, ganz an ihrem oberen Rand) und bei Luna 24 zu hoch (etwa das 1,9-Fache des Messwerts).
-- Am unabhängigen Ort Chang'e-6 zeigt die Karte etwa das 2,2-Fache des Messwerts. Für Chang'e-5 widersprechen sich zwei veröffentlichte Messungen, und die Karte liegt dazwischen (Abschnitt 12).
-- Die Anpassung beruht auf 9 Punkten. Neun Punkte können ein Modell mit so vielen Entscheidungen nicht festlegen.
-- An diesen Orten passt das Modell mit Fluenzterm (A) nicht besser als Titan allein (B). Wir behalten A als zentrale Karte, weil die Physik einen Fluenzterm verlangt, und behalten B in der Spanne, weil die Proben ihn nicht bestätigen.
+- An einem Ort, auf den das Modell nicht abgestimmt wurde, beträgt der Fehler etwa {{looB1}} ppb (Leave-one-out-Fehler). Die Spanne wird um {{w}} ppb erweitert, den größeren Fehler der beiden angepassten Versionen.
+- Die Karte liegt an den {{fitN}} Orten im Mittel um etwa {{rmseB}} ppb daneben. Bei Apollo 11 ist sie zu niedrig (der Messwert liegt innerhalb der gezeigten Spanne, ganz an ihrem oberen Rand) und bei Luna 24 zu hoch (etwa das {{s.l24.ratio}}-Fache des Messwerts).
+- Am unabhängigen Ort Chang'e-6 zeigt die Karte etwa das {{s.ce6.ratio}}-Fache des Messwerts. Für Chang'e-5 widersprechen sich zwei veröffentlichte Messungen, und die Karte liegt dazwischen (Abschnitt 12).
+- Die Anpassung beruht auf {{fitN}} Punkten. Neun Punkte können ein Modell mit so vielen Entscheidungen nicht festlegen.
+- An diesen Orten passt das Modell mit Fluenzterm (A) schlechter als Titan allein (B). Seit {{model}} ist B die zentrale Karte; A bleibt in der Spanne und als eigene Ebene erhalten, weil die Physik des Magnetschweifs weiterhin eine gewisse Abschirmung erwarten lässt.
 - Alle 9 Orte liegen auf der Vorderseite, in niedrigen bis mittleren Breiten und meist auf Maria. Nichts kalibriert die Rückseite oder die Pole.
 - Die Karte vergleicht einen Mittelwert über eine Zelle von 7,6 km mit wenigen Gramm von einer einzigen Stelle.
 - Werte für Gesamtboden verdecken starke Effekte der Korngröße. Das meiste Helium steckt in Körnern feiner als 100 µm. In einem Boden von Apollo 17 fällt ³He von 8,8 ppb in der feinsten Fraktion auf 1,0 ppb in groben Körnern [S24].
@@ -182,30 +189,32 @@ Apollo 11: Slyutas 15,1 ppb liegen über dem Mittel von 11 Analysen des Gesamtbo
 
 - Analyseraster: 0,25° (etwa 7,6 km am Äquator).
 - Anzeigekarten: 16 Pixel pro Grad (etwa 1,9 km), aus derselben Formel.
-- Die tatsächliche Detailschärfe ist gröber als die Pixel: Wo das Titan von Lunar Prospector stammt (Qualität 1 und 2), liegt sie bei etwa 60 km, und ein an 9 Orten angepasstes Modell kann lokale Unterschiede nicht auflösen. Lesen Sie die Karte im Maßstab einer Lavaebene, nicht eines Kraters.
+- Die tatsächliche Detailschärfe ist gröber als die Pixel: Wo das Titan von Lunar Prospector stammt (Qualität 1), liegt sie bei etwa 60 km, und ein an 9 Orten angepasstes Modell kann lokale Unterschiede nicht auflösen. Lesen Sie die Karte im Maßstab einer Lavaebene, nicht eines Kraters.
 
 ### 7. Unsicherheit
 
-- Die gezeigte Spanne ist die Streuung der Versionen A, B und C in jeder Zelle, auf jeder Seite um 3,34 ppb erweitert, plus bis zu 1 ppb, wo das Titan von Lunar Prospector stammt (Abschnitt 2, Schritt 5). Sie ist eine Modellstreuung, kein formales Konfidenzintervall.
-- Die Spanne wird um den Leave-one-out-Fehler der 9 Kalibrierorte erweitert; dass die veröffentlichte Spanne sie abdeckt, ist daher zu erwarten und kein Test. Der Test: 7 von 9 Landestellen innerhalb der Spanne (Leave-one-out), 1 von 3 unabhängigen Werten. Am unabhängigen Ort Chang'e-6 liegt der Messwert unterhalb der Spanne. Bei Chang'e-5 liegt der niedrigere der beiden veröffentlichten Werte darunter und der höhere darin (Abschnitt 12).
-- Nicht enthalten sind Fehler in den Titankarten, die Abschirmung durch den Magnetschweif (Abschnitt 2, Schritt 2) und ein möglicher Verlust bei der Probenhandhabung (0 % bis +40 %). Als grobe Einschätzung, nicht als berechnetes Intervall, könnten Werte in den Maria um etwa die Hälfte und Werte im Hochland um den Faktor zwei oder mehr danebenliegen.
-- Veröffentlichte globale Gesamtmengen reichen etwa über das Vierfache, vor allem wegen unterschiedlicher Annahmen zu Tiefe und Dichte: etwa 650.000 bis 660.000 t (Fa und Jin 2007 und 2010) [S5, S6], etwa 1 Million t (Wittenberg et al. 1986) [S4] und etwa 2,5 Millionen t (Slyuta et al. 2007, davon 87 % in mächtigem Hochlandboden, gerechnet mit 4,4 bis 10,1 m Regolith bei 1900 bis 2000 kg/m³) [S23]. Unsere zentralen 423.000 t (niedrig 67.000 t, hoch 1.320.000 t) zählen nur die obersten 3 m und sind nicht direkt mit Gesamtmengen über die volle Tiefe vergleichbar.
+- Die gezeigte Spanne ist die Streuung der Versionen A, B und C in jeder Zelle, auf jeder Seite um {{w}} ppb erweitert, plus bis zu 1 ppb, wo das Titan von Lunar Prospector stammt, mit einer Untergrenze von {{floor}} ppb (Abschnitt 2, Schritt 5). Sie ist eine Modellstreuung, kein formales Konfidenzintervall.
+- Die Spanne wird um den Leave-one-out-Fehler der {{fitN}} Kalibrierorte erweitert; dass die veröffentlichte Spanne sie abdeckt, ist daher zu erwarten und kein Test. Der Test: {{cov.cal}} von {{cov.calN}} Landestellen innerhalb der Spanne (Leave-one-out), {{cov.ind}} von {{cov.indN}} unabhängigen Orten. Bei Chang'e-6 liegt der Messwert unterhalb der Spanne. Bei Chang'e-5 liegt der niedrigere der beiden veröffentlichten Werte darunter und der höhere darin (Abschnitt 12).
+- Das untere Ende stützt sich auf die Untergrenze von {{floor}} ppb, eine Annahme (Abschnitt 2, Schritt 5).
+- Nicht enthalten sind Fehler in den Titankarten, die Breitenannahme von B (Abschnitt 2, Schritt 3) und ein möglicher Verlust bei der Probenhandhabung (0 % bis +40 %). Als grobe Einschätzung, nicht als berechnetes Intervall, könnten Werte in den Maria um etwa die Hälfte und Werte im Hochland um den Faktor zwei oder mehr danebenliegen.
+- Veröffentlichte globale Gesamtmengen reichen etwa über das Vierfache, vor allem wegen unterschiedlicher Annahmen zu Tiefe und Dichte: etwa 650.000 bis 660.000 t (Fa und Jin 2007 und 2010) [S5, S6], etwa 1 Million t (Wittenberg et al. 1986) [S4] und etwa 2,5 Millionen t (Slyuta et al. 2007, davon 87 % in mächtigem Hochlandboden, gerechnet mit 4,4 bis 10,1 m Regolith bei 1900 bis 2000 kg/m³) [S23]. Unsere zentralen {{t.central}} t (niedrig {{t.low}} t, hoch {{t.high}} t) zählen nur die obersten 3 m unterhalb von 70° Breite und sind nicht direkt mit Gesamtmengen für den ganzen Mond über die volle Tiefe vergleichbar.
 
 ### 8. Grenzen
 
-1. **Die Pole sind unbekannt.** Das Modell sagt niedrige polare Werte voraus, weil polare Böden wenig Titan enthalten und den Sonnenwind unter flachem Winkel erhalten. Einige Autoren argumentieren, dass sehr kalter polarer Boden doppelt so viel Helium oder mehr halten könnte (bis etwa 44 ppb in einer theoretischen Schätzung) [S23]; Crawford (2015) hält fest, dass dies "is not currently known", also derzeit nicht bekannt ist [S1]. Der Atlas zeigt oberhalb von 70° "nicht eingegrenzt".
-2. **Die besten Stellen sind nicht beprobt.** Die höchsten Zentralwerte liegen an Orten ohne Proben.
-3. **Titan steht für Ilmenit.** Glasiger, titanreicher Boden hält Helium schlecht: Das orange Glas von Apollo 17 hat 8,6 Gew.-% TiO₂, aber nur 1,1 ppb in seiner feinsten Fraktion [S24]. Untersuchungen an Chang'e-5 fanden Helium in Bläschen in den glasigen Rändern von Ilmenitkörnern [S13].
-4. **Das Titan im Hochland ist grob.** Unter 2 Gew.-% stammt das Titan von Lunar Prospector mit etwa 60 km Auflösung, daher sind Werte im Hochland geglättete Mittelwerte.
-5. **Kein Reifeterm.** Frisches Auswurfmaterial von Kratern enthält wahrscheinlich weniger Helium, als die Karte zeigt.
-6. **Konzentration ist keine Reserve.** Die Karte zeigt, was im Boden sein könnte, nicht, was gewonnen oder verkauft werden könnte. Die Szenariowerkzeuge (Abschnitte 9 und 10) sind Szenarien unter Annahmen.
-7. **Das Bild ist statisch.** Das Modell simuliert keinen Heliumverlust über die Zeit.
+1. **Die Pole sind unbekannt.** Einige Autoren argumentieren, dass sehr kalter polarer Boden doppelt so viel Helium oder mehr halten könnte (bis etwa 44 ppb in einer theoretischen Schätzung, schwach gebunden und ohne Beleg) [S23]; Crawford (2015) hält fest, dass dies "is not currently known", also derzeit nicht bekannt ist [S1]. Wir haben die Literatur von 2015 bis 2026 nach einem gemessenen Wert für Helium in kaltem oder beschattetem Boden durchsucht und keinen gefunden, den wir als Grenze nutzen könnten. Deshalb ist jede Helium-3-Ebene oberhalb von 70° leer. Eine polare Ebene braucht eine Messung von Helium in polarem oder kaltem Boden, von einem Lander, der Boden erhitzt, oder aus zurückgebrachten polaren Proben.
+2. **Die Breite ist nicht geprüft.** Alle {{fitN}} Kalibrierorte liegen innerhalb von 27° um den Äquator. Version B nimmt an, dass sich die Rückhaltung von Helium-3 bis 70° nicht mit der Breite ändert; Version A nimmt an, dass sie mit dem Einfallswinkel des Sonnenwinds abnimmt. Zwischen 60° und 70° unterscheiden sich beide etwa um das Doppelte, und beide liegen innerhalb der Spanne.
+3. **Die besten Stellen sind nicht beprobt.** Die höchsten Zentralwerte liegen an Orten ohne Proben.
+4. **Titan steht für Ilmenit.** Glasiger, titanreicher Boden hält Helium schlecht: Das orange Glas von Apollo 17 hat 8,6 Gew.-% TiO₂, aber nur 1,1 ppb in seiner feinsten Fraktion [S24]. Untersuchungen an Chang'e-5 fanden Helium in Bläschen in den glasigen Rändern von Ilmenitkörnern [S13].
+5. **Das Titan im Hochland ist grob.** Unter 2 Gew.-% stammt das Titan von Lunar Prospector mit etwa 60 km Auflösung, daher sind Werte im Hochland geglättete Mittelwerte.
+6. **Kein Reifeterm.** Frisches Auswurfmaterial von Kratern enthält wahrscheinlich weniger Helium, als die Karte zeigt.
+7. **Konzentration ist keine Reserve.** Die Karte zeigt, was im Boden sein könnte, nicht, was gewonnen oder verkauft werden könnte. Die Szenariowerkzeuge (Abschnitte 9 und 10) sind Szenarien unter Annahmen.
+8. **Das Bild ist statisch.** Das Modell simuliert keinen Heliumverlust über die Zeit.
 
 ### 9. Prospektionswert
 
 Der Prospektionswert ordnet Orte unter genannten Annahmen auf einer Skala von 0 bis 100. Er ist keine Ressourcenschätzung; eine klassifizierte mineralische Ressource erfordert Probennahme vor Ort. Alle Gewichte sind veränderbar, und der Link speichert sie, damit sich eine geteilte Karte reproduzieren lässt.
 
-**Nicht validiert.** Der Wert ordnet Orte unter den Annahmen des Modells. Keine Messung hat diese Rangfolge geprüft, und bei Chang'e-6 zeigte die Karte etwa das 2,2-Fache des gemessenen ³He (Abschnitt 12). Die Analysezellen von 0,25° (etwa 7,6 km) dienen nur der Erkundung.
+**Nicht validiert.** Der Wert ordnet Orte unter den Annahmen des Modells. Keine Messung hat diese Rangfolge geprüft, und bei Chang'e-6 zeigt die Karte etwa das {{s.ce6.ratio}}-Fache des gemessenen ³He (Abschnitt 12). Die Analysezellen von 0,25° (etwa 7,6 km) dienen nur der Erkundung.
 
 **Ausschlussgrenzen.** Ein Ort erhält keinen Wert, wenn eines davon zutrifft (sofern die Ebene verfügbar ist): weniger als 20 % des Kreises sind bearbeitbar (Hangneigung höchstens 10°; wo dieser Anteil fehlt, mittlere Hangneigung über 15°), Gestein bedeckt mehr als 5 % der Oberfläche, Regolith dünner als 1 m (diese Grenze greift nie: Die modellierte Dicke beträgt überall mindestens 2,5 m). Außerdem gibt es keinen Wert, wo ³He nicht geschätzt wird (oberhalb von 70° Breite): Die übrigen Faktoren können den Gehalt nicht ersetzen.
 
@@ -213,10 +222,10 @@ Der Prospektionswert ordnet Orte unter genannten Annahmen auf einer Skala von 0 
 
 | Faktor | Eingang | Wert 0 bei | Wert 1 bei | Standardgewicht | Warum |
 |---|---|---|---|---|---|
-| Gehalt | zentrales ³He von LHA-1.1 (ppb) | 3 ppb | 18 ppb | 35 | Der Ertrag steigt im Gleichschritt mit dem Gehalt; 18 ppb ist der höchste gemessene Gesamtboden, Werte darüber sind Extrapolation |
+| Gehalt | zentrales ³He von {{model}} (ppb) | 3 ppb | 18 ppb | 35 | Der Ertrag steigt im Gleichschritt mit dem Gehalt; 18 ppb ist der höchste gemessene Gesamtboden, Werte darüber sind Extrapolation |
 | Abbaubare Tiefe | min(Regolithdicke, 3 m), modellierte Regolith-Ebene (Rajšić et al. 2026) [S39] | 1 m | 3 m | 0 | Entwürfe graben bis 3 m [S22, S34]. Die modellierte Dicke beträgt überall mindestens 2,5 m, der Faktor läge also überall bei 0,75 bis 1 und unterscheidet keine Orte: Gewicht 0 |
 | Gelände | der niedrigere aus Bearbeitbarkeitswert (Anteil des Kreises mit Hangneigung höchstens 10°, aus 237-m-Pixeln von LOLA: 30 % ergibt 0, 90 % ergibt 1) und Gesteinswert (Gesteinsbedeckung nach Diviner: 0,5 % oder weniger ergibt 1, 2 % oder mehr ergibt 0) [S29, S54] | | | 30 | Ein reicher, aber rauer Ort ist kein Prospekt; der niedrigere Wert verhindert, dass ein ebener, aber steiniger Ort gut abschneidet. Ein Zellmittel über 2 % Gestein bedeutet frischen Auswurf irgendwo in der Zelle |
-| Gemessene Probe in der Nähe | Qualität des ³He-Eingangs (Kameratitan 1, Lunar Prospector 0,5, oberhalb von 70° 0) × Entfernung zum nächsten Ort mit gemessenem ³He (1 innerhalb von 100 km, fallend auf 0,3 bei 1500 km und darüber) | | | 10 | Orte fern von jedem gemessenen Boden oder mit grobem Titan werden abgewertet; der Faktor steigt nicht mit dem Gehalt |
+| Gemessene Probe in der Nähe | Qualität des ³He-Eingangs (Kameratitan 1, Lunar Prospector 0,5) × Entfernung zum nächsten Ort mit gemessenem ³He (1 innerhalb von 100 km, fallend auf 0,3 bei 1500 km und darüber) | | | 10 | Orte fern von jedem gemessenen Boden oder mit grobem Titan werden abgewertet; der Faktor steigt nicht mit dem Gehalt |
 | Erdkontakt | Länge vom subterrestrischen Punkt: innerhalb von 80° ergibt 1, 80° bis 100° ergibt 0,5, darüber hinaus 0 | | | 10 | Direkter Funkkontakt zur Erde erspart einen Relaissatelliten |
 | Sonnenlicht | mittleres Sonnenlicht, nur oberhalb von 60° Breite verwendet | 40 % | 90 % | 5 | Nahe dem Äquator liegt das Sonnenlicht überall bei etwa 50 %, es unterscheidet Orte also nicht |
 
@@ -286,7 +295,8 @@ Nebenprodukte k (freigesetzte kg pro kg ³He, ein auf 700 °C erhitzter Apollo-1
 
 ### 11. Reproduzierbarkeit
 
-- Der Modellcode liegt in der offenen Pipeline (`pipeline/he3_model.py`), und jedes veröffentlichte Raster trägt die Modellkennung (LHA-1.1) und seine Eingangsdaten in seinem Manifest.
+- Der Modellcode liegt in der offenen Pipeline (`pipeline/he3_model.py`), und jedes veröffentlichte Raster trägt die Modellkennung ({{model}}) und seine Eingangsdaten in seinem Manifest.
+- Bevor {{model}} berechnet wurde, wurden seine Regeln und der Test, den es bestehen musste, aufgeschrieben und datiert; das Ergebnis wurde danach festgehalten, wie immer es ausfiel. Frühere Versionen bleiben unverändert herunterladbar (Abschnitt 13).
 - Jede Änderung an Koeffizienten, Eingangsdaten oder Kalibriertabelle erhält eine neue Modellversion und einen datierten Vermerk, was sich geändert hat und warum.
 
 ### 12. Was diese Karte ändern würde
@@ -295,26 +305,55 @@ Nebenprodukte k (freigesetzte kg pro kg ³He, ein auf 700 °C erhitzter Apollo-1
 
 | Ort | Gemessenes ³He (ppb) | Zentralwert der Karte (ppb) | Spanne der Karte (ppb) | In der Spanne? |
 |---|---|---|---|---|
-| Chang'e-5 (2020, Oceanus Procellarum), Li et al. 2023 | 3,74 (2,53 bis 4,56) | 8,3 | 5,0 bis 13,9 | nein |
-| Chang'e-5, Zhang et al. 2024 | 11,2 (etwa 10,1 bis 12,3) | 8,3 | 5,0 bis 13,9 | ja |
-| Chang'e-6 (2024, Rückseite), Zhang et al. 2026 | 4,42 (2,69 bis 5,99) | 9,9 | 4,6 bis 13,2 | nein |
+| Chang'e-5 (2020, Oceanus Procellarum), Li et al. 2023 | 3,74 (2,53 bis 4,56) | {{s.ce5.c}} | {{s.ce5.lo}} bis {{s.ce5.hi}} | nein |
+| Chang'e-5, Zhang et al. 2024 | 11,2 (etwa 10,1 bis 12,3) | {{s.ce5.c}} | {{s.ce5.lo}} bis {{s.ce5.hi}} | ja |
+| Chang'e-6 (2024, Rückseite), Zhang et al. 2026 | 4,42 (2,69 bis 5,99) | {{s.ce6.c}} | {{s.ce6.lo}} bis {{s.ce6.hi}} | nein |
 
-Bei Chang'e-6 zeigt die Karte etwa das 2,2-Fache des Messwerts, außerhalb der gezeigten Spanne [S46]. Bei Chang'e-5 widersprechen sich die beiden veröffentlichten Messungen etwa um das Dreifache: 3,7 ppb (Li et al. 2023) und 11,2 ppb (Zhang et al. 2024), beide am Gesamtboden auf dieselbe Weise gemessen, an verschiedenen Schaufelproben [S32, S49]. Die 8,3 ppb der Karte liegen dazwischen, Chang'e-5 bestätigt die Karte also weder noch widerlegt es sie, bis eine dritte Messung die Frage klärt.
+Bei Chang'e-6 zeigt die Karte etwa das {{s.ce6.ratio}}-Fache des Messwerts, außerhalb der gezeigten Spanne [S46]. Bei Chang'e-5 widersprechen sich die beiden veröffentlichten Messungen etwa um das Dreifache: 3,7 ppb (Li et al. 2023) und 11,2 ppb (Zhang et al. 2024), beide am Gesamtboden auf dieselbe Weise gemessen, an verschiedenen Schaufelproben [S32, S49]. Die {{s.ce5.c}} ppb der Karte liegen dazwischen, Chang'e-5 bestätigt die Karte also weder noch widerlegt es sie, bis eine dritte Messung die Frage klärt.
 
-**Wie viel der Abweichung auf das Titan entfällt.** Wir haben die Karte an jedem Ort neu berechnet, mit dem im zurückgebrachten Boden gemessenen TiO₂ statt des Werts aus der Umlaufbahn, bei gleicher Fluenz und gleicher Regel für die Spanne [S51, S52]. Bei Chang'e-5 (Karte 6,8 Gew.-%, Boden 5,0 Gew.-%) läge die Karte bei 6,3 ppb: Das Titan erklärt etwa 45 % der Abweichung gegenüber Li et al. 2023, der Rest ist wahrscheinlich eine schwächere Heliumrückhaltung in jungem, wenig entwickeltem Boden. Bei Chang'e-6 (Karte 6,1 Gew.-%, Boden 2,7 Gew.-%, verdünnt durch Auswurfmaterial von außerhalb des Mare) läge sie bei 4,8 ppb, nahe den gemessenen 4,42: Das Titan erklärt etwa 93 % der Abweichung.
+**Wie viel der Abweichung auf das Titan entfällt.** Wir haben die Karte an jedem Ort neu berechnet, mit dem im zurückgebrachten Boden gemessenen TiO₂ statt des Werts aus der Umlaufbahn, bei gleicher Fluenz und gleicher Regel für die Spanne [S51, S52]. Bei Chang'e-5 (Karte {{s.ce5.ti}} Gew.-%, Boden 5,0 Gew.-%) läge die Karte bei {{s.ce5.cf}} ppb: Das Titan erklärt etwa {{s.ce5.cfShare}} % der Abweichung gegenüber Li et al. 2023, der Rest ist wahrscheinlich eine schwächere Heliumrückhaltung in jungem, wenig entwickeltem Boden. Bei Chang'e-6 (Karte {{s.ce6.ti}} Gew.-%, Boden 2,7 Gew.-%, verdünnt durch Auswurfmaterial von außerhalb des Mare) läge sie bei {{s.ce6.cf}} ppb, nahe den gemessenen 4,42: Das Titan erklärt etwa {{s.ce6.cfShare}} % der Abweichung. Wie viel des Fehlers allgemein auf das Titan entfällt, ist nicht geklärt: Es hängt davon ab, welches Bodentitan man bei Apollo 17 verwendet, wo die Mare-Böden allein 8,4 Gew.-% zeigen.
 
-**Sonnenwind auf der Rückseite.** Zhang et al. (2026) finden im Boden von Chang'e-6 etwa 2,5-mal weniger Helium als in Boden von Chang'e-5 aus demselben Labor, bei etwa 2,8-mal weniger Ilmenit, und folgern, dass Helium dem Ilmenit folgt. Unser Fluenzterm gibt dem Ort von Chang'e-6 etwa das 1,3-Fache des Sonnenwinds von Chang'e-5 und entfernt das vorhergesagte Verhältnis damit vom gemessenen. Ein einziges Ortspaar entscheidet das nicht, aber es spricht gegen die zusätzliche Fluenz auf der Rückseite in Version A (und für Version B, die keine hat) [S46, S49]. LHA-1.1 setzt das noch nicht um.
+**Sonnenwind auf der Rückseite.** Zhang et al. (2026) finden im Boden von Chang'e-6 etwa 2,5-mal weniger Helium als in Boden von Chang'e-5 aus demselben Labor, bei etwa 2,8-mal weniger Ilmenit, und folgern, dass Helium dem Ilmenit folgt. Unser Fluenzterm gibt dem Ort von Chang'e-6 etwa das 1,3-Fache des Sonnenwinds von Chang'e-5 und entfernt das vorhergesagte Verhältnis damit vom gemessenen. Ein einziges Ortspaar entscheidet das nicht, aber es spricht gegen die zusätzliche Fluenz auf der Rückseite in Version A (und für Version B, die keine hat) [S46, S49]. Zusammen mit dem kleineren Leave-one-out-Fehler von B ist das der Grund, warum {{model}} B als zentrale Karte nutzt. Eine Regel für den Rückweg steht im Voraus fest: Ergeben drei oder mehr neue, nie angepasste Böden für A einen Fehler, der mindestens 0,5 ppb unter dem von B liegt, wird A wieder zentral.
 
-Die Bodenreife (Kaguya OMAT) als zweiter Hinweis half nicht: Als linearer Term erhöhte sie den Leave-one-out-Fehler von 3,34 auf 4,30 ppb. Hohe Werte auf jungen Lavaebenen sollten Sie mit diesem Wissen lesen.
+Die Bodenreife (Kaguya OMAT) als zweiter Hinweis half nicht: An Version A in {{prevModel}} getestet, erhöhte sie als linearer Term den Leave-one-out-Fehler von 3,34 auf 4,30 ppb. Hohe Werte auf jungen Lavaebenen sollten Sie mit diesem Wissen lesen.
 
 **Was sie als Nächstes ändern könnte.**
 
 - Instrumente auf Landern, die Boden erhitzen und das freigesetzte Gas messen. Das Massenspektrometer MSOLO der NASA, von Magna Petra auf einem Lander von ispace gebucht (jetzt Mission 4 oder später, geplant für 2029), und die von der NASA finanzierte Extraktionsnutzlast von Interlune, geplant auf einem kommerziellen Lander im Jahr 2028 [S47, S53]. Daten aus erhitztem Boden würden auch die Freisetzungskurve und den Auffangfaktor prüfen (Abschnitt 10).
 - Laborwerte für Helium-3 aus zurückgebrachten Proben: weiterer Boden von Chang'e-5 und Chang'e-6 sowie künftige Probenrückführungsmissionen. Chang'e-7 und Chang'e-8 bringen keinen Boden zurück.
 
-Was die Karte nicht prüfen wird: Griffin-1 (frühestens Januar 2027) landet nahe dem Südpol, im Gebiet oberhalb von 70°, für das die Karte keine Aussage trifft. Und Kameras, ob in der Umlaufbahn oder auf einem Rover wie dem von Interlune auf Griffin-1, lesen Titan und Bodenreife, also die Hinweise, die das Modell selbst nutzt. Ihre Schätzungen können eine Karte aus denselben Hinweisen nicht überprüfen [S47].
+Was die Karte nicht prüfen wird: Griffin-1 (frühestens Januar 2027) landet nahe dem Südpol, im Gebiet oberhalb von 70°, für das die Karte keine Schätzung für Helium-3 angibt. Und Kameras, ob in der Umlaufbahn oder auf einem Rover wie dem von Interlune auf Griffin-1, lesen Titan und Bodenreife, also die Hinweise, die das Modell selbst nutzt. Ihre Schätzungen können eine Karte aus denselben Hinweisen nicht überprüfen [S47].
 
 Jede neue Messung wird mit der veröffentlichten Karte verglichen, und jede Änderung am Modell ergibt eine neue Version (Abschnitt 11).
+
+### 13. Was sich in {{model}} geändert hat
+
+{{model}} ({{modelDate}}) ersetzt {{prevModel}} ({{prevDate}}). Die Regeln wurden vor dem Lauf aufgeschrieben und datiert, ebenso der Test, den das Modell bestehen musste (Abschnitt 5). Was sich geändert hat und warum:
+
+- **Zentrale Version B, nur Titan.** B hatte den kleineren Leave-one-out-Fehler ({{looB}} gegenüber {{looA}} ppb), und der Boden von Chang'e-6 enthält Helium im Gleichschritt mit seinem Ilmenit, nicht mit dem zusätzlichen Sonnenwind, den A der Rückseite gibt (Abschnitt 12). A bleibt als alternative Ebene (he3_alt_a) und innerhalb der Spanne erhalten.
+- **Regel für die Breite der Spanne.** Die Spanne wird um den größeren Leave-one-out-Fehler von A und B erweitert ({{w}} ppb), nicht um den der zentralen Version, damit der Wechsel zu B die Spanne nicht verengt.
+- **Untergrenze.** Das untere Ende endet bei {{floor}} ppb statt bei 0, eine Annahme, die in Abschnitt 2, Schritt 5 erklärt ist. Die Alternative, {{floorAlt}} ppb, ergäbe eine niedrige Gesamtmenge von {{t.lowFloorAlt}} t statt {{t.low}} t.
+- **Nichts oberhalb von 70°.** Jede Helium-3-Ebene ist oberhalb von 70° Breite jetzt auch in den Rastern und Downloads leer, nicht nur auf den Kartenkacheln, und die Gesamtmengen gelten für den Mond unterhalb von 70°. Wir haben keine Messung gefunden, die eine polare Schätzung stützen würde.
+- **Feine Karte der Vorderseite.** Die 400-m-Karte der Vorderseite ist mit derselben Regel neu berechnet.
+- **Nicht geändert.** Die Eingangsdaten, die {{fitN}} Kalibrierorte und die angepassten Koeffizienten sind dieselben wie in {{prevModel}}.
+
+**Versionen.**
+
+| | {{model}} ({{modelDate}}) | {{prevModel}} ({{prevDate}}) |
+|---|---|---|
+| Zentrale Version | B, nur Titan | A, Titan und Sonnenwind |
+| Breite der Spanne | {{w}} ppb + bis zu 1 ppb | {{p.w}} ppb + bis zu 1 ppb |
+| Unteres Ende | Untergrenze {{floor}} ppb | 0 ppb |
+| Oberhalb von 70° Breite | in jeder Ebene leer | auf der Karte ausgeblendet, Werte in den Dateien |
+| Leave-one-out-Fehler der zentralen Version | {{looB}} ppb | {{looA}} ppb |
+| Test der Spanne, Leave-one-out | {{cov.cal}} von {{cov.calN}} Orten, {{cov.ind}} von {{cov.indN}} unabhängigen, Score {{score}} | {{p.cov.cal}} von {{p.cov.calN}} Orten, {{p.cov.ind}} von {{p.cov.indN}} unabhängigen, Score {{p.score}} |
+| Zentralwert Chang'e-5 / Chang'e-6 | {{s.ce5.c}} / {{s.ce6.c}} ppb | {{p.s.ce5.c}} / {{p.s.ce6.c}} ppb |
+| Median Mare Tranquillitatis | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
+| Gesamtmenge, oberste 3 m, unterhalb von 70° (niedrig, zentral, hoch) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t70.low}}, {{p.t70.central}}, {{p.t70.high}} t |
+| Gesamtmenge, oberste 3 m, ganzer Mond | keine Schätzung oberhalb von 70° | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
+| Dateien | [downloads/lha-1.2](/downloads/lha-1.2/) | [downloads/lha-1.1](/downloads/lha-1.1/), unverändert erhalten |
+
+Die Tafel der Vorhersagen bleibt mit den Werten von {{prevModel}} eingefroren, mit denen sie registriert wurde; die aktuelle Karte steht nur zum Vergleich daneben.
 
 ## Quellen
 

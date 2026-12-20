@@ -3,7 +3,7 @@ import { blockFor, inlineFor, mathml } from './equations';
 /** Stable, locale-independent anchors: section number of an h3 -> id. The h2s are the short version, the technical part and the sources. */
 const ANCHORS: Record<string, string> = {
   '1': 'mapped', '2': 'model', '3': 'data', '4': 'inventory', '5': 'calibration', '6': 'resolution',
-  '7': 'uncertainty', '8': 'limitations', '9': 'score', '10': 'scenario', '11': 'reproducibility', '12': 'changes',
+  '7': 'uncertainty', '8': 'limitations', '9': 'score', '10': 'scenario', '11': 'reproducibility', '12': 'changes', '13': 'versions',
 };
 const H2 = ['short', 'technical'];
 

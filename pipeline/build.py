@@ -35,7 +35,7 @@ def source_info(key):
 
 
 def masked(value, above_lat):
-    """Display copy with no data poleward of above_lat (tiles and images only; grids keep values)."""
+    """Display copy with no data poleward of above_lat (tiles and images; the He-3 values are already no data there)."""
     if not above_lat:
         return value
     out = value.with_name(f"{value.stem}_display.tif")
@@ -80,7 +80,8 @@ def publish(name, prod, with_tiles=True):
         entry["legend"]["overflowAbove"] = he3_model.OVERFLOW_ABOVE
         entry["fit"] = he3_model.meta(cal)["fit"]
         entry["validation"] = cal["sites"]
-        entry["inventory"] = inventory.summary(he3.PATHS, cal)
+        entry["validationLoo"] = cal["looValidation"]
+        entry["inventory"] = inventory.summary(he3.PATHS, cal, he3.FLOOR_ALT)
     return entry
 
 
@@ -98,7 +99,8 @@ def run(step, names=None):
             old[name] = publish(name, prod, with_tiles)
     manifest.update({
         "product": "Helunar", "generated": datetime.date.today().isoformat(),
-        "model": he3_model.VERSION, "he3Model": he3_model.meta(he3.calibration()),
+        "model": he3_model.VERSION, "modelDate": he3_model.DATE, "previousModel": he3_model.PREVIOUS,
+        "he3Model": he3_model.meta(he3.calibration()),
         "he3UnconstrainedAboveLat": he3_model.UNCONSTRAINED_ABOVE_LAT,
         "grid": grid_header(),
         "tiles": {"scheme": "geodetic (equirectangular) XYZ, 2x1 tiles at level 0, 256 px, y=0 at north",

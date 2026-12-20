@@ -14,31 +14,22 @@ interface V {
 
 const validation = () => ((manifest().layers?.he3 as { validation?: V[] } | undefined)?.validation ?? []);
 
-/** Least squares for two columns (closed form). */
-function fit2(x1: number[], x2: number[], y: number[]): [number, number] {
-  let a = 0, b = 0, c = 0, d = 0, e = 0;
-  for (let i = 0; i < y.length; i++) { a += x1[i] * x1[i]; b += x1[i] * x2[i]; c += x2[i] * x2[i]; d += x1[i] * y[i]; e += x2[i] * y[i]; }
-  const det = a * c - b * b;
-  return [(d * c - b * e) / det, (a * e - b * d) / det];
-}
+interface LooRow { site: string; measured: number | number[]; central: number; low: number; high: number; inside: boolean }
+const nested = () => {
+  const m = manifest() as { model?: string; layers?: { he3?: { validationLoo?: Record<string, { rows: LooRow[] }> } } };
+  return m.layers?.he3?.validationLoo?.[`${m.model} / 12 tests`]?.rows ?? [];
+};
 
 /**
- * Leave-one-out predictions of calibration A at the nine sites, recomputed from the manifest's validation table
- * (measured value, map TiO2 and fluence at each site): C = (a + b T) Fn / Fref, Fref = mean Fn of the six Apollo sites.
- * Each site is predicted by the fit to the other eight. Its range is the map's own range at the site, moved with the central.
+ * Nested leave-one-out predictions at the nine calibration sites, as the pipeline computed them for the published model
+ * (manifest he3.validationLoo, the test that decided the release): each site predicted by a fit to the other eight,
+ * coefficients and range widths refitted without it.
  */
 export function looRows(): ScoreRow[] {
-  const v = validation().filter((s) => !s.independent);
-  if (!v.length) return [];
-  const fRef = v.slice(0, 6).reduce((s, x) => s + x.fn, 0) / Math.min(6, v.length);
-  const w = v.map((s) => s.fn / fRef);
-  return v.map((s, i) => {
-    const keep = v.map((_, j) => j).filter((j) => j !== i);
-    const [a, b] = fit2(keep.map((j) => w[j]), keep.map((j) => v[j].tio2Map * w[j]), keep.map((j) => v[j].measured));
-    const central = (a + b * s.tio2Map) * w[i];
-    const low = Math.max(0, central - (s.modelled - s.low)), high = central + (s.high - s.modelled);
-    return { name: s.name, test: 'loo' as const, central, low, high, measured: s.measured, inside: low <= s.measured && s.measured <= high };
-  });
+  const names = new Set(validation().filter((s) => !s.independent).map((s) => s.name));
+  return nested().filter((r) => names.has(r.site)).map((r) => ({
+    name: r.site, test: 'loo' as const, central: r.central, low: r.low, high: r.high, measured: r.measured as number, inside: r.inside,
+  }));
 }
 
 const shortRef = (text = '', year?: number) => `${text.match(/^([^,\s]+),/)?.[1] ?? ''} ${text.match(/\((\d{4})\)/)?.[1] ?? year ?? ''}`.trim();

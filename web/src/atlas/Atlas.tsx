@@ -104,7 +104,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
     if (!inCompare) track('atlas_compare_add', { count: state.compare.length + 1 });
     update({ compare: inCompare ? state.compare.filter((c) => distanceKm(c, state.pick!) >= 1) : [...state.compare, state.pick].slice(-3) });
   };
-  const model = manifest?.version ?? 'LHA-1.1';
+  const model = manifest?.version ?? 'LHA';
   const download = () => state.pick && downloadText(`helunar-${state.pick.lat.toFixed(2)}_${state.pick.lon.toFixed(2)}.csv`, reportCsv(state.pick, state.radiusKm, region, model, manifest));
   const csv = () => { track('atlas_csv'); downloadText('helunar-compare.csv', compareCsv(compareItems.map(({ sum: s, title }) => ({ name: title, point: s.point, he3: s.he3, low: s.low, high: s.high, slope: s.slope, sure: s.sure.level, area: !!s.site, ground: s.ground })), model)); };
   const openScreen = () => { track('atlas_screen'); v.clearPick(); update({ screen: criteria }); setSheet('screen'); setView(null); };

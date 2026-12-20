@@ -5,7 +5,7 @@ from . import he3_model
 from .config import GRID_NODATA, GRID_PPD, GRID_W, GRIDS
 
 TOLERANCE_PPB = 0.25       # stated before the run: 99% of cells within this, mean bias within 0.05 ppb
-CAVEAT = ("same model as LHA-1.1, finer TiO2 input; the uncertainty is not smaller: calibration still on 9 sites")
+CAVEAT = (f"same model as {he3_model.VERSION}, finer TiO2 input; the uncertainty is not smaller: calibration still on 9 sites")
 
 
 def block_mean(path, k):
@@ -53,7 +53,7 @@ def entry(cal, box, ppd, zooms, cogs, mb, tile_files, by_zoom, check):
     w, s, e, n = box
     return {
         "id": "he3_fine", "model": he3_model.VERSION, "caveat": CAVEAT,
-        "title": "Helium-3, near-side maria box at 400 m (LHA-1.1, finer TiO2 input)", "units": "ppb",
+        "title": f"Helium-3, near-side maria box at 400 m ({he3_model.VERSION}, finer TiO2 input)", "units": "ppb",
         "resolution": {"ppd": ppd, "pixelDeg": round(1 / ppd, 8), "pixelMEquator": 399.0,
                        "width": (e - w) * ppd, "height": (n - s) * ppd},
         "extent": {"west": w, "south": s, "east": e, "north": n,
@@ -66,19 +66,21 @@ def entry(cal, box, ppd, zooms, cogs, mb, tile_files, by_zoom, check):
         "sizes": {"cogMB": mb(list(cogs.values())), "tilesMB": mb(tile_files), "tiles": len(tile_files)},
         "inputs": {
             "tio2": "LROC WAC TiO2 at native 1/76 deg (~400 m), Sato et al. (2017) Icarus 296, 216-238, "
-                    "doi:10.1016/j.icarus.2017.06.013, the same 8 PDS tiles as LHA-1.1, no averaging",
-            "blend": "WAC/Lunar Prospector blend weight of LHA-1.1 (16 ppd, sigma 0.25 deg), bilinear to 76 ppd; "
-                     "Lunar Prospector TiO2 (Prettyman et al. 2006) smoothed as in LHA-1.1, bilinear",
-            "fluence": "Fn of LHA-1.1 evaluated at each pixel centre (analytic, s = 0.77)",
-            "calibration": f"A = ({cal['A']['coef'][0]} + {cal['A']['coef'][1]} T) Fn / {cal['fRef']}, B and C, "
-                           f"w = {cal['rangeWidenPpb']} ppb: read from LHA-1.1, not refitted"},
+                    "doi:10.1016/j.icarus.2017.06.013, the same 8 PDS tiles as the 0.25 deg model, no averaging",
+            "blend": "WAC/Lunar Prospector blend weight of the 0.25 deg model (16 ppd, sigma 0.25 deg), bilinear to "
+                     "76 ppd; Lunar Prospector TiO2 (Prettyman et al. 2006) smoothed as in the 0.25 deg model, bilinear",
+            "fluence": "Fn evaluated at each pixel centre (analytic, s = 0.77), used by alternative A only",
+            "calibration": f"central B = {cal['B']['coef'][0]} + {cal['B']['coef'][1]} T; alternative A = "
+                           f"({cal['A']['coef'][0]} + {cal['A']['coef'][1]} T) Fn / {cal['fRef']}; C; "
+                           f"w = {cal['rangeWidenPpb']} ppb, floor {he3_model.FLOOR_PPB} ppb: read from "
+                           f"{he3_model.VERSION}, not refitted"},
         "quality": "he3_fine_quality: 0 = WAC share of the blend >= 0.5, 1 = mostly Lunar Prospector (range +1 ppb)",
         "limits": [CAVEAT,
                    "WAC TiO2 below 2 wt% is a 1 wt% placeholder; inside WAC-dominated areas such pixels read 1 wt%",
-                   "the low/high range is LHA-1.1's (leave-one-out RMSE 3.34 ppb plus model spread); a 400 m "
-                   "pixel does not have a 400 m-scale error",
-                   "Chang'e-5 and Chang'e-6 checks of LHA-1.1 apply unchanged (map about 2.2x high at Chang'e-6)",
-                   "values above 18 ppb are extrapolation, as in LHA-1.1"],
+                   f"the low/high range is the 0.25 deg model's (w = {cal['rangeWidenPpb']} ppb plus model spread); "
+                   "a 400 m pixel does not have a 400 m-scale error",
+                   "the Chang'e-5 and Chang'e-6 checks of the 0.25 deg model apply unchanged",
+                   "values above 18 ppb are extrapolation"],
         "consistency": check,
         "doc": "research/he3-fine.md",
     }

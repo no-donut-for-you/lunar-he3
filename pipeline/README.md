@@ -16,7 +16,8 @@ pipeline/.venv/bin/python -m pipeline build              # download + everything
 pipeline/.venv/bin/python -m pipeline download [source]  # only fetch (resumable, size-checked)
 pipeline/.venv/bin/python -m pipeline grids [layer ...]  # values, COGs, grids, manifest (no tiles)
 pipeline/.venv/bin/python -m pipeline layers [layer ...] # same plus tiles
-pipeline/.venv/bin/python -m pipeline fine               # he3_fine: LHA-1.1 on 400 m WAC TiO2, near-side box
+pipeline/.venv/bin/python -m pipeline fine               # he3_fine: LHA-1.2 on 400 m WAC TiO2, near-side box
+pipeline/.venv/bin/python -m pipeline release            # data/release/lha-1.2/ (never touches earlier releases)
 ```
 
 Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finished steps are skipped (output newer than inputs); delete a file in `data/work/` or `data/tiles/<layer>/.done` to redo it. Raw downloads are about 7.0 GB (4.0 GB of them for the operational layers: Diviner rock abundance and LOLA LDEM_128).
@@ -33,8 +34,9 @@ Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finis
 | `layers/wac.py`, `lola.py`, `tio2.py`, `mi.py`, `diviner.py`, `illum.py`, `he3.py` | one module per source |
 | `layers/rocks.py`, `fine_slope.py`, `regolith.py` | operational screening layers (research/operational-layers.md) |
 | `cells.py` | block-wise aggregation of 128 ppd sources straight onto the 0.25 deg grid |
-| `he3_model.py`, `calibrate.py`, `inventory.py` | He-3 model LHA-1.1 formulas, site calibration, totals |
-| `he3_fine.py`, `fine_check.py` | he3_fine: LHA-1.1 unchanged on native 400 m WAC TiO2, 60S-60N x 90W-90E, COGs, tiles z4-6, check against the 0.25 deg grid, manifest key `he3_fine` (research/he3-fine.md) |
+| `he3_model.py`, `calibrate.py`, `inventory.py` | He-3 model LHA-1.2 formulas, site calibration, totals below 70 deg |
+| `candidate_lha12.py`, `candidate_lha12_v2.py` | the LHA-1.2 candidates and the nested leave-one-out test (reused by `layers/he3.py` for `validationLoo`); LHA-1.1 inputs kept in `data/work/lha11/` |
+| `he3_fine.py`, `fine_check.py` | he3_fine: LHA-1.2 unchanged on native 400 m WAC TiO2, 60S-60N x 90W-90E, COGs, tiles z4-6, check against the 0.25 deg grid, manifest key `he3_fine` (research/he3-fine.md) |
 | `grids.py` | Int16 grids and their manifest entries |
 | `build.py` | runs everything and writes the manifest |
 
@@ -48,23 +50,24 @@ Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finis
 | feo, omat | Kaguya MI mineral maps, 4 ppd: `Lunar_Kaguya_MIMap_MineralDeconv_FeOWeightPercent_50N50S.tif`, `..._OpticalMaturityIndex_50N50S.tif`, https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_MI_mineral_maps/4ppd/ (USGS planetarymaps mirror) | JAXA/SELENE; Lemelin et al. (2019) Planet. Space Sci. 165, 230-243; hosted by USGS Astrogeology. Check JAXA data policy before redistribution | 4 ppd, 50S-50N | Used as is (already on the 0.25 deg grid); FeO outside 0-30 wt% and OMAT outside 0.001-1 set to no data; tiles z0-2 |
 | temp_max, temp_min, temperature | Diviner Tbol `diviner_tbol_max.xyz`, `diviner_tbol_min.xyz`, https://luna1.diviner.ucla.edu/~jpierre/diviner/level4_raster_data/ | NASA/GSFC/UCLA Diviner team; Williams et al. (2017) Icarus 283, 300-325 | 0.5 deg, global | Text table to raster, bilinear to 4 ppd; temperature = (max + min) / 2 (display summary, not a time average); tiles z0-2 |
 | illumination, psr | LOLA `AVGVISIB_65{N,S}_240M_201608` and `LPSR_65{N,S}_240M_201608`, https://imbrium.mit.edu/EXTRAS/ILLUMINATION/IMG/ | NASA/GSFC LOLA team; Mazarico et al. (2011) Icarus 211, 1066-1081 | 240 m polar stereographic, poleward of 65 deg (square images reach ~55 deg at the corners) | Warped to 32 ppd by averaging: illumination = % of time the solar disc is visible, psr = % of the cell in permanent shadow; tiles z0-4. Equirectangular stretches the poles: a polar-stereographic inset is the better view |
-| (He-3 input) | Lunar Prospector GRS elemental abundances, `lpgrs_high1_elem_abundance_2deg.tab`, https://pds-geosciences.wustl.edu/lunar/lp-l-grs-5-elem-abundance-v1/lp_9001/data/ | Prettyman et al. (2006) JGR 111, E12007; NASA PDS Geosciences Node | 2 deg equal-area bins (high-altitude phase, ~150 km footprint), global | TiO2 weight fraction x 100 rasterised to 0.5 deg; used where WAC is below 2 wt% and above 70 deg |
+| (He-3 input) | Lunar Prospector GRS elemental abundances, `lpgrs_high1_elem_abundance_2deg.tab`, https://pds-geosciences.wustl.edu/lunar/lp-l-grs-5-elem-abundance-v1/lp_9001/data/ | Prettyman et al. (2006) JGR 111, E12007; NASA PDS Geosciences Node | 2 deg equal-area bins (high-altitude phase, ~150 km footprint), global | TiO2 weight fraction x 100 rasterised to 0.5 deg; used where WAC is below 2 wt% |
 | rocks | Diviner rock abundance `dgdr_ra_avg_cyl_128_img.img/.lbl`, https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_gdr_l3/cylindrical/img/ | NASA/GSFC/UCLA Diviner team; Bandfield et al. (2011) JGR 116, E00H02, doi:10.1029/2011JE003866 (slope-corrected per Bandfield et al. 2016, label). Public domain, credit requested | 128 ppd (~237 m), 80S-80N | RA = DN x 0.001, clipped to 0..1, x 100; cell = mean of observed pixels (needs >= 25% of the 1,024 pixels); tiles z0-2 |
 | workable5, workable10, slope_median | LOLA GDR `ldem_128.img/.lbl`, same LOLA URL as above | NASA/GSFC LOLA Science Team (Smith et al. 2010). Public domain, credit requested | 128 ppd (~237 m), global, interpolated between tracks | Height = DN x 0.5 m; slope with the same gradients as `lola.py` at 128 ppd; per cell: % of pixels with slope <= 5 and <= 10 deg, median slope; tiles z0-2 |
 | regolith, regolith_nearest | Rajsic et al. (2026) PSJ doi:10.3847/PSJ/ae7a6f; `RegolithData_Literature.xlsx` (54 published estimates), https://github.com/mattjsquared/lunar-surface-regolith/tree/v2.0.0 , plus their 13 crater-group estimates (notebook output, in `regolith.py`) | Code and tables GPL-3.0; cite paper and software v2.0.0 doi:10.5281/zenodo.18829373 | 67 points | IDW, 9 nearest, power 2, chord distance (as the paper); regolith_nearest = great-circle km to the nearest estimate; regolith tiles z0-2, regolith_nearest grid only |
-| he3, he3_low, he3_high, he3_quality | `he3_model.py` (LHA-1.1, research/science-review.md) | Helunar model | 16 ppd | See below; tiles z0-3 for he3 only |
+| he3, he3_low, he3_high, he3_alt_a, he3_quality | `he3_model.py` (LHA-1.2, research/lha-1.2-review.md) | Helunar model | 16 ppd | See below; tiles z0-3 for he3 only; all NaN above 70 deg |
 
 All derived products are labelled EPSG:4326 only for `gdal2tiles` (it needs it for the geodetic profile); the numbers are degrees on the 1737.4 km Moon sphere (IAU_2015:30100). COGs carry `+proj=longlat +R=1737400`.
 
-## He-3 model (LHA-1.1)
+## He-3 model (LHA-1.2)
 
-`he3_model.py` holds the formulas, `calibrate.py` the fit, `layers/he3.py` the inputs, `inventory.py` the totals.
+`he3_model.py` holds the formulas, `calibrate.py` the fit, `layers/he3.py` the inputs, `inventory.py` the totals. Rules: decisions/log.md 2026-12-20 (amendment R1b); review: research/lha-1.2-review.md; LHA-1.1 stays in `data/release/lha-1.1/`.
 
-1. TiO2 at 16 ppd: LROC WAC TiO2 (Sato et al. 2017, averaged from 64 ppd) where it is at or above its 2 wt% detection limit. Below that (the WAC 1 wt% placeholder) and poleward of 70 deg: Lunar Prospector GRS TiO2 (Prettyman et al. 2006, JGR 111 E12007, PDS LP-L-GRS-5-ELEM-ABUNDANCE-V1.0, 2 deg equal-area bins, bilinear to 16 ppd). Floor 0.3 wt%. Grid `he3_quality`: 0 = WAC, 1 = Lunar Prospector low-Ti, 2 = above 70 deg (unconstrained).
-2. Fluence Fn = cos(lat) (2 - s (2 - g(p))) / 2, with the magnetotail crossing f = 4.5 / 29.53 of the orbit centred on full Moon and shielding s = 0.77 (the Moon meets the plasma sheet for about 25 of the ~108 h it spends in the tail). Both numbers from Hapgood (2007), Ann. Geophys. 25, 2037-2044. Near-side centre gets 0.65 of the far-side fluence.
-3. Calibrations A = (a + b T) Fn / F_ref and B = a + b T are fitted by least squares on the nine Slyuta et al. (2007) sites, using the mean of the 3 x 3 cells of the map's own TiO2 around each station. C (Ding et al. 2023) is kept as published. Fit statistics, leave-one-out RMSE and a per-site validation table are written to the manifest.
-4. `he3` = A. `he3_low` = max(0, min(A, B, C) - w), `he3_high` = max(A, B, C) + w, with w = leave-one-out RMSE of A, plus 1 ppb where `he3_quality` >= 1. Values above 18 ppb are extrapolation (legend `overflowAbove`). Above 70 deg the model is unconstrained (`he3UnconstrainedAboveLat`).
-5. Inventory: top 3 m at 1660 kg/m3 (Crawford 2015), summed with exact spherical cell areas.
+1. TiO2 at 16 ppd: LROC WAC TiO2 (Sato et al. 2017, averaged from 64 ppd) where it is at or above its 2 wt% detection limit; below that (the WAC 1 wt% placeholder) Lunar Prospector GRS TiO2 (Prettyman et al. 2006, 2 deg equal-area bins, bilinear to 16 ppd). Floor 0.3 wt%. Grid `he3_quality`: 0 = WAC, 1 = Lunar Prospector low-Ti.
+2. Calibrations B = a + b T (central) and A = (a + b T) Fn / F_ref (alternative, layer `he3_alt_a`) are fitted by least squares on the nine Slyuta et al. (2007) sites, using the mean of the 3 x 3 cells of the map's own TiO2 around each station. C (Ding et al. 2023) is kept as published. Fn = cos(lat) (2 - s (2 - g(p))) / 2 with magnetotail f = 4.5 / 29.53 and shielding s = 0.77 (Hapgood 2007), used by A only.
+3. `he3` = B. `he3_low` = min(A, max(0.85, min(A, B, C) - w)), `he3_high` = max(A, B, C) + w, w = the larger leave-one-out RMSE of A and B, plus 1 ppb where `he3_quality` = 1 (in proportion to the LP share). The 0.85 ppb floor is an assumption (0.47 ppb alternative; both totals in the manifest). Values above 18 ppb are extrapolation (legend `overflowAbove`).
+4. Every He-3 layer is NaN poleward of 70 deg (`he3UnconstrainedAboveLat`).
+5. Validation: per-site values (`validation`) and the nested leave-one-out test of the published range against LHA-1.1 (`validationLoo`, the release gate).
+6. Inventory: top 3 m at 1660 kg/m3 (Crawford 2015), summed with exact spherical cell areas, Moon below 70 deg.
 
 ## Grid format (for the web app)
 

@@ -3,10 +3,10 @@ import { basename, join } from 'node:path';
 import { createHash } from 'node:crypto';
 
 /** Build-time reader for a data release in data/release/<id>/, served at /downloads/<id>/. Every part may be missing. */
-export const RELEASE = 'lha-1.1';
+export const RELEASE = 'lha-1.2';
+/** The release this one replaces, kept byte-identical and downloadable. */
+export const PREVIOUS = 'lha-1.1';
 const ROOT = join(process.cwd(), '..', 'data', 'release');
-const DIR = join(ROOT, RELEASE);
-const URL_BASE = `/downloads/${RELEASE}/`;
 
 interface Layer { title?: string; units?: string; credit?: string; cog?: string; source?: { credit?: string; licence?: string } }
 export interface ReleaseFile { name: string; url?: string; bytes?: number; sha256?: string; title?: string; units?: string; licence?: string; credit?: string }
@@ -17,7 +17,7 @@ const hash = (p: string) => { try { return createHash('sha256').update(readFileS
 const size = (p: string) => { try { return statSync(p).size; } catch { return undefined; } };
 
 /** "hash  path" lines (sha256sum format, optional "*" binary marker). */
-function sums(): Map<string, string> {
+function sums(DIR: string): Map<string, string> {
   const out = new Map<string, string>();
   for (const line of (read(join(DIR, 'SHA256SUMS')) ?? '').split('\n')) {
     const m = line.trim().match(/^([0-9a-f]{64})\s+\*?(?:\.\/)?(.+)$/i);
@@ -26,7 +26,7 @@ function sums(): Map<string, string> {
   return out;
 }
 
-function layers(): Record<string, Layer> {
+function layers(DIR: string): Record<string, Layer> {
   for (const p of [join(DIR, 'grids', 'manifest.json'), join(DIR, 'manifest.json'), join(process.cwd(), 'public', 'grids', 'manifest.json')]) {
     const raw = read(p);
     if (raw) { try { return JSON.parse(raw).layers ?? {}; } catch { /* try the next one */ } }
@@ -36,10 +36,12 @@ function layers(): Record<string, Layer> {
 
 const list = (dir: string, ext: string) => { try { return readdirSync(dir).filter((f) => f.endsWith(ext)).sort(); } catch { return []; } };
 
-export function loadRelease(): Release {
+export function loadRelease(release = RELEASE): Release {
+  const DIR = join(ROOT, release);
+  const URL_BASE = `/downloads/${release}/`;
   const ready = existsSync(DIR);
-  const hashes = sums();
-  const meta = layers();
+  const hashes = sums(DIR);
+  const meta = layers(DIR);
   const file = (rel: string, path: string, url: string): ReleaseFile => ({ name: basename(rel), url, bytes: size(path), sha256: hashes.get(rel) });
   // The zip cannot list its own checksum, so it is hashed here.
   const zipFile = (rel: string, path: string, url: string) => { const f = file(rel, path, url); return { ...f, sha256: f.sha256 ?? hash(path) }; };
@@ -51,10 +53,10 @@ export function loadRelease(): Release {
     return { ...f, title: l?.title, units: l?.units, licence: l?.source?.licence, credit: l?.source?.credit ?? l?.credit };
   });
   const zipIn = list(DIR, '.zip')[0];
-  const zipUp = list(ROOT, '.zip').find((f) => f.includes(RELEASE));
+  const zipUp = list(ROOT, '.zip').find((f) => f.includes(release));
   const zip = zipIn ? zipFile(zipIn, join(DIR, zipIn), URL_BASE + zipIn) : zipUp ? zipFile(zipUp, join(ROOT, zipUp), `/downloads/${zipUp}`) : undefined;
   return {
-    id: RELEASE, ready, zip, tiffs,
+    id: release, ready, zip, tiffs,
     sumsUrl: hashes.size ? `${URL_BASE}SHA256SUMS` : undefined,
     citation: read(join(DIR, 'CITATION.cff')),
     date: read(join(DIR, 'CITATION.cff'))?.match(/^date-released:\s*"?([\d-]+)/m)?.[1],

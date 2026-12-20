@@ -33,7 +33,7 @@ export interface GridLayer {
 
 export interface Rect { west: number; south: number; east: number; north: number }
 
-/** The near-side He-3 product (manifest he3_fine): LHA-1.1 with titanium at its native ~400 m, tiles only (no grid yet). */
+/** The near-side He-3 product (manifest he3_fine): the current model with titanium at its native ~400 m, tiles only (no grid yet). */
 export interface FineProduct { url: string; minZoom: number; maxZoom: number; rect: Rect; meters: number }
 
 export interface Manifest {
@@ -63,7 +63,7 @@ export interface Mission extends Point {
 
 export interface Stats { mean: number; min: number; max: number; p10: number; p90: number; count: number }
 
-/** He-3 area mean of a named place, computed at build time from the LHA-1.1 grids (atlas/build/placeStats.ts). */
+/** He-3 area mean of a named place, computed at build time from the published grids (atlas/build/placeStats.ts). */
 export interface PlaceValue { id: string; he3: number | null; low: number | null; high: number | null }
 
 /** A soil sample with a measured He-3 value (manifest he3.validation). Chang'e-5 carries its measured span. */

@@ -4,7 +4,7 @@ title: "Comment la carte est faite"
 lang: fr
 status: draft
 updated: 2026-12-20
-model: "LHA-1.1"
+model: "{{model}}"
 ---
 
 # Comment la carte est faite
@@ -13,9 +13,9 @@ model: "LHA-1.1"
 
 Personne n’a mesuré l’hélium 3 sur toute la Lune. Les valeurs de laboratoire de 9 sites d’alunissage Apollo et Luna, tous sur la face tournée vers la Terre, servent à caler la carte. Les sols de Chang'e-5 et de Chang'e-6 ont eux aussi été mesurés, mais leurs valeurs ne figurent pas encore dans notre ajustement. Partout ailleurs, nous estimons.
 
-Notre modèle, LHA-1.1, s’appuie sur deux indices. Le premier est le titane, cartographié depuis l’orbite : les sols riches en ilménite, le minéral titanifère, retiennent le mieux l’hélium. Le second est la quantité de vent solaire que reçoit un lieu. Dans notre modèle, le centre de la face visible reçoit environ 65 % de ce que reçoit la face cachée, car la queue magnétique de la Terre l’abrite quelques jours par mois. Les échantillons ne permettent pas de le confirmer, et le seul sol de la face cachée mesuré à ce jour (Chang'e-6) suggère que l’hélium suit l’ilménite, et non ce surplus de vent solaire.
+Notre modèle, {{model}}, lit l’hélium 3 à partir d’un seul indice : le titane, cartographié depuis l’orbite. Les sols riches en ilménite, le minéral titanifère, retiennent le mieux l’hélium. La version précédente, {{prevModel}}, ajoutait un second indice, la quantité de vent solaire que reçoit un lieu, ce qui donnait plus d’hélium à la face cachée qu’à la face visible. Les échantillons ne l’ont jamais confirmé, et le seul sol de la face cachée mesuré à ce jour (Chang'e-6) contient de l’hélium en proportion de son ilménite : cette version n’est donc plus conservée que comme alternative, et à l’intérieur de la fourchette.
 
-Sur un site qui n’a pas servi au calage, comptez sur une erreur d’environ 3,3 ppb. À Chang'e-6, dont le sol a été mesuré mais laissé hors de l’ajustement, la carte indique environ 2,2 fois la valeur mesurée. À Chang'e-5, deux mesures publiées divergent (3,7 et 11,2 ppb), et les 8,3 ppb de la carte se situent entre les deux. La fourchette affichée est construite à partir des 9 sites de calage. Le test honnête : 7 sites d’alunissage sur 9 dans la fourchette (leave-one-out), 1 valeur indépendante sur 3. Au-delà de 70° de latitude, nous n’avançons rien.
+Sur un site qui n’a pas servi au calage, comptez sur une erreur d’environ {{looB1}} ppb. À Chang'e-6, dont le sol a été mesuré mais laissé hors de l’ajustement, la carte indique environ {{s.ce6.ratio}} fois la valeur mesurée. À Chang'e-5, deux mesures publiées divergent (3,7 et 11,2 ppb), et les {{s.ce5.c}} ppb de la carte se situent entre les deux. La fourchette affichée est construite à partir des {{fitN}} sites de calage. Le test honnête, où chaque site d’alunissage est exclu de l’ajustement à tour de rôle : {{cov.cal}} sites d’alunissage sur {{cov.calN}} dans la fourchette, et {{cov.ind}} sites indépendants sur {{cov.indN}} (Chang'e-5 dedans, compté une fois comme l’intervalle de ses deux mesures ; Chang'e-6 dehors). Le bas de la fourchette ne descend jamais sous {{floor}} ppb, une valeur que nous supposons. Au-delà de 70° de latitude, la carte n’affiche rien.
 
 ## Description technique
 
@@ -25,17 +25,18 @@ Sur un site qui n’a pas servi au calage, comptez sur une erreur d’environ 3,
 |---|---|---|
 | Concentration en ³He dans le régolithe supérieur brassé | C | ppb en masse (ng/g) |
 | Bornes basse et haute de la fourchette | C_low, C_high | ppb en masse |
-| Code qualité (source du titane, contraint ou non) | Q | 0, 1, 2 |
+| Code qualité (source du titane) | Q | 0, 1 (vide au-delà de 70°) |
+| Version alternative A, avec fluence du vent solaire | C_A | ppb en masse |
 | ³He par unité de surface sur 3 m de profondeur | I | g/m² (1 g/m² = 1 t/km²) |
 | Inventaire sur une région | M = Σ I · A_cell | tonnes |
 
-### 2. Modèle LHA-1.1
+### 2. Modèle {{model}}
 
-LHA-1 reprend la structure de Fa et Jin (2007) [S5] et de Johnson et al. (1999) [S7] : le ³He croît linéairement avec le TiO₂ et varie avec la fluence de vent solaire que reçoit un lieu. Les coefficients d’origine de Fa et Jin ne sont pas librement accessibles ; LHA-1 ajuste donc ses propres coefficients sur des valeurs de sites ouvertes et publiées [S23]. La version 1.1 les ajuste sur le TiO₂ que la carte elle-même lit à chaque site d’échantillonnage : les statistiques ci-dessous décrivent donc la carte telle qu’elle est publiée.
+LHA-1 est parti de la structure de Fa et Jin (2007) [S5] et de Johnson et al. (1999) [S7] : le ³He croît linéairement avec le TiO₂ et varie avec la fluence de vent solaire que reçoit un lieu. Les coefficients d’origine de Fa et Jin ne sont pas librement accessibles ; LHA-1 ajuste donc ses propres coefficients sur des valeurs de sites ouvertes et publiées [S23], avec le TiO₂ que la carte elle-même lit à chaque site d’échantillonnage : les statistiques ci-dessous décrivent donc la carte telle qu’elle est publiée. Depuis la version 1.2, la carte centrale est l’ajustement sans terme de fluence (B) ; la version avec fluence (A) est conservée comme alternative déclarée et comme composante de la fourchette (section 13).
 
-**Étape 1. Titane, T (% en masse).** Un mélange du TiO₂ LROC WAC [S26], moyenné à 16 pixels par degré, et du TiO₂ du spectromètre gamma de Lunar Prospector (Prettyman et al. 2006) [S28]. Sous 2 % en masse, le produit WAC ne donne qu’une valeur de remplissage (ses producteurs indiquent que les variations sous ce seuil de détection ne correspondent pas à l’abondance réelle) ; le mélange utilise donc le WAC seul à partir de 2,5 % en masse, Lunar Prospector seul à 1,5 % en masse ou moins, et une combinaison linéaire entre les deux, avec un poids de mélange légèrement lissé pour qu’aucune couture n’apparaisse. Entre 68° et 70° de latitude, il bascule progressivement vers Lunar Prospector, seul utilisé au-delà de 70°. Plancher : 0,3 % en masse. Chaque cellule conserve un code qualité : 0 = surtout WAC, 1 = surtout Lunar Prospector (WAC proche ou sous son seuil de détection), 2 = au-delà de 70° de latitude.
+**Étape 1. Titane, T (% en masse).** Un mélange du TiO₂ LROC WAC [S26], moyenné à 16 pixels par degré, et du TiO₂ du spectromètre gamma de Lunar Prospector (Prettyman et al. 2006) [S28]. Sous 2 % en masse, le produit WAC ne donne qu’une valeur de remplissage (ses producteurs indiquent que les variations sous ce seuil de détection ne correspondent pas à l’abondance réelle) ; le mélange utilise donc le WAC seul à partir de 2,5 % en masse, Lunar Prospector seul à 1,5 % en masse ou moins, et une combinaison linéaire entre les deux, avec un poids de mélange légèrement lissé pour qu’aucune couture n’apparaisse. Entre 68° et 70° de latitude, il bascule progressivement vers Lunar Prospector. Plancher : 0,3 % en masse. Chaque cellule conserve un code qualité : 0 = surtout WAC, 1 = surtout Lunar Prospector (WAC proche ou sous son seuil de détection). Au-delà de 70° de latitude, toutes les couches d’hélium 3, code qualité compris, sont vides.
 
-**Étape 2. Fluence normalisée du vent solaire, Fn (de 0 à 1).** Soit λ la latitude et p la distance angulaire en longitude au méridien subterrestre (de 0 à π, en radians). D’après Fa et Jin (2007), dans la formulation explicite de Shukla et al. (2020, éq. 4) [S5, S24], la part du flux pondéré par l’angle solaire d’une lunaison qui n’est pas perdue dans la queue magnétique vaut g(p)/2 :
+**Étape 2. Fluence normalisée du vent solaire, Fn (de 0 à 1), utilisée par la seule alternative A.** Soit λ la latitude et p la distance angulaire en longitude au méridien subterrestre (de 0 à π, en radians). D’après Fa et Jin (2007), dans la formulation explicite de Shukla et al. (2020, éq. 4) [S5, S24], la part du flux pondéré par l’angle solaire d’une lunaison qui n’est pas perdue dans la queue magnétique vaut g(p)/2 :
 
 ```
 g(p) = 2 + sin(p - fπ) - sin(p + fπ)    if p <= π(0.5 - f)
@@ -48,39 +49,41 @@ Fn   = cos(λ) · (2 - s · (2 - g(p))) / 2
 - s = 0,77 : la part du flux que la queue bloque pendant que la Lune s’y trouve (notre propre calcul, pas un chiffre de Hapgood). Dans la queue, la Lune rencontre encore le feuillet de plasma pendant environ 25 des quelque 108 heures (Hapgood 2007 donne de 10 à 40 heures par mois) [S44].
 - Les jours retirés sont ceux où le Soleil est haut au-dessus du centre de la face visible : ils pèsent lourd dans un total pondéré par l’angle solaire. On obtient Fn = 0,65 au centre de la face visible et 1,00 à l’équateur de la face cachée.
 
-Les échantillons ne permettent pas de contraindre cette protection. Un nouvel ajustement avec s de 0 (aucune protection) à 1 (protection totale) donne des erreurs leave-one-out de 2,68 à 3,67 ppb, la meilleure étant obtenue sans aucune protection. Nous gardons s = 0,77 parce que la physique de la queue magnétique impose une certaine protection, et parce que la version sans fluence (B) fait partie de la fourchette. Le sol de Chang'e-6 est un deuxième indice contre ce surplus de fluence sur la face cachée : Zhang et al. (2026) y trouvent environ 2,5 fois moins d’hélium que dans le sol de Chang'e-5 mesuré par le même laboratoire, en accord avec son ilménite (environ 2,8 fois moins), et non avec le surplus de vent solaire que le modèle attribue à la face cachée (section 12) [S46, S49].
+Les échantillons ne permettent pas de contraindre cette protection. Un nouvel ajustement de A avec s de 0 (aucune protection) à 1 (protection totale) donne des erreurs leave-one-out de 2,68 à 3,67 ppb, la meilleure étant obtenue sans aucune protection, et B, sans terme de fluence, fait mieux encore ({{looB}} ppb). C’est pourquoi {{model}} utilise B comme carte centrale. A garde s = 0,77, parce que la physique de la queue magnétique impose une certaine protection. Le sol de Chang'e-6 est un deuxième indice contre ce surplus de fluence sur la face cachée : Zhang et al. (2026) y trouvent environ 2,5 fois moins d’hélium que dans le sol de Chang'e-5 mesuré par le même laboratoire, en accord avec son ilménite (environ 2,8 fois moins), et non avec le surplus de vent solaire que le modèle attribue à la face cachée (section 12) [S46, S49].
 
-**Étape 3. Concentration (valeur centrale, calage A).**
+**Étape 3. Concentration (valeur centrale, calage B).**
 
 ```
-C = (0.641 + 1.300 · T) · Fn / 0.649
+C = {{fx.B0}} + {{fx.B1}} · T
 ```
 
-0,649 est la valeur moyenne de Fn aux six sites Apollo : le terme entre parenthèses correspond donc à la concentration pour une exposition moyenne de type Apollo.
+B n’a aucun terme de latitude ni de fluence. Il suppose que la rétention de l’hélium 3 ne diminue pas avec la latitude entre 26° (Apollo 15, le site d’échantillonnage le plus haut) et 70°. Aucun échantillon ne le vérifie ; l’alternative A décroît avec cos(latitude), et entre 60° et 70°, B donne environ le double de A (section 8).
 
 **Étape 4. Deux versions alternatives, utilisées pour la fourchette.**
 
 | Version | Formule | Base |
 |---|---|---|
-| A, LHA-1.1 (centrale) | (0,641 + 1,300·T) · Fn / 0,649 | Ajustée sur 9 valeurs de sites avec le TiO₂ de la carte [S23] |
-| B, TiO₂ seul | 0,825 + 1,430·T | Mêmes 9 sites, sans terme de fluence |
+| B, {{model}} (centrale) | {{fx.B0}} + {{fx.B1}}·T | Ajustée sur {{fitN}} valeurs de sites avec le TiO₂ de la carte [S23] |
+| A, avec fluence (centrale de {{prevModel}}) | ({{fx.A0}} + {{fx.A1}}·T) · Fn / {{fx.fRef}} | Mêmes {{fitN}} sites ; {{fx.fRef}} est la valeur moyenne de Fn aux six sites Apollo. Publiée comme couche à part, he3_alt_a |
 | C, Ding et al. 2023 | 1,379 + 1,072·T | Ajustement publié sur les sols d’Apollo 12, 14, 15, 16 et 17, R² = 0,81 [S25] |
 
 **Étape 5. Fourchette.** Dans chaque cellule :
 
 ```
-w      = 3.34 ppb + 1 ppb × L   (L = part de Lunar Prospector dans le mélange de TiO₂, de 0 à 1)
-C_low  = max(0, min(A, B, C) - w)
+w      = {{w}} ppb + 1 ppb × L   (L = part de Lunar Prospector dans le mélange de TiO₂, de 0 à 1)
+C_low  = min(A, max({{floor}}, min(A, B, C) - w))
 C_high = max(A, B, C) + w
 ```
 
-3,34 ppb est l’erreur quadratique moyenne en validation croisée par exclusion d’un site (leave-one-out) du calage A aux 9 sites (section 5). Le ppb supplémentaire, entier là où seul Lunar Prospector est utilisé, reflète la résolution grossière (environ 60 km) du titane de Lunar Prospector.
+{{w}} ppb est la plus grande des deux erreurs quadratiques moyennes en validation croisée par exclusion d’un site (leave-one-out) aux {{fitN}} sites (A {{looA}} ppb, B {{looB}} ppb, section 5), pour que la fourchette ne rétrécisse pas du seul fait du changement de version centrale. Le ppb supplémentaire, entier là où seul Lunar Prospector est utilisé, reflète la résolution grossière (environ 60 km) du titane de Lunar Prospector. Le bas de la fourchette contient toujours A.
 
-**Étape 6. Maturité.** Fa et Jin (2007) et Johnson et al. (1999) intègrent la maturité du sol. Faute de coefficient publié à notre disposition, LHA-1.1 laisse la maturité de côté. La carte de maturité optique (OMAT) est affichée comme couche distincte, pour le contexte uniquement.
+**Le plancher de {{floor}} ppb est une hypothèse.** Sans lui, le bas de la fourchette atteindrait 0 ppb sur la plupart des hautes terres, une valeur qu’aucun sol lunaire n’a montrée. {{floor}} ppb est la plus basse valeur de site du jeu de calage (Apollo 16, 1,4 ppb) multipliée par le plus faible rapport entre une analyse de sol brut isolée et la moyenne de son site que nous ayons trouvé (Chang'e-5, 2,53 contre 3,74 ppb, Li et al. 2023) [S23, S32]. Ce n’est pas une mesure. Le bas de la fourchette est au plancher sur {{floorArea}} % de la surface cartographiée, et le plancher représente {{floorShare}} % du total bas (section 4). Prendre plutôt la moyenne des deux études de Chang'e-5 donnerait {{floorAlt}} ppb, et le total bas passerait de {{t.low}} à {{t.lowFloorAlt}} t. Chang'e-6, l’un des sites de test, fait aussi partie des rapports comparés.
+
+**Étape 6. Maturité.** Fa et Jin (2007) et Johnson et al. (1999) intègrent la maturité du sol. Faute de coefficient publié à notre disposition, {{model}} laisse la maturité de côté. La carte de maturité optique (OMAT) est affichée comme couche distincte, pour le contexte uniquement.
 
 **Étape 7. Signalements.**
-- Les valeurs supérieures à 18 ppb sont signalées comme extrapolations. La valeur la plus élevée que nous ayons trouvée sur un sol brut est de 17,9 ppb (une analyse du sol 10084 d’Apollo 11) [S22]. Les valeurs ne sont pas écrêtées. Seuls quelques petits points dépassent 18 ppb (environ 0,002 % de la surface cartographiée). Le plus élevé atteint environ 22 ppb, vers 6° N, 9° O. Les valeurs de titane WAC supérieures à 15 % en masse au-delà de 60° de latitude sont écartées comme artefacts, car les producteurs de la carte du titane mettent en garde contre les anomalies aux hautes latitudes.
-- Au-delà de 70° de latitude (qualité 2), l’atlas indique le modèle comme non contraint. Il n’y a là aucun échantillon, la carte WAC du titane s’arrête à 70°, et personne ne sait si le sol polaire très froid retient davantage d’hélium (section 8).
+- Les valeurs supérieures à 18 ppb sont signalées comme extrapolations. La valeur la plus élevée que nous ayons trouvée sur un sol brut est de 17,9 ppb (une analyse du sol 10084 d’Apollo 11) [S22]. Les valeurs ne sont pas écrêtées. Seuls quelques petits points dépassent 18 ppb (environ {{over.share}} % de la surface cartographiée). Le plus élevé atteint environ {{over.max}} ppb, vers {{over.lat}}, {{over.lon}}. Les valeurs de titane WAC supérieures à 15 % en masse au-delà de 60° de latitude sont écartées comme artefacts, car les producteurs de la carte du titane mettent en garde contre les anomalies aux hautes latitudes.
+- Au-delà de 70° de latitude, toutes les couches d’hélium 3 sont vides : dans les grilles, les GeoTIFF, les tuiles de la carte et les téléchargements. Il n’y a là aucun échantillon, la carte WAC du titane s’arrête à 70°, et personne ne sait si le sol polaire très froid retient davantage d’hélium (section 8). Les totaux portent sur la Lune en deçà de 70°.
 
 ### 3. Données d’entrée
 
@@ -89,7 +92,7 @@ La grille d’analyse est au pas de 0,25° (1 440 × 720 cellules), en project
 | Donnée | Jeu de données | Résolution native et couverture | Crédit |
 |---|---|---|---|
 | TiO₂ en % en masse (seul à partir de 2,5 %, mélangé entre 1,5 et 2,5 %) | TiO₂ LROC WAC (Sato et al. 2017) [S26]. https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_TIO2/ | 400 m, de 70° S à 70° N. Les valeurs supérieures à 15 % en masse sont signalées comme peu fiables par les producteurs | NASA/GSFC/Arizona State University |
-| TiO₂ en % en masse (seul à 1,5 % ou moins et au-delà de 70°, mélangé entre 1,5 et 2,5 %) | TiO₂ du spectromètre gamma de Lunar Prospector (Prettyman et al. 2006) [S28]. https://pds-geosciences.wustl.edu/missions/lunarp/reduced_special.html | 2° (environ 60 km), globale | NASA/LANL, équipe GRS de Lunar Prospector |
+| TiO₂ en % en masse (seul à 1,5 % ou moins, mélangé entre 1,5 et 2,5 %) | TiO₂ du spectromètre gamma de Lunar Prospector (Prettyman et al. 2006) [S28]. https://pds-geosciences.wustl.edu/missions/lunarp/reduced_special.html | 2° (environ 60 km), globale | NASA/LANL, équipe GRS de Lunar Prospector |
 | FeO et maturité (couches de contexte) | FeO et maturité optique du Multiband Imager de Kaguya (Lemelin et al.) [S27]. https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_MI_mineral_maps/4ppd/ | 0,25°, de 50° S à 50° N | JAXA/SELENE ; hébergé par USGS Astrogeology |
 | Fond de carte | Mosaïque globale LROC WAC, 64 pixels par degré [S30] | environ 474 m, globale | NASA/GSFC/Arizona State University |
 | Altitude, pente | Enregistrement de données maillées LOLA LDEM_64 [S29] | environ 474 m, globale | NASA/GSFC, équipe scientifique LOLA |
@@ -97,14 +100,14 @@ La grille d’analyse est au pas de 0,25° (1 440 × 720 cellules), en project
 | Température | Maximum et minimum bolométriques de Diviner (Williams et al. 2017) [S45] | 0,5°, globale | NASA/GSFC/UCLA |
 | Valeurs de calage | Valeurs de ³He des sites (section 5) | ponctuelle | voir la section 5 |
 
-**Produit détaillé de la face visible (he3_fine).** Une seconde carte de l’hélium-3 utilise le même modèle (LHA-1.1, mêmes coefficients, sans nouvel ajustement) avec le titane WAC à son propre pixel d’environ 400 m (1/76°), au lieu de le moyenner à 0,25°. Elle couvre de 60° S à 60° N et de 90° O à 90° E, les mers de la face visible où regardent les entreprises lunaires. Le cadre n’a pas de masque des mers, donc les terres hautes qu’il contient sont aussi calculées. L’atlas l’affiche quand vous zoomez dans cette zone. Les rapports et la sélection de sites prennent toujours leurs chiffres dans la grille à 0,25°. Remoyennée sur des cellules de 0,25°, elle concorde avec la grille publiée à 0,25 ppb près dans 99,99 % des cellules. Elle ne fait pas partie des fichiers de la version publiée. Ses limites :
+**Produit détaillé de la face visible (he3_fine).** Une seconde carte de l’hélium-3 utilise le même modèle ({{model}}, mêmes coefficients, sans nouvel ajustement) avec le titane WAC à son propre pixel d’environ 400 m (1/76°), au lieu de le moyenner à 0,25°. Elle couvre de 60° S à 60° N et de 90° O à 90° E, les mers de la face visible où regardent les entreprises lunaires. Le cadre n’a pas de masque des mers, donc les terres hautes qu’il contient sont aussi calculées. L’atlas l’affiche quand vous zoomez dans cette zone. Les rapports et la sélection de sites prennent toujours leurs chiffres dans la grille à 0,25°. Remoyennée sur des cellules de 0,25°, elle concorde avec la grille publiée à 0,25 ppb près dans 99,99 % des cellules. Elle ne fait pas partie des fichiers de la version publiée. Ses limites :
 
-- L’incertitude n’est pas plus petite. La fourchette reste celle de LHA-1.1 (erreur leave-one-out de 3,34 ppb plus l’écart entre les versions A, B et C), ajustée sur 9 sites. Un pixel de 400 m n’a pas une erreur de 400 m.
+- L’incertitude n’est pas plus petite. La fourchette reste celle de {{model}} ({{w}} ppb plus l’écart entre les versions A, B et C, avec le plancher de {{floor}} ppb), ajustée sur {{fitN}} sites. Un pixel de 400 m n’a pas une erreur de 400 m.
 - L’ajustement a utilisé le titane moyenné sur des cellules de 0,25°. L’appliquer à des pixels de 400 m suppose que l’hélium-3 suit le titane de la même façon aux deux échelles ; rien ne le vérifie encore.
 - Sous 2 % en masse, le titane WAC est une valeur provisoire de 1 % fixée par les producteurs. Là où WAC domine le mélange, ces pixels valent donc 1 %.
 - Il n’y a pas de terme de maturité, donc les cratères frais, qui retiennent moins d’hélium, ne sont pas pénalisés. À 400 m, cela compte plus qu’à 7,6 km.
 - Les valeurs au-dessus de 18 ppb sont une extrapolation, comme sur la carte principale. Un pixel isolé très clair est plus probablement une erreur de la carte du titane qu’un sol riche.
-- Les vérifications à Chang'e-5 et Chang'e-6 restent valables telles quelles (à Chang'e-6, la carte indique environ 2,2 fois la valeur mesurée).
+- Les vérifications à Chang'e-5 et Chang'e-6 restent valables telles quelles (à Chang'e-6, la carte indique environ {{s.ce6.ratio}} fois la valeur mesurée).
 
 ### 4. De la concentration à l’inventaire
 
@@ -116,20 +119,20 @@ I [g/m²] = C [ppb] × 1e-9 × ρ × d
 d = 3 m
 ```
 
-On obtient environ 5 mg/m² par ppb (5 kg par km² et par ppb). À la médiane de la mer de la Tranquillité (11,3 ppb), cela fait environ 56 kg par km² ; à 20 ppb, les estimations de modèle publiées les plus élevées [S1, S5], environ 100 kg par km².
+On obtient environ 5 mg/m² par ppb (5 kg par km² et par ppb). À la médiane de la mer de la Tranquillité ({{med.tranq}} ppb), cela fait environ {{kg.tranq}} kg par km² ; à 20 ppb, les estimations de modèle publiées les plus élevées [S1, S5], environ 100 kg par km².
 
-**Résultats (LHA-1.1, 3 premiers mètres).**
+**Résultats ({{model}}, 3 premiers mètres).**
 
 | Zone | ³He médian (ppb) | Sol mesuré dans la zone (ppb) |
 |---|---|---|
-| Mer de la Tranquillité | 11,3 | Apollo 11 : 15,1 [S23] |
-| Ouest de l’océan des Tempêtes | 10,3 | Chang'e-5 : 3,7 et 11,2, deux études [S32, S49] |
-| Hautes terres de la face cachée | 1,6 | aucun |
+| Mer de la Tranquillité | {{med.tranq}} | Apollo 11 : 15,1 [S23] |
+| Ouest de l’océan des Tempêtes | {{med.proc}} | Chang'e-5 : 3,7 et 11,2, deux études [S32, S49] |
+| Hautes terres de la face cachée | {{med.far}} | aucun |
 
-Total mondial sur 3 m, somme des couches basse, centrale et haute : environ 67 000 t en bas de fourchette, 423 000 t en valeur centrale et 1 320 000 t en haut de fourchette. À titre de comparaison, Fa et Jin (2007) donnent environ 650 000 t [S5].
+Total sur 3 m pour la Lune en deçà de 70° de latitude, somme des couches basse, centrale et haute : environ {{t.low}} t en bas de fourchette, {{t.central}} t en valeur centrale et {{t.high}} t en haut de fourchette. L’alternative A donne environ {{t.altA}} t. À titre de comparaison, Fa et Jin (2007) donnent environ 650 000 t pour toute la Lune [S5]. Au-delà de 70°, la carte n’a pas d’estimation et ne donne donc pas de total.
 
-- Environ 61 % du total central se trouve dans des cellules pauvres en titane (qualité 1, surtout des hautes terres). La valeur y repose surtout sur l’ordonnée à l’origine d’un ajustement sur 9 sites. Faire varier cette ordonnée sur sa plage en validation par exclusion d’un site donne de 241 000 à 685 000 t.
-- Environ 1 % se trouve au-delà de 70° de latitude, où l’atlas n’avance rien. Sans cette part, le total central est d’environ 419 000 t.
+- Environ {{highland}} % du total central se trouve dans des cellules pauvres en titane (qualité 1, surtout des hautes terres). La valeur y repose surtout sur l’ordonnée à l’origine d’un ajustement sur {{fitN}} sites. Faire varier cette ordonnée sur sa plage en validation par exclusion d’un site donne de {{t.icptLow}} à {{t.icptHigh}} t.
+- Le total bas dépend du plancher de {{floor}} ppb (section 2, étape 5) : il en représente {{floorShare}} %. Sans plancher, le total bas serait d’environ {{t.lowNoFloor}} t ; avec l’alternative de {{floorAlt}} ppb, d’environ {{t.lowFloorAlt}} t.
 
 Choix qui modifient le total :
 - Une masse volumique variant avec la profondeur (profil de Carrier) donne 5 440 kg par m² de colonne sur 3 m au lieu de 4 980, soit environ 9 % de plus [S33].
@@ -139,21 +142,23 @@ C’est pourquoi les totaux mondiaux publiés varient d’un facteur quatre envi
 
 ### 5. Calage et validation
 
-**Données.** Pour chaque site Apollo et Luna, nous utilisons la valeur de ³He de sol brut « la plus représentative » compilée par Slyuta et al. (2007) [S23]. Slyuta et al. les présentent comme des valeurs de ³He fortement lié (implanté) ; il s’agit de leur sélection parmi des études de laboratoire antérieures, pas de nouvelles mesures. Le titane est la moyenne que lit la carte sur les 3 × 3 cellules fines (0,0625°, environ 6 km de côté au total) autour de chaque site d’alunissage, et les valeurs de la carte dans ce tableau et à la section 12 sont le modèle en ce point. Une cellule de 0,25° du fichier he3.tif téléchargeable couvre une zone plus large et peut s’en écarter d’environ 1 ppb au plus (Apollo 11 : 10,8 ppb dans sa cellule, 11,1 ici). Les médianes par zone de la section 4 (Mer de la Tranquillité 11,3 ppb) sont une troisième mesure, plus large encore.
+**Données.** Pour chaque site Apollo et Luna, nous utilisons la valeur de ³He de sol brut « la plus représentative » compilée par Slyuta et al. (2007) [S23]. Slyuta et al. les présentent comme des valeurs de ³He fortement lié (implanté) ; il s’agit de leur sélection parmi des études de laboratoire antérieures, pas de nouvelles mesures. Le titane est la moyenne que lit la carte sur les 3 × 3 cellules fines (0,0625°, environ 6 km de côté au total) autour de chaque site d’alunissage, et les valeurs de la carte dans ce tableau et à la section 12 sont le modèle en ce point. Une cellule de 0,25° du fichier he3.tif téléchargeable couvre une zone plus large et peut s’en écarter d’environ 1 ppb au plus (Apollo 11 : {{a11.cell}} ppb dans sa cellule, {{s.a11.c}} ici). Les médianes par zone de la section 4 (mer de la Tranquillité {{med.tranq}} ppb) sont une troisième mesure, plus large encore.
 
-**La carte face aux 9 sites (LHA-1.1, telle que publiée).**
+**La carte face aux {{fitN}} sites ({{model}}, telle que publiée, ajustée sur les {{fitN}}).**
 
 | Site | ³He mesuré (ppb) | Carte, valeur centrale (ppb) | Carte, fourchette (ppb) | TiO₂ de la carte (% en masse) | Dans la fourchette ? |
 |---|---|---|---|---|---|
-| Apollo 11 | 15,1 | 11,1 | de 6,3 à 15,2 | 7,7 | oui, tout en haut |
-| Apollo 12 | 7,1 | 3,7 | de 0,3 à 7,4 | 2,2 | oui |
-| Apollo 14 | 5,7 | 5,2 | de 0,7 à 10,1 | 3,5 | oui |
-| Apollo 15 | 4,4 | 2,9 | de 0 à 7,9 | 2,0 | oui |
-| Apollo 16 | 1,4 | 1,5 | de 0 à 6,4 | 0,6 | oui |
-| Apollo 17 | 8,0 | 8,9 | de 4,6 à 13,4 | 6,3 | oui |
-| Luna 16 | 7,9 | 10,9 | de 4,8 à 14,3 | 6,3 | oui |
-| Luna 20 | 3,1 | 4,0 | de 0 à 8,3 | 2,0 | oui |
-| Luna 24 | 3,4 | 6,4 | de 1,7 à 9,8 | 3,4 | oui |
+| Apollo 11 | 15,1 | {{s.a11.c}} | de {{s.a11.lo}} à {{s.a11.hi}} | {{s.a11.ti}} | oui, tout en haut |
+| Apollo 12 | 7,1 | {{s.a12.c}} | de {{s.a12.lo}} à {{s.a12.hi}} | {{s.a12.ti}} | oui |
+| Apollo 14 | 5,7 | {{s.a14.c}} | de {{s.a14.lo}} à {{s.a14.hi}} | {{s.a14.ti}} | oui |
+| Apollo 15 | 4,4 | {{s.a15.c}} | de {{s.a15.lo}} à {{s.a15.hi}} | {{s.a15.ti}} | oui |
+| Apollo 16 | 1,4 | {{s.a16.c}} | de {{s.a16.lo}} à {{s.a16.hi}} | {{s.a16.ti}} | oui |
+| Apollo 17 | 8,0 | {{s.a17.c}} | de {{s.a17.lo}} à {{s.a17.hi}} | {{s.a17.ti}} | oui |
+| Luna 16 | 7,9 | {{s.l16.c}} | de {{s.l16.lo}} à {{s.l16.hi}} | {{s.l16.ti}} | oui |
+| Luna 20 | 3,1 | {{s.l20.c}} | de {{s.l20.lo}} à {{s.l20.hi}} | {{s.l20.ti}} | oui |
+| Luna 24 | 3,4 | {{s.l24.c}} | de {{s.l24.lo}} à {{s.l24.hi}} | {{s.l24.ti}} | oui |
+
+Dedans par construction : la fourchette est bâtie sur ces mêmes sites. Le test honnête est le test leave-one-out ci-dessous.
 
 Apollo 11 : les 15,1 ppb de Slyuta dépassent la moyenne de 11 analyses du sol brut 10084 (11,8 ppb, de 9,2 à 17,9) [S22]. Face à 11,8, la carte serait plus proche.
 
@@ -161,16 +166,18 @@ Apollo 11 : les 15,1 ppb de Slyuta dépassent la moyenne de 11 analyses du sol
 
 | Version | R² | RMSE | RMSE leave-one-out |
 |---|---|---|---|
-| A, LHA-1.1 (centrale) | 0,61 | 2,37 ppb | 3,34 ppb |
-| B, TiO₂ seul | 0,74 | 1,94 ppb | 2,76 ppb |
+| B, {{model}} (centrale) | {{r2B}} | {{rmseB}} ppb | {{looB}} ppb |
+| A, avec fluence (alternative) | {{r2A}} | {{rmseA}} ppb | {{looA}} ppb |
 | C, Ding 2023 (non ajustée ici) | 0,65 | 2,26 ppb | |
 
+**Test leave-one-out de la fourchette publiée.** Chaque site d’alunissage est prédit par un ajustement sur les huit autres, les coefficients et la largeur étant eux aussi réajustés ; Chang'e-5 et Chang'e-6 ne sont jamais ajustés. {{cov.cal}} sites d’alunissage sur {{cov.calN}} tombent dans leur fourchette, et {{cov.ind}} sites indépendants sur {{cov.indN}} (Chang'e-5 compté une fois, comme l’intervalle de ses deux valeurs publiées, de 3,7 à 11,2 ppb ; compté comme deux valeurs distinctes, {{cov12.ind}} sur {{cov12.indN}}). Le score d’intervalle moyen (Gneiting et Raftery 2007, largeur plus 20 fois chaque écart hors fourchette, plus bas vaut mieux) est de {{score}} contre {{p.score}} pour {{prevModel}} sur le même test ({{score12}} contre {{p.score12}} avec Chang'e-5 compté deux fois). Ces deux règles ont été écrites avant le calcul : {{model}} ne remplacerait {{prevModel}} que s’il n’obtenait pas un moins bon score et gardait les {{fitN}} sites dans sa fourchette publiée.
+
 **Ce que cela signifie, simplement.**
-- Sur un site qui n’a pas servi au calage, l’erreur est d’environ 3,3 ppb (validation par exclusion d’un site). C’est pourquoi la fourchette est élargie de 3,34 ppb.
-- Aux 9 sites, la carte s’écarte en moyenne d’environ 2,4 ppb. Elle est trop basse à Apollo 11 (de 4,0 ppb ; la valeur mesurée tombe dans la fourchette affichée, tout en haut) et trop haute à Luna 24 (environ 1,9 fois la valeur mesurée).
-- À Chang'e-6, site indépendant, la carte indique environ 2,2 fois la valeur mesurée. À Chang'e-5, deux mesures publiées divergent, et la carte se situe entre les deux (section 12).
-- L’ajustement repose sur 9 points. Neuf points ne suffisent pas à fixer un modèle comportant autant de choix.
-- Sur ces sites, le modèle avec terme de fluence (A) ne s’ajuste pas mieux que le titane seul (B). Nous gardons A comme carte centrale parce que la physique impose un terme de fluence, et gardons B dans la fourchette parce que les échantillons ne le confirment pas.
+- Sur un site qui n’a pas servi au calage, l’erreur est d’environ {{looB1}} ppb (validation par exclusion d’un site). La fourchette est élargie de {{w}} ppb, la plus grande erreur des deux versions ajustées.
+- Aux {{fitN}} sites, la carte s’écarte en moyenne d’environ {{rmseB}} ppb. Elle est trop basse à Apollo 11 (la valeur mesurée tombe dans la fourchette affichée, tout en haut) et trop haute à Luna 24 (environ {{s.l24.ratio}} fois la valeur mesurée).
+- À Chang'e-6, site indépendant, la carte indique environ {{s.ce6.ratio}} fois la valeur mesurée. À Chang'e-5, deux mesures publiées divergent, et la carte se situe entre les deux (section 12).
+- L’ajustement repose sur {{fitN}} points. Neuf points ne suffisent pas à fixer un modèle comportant autant de choix.
+- Sur ces sites, le modèle avec terme de fluence (A) s’ajuste moins bien que le titane seul (B). Depuis {{model}}, la carte centrale est B ; A reste dans la fourchette et comme couche à part, parce que la physique de la queue magnétique indique toujours qu’une certaine protection doit exister.
 - Les 9 sites sont tous sur la face visible, à des latitudes basses ou moyennes, et surtout sur des mers. Rien ne cale la face cachée ni les pôles.
 - La carte compare une moyenne sur une cellule de 7,6 km avec quelques grammes prélevés en un point.
 - Les valeurs de sol brut masquent de forts effets de granulométrie. L’essentiel de l’hélium se trouve dans les grains de moins de 100 µm. Dans un sol d’Apollo 17, le ³He passe de 8,8 ppb dans la fraction la plus fine à 1,0 ppb dans les grains grossiers [S24].
@@ -182,30 +189,32 @@ Apollo 11 : les 15,1 ppb de Slyuta dépassent la moyenne de 11 analyses du sol
 
 - Grille d’analyse : 0,25° (environ 7,6 km à l’équateur).
 - Cartes affichées : 16 pixels par degré (environ 1,9 km), avec la même formule.
-- Le détail réel est plus grossier que les pixels : là où le titane vient de Lunar Prospector (qualités 1 et 2), il est d’environ 60 km, et un modèle ajusté sur 9 sites ne peut pas résoudre les variations locales. Lisez la carte à l’échelle d’une plaine de lave, pas d’un cratère.
+- Le détail réel est plus grossier que les pixels : là où le titane vient de Lunar Prospector (qualité 1), il est d’environ 60 km, et un modèle ajusté sur 9 sites ne peut pas résoudre les variations locales. Lisez la carte à l’échelle d’une plaine de lave, pas d’un cratère.
 
 ### 7. Incertitude
 
-- La fourchette affichée est l’écart entre les versions A, B et C dans chaque cellule, élargi de 3,34 ppb de chaque côté, plus jusqu’à 1 ppb là où le titane vient de Lunar Prospector (section 2, étape 5). C’est un écart entre modèles, pas un intervalle de confiance au sens statistique.
-- La fourchette est élargie par l’erreur de validation (leave-one-out) des 9 sites de calage ; que la fourchette publiée les couvre est donc attendu et ne constitue pas un test. Le test : 7 sites d’alunissage sur 9 dans la fourchette (leave-one-out), 1 valeur indépendante sur 3. À Chang'e-6, site indépendant, la valeur mesurée est sous la fourchette. À Chang'e-5, la plus basse des deux valeurs publiées est sous la fourchette et la plus haute à l’intérieur (section 12).
-- Elle n’inclut pas les erreurs des cartes du titane, la protection par la queue magnétique (section 2, étape 2), ni les pertes possibles lors de la manipulation des échantillons (de 0 % à +40 %). À titre d’appréciation grossière, et non d’intervalle calculé, les valeurs des mers peuvent être fausses de moitié environ, et celles des hautes terres d’un facteur deux ou plus.
-- Les totaux mondiaux publiés varient d’un facteur quatre environ, surtout en raison des choix de profondeur et de densité : environ 650 000 à 660 000 t (Fa et Jin 2007 et 2010) [S5, S6], environ 1 million de t (Wittenberg et al. 1986) [S4], et environ 2,5 millions de t (Slyuta et al. 2007, dont 87 % dans l’épais sol des hautes terres, avec un régolithe de 4,4 à 10,1 m à 1 900 à 2 000 kg/m³) [S23]. Nos 423 000 t en valeur centrale (67 000 t en bas, 1 320 000 t en haut de fourchette) ne comptent que les 3 premiers mètres et ne sont pas directement comparables aux totaux sur toute l’épaisseur.
+- La fourchette affichée est l’écart entre les versions A, B et C dans chaque cellule, élargi de {{w}} ppb de chaque côté, plus jusqu’à 1 ppb là où le titane vient de Lunar Prospector, avec un plancher de {{floor}} ppb (section 2, étape 5). C’est un écart entre modèles, pas un intervalle de confiance au sens statistique.
+- La fourchette est élargie par l’erreur de validation (leave-one-out) des {{fitN}} sites de calage ; que la fourchette publiée les couvre est donc attendu et ne constitue pas un test. Le test : {{cov.cal}} sites d’alunissage sur {{cov.calN}} dans la fourchette (leave-one-out), {{cov.ind}} sites indépendants sur {{cov.indN}}. À Chang'e-6, la valeur mesurée est sous la fourchette. À Chang'e-5, la plus basse des deux valeurs publiées est sous la fourchette et la plus haute à l’intérieur (section 12).
+- Le bas de la fourchette s’appuie sur le plancher de {{floor}} ppb, une hypothèse (section 2, étape 5).
+- Elle n’inclut pas les erreurs des cartes du titane, l’hypothèse de latitude de B (section 2, étape 3), ni les pertes possibles lors de la manipulation des échantillons (de 0 % à +40 %). À titre d’appréciation grossière, et non d’intervalle calculé, les valeurs des mers peuvent être fausses de moitié environ, et celles des hautes terres d’un facteur deux ou plus.
+- Les totaux mondiaux publiés varient d’un facteur quatre environ, surtout en raison des choix de profondeur et de densité : environ 650 000 à 660 000 t (Fa et Jin 2007 et 2010) [S5, S6], environ 1 million de t (Wittenberg et al. 1986) [S4], et environ 2,5 millions de t (Slyuta et al. 2007, dont 87 % dans l’épais sol des hautes terres, avec un régolithe de 4,4 à 10,1 m à 1 900 à 2 000 kg/m³) [S23]. Nos {{t.central}} t en valeur centrale ({{t.low}} t en bas, {{t.high}} t en haut de fourchette) ne comptent que les 3 premiers mètres en deçà de 70° de latitude et ne sont pas directement comparables aux totaux pour toute la Lune et sur toute l’épaisseur.
 
 ### 8. Limites
 
-1. **Les pôles sont inconnus.** Le modèle prédit des valeurs polaires faibles, car les sols polaires sont pauvres en titane et reçoivent le vent solaire sous un angle rasant. Certains auteurs avancent que le sol polaire très froid pourrait retenir deux fois plus d’hélium, voire davantage (jusqu’à environ 44 ppb selon une estimation théorique) [S23] ; Crawford (2015) écrit que ce point « is not currently known » (n’est pas connu à ce jour) [S1]. L’atlas indique « non contraint » au-delà de 70°.
-2. **Les meilleurs endroits n’ont pas été échantillonnés.** Les valeurs centrales les plus élevées se trouvent là où il n’y a aucun échantillon.
-3. **Le titane sert d’indicateur de l’ilménite.** Un sol vitreux riche en titane retient mal l’hélium : le verre orange d’Apollo 17 contient 8,6 % en masse de TiO₂, mais seulement 1,1 ppb dans sa fraction la plus fine [S24]. Les travaux sur Chang'e-5 ont montré de l’hélium retenu dans des bulles, dans les bordures vitreuses des grains d’ilménite [S13].
-4. **Le titane des hautes terres est grossier.** Sous 2 % en masse, le titane vient de Lunar Prospector à environ 60 km : les valeurs des hautes terres sont des moyennes lissées.
-5. **Pas de terme de maturité.** Les éjectas frais des cratères contiennent probablement moins d’hélium que ne l’indique la carte.
-6. **Une concentration n’est pas une réserve.** La carte montre ce qui pourrait se trouver dans le sol, pas ce qui pourrait être récupéré ou vendu. Les outils de scénario (sections 9 et 10) sont des scénarios fondés sur des hypothèses.
-7. **L’image est figée.** Le modèle ne simule pas la perte d’hélium au cours du temps.
+1. **Les pôles sont inconnus.** Certains auteurs avancent que le sol polaire très froid pourrait retenir deux fois plus d’hélium, voire davantage (jusqu’à environ 44 ppb selon une estimation théorique, faiblement lié et sans référence) [S23] ; Crawford (2015) écrit que ce point « is not currently known » (n’est pas connu à ce jour) [S1]. Nous avons cherché dans la littérature de 2015 à 2026 une valeur mesurée de l’hélium retenu dans un sol froid ou à l’ombre, et n’en avons trouvé aucune utilisable comme borne. Toutes les couches d’hélium 3 sont donc vides au-delà de 70°. Une couche polaire demande une mesure de l’hélium dans un sol polaire ou froid, par un atterrisseur qui chauffe le sol ou sur des échantillons polaires rapportés.
+2. **La latitude n’est pas testée.** Les {{fitN}} sites de calage se trouvent tous à moins de 27° de l’équateur. La version B suppose que la rétention de l’hélium 3 ne change pas avec la latitude jusqu’à 70° ; la version A suppose qu’elle diminue avec l’angle du vent solaire. Entre 60° et 70°, les deux diffèrent d’un facteur deux environ, et toutes deux sont dans la fourchette.
+3. **Les meilleurs endroits n’ont pas été échantillonnés.** Les valeurs centrales les plus élevées se trouvent là où il n’y a aucun échantillon.
+4. **Le titane sert d’indicateur de l’ilménite.** Un sol vitreux riche en titane retient mal l’hélium : le verre orange d’Apollo 17 contient 8,6 % en masse de TiO₂, mais seulement 1,1 ppb dans sa fraction la plus fine [S24]. Les travaux sur Chang'e-5 ont montré de l’hélium retenu dans des bulles, dans les bordures vitreuses des grains d’ilménite [S13].
+5. **Le titane des hautes terres est grossier.** Sous 2 % en masse, le titane vient de Lunar Prospector à environ 60 km : les valeurs des hautes terres sont des moyennes lissées.
+6. **Pas de terme de maturité.** Les éjectas frais des cratères contiennent probablement moins d’hélium que ne l’indique la carte.
+7. **Une concentration n’est pas une réserve.** La carte montre ce qui pourrait se trouver dans le sol, pas ce qui pourrait être récupéré ou vendu. Les outils de scénario (sections 9 et 10) sont des scénarios fondés sur des hypothèses.
+8. **L’image est figée.** Le modèle ne simule pas la perte d’hélium au cours du temps.
 
 ### 9. Score de prospection
 
 Le score de prospection classe les lieux selon des hypothèses explicites, de 0 à 100. Ce n’est pas une estimation de ressources : une ressource minérale classée exige un échantillonnage sur le terrain. Toutes les pondérations sont modifiables, et le lien les encode pour qu’une carte partagée puisse être reproduite.
 
-**Non validé.** Le score classe les lieux selon les hypothèses du modèle. Aucune mesure n’a testé ce classement, et à Chang'e-6 la carte indiquait environ 2,2 fois le ³He mesuré (section 12). Les cellules d’analyse de 0,25° (environ 7,6 km) ne servent qu’à la reconnaissance.
+**Non validé.** Le score classe les lieux selon les hypothèses du modèle. Aucune mesure n’a testé ce classement, et à Chang'e-6 la carte indique environ {{s.ce6.ratio}} fois le ³He mesuré (section 12). Les cellules d’analyse de 0,25° (environ 7,6 km) ne servent qu’à la reconnaissance.
 
 **Critères éliminatoires.** Un lieu ne reçoit pas de score si l’une de ces conditions est remplie (quand la couche est disponible) : moins de 20 % du cercle est praticable (pente d’au plus 10° ; à défaut de cette part, pente moyenne supérieure à 15°), roches couvrant plus de 5 % de la surface, régolithe de moins de 1 m (ce critère ne s’applique jamais : l’épaisseur modélisée est d’au moins 2,5 m partout). Il n’y a pas non plus de score là où le ³He n’est pas estimé (au-delà de 70° de latitude) : les autres facteurs ne peuvent pas remplacer la teneur.
 
@@ -213,10 +222,10 @@ Le score de prospection classe les lieux selon des hypothèses explicites, de 0 
 
 | Facteur | Donnée | Score 0 à | Score 1 à | Pondération par défaut | Pourquoi |
 |---|---|---|---|---|---|
-| Teneur | ³He central LHA-1.1 (ppb) | 3 ppb | 18 ppb | 35 | La production croît avec la teneur ; 18 ppb est le sol brut mesuré le plus riche, et les valeurs au-delà sont des extrapolations |
+| Teneur | ³He central {{model}} (ppb) | 3 ppb | 18 ppb | 35 | La production croît avec la teneur ; 18 ppb est le sol brut mesuré le plus riche, et les valeurs au-delà sont des extrapolations |
 | Profondeur exploitable | min(épaisseur du régolithe, 3 m), couche de régolithe modélisée (Rajšić et al. 2026) [S39] | 1 m | 3 m | 0 | Les projets excavent sur 3 m [S22, S34]. L’épaisseur modélisée est d’au moins 2,5 m partout : le facteur vaudrait 0,75 à 1 en tout lieu et ne distingue pas les lieux, d’où un poids de 0 |
 | Terrain | le plus bas du score de terrain praticable (part du cercle dont la pente est d’au plus 10°, à partir des pixels LOLA de 237 m : 30 % donne 0, 90 % donne 1) et du score de roches (couverture rocheuse Diviner : 0,5 % ou moins donne 1, 2 % ou plus donne 0) [S29, S54] | | | 30 | Un lieu riche mais accidenté n’est pas une cible ; retenir le score le plus bas évite qu’un lieu plat mais rocheux obtienne une bonne note. Une moyenne de cellule au-dessus de 2 % de roches signale des éjectas récents quelque part dans la cellule |
-| Mesures au sol à proximité | qualité de la donnée ³He (titane de la caméra 1, Lunar Prospector 0,5, au-delà de 70° 0) × distance au site le plus proche où le ³He a été mesuré (1 à moins de 100 km, puis jusqu’à 0,3 à 1 500 km et au-delà) | | | 10 | Les lieux éloignés de tout sol mesuré, ou au titane grossier, sont décotés ; ce facteur n’augmente pas avec la teneur |
+| Mesures au sol à proximité | qualité de la donnée ³He (titane de la caméra 1, Lunar Prospector 0,5) × distance au site le plus proche où le ³He a été mesuré (1 à moins de 100 km, puis jusqu’à 0,3 à 1 500 km et au-delà) | | | 10 | Les lieux éloignés de tout sol mesuré, ou au titane grossier, sont décotés ; ce facteur n’augmente pas avec la teneur |
 | Contact avec la Terre | longitude par rapport au point subterrestre : moins de 80° donne 1, de 80° à 100° donne 0,5, au-delà donne 0 | | | 10 | Une liaison radio directe avec la Terre évite un satellite relais |
 | Ensoleillement | ensoleillement moyen, utilisé seulement au-delà de 60° de latitude | 40 % | 90 % | 5 | Près de l’équateur, l’ensoleillement est d’environ 50 % partout et ne départage pas les lieux |
 
@@ -286,7 +295,8 @@ Sous-produits k (kg libérés par kg de ³He, pour un sol d’Apollo 11 chauffé
 
 ### 11. Reproductibilité
 
-- Le code du modèle se trouve dans la chaîne de traitement ouverte (`pipeline/he3_model.py`), et chaque grille publiée indique dans son manifeste l’identifiant du modèle (LHA-1.1) et ses données d’entrée.
+- Le code du modèle se trouve dans la chaîne de traitement ouverte (`pipeline/he3_model.py`), et chaque grille publiée indique dans son manifeste l’identifiant du modèle ({{model}}) et ses données d’entrée.
+- Avant le calcul de {{model}}, ses règles et le test qu’il devait réussir ont été écrits et datés ; le résultat a été consigné ensuite, quel qu’il soit. Les versions antérieures restent téléchargeables sans modification (section 13).
 - Toute modification des coefficients, des données d’entrée ou de la table de calage donne lieu à une nouvelle version du modèle et à une note datée expliquant ce qui a changé et pourquoi.
 
 ### 12. Ce qui changerait cette carte
@@ -295,26 +305,55 @@ Sous-produits k (kg libérés par kg de ³He, pour un sol d’Apollo 11 chauffé
 
 | Site | ³He mesuré (ppb) | Valeur centrale de la carte (ppb) | Fourchette de la carte (ppb) | Dans la fourchette ? |
 |---|---|---|---|---|
-| Chang'e-5 (2020, océan des Tempêtes), Li et al. 2023 | 3,74 (2,53 à 4,56) | 8,3 | 5,0 à 13,9 | non |
-| Chang'e-5, Zhang et al. 2024 | 11,2 (environ 10,1 à 12,3) | 8,3 | 5,0 à 13,9 | oui |
-| Chang'e-6 (2024, face cachée), Zhang et al. 2026 | 4,42 (2,69 à 5,99) | 9,9 | 4,6 à 13,2 | non |
+| Chang'e-5 (2020, océan des Tempêtes), Li et al. 2023 | 3,74 (2,53 à 4,56) | {{s.ce5.c}} | {{s.ce5.lo}} à {{s.ce5.hi}} | non |
+| Chang'e-5, Zhang et al. 2024 | 11,2 (environ 10,1 à 12,3) | {{s.ce5.c}} | {{s.ce5.lo}} à {{s.ce5.hi}} | oui |
+| Chang'e-6 (2024, face cachée), Zhang et al. 2026 | 4,42 (2,69 à 5,99) | {{s.ce6.c}} | {{s.ce6.lo}} à {{s.ce6.hi}} | non |
 
-À Chang'e-6, la carte indique environ 2,2 fois la valeur mesurée, hors de la fourchette affichée [S46]. À Chang'e-5, les deux mesures publiées divergent d’un facteur trois environ : 3,7 ppb (Li et al. 2023) et 11,2 ppb (Zhang et al. 2024), toutes deux sur du sol brut mesuré de la même façon, mais sur des prélèvements différents [S32, S49]. Les 8,3 ppb de la carte se situent entre les deux : tant qu’une troisième mesure n’aura pas tranché, Chang'e-5 ne confirme ni ne réfute la carte.
+À Chang'e-6, la carte indique environ {{s.ce6.ratio}} fois la valeur mesurée, hors de la fourchette affichée [S46]. À Chang'e-5, les deux mesures publiées divergent d’un facteur trois environ : 3,7 ppb (Li et al. 2023) et 11,2 ppb (Zhang et al. 2024), toutes deux sur du sol brut mesuré de la même façon, mais sur des prélèvements différents [S32, S49]. Les {{s.ce5.c}} ppb de la carte se situent entre les deux : tant qu’une troisième mesure n’aura pas tranché, Chang'e-5 ne confirme ni ne réfute la carte.
 
-**Quelle part de l’écart vient du titane.** Nous avons refait tourner la carte à chaque site en remplaçant la valeur orbitale par le TiO₂ mesuré dans le sol rapporté, avec la même fluence et la même règle de fourchette [S51, S52]. À Chang'e-5 (carte 6,8 % en masse, sol 5,0 %), la carte indiquerait 6,3 ppb : le titane explique environ 45 % de l’écart par rapport à Li et al. 2023, le reste venant probablement d’une moindre rétention de l’hélium dans un sol jeune et peu évolué. À Chang'e-6 (carte 6,1 % en masse, sol 2,7 %, dilué par des éjectas venus de l’extérieur de la mer), elle indiquerait 4,8 ppb, proche des 4,42 mesurés : le titane explique environ 93 % de l’écart.
+**Quelle part de l’écart vient du titane.** Nous avons refait tourner la carte à chaque site en remplaçant la valeur orbitale par le TiO₂ mesuré dans le sol rapporté, avec la même fluence et la même règle de fourchette [S51, S52]. À Chang'e-5 (carte {{s.ce5.ti}} % en masse, sol 5,0 %), la carte indiquerait {{s.ce5.cf}} ppb : le titane explique environ {{s.ce5.cfShare}} % de l’écart par rapport à Li et al. 2023, le reste venant probablement d’une moindre rétention de l’hélium dans un sol jeune et peu évolué. À Chang'e-6 (carte {{s.ce6.ti}} % en masse, sol 2,7 %, dilué par des éjectas venus de l’extérieur de la mer), elle indiquerait {{s.ce6.cf}} ppb, proche des 4,42 mesurés : le titane explique environ {{s.ce6.cfShare}} % de l’écart. La part de l’erreur due au titane en général n’est pas établie : elle dépend du titane de sol retenu à Apollo 17, où les seuls sols de mer donnent 8,4 % en masse.
 
-**Vent solaire sur la face cachée.** Zhang et al. (2026) trouvent dans le sol de Chang'e-6 environ 2,5 fois moins d’hélium que dans celui de Chang'e-5 mesuré par le même laboratoire, avec environ 2,8 fois moins d’ilménite, et en concluent que l’hélium suit l’ilménite. Notre terme de fluence attribue au site de Chang'e-6 environ 1,3 fois le vent solaire de Chang'e-5, ce qui éloigne le rapport prédit du rapport mesuré. Une seule paire de sites ne suffit pas à trancher, mais c’est un indice contre le surplus de fluence de la face cachée dans la version A (et en faveur de la version B, qui n’en a pas) [S46, S49]. LHA-1.1 n’en tient pas encore compte.
+**Vent solaire sur la face cachée.** Zhang et al. (2026) trouvent dans le sol de Chang'e-6 environ 2,5 fois moins d’hélium que dans celui de Chang'e-5 mesuré par le même laboratoire, avec environ 2,8 fois moins d’ilménite, et en concluent que l’hélium suit l’ilménite. Notre terme de fluence attribue au site de Chang'e-6 environ 1,3 fois le vent solaire de Chang'e-5, ce qui éloigne le rapport prédit du rapport mesuré. Une seule paire de sites ne suffit pas à trancher, mais c’est un indice contre le surplus de fluence de la face cachée dans la version A (et en faveur de la version B, qui n’en a pas) [S46, S49]. Avec la meilleure erreur leave-one-out de B, c’est la raison pour laquelle {{model}} utilise B comme carte centrale. Une règle de retour est fixée à l’avance : si trois nouveaux sols ou plus, jamais ajustés, donnent à A une erreur inférieure d’au moins 0,5 ppb à celle de B, A redevient la version centrale.
 
-Ajouter la maturité du sol (OMAT de Kaguya) comme second indice n’a pas aidé : en terme linéaire, elle a porté l’erreur de validation de 3,34 à 4,30 ppb. Lisez les valeurs élevées des plaines de lave jeunes en gardant cela à l’esprit.
+Ajouter la maturité du sol (OMAT de Kaguya) comme second indice n’a pas aidé : testée sur la version A dans {{prevModel}}, en terme linéaire, elle a porté l’erreur de validation de 3,34 à 4,30 ppb. Lisez les valeurs élevées des plaines de lave jeunes en gardant cela à l’esprit.
 
 **Ce qui pourrait la changer ensuite.**
 
 - Des instruments embarqués sur des atterrisseurs qui chauffent le sol et mesurent le gaz dégagé. Le spectromètre de masse MSOLO de la NASA, réservé par Magna Petra sur un atterrisseur d’ispace (désormais mission 4 ou ultérieure, prévue pour 2029), et la charge utile d’extraction d’Interlune, financée par la NASA, prévue sur un atterrisseur commercial en 2028 [S47, S53]. Des données sur sol chauffé testeraient aussi la courbe de libération et le facteur de captage (section 10).
 - Des valeurs d’hélium 3 mesurées en laboratoire sur des échantillons rapportés : davantage de sol de Chang'e-5 et de Chang'e-6, et de futures missions de retour d’échantillons. Chang'e-7 et Chang'e-8 ne rapportent pas de sol.
 
-Ce qui ne la testera pas : Griffin-1 (pas avant janvier 2027) se pose près du pôle Sud, dans la zone au-delà de 70° où la carte n’avance rien. Et les caméras, en orbite ou sur un rover comme celle d’Interlune sur Griffin-1, lisent le titane et la maturité du sol, les indices mêmes du modèle : leurs estimations ne peuvent pas vérifier une carte bâtie sur ces mêmes indices [S47].
+Ce qui ne la testera pas : Griffin-1 (pas avant janvier 2027) se pose près du pôle Sud, dans la zone au-delà de 70° où la carte ne donne aucune estimation de l’hélium 3. Et les caméras, en orbite ou sur un rover comme celle d’Interlune sur Griffin-1, lisent le titane et la maturité du sol, les indices mêmes du modèle : leurs estimations ne peuvent pas vérifier une carte bâtie sur ces mêmes indices [S47].
 
 Chaque nouvelle mesure est comparée à la carte publiée, et toute modification du modèle donne une nouvelle version (section 11).
+
+### 13. Ce qui a changé dans {{model}}
+
+{{model}} ({{modelDate}}) remplace {{prevModel}} ({{prevDate}}). Les règles ont été écrites et datées avant le calcul, de même que le test qu’il devait réussir (section 5). Ce qui a changé, et pourquoi :
+
+- **Version centrale B, titane seul.** B avait la plus petite erreur leave-one-out ({{looB}} contre {{looA}} ppb), et le sol de Chang'e-6 contient de l’hélium en proportion de son ilménite, et non du surplus de vent solaire que A attribue à la face cachée (section 12). A reste disponible comme couche alternative (he3_alt_a) et à l’intérieur de la fourchette.
+- **Règle de largeur.** La fourchette est élargie de la plus grande erreur leave-one-out de A et de B ({{w}} ppb), et non de celle de la version centrale : le passage à B n’a donc pas resserré la fourchette.
+- **Plancher.** Le bas de la fourchette s’arrête à {{floor}} ppb au lieu de 0, une hypothèse expliquée à la section 2, étape 5. L’alternative, {{floorAlt}} ppb, donnerait un total bas de {{t.lowFloorAlt}} t au lieu de {{t.low}} t.
+- **Rien au-delà de 70°.** Toutes les couches d’hélium 3 sont désormais vides au-delà de 70° de latitude, dans les grilles et les téléchargements aussi, et pas seulement sur les tuiles de la carte ; les totaux portent sur la Lune en deçà de 70°. Nous n’avons trouvé aucune mesure qui justifierait une estimation polaire.
+- **Carte fine de la face visible.** La carte à 400 m de la face visible est recalculée avec la même règle.
+- **Inchangé.** Les données d’entrée, les {{fitN}} sites de calage et les coefficients ajustés sont les mêmes que dans {{prevModel}}.
+
+**Versions.**
+
+| | {{model}} ({{modelDate}}) | {{prevModel}} ({{prevDate}}) |
+|---|---|---|
+| Version centrale | B, titane seul | A, titane et vent solaire |
+| Largeur de la fourchette | {{w}} ppb + jusqu’à 1 ppb | {{p.w}} ppb + jusqu’à 1 ppb |
+| Bas de la fourchette | plancher de {{floor}} ppb | 0 ppb |
+| Au-delà de 70° de latitude | vide dans toutes les couches | masqué sur la carte, valeurs dans les fichiers |
+| Erreur leave-one-out de la version centrale | {{looB}} ppb | {{looA}} ppb |
+| Test de la fourchette, leave-one-out | {{cov.cal}} sites sur {{cov.calN}}, {{cov.ind}} indépendants sur {{cov.indN}}, score {{score}} | {{p.cov.cal}} sites sur {{p.cov.calN}}, {{p.cov.ind}} indépendants sur {{p.cov.indN}}, score {{p.score}} |
+| Valeur centrale Chang'e-5 / Chang'e-6 | {{s.ce5.c}} / {{s.ce6.c}} ppb | {{p.s.ce5.c}} / {{p.s.ce6.c}} ppb |
+| Médiane de la mer de la Tranquillité | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
+| Total, 3 premiers mètres, en deçà de 70° (bas, central, haut) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t70.low}}, {{p.t70.central}}, {{p.t70.high}} t |
+| Total, 3 premiers mètres, toute la Lune | pas d’estimation au-delà de 70° | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
+| Fichiers | [downloads/lha-1.2](/downloads/lha-1.2/) | [downloads/lha-1.1](/downloads/lha-1.1/), conservés sans modification |
+
+Le tableau des prédictions reste figé avec les valeurs de {{prevModel}} sous lesquelles il a été enregistré ; la carte actuelle n’est affichée à côté qu’à titre de comparaison.
 
 ## Sources
 

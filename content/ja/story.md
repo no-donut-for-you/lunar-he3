@@ -3,7 +3,7 @@ id: story
 title: "月のヘリウム3：9つのステップでたどる物語"
 lang: ja
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 # view.layer: he3 | tio2 | basemap | illumination. view.zoom: 1 (whole globe) to 2.4 (closest).
 # lat/lon are camera targets in degrees, east positive.
 chapters:
@@ -66,11 +66,11 @@ chapters:
     title: "最も有望な場所はどこか"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
-      value: "約10から11 ppb"
-      label: "チタンの最も多い平原（静かの海、嵐の大洋西部）における中心推定値の中央値。18 ppbを超える場所もわずかにありますが、どの試料よりも高い値です。また、各地点の幅はこれより広くなります。嵐の大洋西部で唯一測定された土（嫦娥5号）は、ある研究では3.7 ppb、別の研究では11.2 ppbでした"
+      value: "約{{med.proc0}}から{{med.tranq0}} ppb"
+      label: "チタンの最も多い平原（嵐の大洋西部、静かの海）における中心推定値の中央値。18 ppbを超える場所もわずかにありますが、どの試料よりも高い値です。また、各地点の幅はこれより広くなります。嵐の大洋西部で唯一測定された土（嫦娥5号）は、ある研究では3.7 ppb、別の研究では11.2 ppbでした"
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
-      short: "10から11 ppb"
+      short: "{{med.proc0}}から{{med.tranq0}} ppb"
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -78,12 +78,14 @@ chapters:
       measured: "アポロ11号の土"
     map: { site: procellarum }
     body: >
-      チタンと日照を重ね合わせると、月の表側で2つの暗い平原が際立ちます。
+      チタンをたどると、月の表側で2つの暗い平原が際立ちます。
       アポロ11号が着陸した静かの海と、広大な嵐の大洋です。
-      私たちのモデルでは月の裏側のほうが多くの太陽風を受けます。表側は毎月数日間、
-      地球の磁気圏尾部の陰に入るからです。しかし、これまでに測定された唯一の裏側の土（嫦娥6号）は、
-      そのヘリウムがむしろイルメナイトという鉱物に従うことを示唆しており、この点は確かめられていません。
-      また、裏側にはチタンの多い平原が少なく、その高地は約1.6 ppbにとどまります。
+      私たちの地図は現在、チタンだけからヘリウム3を読み取ります。以前の版では、月の裏側により多くの太陽風を与えていました。
+      表側は毎月数日間、地球の磁気圏尾部の陰に入るからです。しかし、これまでに測定された唯一の裏側の土（嫦娥6号）は、
+      イルメナイトという鉱物の量に見合ったヘリウムを含んでいたため、その版は別版としてだけ残しています。
+      裏側にはチタンの多い平原が少なく、その高地は約{{med.far}} ppbにとどまります。
+      限界は2つ残っています。地図の調整に使った土はすべて赤道から27°以内のものなので、それより北や南では何も検証されていません。
+      また、幅が最も低い値に達する場所では、下限の{{floor}} ppbは私たちの仮定であって、測定値ではありません。
 
   - id: how-much
     title: "どれくらいあるのか"
@@ -97,13 +99,14 @@ chapters:
       ref: inventory
       format: "{n}トン"
       unit: "トン"
-      caption: "月全体の表層3 mにあるヘリウム3、中央推定値"
+      caption: "緯度70°未満の月の表層3 mにあるヘリウム3、中央推定値"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
-      私たちの中心推定では、表層3メートルに約42万3,000トンのヘリウム3があり、幅は約6万7,000トンから
-      約132万トンです。その約61%はチタンの少ない土（主に高地）にあり、そこでの推定は
-      わずか9地点への当てはめに頼っています。
+      私たちの中心推定では、緯度70°未満の月の表層3メートルに約{{t.central}}トンのヘリウム3があり、
+      幅は約{{t.low}}トンから約{{t.high}}トンです。その約{{highland}}%はチタンの少ない土（主に高地）にあり、
+      そこでの推定はわずか{{fitN}}地点への当てはめに頼っています。幅の下限は、私たちが仮定した最低値に頼っています。
+      それより低い値を使えば、下限は約{{t.lowFloorAlt}}トンになります。
       月全体について公表されている推定値は、約65万トンから約250万トンまでさまざまです。
       これほど開きがあるのは、主に研究ごとに想定する土の深さや密度、
       そして高地のヘリウム量が異なるためです。いずれにしても、ヘリウム3はとても薄く広がっています。
@@ -114,11 +117,11 @@ chapters:
     title: "どうやって取り出すのか"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
-      value: "約130トン"
-      label: "現実的な回収率のもとで、最良の平原での中央値である11 ppbの土からヘリウム3を1グラム得るために掘る土の量（20 ppbなら約72トン）"
+      value: "約{{dig.tranq}}トン"
+      label: "現実的な回収率のもとで、最良の平原での中央値である{{med.tranq0}} ppbの土からヘリウム3を1グラム得るために掘る土の量（20 ppbなら約72トン）"
       sources: [M1, S22, S34, E1]
     key:
-      short: "1グラムに130トン"
+      short: "1グラムに{{dig.tranq}}トン"
       kind: modelled
     map: { site: tranquillitatis }
     body: >
@@ -177,14 +180,14 @@ chapters:
       marks: [{ value: 11.2, kind: measured, label: "Zhang 2024" }]
     map: { site: shackleton, layer: illumination }
     body: >
-      私たちの地図は、わずか9か所の土で調整した推定です。調整に使っていない場所では、約3.3 ppbのずれを見込んでください。調整に使わなかった中国の試料による検証は、結果が分かれています。嫦娥6号では地図が実測値の約2.2倍を示しますが、主な原因は軌道から見たチタンが土の実際の量より多いことです。嫦娥5号では2つの研究が食い違っており（3.7 ppbと11.2 ppb）、地図の8.3 ppbはその間にあります。地図上で最も豊富な場所からは、試料が採取されたことがありません。地球へ運ばれる途中で試料からヘリウムが漏れた可能性もあり、実際の値はもっと高いかもしれません。極めて低温の極域がどれだけヘリウムを保持しているかは誰にもわからないため、地図ではそこを「制約なし」と表示しています。そして、採掘が採算に合うことを示した人はまだいません。
+      私たちの地図は、わずか{{fitN}}か所の土で調整した推定です。調整に使っていない場所では、約{{looB1}} ppbのずれを見込んでください。見たことのない地点で検証すると、幅に入ったのは着陸地点{{cov.calN}}か所中{{cov.cal}}か所、調整に使わなかった中国の土{{cov.indN}}つ中{{cov.ind}}つでした。嫦娥6号では地図が実測値の約{{s.ce6.ratio}}倍を示しますが、主な原因は軌道から見たチタンが土の実際の量より多いことです。嫦娥5号では2つの研究が食い違っており（3.7 ppbと11.2 ppb）、地図の{{s.ce5.c}} ppbはその間にあります。地図上で最も豊富な場所からは、試料が採取されたことがありません。地球へ運ばれる途中で試料からヘリウムが漏れた可能性もあり、実際の値はもっと高いかもしれません。極めて低温の極域がどれだけヘリウムを保持しているかは誰にもわからないため、地図は緯度70°より高緯度では何も表示しません。そして、採掘が採算に合うことを示した人はまだいません。
 ---
 
 # 出典
 
 各章の `sources` リストは、その章の図の数値と本文中のすべての数値をカバーしています。
 
-- **M1** Helunarモデル LHA-1.1。計算式、入力データ、9地点での較正、推定幅については「地図のつくり方」をご覧ください。中央値：静かの海 11.3 ppb、嵐の大洋西部 10.3 ppb、裏側の高地 1.6 ppb。月全体の総量は、表層3 m、1,660 kg/m³で中心約42万3,000 t、下限6万7,000 t、上限132万 t。中心の総量の約61%はチタンの少ない（主に高地の）セルにあり、9地点による当てはめの切片で決まります（切片を一個抜き交差検証の範囲で動かすと24万1,000から68万5,000 t）。約1%は緯度70°より高緯度にあり、地図はそこについて何も主張しません（これを除くと中心値は約41万9,000 t）。実測された土壌全体の最高値である18 ppbを超えるのは、ごく小さな数か所だけです。
+- **M1** Helunarモデル {{model}}。計算式、入力データ、{{fitN}}地点での較正、推定幅については「地図のつくり方」をご覧ください。中央値：静かの海 {{med.tranq}} ppb、嵐の大洋西部 {{med.proc}} ppb、裏側の高地 {{med.far}} ppb。緯度70°未満の月の表層3 mの総量は、1,660 kg/m³で中心約{{t.central}} t、下限{{t.low}} t、上限{{t.high}} t。中心の総量の約{{highland}}%はチタンの少ない（主に高地の）セルにあり、{{fitN}}地点による当てはめの切片で決まります（切片を一個抜き交差検証の範囲で動かすと{{t.icptLow}}から{{t.icptHigh}} t）。下限の総量は、仮定である{{floor}} ppbの下限値に頼っています（下限の総量の{{floorShare}}%。下限値を{{floorAlt}} ppbにすると{{t.lowFloorAlt}} t）。一個抜き交差検証：着陸地点{{cov.calN}}か所中{{cov.cal}}か所が幅の中、独立した地点{{cov.indN}}か所中{{cov.ind}}か所が幅の中（嫦娥5号は公表された2つの値の範囲として1回だけ数えます）。実測された土壌全体の最高値である18 ppbを超えるのは、ごく小さな数か所だけです。前のモデル{{prevModel}}は、月全体で約{{p.t.central}} tとしていました（地図のつくり方、セクション13）。
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 to 167. <https://doi.org/10.1177/0309133314567585>。使用箇所：ドリルコアで深さ2から3 mまで一定の濃度分布。最も豊富な海で約0.10 g/m²（深さ3 m、200万 km²で2 × 10⁸ kg）。効率50%で2040年の世界予測電力（40,000 TWh）の10%をまかなうには年500 km²。太陽風のHe/Hは約0.04。試料からの損失は最大40%の可能性。
 - **S2** Fegley, B. and Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. In *Resources of Near-Earth Space*, University of Arizona Press. S1を通じて引用。アポロとルナの土壌の平均は4.2 ± 3.4 ppb（Ding et al. 2023はアポロの平均を3.59 ppbとしています）。
 - **S3** Coplan, Ogilvie, Bochsler and Geiss. The relative abundance of ³He⁺⁺ in the solar wind。ISEE-3探査機の1978年から1981年のデータ：太陽風の³He/⁴Heは約4.3 × 10⁻⁴で、アポロの箔による測定とよく一致。NASA技術報告：<https://ntrs.nasa.gov/citations/19840005043>。Ulyssesのデータでは約3.75 × 10⁻⁴、嫦娥5号の土では4.02 × 10⁻⁴（地図のつくり方のS32）。
@@ -195,9 +198,9 @@ chapters:
 - **S34** Sviatoslavsky, I. N. (1992). Lunar He-3 mining: improvements on the design of the UW Mark II lunar miner. WCSAR-TR-AR3-9201-2, University of Wisconsin. <https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/wcsar9201-2.pdf>。700 °Cで³Heの80から90%が放出（Gibson 1971）。
 - **S50** Heber, V. S. et al. (2009). Noble gas composition of the solar wind as collected by the Genesis mission. *Geochimica et Cosmochimica Acta* 73, 7414 to 7432. <https://doi.org/10.1016/j.gca.2009.09.013>。太陽風の³He/⁴He (4.64 ± 0.09) × 10⁻⁴、約2,200個に1個。
 - **S23** Slyuta, E. N., Abdrakhimov, A. M. and Galimov, E. M. (2007). LPSC XXXVIII, abstract 2175. <https://www.lpi.usra.edu/meetings/lpsc2007/pdf/2175.pdf>。アポロ11、12、14、15、16、17号とルナ16、20、24号の各地点のヘリウム3の値。月全体の総量は約247万 t。
-- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. 嫦娥5号の土：³Heは3.74 ppb、地図ではそこが8.3 ppbです。
+- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. 嫦娥5号の土：³Heは3.74 ppb、地図ではそこが{{s.ce5.c}} ppbです。
 - **S49** Zhang, X., Su, F., Avice, G., Stuart, F. M. et al. (2024). *Earth and Planetary Science Letters* 637, 118725. https://doi.org/10.1016/j.epsl.2024.118725. 同じ方法で測った、別のスコップで採った嫦娥5号の土：³Heは11.2 ppb。
-- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 to 892. https://doi.org/10.1038/s41561-026-02042-w. 嫦娥6号の土：³Heは4.42 ppb、地図ではそこが9.9 ppbです（約2.2倍）。土で測ったTiO₂を使えば地図は4.8 ppbとなります。そのヘリウムは、裏側の余分な太陽風ではなくイルメナイトに従います。
+- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 to 892. https://doi.org/10.1038/s41561-026-02042-w. 嫦娥6号の土：³Heは4.42 ppb、地図ではそこが{{s.ce6.c}} ppbです（約{{s.ce6.ratio}}倍）。土で測ったTiO₂を使えば地図は{{s.ce6.cf}} ppbとなります。そのヘリウムは、裏側の余分な太陽風ではなくイルメナイトに従います。
 - **S48** GeekWire (2026). Interlune helium-3 Cold Capture. https://www.geekwire.com/2026/interlune-helium-3-cold-capture-moon/. Interluneの最初のヘリウム3の出荷は、地球のヘリウム由来になる可能性が高いと報じています。
 - **S25** Ding, C. et al. (2023). *IEEE JSTARS* 16, 2764 to 2776. <https://doi.org/10.1109/JSTARS.2023.3253499>。イルメナイトは輝石、かんらん石、斜長石より10から100倍多くヘリウムを保持。嫦娥3号の着陸地点で0.083から0.114 g/m²。
-- **E1** 工学的検討にもとづく私たちの計算。掘る土の量 = 1 g ÷ (C × 10⁻⁹ × 0.69)。0.69は全体の回収率です（ヘリウムの90%が細粒分とともに保持され、700 °Cで85%が放出され、90%が捕集される）。これにより11 ppbで約130 t、20 ppbで72 tとなり、S22と整合します。深さ3 mまでの1 km²あたりのヘリウム3 = C × 10⁻⁹ × 1,660 kg/m³ × 3 m × 10⁶ m²で、1 ppbあたり約5 kg。つまり10 ppbで約50 kg、20 ppbで100 kgです。D-³He核融合（1反応あたり18.35 MeV）では、³He 1グラムで約163 MWhの熱が出ます。約24 MJ/kgの石炭では、同じ熱を得るのに約24 tが必要です。「約3倍の高温」：D-T核融合は20 keV付近、D-³He核融合は60 keV付近で最もよく働きます（NASA, <https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf>）。
+- **E1** 工学的検討にもとづく私たちの計算。掘る土の量 = 1 g ÷ (C × 10⁻⁹ × 0.69)。0.69は全体の回収率です（ヘリウムの90%が細粒分とともに保持され、700 °Cで85%が放出され、90%が捕集される）。これにより{{med.tranq0}} ppbで約{{dig.tranq}} t、20 ppbで72 tとなり、S22と整合します。深さ3 mまでの1 km²あたりのヘリウム3 = C × 10⁻⁹ × 1,660 kg/m³ × 3 m × 10⁶ m²で、1 ppbあたり約5 kg。つまり10 ppbで約50 kg、20 ppbで100 kgです。D-³He核融合（1反応あたり18.35 MeV）では、³He 1グラムで約163 MWhの熱が出ます。約24 MJ/kgの石炭では、同じ熱を得るのに約24 tが必要です。「約3倍の高温」：D-T核融合は20 keV付近、D-³He核融合は60 keV付近で最もよく働きます（NASA, <https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf>）。

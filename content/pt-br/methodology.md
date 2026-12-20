@@ -4,7 +4,7 @@ title: "Como o mapa é feito"
 lang: pt-BR
 status: draft
 updated: 2026-12-20
-model: "LHA-1.1"
+model: "{{model}}"
 ---
 
 # Como o mapa é feito
@@ -13,9 +13,9 @@ model: "LHA-1.1"
 
 Ninguém mediu o hélio-3 na Lua inteira. Valores de laboratório de 9 locais de pouso das missões Apollo e Luna servem para ajustar o mapa, todos no lado voltado para a Terra. Os solos da Chang'e-5 e da Chang'e-6 também foram medidos, mas seus valores ainda não entram no nosso ajuste. Em todo o resto, estimamos.
 
-Nosso modelo, o LHA-1.1, usa duas pistas. A primeira é o titânio, mapeado da órbita: solos ricos em ilmenita, o mineral de titânio, são os que melhor retêm o hélio. A segunda é quanto vento solar um lugar recebe. No nosso modelo, o centro do lado visível recebe cerca de 65% do que o lado oculto recebe, porque a cauda magnética da Terra o encobre por alguns dias a cada mês. As amostras não conseguem confirmar isso, e o único solo do lado oculto medido até agora (Chang'e-6) sugere que o hélio acompanha a ilmenita, e não o vento solar a mais.
+Nosso modelo, o {{model}}, lê o hélio-3 a partir de uma só pista: o titânio, mapeado da órbita. Solos ricos em ilmenita, o mineral de titânio, são os que melhor retêm o hélio. A versão anterior, {{prevModel}}, acrescentava uma segunda pista, quanto vento solar um lugar recebe, o que dava ao lado oculto mais hélio que ao lado visível. As amostras nunca confirmaram isso, e o único solo do lado oculto medido até agora (Chang'e-6) guarda hélio na proporção da sua ilmenita, então essa versão agora é mantida só como alternativa e dentro da faixa.
 
-Num local que não foi usado no ajuste, espere um erro de cerca de 3,3 ppb. Na Chang'e-6, cujo solo foi medido mas ficou fora do ajuste, o mapa mostra cerca de 2,2 vezes o valor medido. Na Chang'e-5, duas medições publicadas discordam (3,7 e 11,2 ppb), e os 8,3 ppb do mapa ficam entre elas. A faixa mostrada é construída a partir dos 9 locais de calibração. O teste justo: 7 de 9 locais de pouso dentro da faixa (leave-one-out), 1 de 3 valores independentes. Acima de 70° de latitude, não afirmamos nada.
+Num local que não foi usado no ajuste, espere um erro de cerca de {{looB1}} ppb. Na Chang'e-6, cujo solo foi medido mas ficou fora do ajuste, o mapa mostra cerca de {{s.ce6.ratio}} vezes o valor medido. Na Chang'e-5, duas medições publicadas discordam (3,7 e 11,2 ppb), e os {{s.ce5.c}} ppb do mapa ficam entre elas. A faixa mostrada é construída a partir dos {{fitN}} locais de calibração. O teste justo, deixando cada local de pouso fora do ajuste por vez: {{cov.cal}} de {{cov.calN}} locais de pouso dentro da faixa, e {{cov.ind}} de {{cov.indN}} locais independentes (a Chang'e-5 dentro, contada uma vez como o intervalo entre suas duas medições; a Chang'e-6 fora). O limite inferior da faixa nunca fica abaixo de {{floor}} ppb, um valor que supomos. Acima de 70° de latitude, o mapa não mostra nada.
 
 ## Descrição técnica
 
@@ -25,17 +25,18 @@ Num local que não foi usado no ajuste, espere um erro de cerca de 3,3 ppb. Na C
 |---|---|---|
 | Concentração de ³He no regolito superior misturado | C | ppb em massa (ng/g) |
 | Extremos inferior e superior da faixa | C_low, C_high | ppb em massa |
-| Código de qualidade (qual fonte de titânio, com ou sem respaldo de dados) | Q | 0, 1, 2 |
+| Código de qualidade (qual fonte de titânio) | Q | 0, 1 (vazio acima de 70°) |
+| Versão alternativa A, com fluência de vento solar | C_A | ppb em massa |
 | ³He por unidade de área até 3 m de profundidade | I | g/m² (1 g/m² = 1 t/km²) |
 | Inventário de uma região | M = Σ I · A_cell | toneladas |
 
-### 2. Modelo LHA-1.1
+### 2. Modelo {{model}}
 
-O LHA-1 segue a estrutura de Fa e Jin (2007) [S5] e Johnson et al. (1999) [S7]: o ³He cresce linearmente com o TiO₂ e é proporcional à fluência de vento solar que o lugar recebe. Os coeficientes originais de Fa e Jin não estão disponíveis abertamente, por isso o LHA-1 ajusta seus próprios coeficientes com valores por local abertos e publicados [S23]. A versão 1.1 faz o ajuste com o TiO₂ que o próprio mapa lê em cada local de amostra, de modo que as estatísticas abaixo descrevem o mapa tal como publicado.
+O LHA-1 partiu da estrutura de Fa e Jin (2007) [S5] e Johnson et al. (1999) [S7]: o ³He cresce linearmente com o TiO₂ e é proporcional à fluência de vento solar que o lugar recebe. Os coeficientes originais de Fa e Jin não estão disponíveis abertamente, por isso o LHA-1 ajusta seus próprios coeficientes com valores por local abertos e publicados [S23], usando o TiO₂ que o próprio mapa lê em cada local de amostra, de modo que as estatísticas abaixo descrevem o mapa tal como publicado. Desde a versão 1.2, o mapa central é o ajuste sem o termo de fluência (B); a versão com fluência (A) é mantida como alternativa declarada e como parte da faixa (seção 13).
 
-**Passo 1. Titânio, T (% em massa).** Uma mistura do TiO₂ do LROC WAC [S26], com média para 16 pixels por grau, e do TiO₂ do espectrômetro de raios gama da Lunar Prospector (Prettyman et al. 2006) [S28]. Abaixo de 2% em massa, o produto WAC só informa um valor de preenchimento (seus produtores afirmam que as variações abaixo desse limite de detecção não correspondem à abundância real), então a mistura usa só o WAC com 2,5% em massa ou mais, só a Lunar Prospector com 1,5% em massa ou menos e uma combinação linear entre esses valores, com o peso da mistura levemente suavizado para não deixar emenda visível. De 68° a 70° de latitude ela passa gradualmente para a Lunar Prospector, usada sozinha acima de 70°. Piso de 0,3% em massa. Cada célula guarda um código de qualidade: 0 = principalmente WAC, 1 = principalmente Lunar Prospector (WAC perto ou abaixo do limite de detecção), 2 = acima de 70° de latitude.
+**Passo 1. Titânio, T (% em massa).** Uma mistura do TiO₂ do LROC WAC [S26], com média para 16 pixels por grau, e do TiO₂ do espectrômetro de raios gama da Lunar Prospector (Prettyman et al. 2006) [S28]. Abaixo de 2% em massa, o produto WAC só informa um valor de preenchimento (seus produtores afirmam que as variações abaixo desse limite de detecção não correspondem à abundância real), então a mistura usa só o WAC com 2,5% em massa ou mais, só a Lunar Prospector com 1,5% em massa ou menos e uma combinação linear entre esses valores, com o peso da mistura levemente suavizado para não deixar emenda visível. De 68° a 70° de latitude ela passa gradualmente para a Lunar Prospector. Piso de 0,3% em massa. Cada célula guarda um código de qualidade: 0 = principalmente WAC, 1 = principalmente Lunar Prospector (WAC perto ou abaixo do limite de detecção). Acima de 70° de latitude, todas as camadas de hélio-3, inclusive o código de qualidade, ficam vazias.
 
-**Passo 2. Fluência normalizada do vento solar, Fn (de 0 a 1).** Sejam λ a latitude e p a distância angular em longitude a partir do meridiano subterrestre (de 0 a π, em radianos). Seguindo Fa e Jin (2007), na forma escrita por Shukla et al. (2020, eq. 4) [S5, S24], a parcela do fluxo de uma lunação, ponderado pelo ângulo do Sol, que não se perde dentro da cauda magnética é g(p)/2:
+**Passo 2. Fluência normalizada do vento solar, Fn (de 0 a 1), usada só pela alternativa A.** Sejam λ a latitude e p a distância angular em longitude a partir do meridiano subterrestre (de 0 a π, em radianos). Seguindo Fa e Jin (2007), na forma escrita por Shukla et al. (2020, eq. 4) [S5, S24], a parcela do fluxo de uma lunação, ponderado pelo ângulo do Sol, que não se perde dentro da cauda magnética é g(p)/2:
 
 ```
 g(p) = 2 + sin(p - fπ) - sin(p + fπ)    if p <= π(0.5 - f)
@@ -48,39 +49,41 @@ Fn   = cos(λ) · (2 - s · (2 - g(p))) / 2
 - s = 0,77: a parcela do fluxo que a cauda bloqueia enquanto a Lua está dentro dela (dedução nossa, não um número de Hapgood). Dentro da cauda, a Lua ainda cruza a lâmina de plasma durante cerca de 25 das aproximadamente 108 horas (Hapgood 2007 dá de 10 a 40 horas por mês) [S44].
 - Os dias retirados são aqueles em que o Sol está alto sobre o centro do lado visível, então pesam muito num total ponderado pelo ângulo do Sol. O resultado é Fn = 0,65 no centro do lado visível e 1,00 no equador do lado oculto.
 
-As amostras não conseguem restringir essa blindagem. Refazer o ajuste com s de 0 (sem blindagem) a 1 (blindagem total) dá erros leave-one-out de 2,68 a 3,67 ppb, e o melhor resultado sai sem blindagem nenhuma. Mantemos s = 0,77 porque a física da cauda magnética exige alguma blindagem e porque a versão sem fluência (B) faz parte da faixa. O solo da Chang'e-6 é um segundo indício contra a fluência a mais no lado oculto: Zhang et al. (2026) encontram nele cerca de 2,5 vezes menos hélio que no solo da Chang'e-5 medido no mesmo laboratório, em linha com a ilmenita (cerca de 2,8 vezes menos), e não com o vento solar a mais que o modelo atribui ao lado oculto (seção 12) [S46, S49].
+As amostras não conseguem restringir essa blindagem. Refazer o ajuste de A com s de 0 (sem blindagem) a 1 (blindagem total) dá erros leave-one-out de 2,68 a 3,67 ppb, e o melhor resultado sai sem blindagem nenhuma, e B, sem termo de fluência, se sai melhor ainda ({{looB}} ppb). É por isso que o {{model}} usa B como mapa central. A mantém s = 0,77, porque a física da cauda magnética exige alguma blindagem. O solo da Chang'e-6 é um segundo indício contra a fluência a mais no lado oculto: Zhang et al. (2026) encontram nele cerca de 2,5 vezes menos hélio que no solo da Chang'e-5 medido no mesmo laboratório, em linha com a ilmenita (cerca de 2,8 vezes menos), e não com o vento solar a mais que o modelo atribui ao lado oculto (seção 12) [S46, S49].
 
-**Passo 3. Concentração (valor central, calibração A).**
+**Passo 3. Concentração (valor central, calibração B).**
 
 ```
-C = (0.641 + 1.300 · T) · Fn / 0.649
+C = {{fx.B0}} + {{fx.B1}} · T
 ```
 
-0,649 é o Fn médio dos seis locais das Apollo, então o termo entre parênteses é a concentração sob a exposição média das Apollo.
+B não tem termo de latitude nem de fluência. Ele supõe que a retenção de hélio-3 não cai com a latitude entre 26° (Apollo 15, o local de amostra mais alto) e 70°. Nenhuma amostra testa isso; a alternativa A cai com cos(latitude), e entre 60° e 70° B marca cerca do dobro de A (seção 8).
 
 **Passo 4. Duas versões alternativas, usadas na faixa.**
 
 | Versão | Fórmula | Base |
 |---|---|---|
-| A, LHA-1.1 (central) | (0,641 + 1,300·T) · Fn / 0,649 | Ajustada em 9 valores por local com o TiO₂ do mapa [S23] |
-| B, só TiO₂ | 0,825 + 1,430·T | Os mesmos 9 locais, sem o termo de fluência |
+| B, {{model}} (central) | {{fx.B0}} + {{fx.B1}}·T | Ajustada em {{fitN}} valores por local com o TiO₂ do mapa [S23] |
+| A, com fluência (central do {{prevModel}}) | ({{fx.A0}} + {{fx.A1}}·T) · Fn / {{fx.fRef}} | Os mesmos {{fitN}} locais; {{fx.fRef}} é o Fn médio dos seis locais das Apollo. Publicada como camada própria, he3_alt_a |
 | C, Ding et al. 2023 | 1,379 + 1,072·T | Ajuste publicado com solos das Apollo 12, 14, 15, 16 e 17, R² = 0,81 [S25] |
 
 **Passo 5. Faixa.** Em cada célula:
 
 ```
-w      = 3.34 ppb + 1 ppb × L   (L = fração da Lunar Prospector na mistura de TiO₂, de 0 a 1)
-C_low  = max(0, min(A, B, C) - w)
+w      = {{w}} ppb + 1 ppb × L   (L = fração da Lunar Prospector na mistura de TiO₂, de 0 a 1)
+C_low  = min(A, max({{floor}}, min(A, B, C) - w))
 C_high = max(A, B, C) + w
 ```
 
-3,34 ppb é a raiz do erro quadrático médio leave-one-out da calibração A nos 9 locais (seção 5). O ppb extra, inteiro onde só a Lunar Prospector é usada, reflete o titânio grosseiro (cerca de 60 km) da Lunar Prospector.
+{{w}} ppb é o maior dos dois erros quadráticos médios leave-one-out nos {{fitN}} locais (A {{looA}} ppb, B {{looB}} ppb, seção 5), para que a faixa não encolha só porque a versão central mudou. O ppb extra, inteiro onde só a Lunar Prospector é usada, reflete o titânio grosseiro (cerca de 60 km) da Lunar Prospector. O limite inferior sempre contém A.
 
-**Passo 6. Maturidade.** Fa e Jin (2007) e Johnson et al. (1999) incluem a maturidade do solo. Não tivemos acesso a nenhum coeficiente publicado, por isso o LHA-1.1 deixa a maturidade de fora. O mapa de maturidade óptica (OMAT) aparece como uma camada separada, só para contexto.
+**O piso, {{floor}} ppb, é uma suposição.** Sem ele, o limite inferior chegaria a 0 ppb na maior parte das terras altas, um valor que nenhum solo lunar já mostrou. {{floor}} ppb é o menor valor por local do conjunto de calibração (Apollo 16, 1,4 ppb) vezes a menor razão que encontramos entre uma única análise de solo bruto e a média do seu local (Chang'e-5, 2,53 contra 3,74 ppb, Li et al. 2023) [S23, S32]. Não é uma medição. O limite inferior fica no piso em {{floorArea}}% da área mapeada, e o piso responde por {{floorShare}}% do total baixo (seção 4). Usar a média dos dois estudos da Chang'e-5 daria {{floorAlt}} ppb, e o total baixo cairia de {{t.low}} para {{t.lowFloorAlt}} t. A Chang'e-6, um dos locais de teste, também é uma das razões que comparamos.
+
+**Passo 6. Maturidade.** Fa e Jin (2007) e Johnson et al. (1999) incluem a maturidade do solo. Não tivemos acesso a nenhum coeficiente publicado, por isso o {{model}} deixa a maturidade de fora. O mapa de maturidade óptica (OMAT) aparece como uma camada separada, só para contexto.
 
 **Passo 7. Sinalizações.**
-- Valores acima de 18 ppb são marcados como extrapolação. O maior valor em solo bruto que encontramos é 17,9 ppb (uma análise do solo 10084 da Apollo 11) [S22]. Os valores não são cortados. Só alguns pontos pequenos passam de 18 ppb (cerca de 0,002% da área mapeada). O mais alto tem cerca de 22 ppb, perto de 6° N, 9° O. Valores de titânio do WAC acima de 15% em massa além de 60° de latitude são descartados como artefatos, porque os produtores do mapa de titânio alertam para não confiar em anomalias de alta latitude.
-- Acima de 70° de latitude (qualidade 2), o atlas mostra o modelo como sem respaldo de dados. Não há amostras ali, o mapa de titânio WAC para em 70° e ninguém sabe se o solo polar muito frio retém hélio extra (seção 8).
+- Valores acima de 18 ppb são marcados como extrapolação. O maior valor em solo bruto que encontramos é 17,9 ppb (uma análise do solo 10084 da Apollo 11) [S22]. Os valores não são cortados. Só alguns pontos pequenos passam de 18 ppb (cerca de {{over.share}}% da área mapeada). O mais alto tem cerca de {{over.max}} ppb, perto de {{over.lat}}, {{over.lon}}. Valores de titânio do WAC acima de 15% em massa além de 60° de latitude são descartados como artefatos, porque os produtores do mapa de titânio alertam para não confiar em anomalias de alta latitude.
+- Acima de 70° de latitude, todas as camadas de hélio-3 ficam vazias: nas grades, nos GeoTIFFs, nos blocos do mapa e nos downloads. Não há amostras ali, o mapa de titânio WAC para em 70° e ninguém sabe se o solo polar muito frio retém hélio extra (seção 8). Os totais são para a Lua abaixo de 70°.
 
 ### 3. Dados de entrada
 
@@ -89,7 +92,7 @@ A grade de análise é de 0,25° (1.440 × 720 células), em projeção cilíndr
 | Dado de entrada | Conjunto de dados | Resolução nativa e cobertura | Crédito |
 |---|---|---|---|
 | TiO₂ % em massa (sozinho com 2,5% em massa ou mais, misturado de 1,5 a 2,5% em massa) | LROC WAC TiO₂ (Sato et al. 2017) [S26]. https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_TIO2/ | 400 m, de 70° S a 70° N. Valores acima de 15% em massa são marcados pelos produtores como pouco confiáveis | NASA/GSFC/Arizona State University |
-| TiO₂ % em massa (sozinho com 1,5% em massa ou menos e acima de 70°, misturado de 1,5 a 2,5% em massa) | TiO₂ do espectrômetro de raios gama da Lunar Prospector (Prettyman et al. 2006) [S28]. https://pds-geosciences.wustl.edu/missions/lunarp/reduced_special.html | 2° (cerca de 60 km), global | Equipe do GRS da Lunar Prospector, NASA/LANL |
+| TiO₂ % em massa (sozinho com 1,5% em massa ou menos, misturado de 1,5 a 2,5% em massa) | TiO₂ do espectrômetro de raios gama da Lunar Prospector (Prettyman et al. 2006) [S28]. https://pds-geosciences.wustl.edu/missions/lunarp/reduced_special.html | 2° (cerca de 60 km), global | Equipe do GRS da Lunar Prospector, NASA/LANL |
 | FeO e maturidade (camadas de contexto) | FeO e maturidade óptica do Multiband Imager da Kaguya (Lemelin et al.) [S27]. https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_MI_mineral_maps/4ppd/ | 0,25°, de 50° S a 50° N | JAXA/SELENE; hospedado pelo USGS Astrogeology |
 | Mapa de base | Mosaico global LROC WAC, 64 pixels por grau [S30] | cerca de 474 m, global | NASA/GSFC/Arizona State University |
 | Altitude, declive | Registro de dados em grade do LOLA, LDEM_64 [S29] | cerca de 474 m, global | Equipe científica do LOLA, NASA/GSFC |
@@ -97,14 +100,14 @@ A grade de análise é de 0,25° (1.440 × 720 células), em projeção cilíndr
 | Temperatura | Máxima e mínima bolométricas do Diviner (Williams et al. 2017) [S45] | 0,5°, global | NASA/GSFC/UCLA |
 | Valores de calibração | Valores de ³He por local (seção 5) | pontual | veja a seção 5 |
 
-**Produto de detalhe do lado visível (he3_fine).** Um segundo mapa de hélio-3 usa o mesmo modelo (LHA-1.1, os mesmos coeficientes, sem novo ajuste) com o titânio da WAC no seu próprio pixel de cerca de 400 m (1/76°), em vez da média em 0,25°. Ele cobre de 60° S a 60° N e de 90° O a 90° L, os mares do lado visível para onde olham as empresas lunares. O recorte não tem máscara de mares, então as terras altas dentro dele também são calculadas. O atlas o desenha quando você aproxima o mapa ali. Os relatórios e a triagem de locais continuam tirando os números da grade de 0,25°. Com a média refeita em células de 0,25°, ele bate com a grade publicada com diferença de até 0,25 ppb em 99,99% das células. Ele não faz parte dos arquivos da versão publicada. Seus limites:
+**Produto de detalhe do lado visível (he3_fine).** Um segundo mapa de hélio-3 usa o mesmo modelo ({{model}}, os mesmos coeficientes, sem novo ajuste) com o titânio da WAC no seu próprio pixel de cerca de 400 m (1/76°), em vez da média em 0,25°. Ele cobre de 60° S a 60° N e de 90° O a 90° L, os mares do lado visível para onde olham as empresas lunares. O recorte não tem máscara de mares, então as terras altas dentro dele também são calculadas. O atlas o desenha quando você aproxima o mapa ali. Os relatórios e a triagem de locais continuam tirando os números da grade de 0,25°. Com a média refeita em células de 0,25°, ele bate com a grade publicada com diferença de até 0,25 ppb em 99,99% das células. Ele não faz parte dos arquivos da versão publicada. Seus limites:
 
-- A incerteza não é menor. A faixa continua sendo a do LHA-1.1 (erro leave-one-out de 3,34 ppb mais a dispersão das versões A, B e C), ajustada em 9 locais. Um pixel de 400 m não tem um erro de 400 m.
+- A incerteza não é menor. A faixa continua sendo a do {{model}} ({{w}} ppb mais a dispersão das versões A, B e C, com o piso de {{floor}} ppb), ajustada em {{fitN}} locais. Um pixel de 400 m não tem um erro de 400 m.
 - O ajuste usou titânio médio em células de 0,25°. Aplicá-lo a pixels de 400 m supõe que o hélio-3 acompanha o titânio do mesmo jeito nas duas escalas; nada testa isso ainda.
 - Titânio da WAC abaixo de 2% em massa é um valor provisório de 1% definido pelos produtores, então onde a WAC domina a mistura esses pixels marcam 1%.
 - Não há termo de maturidade, então crateras recentes, que guardam menos hélio, não são penalizadas. Em 400 m isso pesa mais do que em 7,6 km.
 - Valores acima de 18 ppb são extrapolação, como no mapa principal. Um pixel isolado muito claro é mais provavelmente um erro do mapa de titânio do que um solo rico.
-- As verificações em Chang'e-5 e Chang'e-6 valem sem mudança (em Chang'e-6 o mapa marca cerca de 2,2 vezes o valor medido).
+- As verificações em Chang'e-5 e Chang'e-6 valem sem mudança (em Chang'e-6 o mapa marca cerca de {{s.ce6.ratio}} vezes o valor medido).
 
 ### 4. Da concentração ao inventário
 
@@ -116,20 +119,20 @@ I [g/m²] = C [ppb] × 1e-9 × ρ × d
 d = 3 m
 ```
 
-Isso dá cerca de 5 mg/m² por ppb (5 kg por km² por ppb). Na mediana do Mar da Tranquilidade (11,3 ppb), são cerca de 56 kg por km²; com 20 ppb, as maiores estimativas publicadas por modelos [S1, S5], são cerca de 100 kg por km².
+Isso dá cerca de 5 mg/m² por ppb (5 kg por km² por ppb). Na mediana do Mar da Tranquilidade ({{med.tranq}} ppb), são cerca de {{kg.tranq}} kg por km²; com 20 ppb, as maiores estimativas publicadas por modelos [S1, S5], são cerca de 100 kg por km².
 
-**Resultados (LHA-1.1, 3 m superiores).**
+**Resultados ({{model}}, 3 m superiores).**
 
 | Área | Mediana de ³He (ppb) | Solo medido na área (ppb) |
 |---|---|---|
-| Mar da Tranquilidade | 11,3 | Apollo 11: 15,1 [S23] |
-| Oeste do Oceano das Tempestades | 10,3 | Chang'e-5: 3,7 e 11,2, dois estudos [S32, S49] |
-| Terras altas do lado oculto | 1,6 | nenhum |
+| Mar da Tranquilidade | {{med.tranq}} | Apollo 11: 15,1 [S23] |
+| Oeste do Oceano das Tempestades | {{med.proc}} | Chang'e-5: 3,7 e 11,2, dois estudos [S32, S49] |
+| Terras altas do lado oculto | {{med.far}} | nenhum |
 
-Total global até 3 m, somado nas camadas baixa, central e alta: cerca de 67.000 t na baixa, 423.000 t na central e 1.320.000 t na alta. Para comparação, Fa e Jin (2007) dão cerca de 650.000 t [S5].
+Total até 3 m para a Lua abaixo de 70° de latitude, somado nas camadas baixa, central e alta: cerca de {{t.low}} t na baixa, {{t.central}} t na central e {{t.high}} t na alta. A alternativa A dá cerca de {{t.altA}} t. Para comparação, Fa e Jin (2007) dão cerca de 650.000 t para a Lua inteira [S5]. Acima de 70° o mapa não tem estimativa, então não dá nenhum total ali.
 
-- Cerca de 61% do total central fica em células de baixo titânio (qualidade 1, sobretudo terras altas). Ali o valor depende principalmente do intercepto de um ajuste em 9 locais. Variar o intercepto dentro da sua faixa de validação deixando um de fora dá de 241.000 a 685.000 t.
-- Cerca de 1% fica acima de 70° de latitude, onde o atlas não afirma nada. Sem essa parte, o total central é de cerca de 419.000 t.
+- Cerca de {{highland}}% do total central fica em células de baixo titânio (qualidade 1, sobretudo terras altas). Ali o valor depende principalmente do intercepto de um ajuste em {{fitN}} locais. Variar o intercepto dentro da sua faixa de validação deixando um de fora dá de {{t.icptLow}} a {{t.icptHigh}} t.
+- O total baixo depende do piso de {{floor}} ppb (seção 2, passo 5): o piso responde por {{floorShare}}% dele. Sem piso, o total baixo seria de cerca de {{t.lowNoFloor}} t; com a alternativa de {{floorAlt}} ppb, de cerca de {{t.lowFloorAlt}} t.
 
 Escolhas que mudam o total:
 - Uma densidade que varia com a profundidade (perfil de Carrier) dá 5.440 kg por m² de coluna até 3 m, em vez de 4.980, cerca de 9% a mais [S33].
@@ -139,21 +142,23 @@ Escolhas que mudam o total:
 
 ### 5. Calibração e validação
 
-**Dados.** Para cada local das Apollo e Luna, usamos o valor de ³He em solo bruto "mais representativo" compilado por Slyuta et al. (2007) [S23]. Slyuta et al. apresentam esses números como valores de ³He fortemente ligado (implantado); trata-se de uma seleção deles a partir de estudos de laboratório anteriores, não de medições novas. O titânio é a média que o mapa lê nas 3 × 3 células finas (0,0625°, cerca de 6 km de lado no total) em volta de cada local de pouso, e os valores do mapa nesta tabela e na seção 12 são o modelo nesse ponto. Uma célula de 0,25° do he3.tif para download cobre uma área maior e pode diferir em até cerca de 1 ppb (Apollo 11: 10,8 ppb na sua célula, 11,1 aqui). As medianas por área da seção 4 (Mar da Tranquilidade 11,3 ppb) são uma terceira medida, ainda mais ampla.
+**Dados.** Para cada local das Apollo e Luna, usamos o valor de ³He em solo bruto "mais representativo" compilado por Slyuta et al. (2007) [S23]. Slyuta et al. apresentam esses números como valores de ³He fortemente ligado (implantado); trata-se de uma seleção deles a partir de estudos de laboratório anteriores, não de medições novas. O titânio é a média que o mapa lê nas 3 × 3 células finas (0,0625°, cerca de 6 km de lado no total) em volta de cada local de pouso, e os valores do mapa nesta tabela e na seção 12 são o modelo nesse ponto. Uma célula de 0,25° do he3.tif para download cobre uma área maior e pode diferir em até cerca de 1 ppb (Apollo 11: {{a11.cell}} ppb na sua célula, {{s.a11.c}} aqui). As medianas por área da seção 4 (Mar da Tranquilidade {{med.tranq}} ppb) são uma terceira medida, ainda mais ampla.
 
-**O mapa diante dos 9 locais (LHA-1.1, como publicado).**
+**O mapa diante dos {{fitN}} locais ({{model}}, como publicado, ajustado com os {{fitN}}).**
 
 | Local | ³He medido (ppb) | Mapa, valor central (ppb) | Faixa do mapa (ppb) | TiO₂ do mapa (% em massa) | Dentro da faixa? |
 |---|---|---|---|---|---|
-| Apollo 11 | 15,1 | 11,1 | 6,3 a 15,2 | 7,7 | sim, bem no topo |
-| Apollo 12 | 7,1 | 3,7 | 0,3 a 7,4 | 2,2 | sim |
-| Apollo 14 | 5,7 | 5,2 | 0,7 a 10,1 | 3,5 | sim |
-| Apollo 15 | 4,4 | 2,9 | 0 a 7,9 | 2,0 | sim |
-| Apollo 16 | 1,4 | 1,5 | 0 a 6,4 | 0,6 | sim |
-| Apollo 17 | 8,0 | 8,9 | 4,6 a 13,4 | 6,3 | sim |
-| Luna 16 | 7,9 | 10,9 | 4,8 a 14,3 | 6,3 | sim |
-| Luna 20 | 3,1 | 4,0 | 0 a 8,3 | 2,0 | sim |
-| Luna 24 | 3,4 | 6,4 | 1,7 a 9,8 | 3,4 | sim |
+| Apollo 11 | 15,1 | {{s.a11.c}} | {{s.a11.lo}} a {{s.a11.hi}} | {{s.a11.ti}} | sim, bem no topo |
+| Apollo 12 | 7,1 | {{s.a12.c}} | {{s.a12.lo}} a {{s.a12.hi}} | {{s.a12.ti}} | sim |
+| Apollo 14 | 5,7 | {{s.a14.c}} | {{s.a14.lo}} a {{s.a14.hi}} | {{s.a14.ti}} | sim |
+| Apollo 15 | 4,4 | {{s.a15.c}} | {{s.a15.lo}} a {{s.a15.hi}} | {{s.a15.ti}} | sim |
+| Apollo 16 | 1,4 | {{s.a16.c}} | {{s.a16.lo}} a {{s.a16.hi}} | {{s.a16.ti}} | sim |
+| Apollo 17 | 8,0 | {{s.a17.c}} | {{s.a17.lo}} a {{s.a17.hi}} | {{s.a17.ti}} | sim |
+| Luna 16 | 7,9 | {{s.l16.c}} | {{s.l16.lo}} a {{s.l16.hi}} | {{s.l16.ti}} | sim |
+| Luna 20 | 3,1 | {{s.l20.c}} | {{s.l20.lo}} a {{s.l20.hi}} | {{s.l20.ti}} | sim |
+| Luna 24 | 3,4 | {{s.l24.c}} | {{s.l24.lo}} a {{s.l24.hi}} | {{s.l24.ti}} | sim |
+
+Dentro por construção: a faixa é construída com esses mesmos locais. O teste justo é o de deixar um de fora, logo abaixo.
 
 Apollo 11: os 15,1 ppb de Slyuta ficam acima da média de 11 análises do solo bruto 10084 (11,8 ppb, de 9,2 a 17,9) [S22]. Comparado com 11,8, o mapa ficaria mais perto.
 
@@ -161,16 +166,18 @@ Apollo 11: os 15,1 ppb de Slyuta ficam acima da média de 11 análises do solo b
 
 | Versão | R² | RMSE | RMSE leave-one-out |
 |---|---|---|---|
-| A, LHA-1.1 (central) | 0,61 | 2,37 ppb | 3,34 ppb |
-| B, só TiO₂ | 0,74 | 1,94 ppb | 2,76 ppb |
+| B, {{model}} (central) | {{r2B}} | {{rmseB}} ppb | {{looB}} ppb |
+| A, com fluência (alternativa) | {{r2A}} | {{rmseA}} ppb | {{looA}} ppb |
 | C, Ding 2023 (não ajustada aqui) | 0,65 | 2,26 ppb | |
 
+**Teste da faixa publicada deixando um de fora.** Cada local de pouso é previsto por um ajuste aos outros oito, com os coeficientes e a largura também reajustados; a Chang'e-5 e a Chang'e-6 nunca entram no ajuste. {{cov.cal}} de {{cov.calN}} locais de pouso ficam dentro da sua faixa, e {{cov.ind}} de {{cov.indN}} locais independentes (a Chang'e-5 contada uma vez, como o intervalo entre seus dois valores publicados, de 3,7 a 11,2 ppb; contada como dois valores separados, {{cov12.ind}} de {{cov12.indN}}). A pontuação média de intervalo (Gneiting e Raftery 2007: largura mais 20 vezes qualquer erro fora da faixa; quanto menor, melhor) é {{score}}, contra {{p.score}} do {{prevModel}} no mesmo teste ({{score12}} contra {{p.score12}} com a Chang'e-5 contada duas vezes). As duas eram regras escritas antes da rodada: o {{model}} só substituiria o {{prevModel}} se não tivesse pontuação pior e mantivesse os {{fitN}} locais dentro da sua faixa publicada.
+
 **O que isso quer dizer, em palavras simples.**
-- Num local que não foi usado no ajuste, o erro é de cerca de 3,3 ppb (validação deixando um de fora). Por isso a faixa é ampliada em 3,34 ppb.
-- O mapa erra em cerca de 2,4 ppb, em média, nos 9 locais. Ele fica baixo demais na Apollo 11 (em 4,0 ppb; o valor medido fica dentro da faixa mostrada, bem no topo dela) e alto demais na Luna 24 (cerca de 1,9 vez o valor medido).
-- Na Chang'e-6, um local independente, o mapa mostra cerca de 2,2 vezes o valor medido. Na Chang'e-5, duas medições publicadas discordam, e o mapa fica entre elas (seção 12).
-- O ajuste usa 9 pontos. Nove pontos não bastam para fixar um modelo com tantas escolhas.
-- Nesses locais, o modelo com o termo de fluência (A) não se ajusta melhor que o titânio sozinho (B). Mantemos A como mapa central porque a física exige um termo de fluência, e mantemos B na faixa porque as amostras não o confirmam.
+- Num local que não foi usado no ajuste, o erro é de cerca de {{looB1}} ppb (validação deixando um de fora). A faixa é ampliada em {{w}} ppb, o maior erro das duas versões ajustadas.
+- O mapa erra em cerca de {{rmseB}} ppb, em média, nos {{fitN}} locais. Ele fica baixo demais na Apollo 11 (o valor medido fica dentro da faixa mostrada, bem no topo dela) e alto demais na Luna 24 (cerca de {{s.l24.ratio}} vezes o valor medido).
+- Na Chang'e-6, um local independente, o mapa mostra cerca de {{s.ce6.ratio}} vezes o valor medido. Na Chang'e-5, duas medições publicadas discordam, e o mapa fica entre elas (seção 12).
+- O ajuste usa {{fitN}} pontos. Nove pontos não bastam para fixar um modelo com tantas escolhas.
+- Nesses locais, o modelo com o termo de fluência (A) se ajusta pior que o titânio sozinho (B). Desde o {{model}}, o mapa central é B; A continua na faixa e como camada própria, porque a física da cauda magnética ainda indica que deve haver alguma blindagem.
 - Os 9 locais estão todos no lado visível, em latitudes baixas a médias, e a maioria em mares. Nada calibra o lado oculto nem os polos.
 - O mapa compara uma média sobre uma célula de 7,6 km com alguns gramas de um único ponto.
 - Os valores em solo bruto escondem fortes efeitos do tamanho dos grãos. A maior parte do hélio está em grãos menores que 100 µm. Num solo da Apollo 17, o ³He cai de 8,8 ppb na fração mais fina para 1,0 ppb nos grãos grossos [S24].
@@ -182,30 +189,32 @@ Apollo 11: os 15,1 ppb de Slyuta ficam acima da média de 11 análises do solo b
 
 - Grade de análise: 0,25° (cerca de 7,6 km no equador).
 - Mapas de exibição: 16 pixels por grau (cerca de 1,9 km), com a mesma fórmula.
-- O detalhe real é mais grosseiro que os pixels: onde o titânio vem da Lunar Prospector (qualidade 1 e 2), ele é de cerca de 60 km, e um modelo ajustado em 9 locais não consegue resolver variações locais. Leia o mapa na escala de uma planície de lava, não de uma cratera.
+- O detalhe real é mais grosseiro que os pixels: onde o titânio vem da Lunar Prospector (qualidade 1), ele é de cerca de 60 km, e um modelo ajustado em 9 locais não consegue resolver variações locais. Leia o mapa na escala de uma planície de lava, não de uma cratera.
 
 ### 7. Incerteza
 
-- A faixa mostrada é a dispersão das versões A, B e C em cada célula, ampliada em 3,34 ppb de cada lado, mais até 1 ppb onde o titânio vem da Lunar Prospector (seção 2, passo 5). É uma dispersão entre modelos, não um intervalo de confiança formal.
-- A faixa é ampliada pelo erro de validação (leave-one-out) dos 9 locais de calibração, então a faixa publicada os cobre por construção, não como teste. O teste: 7 de 9 locais de pouso dentro da faixa (leave-one-out), 1 de 3 valores independentes. Na Chang'e-6, um local independente, o valor medido fica abaixo da faixa. Na Chang'e-5, o menor dos dois valores publicados fica abaixo dela e o maior fica dentro (seção 12).
-- Ela não inclui os erros dos mapas de titânio, a blindagem da cauda magnética (seção 2, passo 2) nem a possível perda no manuseio das amostras (de 0% a +40%). Como avaliação grosseira, e não como intervalo calculado, os valores nos mares podem errar em cerca de metade, e os das terras altas por um fator de dois ou mais.
-- Os totais globais publicados variam em cerca de quatro vezes, principalmente por causa das escolhas de profundidade e densidade: cerca de 650.000 a 660.000 t (Fa e Jin 2007 e 2010) [S5, S6], cerca de 1 milhão de t (Wittenberg et al. 1986) [S4] e cerca de 2,5 milhões de t (Slyuta et al. 2007, com 87% disso em solo espesso das terras altas, contando de 4,4 a 10,1 m de regolito com 1.900 a 2.000 kg/m³) [S23]. Nossas 423.000 t centrais (baixa de 67.000 t, alta de 1.320.000 t) contam só os 3 m superiores e não são diretamente comparáveis com totais de profundidade completa.
+- A faixa mostrada é a dispersão das versões A, B e C em cada célula, ampliada em {{w}} ppb de cada lado, mais até 1 ppb onde o titânio vem da Lunar Prospector, com piso de {{floor}} ppb (seção 2, passo 5). É uma dispersão entre modelos, não um intervalo de confiança formal.
+- A faixa é ampliada pelo erro de validação (leave-one-out) dos {{fitN}} locais de calibração, então a faixa publicada os cobre por construção, não como teste. O teste: {{cov.cal}} de {{cov.calN}} locais de pouso dentro da faixa (leave-one-out), {{cov.ind}} de {{cov.indN}} locais independentes. Na Chang'e-6, o valor medido fica abaixo da faixa. Na Chang'e-5, o menor dos dois valores publicados fica abaixo dela e o maior fica dentro (seção 12).
+- O limite inferior se apoia no piso de {{floor}} ppb, uma suposição (seção 2, passo 5).
+- Ela não inclui os erros dos mapas de titânio, a suposição de latitude de B (seção 2, passo 3) nem a possível perda no manuseio das amostras (de 0% a +40%). Como avaliação grosseira, e não como intervalo calculado, os valores nos mares podem errar em cerca de metade, e os das terras altas por um fator de dois ou mais.
+- Os totais globais publicados variam em cerca de quatro vezes, principalmente por causa das escolhas de profundidade e densidade: cerca de 650.000 a 660.000 t (Fa e Jin 2007 e 2010) [S5, S6], cerca de 1 milhão de t (Wittenberg et al. 1986) [S4] e cerca de 2,5 milhões de t (Slyuta et al. 2007, com 87% disso em solo espesso das terras altas, contando de 4,4 a 10,1 m de regolito com 1.900 a 2.000 kg/m³) [S23]. Nossas {{t.central}} t centrais (baixa de {{t.low}} t, alta de {{t.high}} t) contam só os 3 m superiores abaixo de 70° de latitude e não são diretamente comparáveis com totais da Lua inteira em profundidade completa.
 
 ### 8. Limitações
 
-1. **Os polos são desconhecidos.** O modelo prevê valores polares baixos, porque os solos polares são pobres em titânio e recebem o vento solar em ângulo baixo. Alguns autores argumentam que o solo polar muito frio poderia reter o dobro de hélio ou mais (até cerca de 44 ppb numa estimativa teórica) [S23]; Crawford (2015) afirma que isso "is not currently known" (ainda não se sabe) [S1]. O atlas mostra "sem respaldo de dados" acima de 70°.
-2. **Os melhores pontos não têm amostras.** Os maiores valores centrais estão em lugares sem amostras.
-3. **O titânio faz as vezes da ilmenita.** Solo vítreo e rico em titânio retém mal o hélio: o vidro laranja da Apollo 17 tem 8,6% em massa de TiO₂, mas só 1,1 ppb na fração mais fina [S24]. Trabalhos com a Chang'e-5 encontraram hélio preso em bolhas nas bordas vítreas de grãos de ilmenita [S13].
-4. **O titânio das terras altas é grosseiro.** Abaixo de 2% em massa, o titânio vem da Lunar Prospector, com cerca de 60 km, então os valores das terras altas são médias suavizadas.
-5. **Sem termo de maturidade.** Material ejetado de crateras recentes provavelmente tem menos hélio do que o mapa mostra.
-6. **Concentração não é reserva.** O mapa mostra o que pode estar no solo, não o que poderia ser recuperado ou vendido. As ferramentas de cenário (seções 9 e 10) são cenários sob premissas.
-7. **O retrato é estático.** O modelo não simula a perda de hélio ao longo do tempo.
+1. **Os polos são desconhecidos.** Alguns autores argumentam que o solo polar muito frio poderia reter o dobro de hélio ou mais (até cerca de 44 ppb numa estimativa teórica, de hélio fracamente ligado e sem referência) [S23]; Crawford (2015) afirma que isso "is not currently known" (ainda não se sabe) [S1]. Procuramos na literatura de 2015 a 2026 um número medido sobre hélio retido em solo frio ou sombreado e não encontramos nenhum que pudéssemos usar como limite. Por isso todas as camadas de hélio-3 ficam vazias acima de 70°. Uma camada polar precisa de uma medição de hélio em solo polar ou frio, feita por um módulo de pouso que aqueça o solo ou em amostras polares trazidas à Terra.
+2. **A latitude não foi testada.** Os {{fitN}} locais de calibração ficam todos a menos de 27° do equador. A versão B supõe que a retenção de hélio-3 não muda com a latitude até 70°; a versão A supõe que ela cai com o ângulo do vento solar. Entre 60° e 70° as duas diferem em cerca de duas vezes, e ambas ficam dentro da faixa.
+3. **Os melhores pontos não têm amostras.** Os maiores valores centrais estão em lugares sem amostras.
+4. **O titânio faz as vezes da ilmenita.** Solo vítreo e rico em titânio retém mal o hélio: o vidro laranja da Apollo 17 tem 8,6% em massa de TiO₂, mas só 1,1 ppb na fração mais fina [S24]. Trabalhos com a Chang'e-5 encontraram hélio preso em bolhas nas bordas vítreas de grãos de ilmenita [S13].
+5. **O titânio das terras altas é grosseiro.** Abaixo de 2% em massa, o titânio vem da Lunar Prospector, com cerca de 60 km, então os valores das terras altas são médias suavizadas.
+6. **Sem termo de maturidade.** Material ejetado de crateras recentes provavelmente tem menos hélio do que o mapa mostra.
+7. **Concentração não é reserva.** O mapa mostra o que pode estar no solo, não o que poderia ser recuperado ou vendido. As ferramentas de cenário (seções 9 e 10) são cenários sob premissas.
+8. **O retrato é estático.** O modelo não simula a perda de hélio ao longo do tempo.
 
 ### 9. Pontuação de prospecção
 
 A pontuação de prospecção classifica lugares sob premissas declaradas, de 0 a 100. Não é uma estimativa de recurso; um recurso mineral classificado exige amostragem no terreno. Todos os pesos podem ser editados, e o link os codifica para que um mapa compartilhado possa ser reproduzido.
 
-**Não validada.** A pontuação classifica lugares sob as premissas do modelo. Nenhuma medição testou essa classificação, e na Chang'e-6 o mapa deu cerca de 2,2 vezes o ³He medido (seção 12). As células de análise de 0,25° (cerca de 7,6 km) servem só para reconhecimento.
+**Não validada.** A pontuação classifica lugares sob as premissas do modelo. Nenhuma medição testou essa classificação, e na Chang'e-6 o mapa marca cerca de {{s.ce6.ratio}} vezes o ³He medido (seção 12). As células de análise de 0,25° (cerca de 7,6 km) servem só para reconhecimento.
 
 **Filtros.** Um lugar fica sem pontuação se qualquer uma destas condições for verdadeira (quando a camada existe): menos de 20% do círculo é trabalhável (declive de no máximo 10°; onde essa parcela não existe, declive médio acima de 15°), rochas cobrindo mais de 5% da superfície, regolito com menos de 1 m (este filtro nunca dispara: a espessura modelada é de pelo menos 2,5 m em toda parte). Também não há pontuação onde o ³He não é estimado (acima de 70° de latitude): os outros fatores não substituem o teor.
 
@@ -213,10 +222,10 @@ A pontuação de prospecção classifica lugares sob premissas declaradas, de 0 
 
 | Fator | Dado de entrada | Nota 0 em | Nota 1 em | Peso padrão | Por quê |
 |---|---|---|---|---|---|
-| Teor | ³He central do LHA-1.1 (ppb) | 3 ppb | 18 ppb | 35 | A produção cresce junto com o teor; 18 ppb é o maior valor medido em solo bruto, e acima disso é extrapolação |
+| Teor | ³He central do {{model}} (ppb) | 3 ppb | 18 ppb | 35 | A produção cresce junto com o teor; 18 ppb é o maior valor medido em solo bruto, e acima disso é extrapolação |
 | Profundidade lavrável | min(espessura do regolito, 3 m), camada modelada de regolito (Rajšić et al. 2026) [S39] | 1 m | 3 m | 0 | Os projetos escavam até 3 m [S22, S34]. A espessura modelada é de pelo menos 2,5 m em toda parte, então o fator daria de 0,75 a 1 em qualquer lugar e não distingue lugares: peso 0 |
 | Terreno | a menor entre a nota de área trabalhável (parcela do círculo com declive de no máximo 10°, a partir de pixels de 237 m do LOLA: 30% dá 0, 90% dá 1) e a nota de rochas (cobertura de rochas do Diviner: 0,5% ou menos dá 1, 2% ou mais dá 0) [S29, S54] | | | 30 | Um lugar rico, mas acidentado, não é um prospecto; usar a menor nota impede que um lugar plano, mas cheio de rochas, pontue bem. Uma média de célula acima de 2% de rochas indica material ejetado recente em algum ponto da célula |
-| Amostra medida por perto | qualidade do dado de ³He (titânio da câmera 1, Lunar Prospector 0,5, acima de 70° 0) × distância até o local mais próximo com ³He medido (1 até 100 km, caindo para 0,3 a 1.500 km ou mais) | | | 10 | Lugares longe de qualquer solo medido, ou com titânio grosseiro, valem menos; o fator não sobe com o teor |
+| Amostra medida por perto | qualidade do dado de ³He (titânio da câmera 1, Lunar Prospector 0,5) × distância até o local mais próximo com ³He medido (1 até 100 km, caindo para 0,3 a 1.500 km ou mais) | | | 10 | Lugares longe de qualquer solo medido, ou com titânio grosseiro, valem menos; o fator não sobe com o teor |
 | Contato com a Terra | longitude a partir do ponto subterrestre: até 80° dá 1, de 80° a 100° dá 0,5, além disso dá 0 | | | 10 | O contato direto por rádio com a Terra dispensa um satélite de retransmissão |
 | Luz solar | luz solar média, usada só acima de 60° de latitude | 40% | 90% | 5 | Perto do equador a luz solar fica em cerca de 50% em toda parte, então não distingue lugares |
 
@@ -286,7 +295,8 @@ Subprodutos k (kg liberados por kg de ³He, num solo da Apollo 11 aquecido a 700
 
 ### 11. Reprodutibilidade
 
-- O código do modelo está no pipeline aberto (`pipeline/he3_model.py`), e cada grade publicada traz no seu manifesto o id do modelo (LHA-1.1) e seus dados de entrada.
+- O código do modelo está no pipeline aberto (`pipeline/he3_model.py`), e cada grade publicada traz no seu manifesto o id do modelo ({{model}}) e seus dados de entrada.
+- Antes de o {{model}} ser calculado, suas regras e o teste que ele precisava passar foram escritos e datados; o resultado foi registrado depois, qualquer que fosse. As versões anteriores continuam disponíveis para download sem mudanças (seção 13).
 - Qualquer mudança nos coeficientes, nos dados de entrada ou na tabela de calibração gera uma nova versão do modelo e uma nota datada dizendo o que mudou e por quê.
 
 ### 12. O que mudaria este mapa
@@ -295,26 +305,55 @@ Subprodutos k (kg liberados por kg de ³He, num solo da Apollo 11 aquecido a 700
 
 | Local | ³He medido (ppb) | Central do mapa (ppb) | Faixa do mapa (ppb) | Dentro da faixa? |
 |---|---|---|---|---|
-| Chang'e-5 (2020, Oceano das Tempestades), Li et al. 2023 | 3,74 (2,53 a 4,56) | 8,3 | 5,0 a 13,9 | não |
-| Chang'e-5, Zhang et al. 2024 | 11,2 (cerca de 10,1 a 12,3) | 8,3 | 5,0 a 13,9 | sim |
-| Chang'e-6 (2024, lado oculto), Zhang et al. 2026 | 4,42 (2,69 a 5,99) | 9,9 | 4,6 a 13,2 | não |
+| Chang'e-5 (2020, Oceano das Tempestades), Li et al. 2023 | 3,74 (2,53 a 4,56) | {{s.ce5.c}} | {{s.ce5.lo}} a {{s.ce5.hi}} | não |
+| Chang'e-5, Zhang et al. 2024 | 11,2 (cerca de 10,1 a 12,3) | {{s.ce5.c}} | {{s.ce5.lo}} a {{s.ce5.hi}} | sim |
+| Chang'e-6 (2024, lado oculto), Zhang et al. 2026 | 4,42 (2,69 a 5,99) | {{s.ce6.c}} | {{s.ce6.lo}} a {{s.ce6.hi}} | não |
 
-Na Chang'e-6, o mapa mostra cerca de 2,2 vezes o valor medido, fora da faixa mostrada [S46]. Na Chang'e-5, as duas medições publicadas discordam em cerca de três vezes: 3,7 ppb (Li et al. 2023) e 11,2 ppb (Zhang et al. 2024), ambas em solo bruto medido do mesmo jeito, em porções diferentes coletadas com a pá [S32, S49]. Os 8,3 ppb do mapa ficam entre elas, então a Chang'e-5 nem confirma nem rejeita o mapa até que uma terceira medição decida.
+Na Chang'e-6, o mapa mostra cerca de {{s.ce6.ratio}} vezes o valor medido, fora da faixa mostrada [S46]. Na Chang'e-5, as duas medições publicadas discordam em cerca de três vezes: 3,7 ppb (Li et al. 2023) e 11,2 ppb (Zhang et al. 2024), ambas em solo bruto medido do mesmo jeito, em porções diferentes coletadas com a pá [S32, S49]. Os {{s.ce5.c}} ppb do mapa ficam entre elas, então a Chang'e-5 nem confirma nem rejeita o mapa até que uma terceira medição decida.
 
-**Quanto do erro vem do titânio.** Rodamos o mapa de novo em cada local com o TiO₂ medido no solo trazido à Terra no lugar do valor orbital, com a mesma fluência e a mesma regra de faixa [S51, S52]. Na Chang'e-5 (mapa 6,8% em massa, solo 5,0%), o mapa daria 6,3 ppb: o titânio explica cerca de 45% do erro em relação a Li et al. 2023, e o resto é provavelmente uma retenção de hélio menor em solo jovem e pouco desenvolvido. Na Chang'e-6 (mapa 6,1% em massa, solo 2,7%, diluído por material ejetado de fora do mar) daria 4,8 ppb, perto dos 4,42 medidos: o titânio explica cerca de 93% do erro.
+**Quanto do erro vem do titânio.** Rodamos o mapa de novo em cada local com o TiO₂ medido no solo trazido à Terra no lugar do valor orbital, com a mesma fluência e a mesma regra de faixa [S51, S52]. Na Chang'e-5 (mapa {{s.ce5.ti}}% em massa, solo 5,0%), o mapa daria {{s.ce5.cf}} ppb: o titânio explica cerca de {{s.ce5.cfShare}}% do erro em relação a Li et al. 2023, e o resto é provavelmente uma retenção de hélio menor em solo jovem e pouco desenvolvido. Na Chang'e-6 (mapa {{s.ce6.ti}}% em massa, solo 2,7%, diluído por material ejetado de fora do mar) daria {{s.ce6.cf}} ppb, perto dos 4,42 medidos: o titânio explica cerca de {{s.ce6.cfShare}}% do erro. Quanto do erro vem do titânio em geral não está resolvido: depende de qual titânio do solo se usa na Apollo 17, onde só os solos de mar marcam 8,4% em massa.
 
-**Vento solar no lado oculto.** Zhang et al. (2026) encontram na Chang'e-6 cerca de 2,5 vezes menos hélio que no solo da Chang'e-5 medido no mesmo laboratório, com cerca de 2,8 vezes menos ilmenita, e concluem que o hélio acompanha a ilmenita. Nosso termo de fluência dá ao local da Chang'e-6 cerca de 1,3 vez o vento solar da Chang'e-5, o que afasta a razão prevista da medida. Um único par de locais não decide a questão, mas é um indício contra a fluência a mais no lado oculto na versão A (e a favor da versão B, que não tem esse termo) [S46, S49]. O LHA-1.1 ainda não incorpora isso.
+**Vento solar no lado oculto.** Zhang et al. (2026) encontram na Chang'e-6 cerca de 2,5 vezes menos hélio que no solo da Chang'e-5 medido no mesmo laboratório, com cerca de 2,8 vezes menos ilmenita, e concluem que o hélio acompanha a ilmenita. Nosso termo de fluência dá ao local da Chang'e-6 cerca de 1,3 vez o vento solar da Chang'e-5, o que afasta a razão prevista da medida. Um único par de locais não decide a questão, mas é um indício contra a fluência a mais no lado oculto na versão A (e a favor da versão B, que não tem esse termo) [S46, S49]. Junto com o erro leave-one-out menor de B, é por isso que o {{model}} usa B como mapa central. Uma regra para voltar atrás foi fixada de antemão: se três ou mais solos novos, nunca ajustados, derem a A um erro pelo menos 0,5 ppb menor que o de B, A volta a ser a central.
 
-Acrescentar a maturidade do solo (OMAT, da Kaguya) como segunda pista não ajudou: como termo linear, ela elevou o erro de validação de 3,34 para 4,30 ppb. Leia os valores altos em planícies de lava jovens com isso em mente.
+Acrescentar a maturidade do solo (OMAT, da Kaguya) como segunda pista não ajudou: testada na versão A no {{prevModel}}, como termo linear ela elevou o erro de validação de 3,34 para 4,30 ppb. Leia os valores altos em planícies de lava jovens com isso em mente.
 
 **O que pode mudá-lo a seguir.**
 
 - Instrumentos em módulos de pouso que aquecem o solo e medem o gás liberado. O espectrômetro de massa MSOLO, da NASA, reservado pela Magna Petra num módulo de pouso da ispace (agora na Missão 4 ou posterior, prevista para 2029), e a carga útil de extração da Interlune, financiada pela NASA, prevista para um módulo de pouso comercial em 2028 [S47, S53]. Dados de solo aquecido também testariam a curva de liberação e o fator de captura (seção 10).
 - Valores de hélio-3 medidos em laboratório em amostras trazidas à Terra: mais solo da Chang'e-5 e da Chang'e-6 e futuras missões de retorno de amostras. A Chang'e-7 e a Chang'e-8 não trazem solo de volta.
 
-O que não vai testá-lo: a Griffin-1 (não antes de janeiro de 2027) pousa perto do polo sul, dentro da área acima de 70° onde o mapa não afirma nada. E câmeras, em órbita ou num rover como o da Interlune na Griffin-1, leem titânio e maturidade do solo, as mesmas pistas do modelo, então suas estimativas não conseguem verificar um mapa feito com essas pistas [S47].
+O que não vai testá-lo: a Griffin-1 (não antes de janeiro de 2027) pousa perto do polo sul, dentro da área acima de 70° onde o mapa não dá nenhuma estimativa de hélio-3. E câmeras, em órbita ou num rover como o da Interlune na Griffin-1, leem titânio e maturidade do solo, as mesmas pistas do modelo, então suas estimativas não conseguem verificar um mapa feito com essas pistas [S47].
 
 Cada nova medição é comparada com o mapa publicado, e qualquer mudança no modelo gera uma nova versão (seção 11).
+
+### 13. O que mudou no {{model}}
+
+O {{model}} ({{modelDate}}) substitui o {{prevModel}} ({{prevDate}}). As regras foram escritas e datadas antes da rodada, assim como o teste que ele precisava passar (seção 5). O que mudou, e por quê:
+
+- **Versão central B, só titânio.** B tinha o menor erro leave-one-out ({{looB}} contra {{looA}} ppb), e o solo da Chang'e-6 guarda hélio na proporção da sua ilmenita, não do vento solar extra que A dá ao lado oculto (seção 12). A continua como camada alternativa (he3_alt_a) e dentro da faixa.
+- **Regra da largura.** A faixa é ampliada pelo maior erro leave-one-out entre A e B ({{w}} ppb), não pelo da versão central, então a troca para B não estreitou a faixa.
+- **Piso.** O limite inferior para em {{floor}} ppb em vez de 0, uma suposição explicada na seção 2, passo 5. A alternativa, {{floorAlt}} ppb, daria um total baixo de {{t.lowFloorAlt}} t em vez de {{t.low}} t.
+- **Nada acima de 70°.** Todas as camadas de hélio-3 agora ficam vazias acima de 70° de latitude também nas grades e nos downloads, não só nos blocos do mapa, e os totais são para a Lua abaixo de 70°. Não encontramos nenhuma medição que sustente uma estimativa polar.
+- **Mapa fino do lado visível.** O mapa de 400 m do lado visível foi recalculado com a mesma regra.
+- **O que não mudou.** Os dados de entrada, os {{fitN}} locais de calibração e os coeficientes ajustados são os mesmos do {{prevModel}}.
+
+**Versões.**
+
+| | {{model}} ({{modelDate}}) | {{prevModel}} ({{prevDate}}) |
+|---|---|---|
+| Versão central | B, só titânio | A, titânio e vento solar |
+| Largura da faixa | {{w}} ppb + até 1 ppb | {{p.w}} ppb + até 1 ppb |
+| Limite inferior | piso de {{floor}} ppb | 0 ppb |
+| Acima de 70° de latitude | vazio em todas as camadas | oculto no mapa, valores nos arquivos |
+| Erro leave-one-out da central | {{looB}} ppb | {{looA}} ppb |
+| Teste da faixa, deixando um de fora | {{cov.cal}} de {{cov.calN}} locais, {{cov.ind}} de {{cov.indN}} independentes, pontuação {{score}} | {{p.cov.cal}} de {{p.cov.calN}} locais, {{p.cov.ind}} de {{p.cov.indN}} independentes, pontuação {{p.score}} |
+| Central na Chang'e-5 / Chang'e-6 | {{s.ce5.c}} / {{s.ce6.c}} ppb | {{p.s.ce5.c}} / {{p.s.ce6.c}} ppb |
+| Mediana do Mar da Tranquilidade | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
+| Total, 3 m superiores, abaixo de 70° (baixa, central, alta) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t70.low}}, {{p.t70.central}}, {{p.t70.high}} t |
+| Total, 3 m superiores, Lua inteira | sem estimativa acima de 70° | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
+| Arquivos | [downloads/lha-1.2](/downloads/lha-1.2/) | [downloads/lha-1.1](/downloads/lha-1.1/), mantidos sem mudança |
+
+O placar de previsões continua congelado com os valores do {{prevModel}} com que foi registrado; o mapa atual aparece ao lado só para comparação.
 
 ## Fontes
 

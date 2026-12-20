@@ -1,4 +1,4 @@
-"""Fit LHA calibrations A and B on the TiO2 the map reads at the nine sample sites."""
+"""Fit LHA calibrations A and B (LHA-1.2: B central) on the TiO2 the map reads at the nine sample sites."""
 import numpy as np
 from . import he3_model as m
 
@@ -101,7 +101,7 @@ def fit(tio2_grid, ppd):
     return {"A": {"coef": [round(float(v), 4) for v in ca], **sa},
             "B": {"coef": [round(float(v), 4) for v in cb], **sb},
             "C": {"rmse": rc[0], "r2": rc[1]}, "n": len(y), "fRef": round(f_ref, 4),
-            "rangeWidenPpb": sa["looRmse"],
+            "rangeWidenPpb": max(sa["looRmse"], sb["looRmse"]),
             "fluenceCheck": {"shieldUsed": round(m.SHIELD, 3), "looRmseByShield": loo_by_s},
             "sites": [{"name": n, "lat": a, "lon": o, "measured": v, "tio2Map": round(float(ti), 2),
                        "fn": round(float(f), 3)} for n, a, o, v, ti, f in zip(names, lat, lon, y, t, fn)]}

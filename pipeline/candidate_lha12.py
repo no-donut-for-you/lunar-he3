@@ -11,6 +11,15 @@ from . import calibrate as cb, he3_model as m, inventory
 from .config import DATA, GRID_NODATA, MOON_LL, WORK
 from .layers import he3
 
+LHA11 = WORK / "lha11"            # LHA-1.1 rasters and calibration, kept when LHA-1.2 was promoted (2026-12-20)
+LHA11_PATHS = {k: LHA11 / f"{k}_16.tif" for k in ("he3", "he3_low", "he3_high")}
+LHA11_FINE = {k: LHA11 / f"{k}_76.tif" for k in ("he3_fine", "he3_fine_high")}
+
+
+def lha11_calibration():
+    return json.loads((LHA11 / "he3_calibration.json").read_text())
+
+
 OUT = DATA / "candidate" / "lha-1.2"
 VERSION = "LHA-1.2-candidate"
 Z90 = 1.645                       # nominal 90% two-sided
@@ -209,8 +218,8 @@ def run():
     alt = "B" if central == "A" else "A"
     layers = {"he3": c, "he3_low": lo, "he3_high": hi, "he3_alt_" + alt.lower(): fits[alt].predict(t, fn)}
     # LHA-1.1 grids for the comparison of totals
-    cal11 = he3.calibration()
-    old = {k: gdal.Open(str(p)).ReadAsArray().astype(np.float64) for k, p in he3.PATHS.items() if k != "he3_quality"}
+    cal11 = lha11_calibration()
+    old = {k: gdal.Open(str(p)).ReadAsArray().astype(np.float64) for k, p in LHA11_PATHS.items()}
     tons, kg = tonnes_all(layers, lat)
     tons11, _ = tonnes_all(old, lat)
     # alternative-A totals with its own band (same rule)
@@ -272,7 +281,7 @@ def fine(out=OUT, width=None, contain_a=False, version=VERSION):
     width: band widening in ppb (default: LOO RMSE of the central); contain_a: low = min(A, low) (R1b)."""
     from . import he3_fine as hf
     res = json.loads((out / "candidate.json").read_text())
-    cal11 = he3.calibration()
+    cal11 = lha11_calibration()
     a11, b11, w11 = cal11["A"]["coef"], cal11["B"]["coef"], cal11["rangeWidenPpb"]
     central, rule, floor = res["central"], res["rangeRule"], res["floorPpb"]
     fit = {k: res["fits"][k]["coef"] for k in "AB"}
@@ -280,7 +289,7 @@ def fine(out=OUT, width=None, contain_a=False, version=VERSION):
     assert rule in ("R1", "R1b"), "fine candidate implements the adopted rule R1 only"
     dst = out / "fine"
     dst.mkdir(exist_ok=True)
-    src = {k: gdal.Open(str(hf.VALUE[k])) for k in ("he3_fine", "he3_fine_high")}
+    src = {k: gdal.Open(str(LHA11_FINE[k])) for k in ("he3_fine", "he3_fine_high")}
     ref = src["he3_fine"]
     names = ("he3_fine", "he3_fine_low", "he3_fine_high", "he3_fine_alt_a")
     outs = {}

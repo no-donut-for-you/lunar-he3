@@ -28,10 +28,11 @@ questions:
   - id: how-much
     q: "Wie viel gibt es?"
     a: >
-      Unsere zentrale Schätzung liegt bei etwa 423.000 Tonnen in den obersten 3
-      Metern, innerhalb einer Spanne von etwa 67.000 bis 1.320.000 Tonnen; etwa
-      61 % davon liegen in titanarmem Hochlandboden, wo sie auf einer Anpassung
-      an 9 Orte beruhen.
+      Unsere zentrale Schätzung liegt bei etwa {{t.central}} Tonnen in den
+      obersten 3 Metern des Mondes unterhalb von 70° Breite, innerhalb einer
+      Spanne von etwa {{t.low}} bis {{t.high}} Tonnen; etwa {{highland}} % davon
+      liegen in titanarmem Hochlandboden, wo sie auf einer Anpassung an
+      {{fitN}} Orte beruhen. Oberhalb von 70° geben wir keine Schätzung an.
       Veröffentlichte Schätzungen für den ganzen Mond reichen von etwa 650.000 bis
       etwa 2,5 Millionen Tonnen, vor allem weil Studien unterschiedliche
       Bodentiefen annehmen. Es ist sehr dünn verteilt: Ein Kubikmeter
@@ -42,7 +43,20 @@ questions:
   - id: how-sure
     q: "Wie sicher ist die Karte?"
     a: >
-      Nicht sehr, und das zeigen wir auch. An einem Ort, auf den die Karte nicht abgestimmt wurde, ist mit etwa 3,3 ppb Abweichung zu rechnen. Bei Chang'e-6, einer chinesischen Probe, die wir bei der Abstimmung weggelassen haben, zeigt die Karte etwa das 2,2-Fache des Messwerts, vor allem weil das aus der Umlaufbahn gesehene Titan höher ist als im Boden. Für Chang'e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb), und die 8,3 ppb der Karte liegen dazwischen. Wir stimmen die Karte auf Boden von 9 Landestellen ab, alle auf der Vorderseite. Der faire Test: 7 von 9 Landestellen innerhalb der Spanne (Leave-one-out), 1 von 3 unabhängigen Werten. Lesen Sie die Spanne, nicht nur die Mitte. Oberhalb von 70° Breite treffen wir keine Aussage.
+      Nicht sehr, und das zeigen wir auch. An einem Ort, auf den die Karte
+      nicht abgestimmt wurde, ist mit etwa {{looB1}} ppb Abweichung zu rechnen.
+      Bei Chang'e-6, einer chinesischen Probe, die wir bei der Abstimmung
+      weggelassen haben, zeigt die Karte etwa das {{s.ce6.ratio}}-Fache des
+      Messwerts, vor allem weil das aus der Umlaufbahn gesehene Titan höher ist
+      als im Boden. Für Chang'e-5 widersprechen sich zwei veröffentlichte
+      Messungen (3,7 und 11,2 ppb), und die {{s.ce5.c}} ppb der Karte liegen
+      dazwischen. Wir stimmen die Karte auf Boden von {{fitN}} Landestellen ab,
+      alle auf der Vorderseite. Fair getestet, indem jeder Ort der Reihe nach
+      aus der Anpassung herausgenommen wird: {{cov.cal}} von {{cov.calN}}
+      Landestellen innerhalb der Spanne und {{cov.ind}} von {{cov.indN}}
+      unabhängigen Orten. Das untere Ende der Spanne, {{floor}} ppb, ist eine
+      Annahme. Lesen Sie die Spanne, nicht nur die Mitte. Oberhalb von 70°
+      Breite zeigt die Karte nichts.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best
@@ -50,14 +64,15 @@ questions:
     a: >
       Die dunklen, titanreichen Lavaebenen, vor allem das Meer der Ruhe (Mare
       Tranquillitatis) und der Ozean der Stürme (Oceanus Procellarum) auf der
-      Vorderseite. Unser Modell setzt ihre Mitte bei etwa 10 bis 11 ppb an, mit
-      einigen Stellen über 18; ein älteres Modell ergibt mehr als 20 ppb. Der
-      einzige gemessene Boden im westlichen Procellarum, von Chang'e-5, ergab in
-      einer Studie 3,7 ppb und in einer anderen 11,2 ppb. Die Rückseite bekommt
-      in unserem Modell mehr Sonnenwind, doch der bisher einzige gemessene Boden
-      der Rückseite (Chang'e-6) deutet darauf hin, dass Helium stattdessen dem
-      Ilmenit folgt, und die Rückseite hat nur wenige solcher Ebenen. Die Pole
-      sind eine offene Frage.
+      Vorderseite. Unser Modell setzt ihre Mitte bei etwa {{med.proc0}} bis
+      {{med.tranq0}} ppb an, mit einigen Stellen über 18; ein älteres Modell
+      ergibt mehr als 20 ppb. Der einzige gemessene Boden im westlichen
+      Procellarum, von Chang'e-5, ergab in einer Studie 3,7 ppb und in einer
+      anderen 11,2 ppb. Unsere Karte folgt allein dem Titan: Der bisher einzige
+      gemessene Boden der Rückseite (Chang'e-6) enthält Helium im Gleichschritt
+      mit seinem Ilmenit, nicht mit dem zusätzlichen Sonnenwind, den die
+      Rückseite erhält, und die Rückseite hat nur wenige solcher Ebenen. Die
+      Pole sind eine offene Frage.
     sources: [M1, S5, S7, S32, S49, S46]
 
   - id: worth-mining
@@ -65,8 +80,8 @@ questions:
     a: >
       Das weiß noch niemand. Helium-3 erzielt einen sehr hohen Preis, weil es
       knapp ist, und einige Käufer haben frühe Verträge unterzeichnet. Doch selbst
-      in den reichsten Ebenen müssten Sie bei unserem mittleren Gehalt etwa 130
-      Tonnen für ein Gramm abbauen. Eine Maschine, die bei Tageslicht 100 Tonnen
+      in den reichsten Ebenen müssten Sie bei unserem mittleren Gehalt etwa
+      {{dig.tranq}} Tonnen für ein Gramm abbauen. Eine Maschine, die bei Tageslicht 100 Tonnen
       pro Stunde abbaut, käme dort nur auf etwa 3 Kilogramm im Jahr.
       Ob sich das rechnen kann, ist nicht gezeigt.
     sources: [S22, E1, M1, S40]

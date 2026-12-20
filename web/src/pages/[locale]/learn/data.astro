@@ -5,7 +5,8 @@ import CiteBox from '@/components/learn/CiteBox.astro';
 import Files from '@/components/data/Files.astro';
 import HowToRead from '@/components/data/HowToRead.astro';
 import Changelog from '@/components/data/Changelog.astro';
-import { fmtBytes, loadRelease } from '@/components/data/release';
+import { fmtBytes, loadRelease, PREVIOUS } from '@/components/data/release';
+import { modelInfo } from '@/lib/model';
 import { parseCff } from '@/components/data/cff';
 import { datasetLd } from '@/components/data/jsonld';
 import { localDate } from '@/components/learn/cite';
@@ -19,11 +20,14 @@ export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
 const r = loadRelease();
+const prev = loadRelease(PREVIOUS);
 const cff = parseCff(r.citation);
-const id = cff.version ?? r.id.toUpperCase();
+// The release is named by its model (LHA-1.2); CITATION.cff carries the dataset version (1.2.0) for citations.
+const id = modelInfo().version;
+const version = cff.version ? `${id}, v${cff.version}` : id;
 const date = cff.date ?? r.date ?? '';
 const url = new URL(href(locale, 'learn/data'), 'https://helunar.com').toString();
-const citation = t('downloads.citeText', { authors: cff.authors.join(', ') || 'Helunar contributors', year: date.slice(0, 4) || '2026', title: cff.title ?? 'Helunar lunar helium-3 atlas', version: id, url });
+const citation = t('downloads.citeText', { authors: cff.authors.join(', ') || 'Helunar contributors', year: date.slice(0, 4) || '2026', title: cff.title ?? 'Helunar lunar helium-3 atlas', version, url });
 const ld = datasetLd(r, cff, { name: `${cff.title ?? 'Helunar lunar helium-3 atlas'} ${id}`, description: t('downloads.ldDescription'), url, citation });
 const meta = date ? t('downloads.meta', { id, date: localDate(date, locale) }) : t('downloads.release', { id });
 ---
@@ -42,6 +46,14 @@ const meta = date ? t('downloads.meta', { id, date: localDate(date, locale) }) :
         ) : <p>{t('downloads.missing', { id })}</p>}
         <p class="api"><strong>{t('downloads.apiTitle')}</strong> {t('downloads.api')}</p>
       </section>
+      {prev.zip?.url && (
+        <section class="prev" aria-labelledby="prev-h">
+          <h2 id="prev-h">{t('downloads.previousTitle')}</h2>
+          <p>{t('downloads.previous')}</p>
+          <p><a href={prev.zip.url} download>{t('downloads.previousZip', { size: fmtBytes(prev.zip.bytes, locale.code) })}</a>{prev.sumsUrl && <> · <a href={prev.sumsUrl} download>SHA256SUMS</a></>}</p>
+          {prev.zip.sha256 && <p class="sha">SHA-256 {prev.zip.sha256}</p>}
+        </section>
+      )}
       <h2 id="files">{t('downloads.files')}</h2>
       <p>{t('downloads.filesLead')}</p>
       <Files t={t} lang={locale.code} files={r.tiffs} />
@@ -75,6 +87,8 @@ const meta = date ? t('downloads.meta', { id, date: localDate(date, locale) }) :
   .release h2 { margin-top: 0; font-size: var(--fs-h2); }
   .release .btn-primary { color: var(--accent-ink); text-decoration: none; }
   .sha { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; margin-top: var(--s-3); }
+  .prev { margin-top: var(--s-6); }
+  .prev h2 { font-size: var(--fs-h3, 1.25rem); }
   .api { border-top: 1px solid var(--line); padding-top: var(--s-4); margin-top: var(--s-5); color: var(--text-2); }
   .cff { margin-top: var(--s-4); font-size: var(--fs-small); }
   .cff summary { cursor: pointer; color: var(--text-2); font-family: var(--mono); }

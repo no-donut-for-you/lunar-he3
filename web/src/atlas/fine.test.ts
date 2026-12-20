@@ -30,7 +30,7 @@ describe('near-side fine He-3 product', () => {
       expect(have).toBe(n);
     }
     expect(hasTile(tiles, fine.rect, 4, 0, 0)).toBe(false);
-    expect(hasTile(tiles, fine.rect, 4, 17, 11)).toBe(false);
+    expect(hasTile(tiles, fine.rect, 4, 20, 11)).toBe(false);   // the one all-clear z4 tile of LHA-1.2 (southern highlands, 45-56 E, 34-45 S)
     expect(hasTile(tiles, fine.rect, 4, 8, 2)).toBe(true);
   });
 });

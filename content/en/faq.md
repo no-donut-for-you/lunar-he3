@@ -26,9 +26,11 @@ questions:
   - id: how-much
     q: "How much is there?"
     a: >
-      Our central estimate is about 423,000 tonnes in the top 3 meters, within
-      a range of about 67,000 to 1,320,000 tonnes; about 61% of it is in
-      low-titanium highland soil, where it rests on a fit to 9 sites. Published
+      Our central estimate is about {{t.central}} tonnes in the top 3 meters of
+      the Moon below 70° latitude, within a range of about {{t.low}} to
+      {{t.high}} tonnes; about {{highland}}% of it is in low-titanium highland
+      soil, where it rests on a fit to {{fitN}} sites. Above 70° we give no
+      estimate. Published
       estimates for the whole Moon range from about 650,000 to about 2.5
       million tonnes, mainly because studies assume different soil depths. It
       is spread very thin: a cubic meter of soil at the average measured in
@@ -39,13 +41,17 @@ questions:
     q: "How sure are you about the map?"
     a: >
       Not very, and we show that. At a site the model was not tuned on, expect
-      it to be off by about 3.3 ppb. At Chang'e-6, a Chinese sample we kept
-      out of the tuning, the map reads about 2.2 times the measured value,
-      mostly because the titanium seen from orbit is higher than in the soil.
-      At Chang'e-5 two published measurements disagree (3.7 and 11.2 ppb), and
-      the map's 8.3 ppb lies between them.
-      We tune the map on soil from 9 landing sites, all on the near side. Tested fairly: 7 of 9 landing sites inside the range (leave-one-out), 1 of 3 independent values. Read the range, not
-      just the middle. Above 70° latitude we make no claim.
+      it to be off by about {{looB1}} ppb. At Chang'e-6, a Chinese sample we
+      kept out of the tuning, the map reads about {{s.ce6.ratio}} times the
+      measured value, mostly because the titanium seen from orbit is higher
+      than in the soil. At Chang'e-5 two published measurements disagree (3.7
+      and 11.2 ppb), and the map's {{s.ce5.c}} ppb lies between them. We tune
+      the map on soil from {{fitN}} landing sites, all on the near side.
+      Tested fairly, with each site left out of the fit in turn:
+      {{cov.cal}} of {{cov.calN}} landing sites inside the range, and
+      {{cov.ind}} of {{cov.indN}} independent sites. The bottom of the range,
+      {{floor}} ppb, is an assumption. Read the range, not just the middle.
+      Above 70° latitude the map shows nothing.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best
@@ -53,13 +59,13 @@ questions:
     a: >
       The dark lava plains rich in titanium, especially Mare Tranquillitatis
       and Oceanus Procellarum on the near side. Our model puts their middle at
-      about 10 to 11 ppb, with a few spots above 18; an older model gives more
-      than 20 ppb. The one soil measured in western Procellarum, from
-      Chang'e-5, gave 3.7 ppb in one study and 11.2 ppb in another. The far
-      side gets more solar wind in our model, but the one far-side soil
-      measured so far (Chang'e-6) suggests that helium follows ilmenite
-      instead, and the far side has few such plains. The poles are an open
-      question.
+      about {{med.proc0}} to {{med.tranq0}} ppb, with a few spots above 18; an
+      older model gives more than 20 ppb. The one soil measured in western
+      Procellarum, from Chang'e-5, gave 3.7 ppb in one study and 11.2 ppb in
+      another. Our map follows titanium alone: the one far-side soil measured
+      so far (Chang'e-6) holds helium in step with its ilmenite, not with the
+      extra solar wind the far side gets, and the far side has few such
+      plains. The poles are an open question.
     sources: [M1, S5, S7, S32, S49, S46]
 
   - id: worth-mining
@@ -67,7 +73,7 @@ questions:
     a: >
       No one knows yet. Helium-3 sells for a very high price because it is
       scarce, and some buyers have signed early deals. But even in the richest
-      plains you would dig about 130 tonnes for one gram at our median grade.
+      plains you would dig about {{dig.tranq}} tonnes for one gram at our median grade.
       One machine digging 100 tonnes an hour in daylight would make only about
       3 kilograms a year there.
       Whether that can pay has not been shown.

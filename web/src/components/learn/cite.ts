@@ -13,7 +13,7 @@ export function localDate(iso: string, locale: Locale): string {
 
 export const todayIso = () => new Date().toISOString().slice(0, 10);
 
-/** Citation for a page of the atlas: Helunar (2026). Lunar helium-3 atlas, model LHA-1.1. <url> (accessed <date>). */
+/** Citation for a page of the atlas: Helunar (2026). Lunar helium-3 atlas, model <id>. <url> (accessed <date>). */
 export function pageCitation(t: T, locale: Locale, page: string) {
   const m = manifest();
   const accessed = todayIso();

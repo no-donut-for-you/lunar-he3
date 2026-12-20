@@ -3,7 +3,7 @@ id: story
 title: "El helio-3 en la Luna: la historia en nueve pasos"
 lang: es
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 # view.layer: he3 | tio2 | basemap | illumination. view.zoom: 1 (whole globe) to 2.4 (closest).
 # lat/lon are camera targets in degrees, east positive.
 chapters:
@@ -71,11 +71,11 @@ chapters:
     title: "Dónde están los mejores lugares"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
-      value: "unos 10 a 11 ppb"
-      label: "Mediana de nuestra estimación central en las llanuras más ricas en titanio (Mare Tranquillitatis, oeste de Oceanus Procellarum); unos pocos puntos superan 18 ppb, por encima de cualquier muestra, y el rango en cada punto es más amplio. El único suelo medido en el oeste de Oceanus Procellarum, el del Chang'e-5, dio 3,7 ppb en un estudio y 11,2 ppb en otro"
+      value: "unos {{med.proc0}} a {{med.tranq0}} ppb"
+      label: "Mediana de nuestra estimación central en las llanuras más ricas en titanio (oeste de Oceanus Procellarum, Mare Tranquillitatis); unos pocos puntos superan 18 ppb, por encima de cualquier muestra, y el rango en cada punto es más amplio. El único suelo medido en el oeste de Oceanus Procellarum, el del Chang'e-5, dio 3,7 ppb en un estudio y 11,2 ppb en otro"
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
-      short: "10 a 11 ppb"
+      short: "{{med.proc0}} a {{med.tranq0}} ppb"
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -83,14 +83,20 @@ chapters:
       measured: "Suelo del Apolo 11"
     map: { site: procellarum }
     body: >
-      Si se combinan el titanio y el viento solar, destacan dos llanuras oscuras en
-      la cara visible: Mare Tranquillitatis, donde alunizó el Apolo 11, y el
-      enorme Oceanus Procellarum. En nuestro modelo la cara oculta recibe más
-      viento solar, porque la cola magnética de la Tierra hace sombra sobre la
-      cara visible durante unos días cada mes. Pero el único suelo de la cara
-      oculta medido hasta ahora, el del Chang'e-6, sugiere que su helio sigue
-      al mineral ilmenita, así que esto no está confirmado. Además, la cara oculta tiene pocas llanuras ricas en titanio: sus
-      tierras altas dan unos 1,6 ppb.
+      Si se sigue el titanio, destacan dos llanuras oscuras en la cara
+      visible: Mare Tranquillitatis, donde alunizó el Apolo 11, y el enorme
+      Oceanus Procellarum. Nuestro mapa ahora lee el helio-3 solo a partir del
+      titanio. Una versión anterior también daba más viento solar a la cara
+      oculta, porque la cola magnética de la Tierra hace sombra sobre la cara
+      visible durante unos días cada mes. El único suelo de la cara oculta
+      medido hasta ahora, el del Chang'e-6, guarda helio en proporción a su
+      ilmenita, así que esa versión se conserva solo como alternativa. La cara
+      oculta tiene pocas llanuras ricas en titanio: sus tierras altas dan unos
+      {{med.far}} ppb. Quedan dos límites. Todos los suelos con los que se
+      ajusta el mapa vienen de menos de 27° del ecuador, así que nada lo pone
+      a prueba más al norte o más al sur. Y donde el rango llega a sus valores
+      más bajos, el piso de {{floor}} ppb es una suposición nuestra, no una
+      medición.
 
   - id: how-much
     title: "Cuánto hay"
@@ -104,15 +110,18 @@ chapters:
       ref: inventory
       format: "{n} t"
       unit: "t"
-      caption: "helio-3 en los 3 m superiores, toda la Luna, estimación central"
+      caption: "helio-3 en los 3 m superiores, Luna por debajo de 70° de latitud, estimación central"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
-      Nuestra estimación central es de unas 423.000 toneladas de helio-3 en
-      los 3 metros superiores, dentro de un rango de unas 67.000 a 1.320.000
-      toneladas. Alrededor del 61 % está en suelo con poco titanio, sobre
-      todo en las tierras altas, donde la estimación depende de un ajuste con
-      solo 9 lugares. Las estimaciones publicadas para toda la Luna van de unas
+      Nuestra estimación central es de unas {{t.central}} toneladas de helio-3
+      en los 3 metros superiores de la Luna por debajo de 70° de latitud,
+      dentro de un rango de unas {{t.low}} a {{t.high}} toneladas. Alrededor
+      del {{highland}} % está en suelo con poco titanio, sobre todo en las
+      tierras altas, donde la estimación depende de un ajuste con solo
+      {{fitN}} lugares. El extremo bajo se apoya en un valor mínimo que
+      suponemos: con uno más bajo serían unas {{t.lowFloorAlt}} toneladas. Las
+      estimaciones publicadas para toda la Luna van de unas
       650.000 a unos 2,5 millones de toneladas. La diferencia es grande sobre todo
       porque los estudios suponen distintas profundidades y densidades del suelo,
       y distintas cantidades de helio en las tierras altas. En cualquier caso,
@@ -124,11 +133,11 @@ chapters:
     title: "Cómo se extraería"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
-      value: "unas 130 toneladas"
-      label: "Suelo que hay que excavar por 1 gramo de helio-3 con 11 ppb, nuestra mediana en las mejores llanuras, con una recuperación realista (unas 72 toneladas con 20 ppb)"
+      value: "unas {{dig.tranq}} toneladas"
+      label: "Suelo que hay que excavar por 1 gramo de helio-3 con {{med.tranq0}} ppb, nuestra mediana en las mejores llanuras, con una recuperación realista (unas 72 toneladas con 20 ppb)"
       sources: [M1, S22, S34, E1]
     key:
-      short: "130 t por gramo"
+      short: "{{dig.tranq}} t por gramo"
       kind: modelled
     map: { site: tranquillitatis }
     body: >
@@ -190,14 +199,27 @@ chapters:
       marks: [{ value: 11.2, kind: measured, label: "Zhang 2024" }]
     map: { site: shackleton, layer: illumination }
     body: >
-      Nuestro mapa es una estimación ajustada con suelo de solo 9 lugares. En un lugar que no entró en el ajuste, cuenta con un error de unos 3,3 ppb. Las muestras chinas que dejamos fuera del ajuste dan un resultado mixto. En el Chang'e-6 el mapa marca unas 2,2 veces lo medido, sobre todo porque el titanio visto desde la órbita es mayor que el del suelo. En el Chang'e-5 dos estudios no coinciden (3,7 y 11,2 ppb), y los 8,3 ppb del mapa quedan entre ellos. Sus puntos más ricos nunca se han muestreado. Puede que parte del helio se haya escapado de las muestras en el viaje a la Tierra, así que los valores reales podrían ser más altos. Nadie sabe cuánto helio retienen los polos, que son muy fríos, por lo que el mapa los marca como "no acotados". Y nadie ha demostrado todavía que extraerlo pueda ser rentable.
+      Nuestro mapa es una estimación ajustada con suelo de solo {{fitN}}
+      lugares. En un lugar que no entró en el ajuste, cuenta con un error de
+      unos {{looB1}} ppb. Probado en lugares que nunca vio, el rango contuvo
+      {{cov.cal}} de {{cov.calN}} lugares de alunizaje, y {{cov.ind}} de los
+      {{cov.indN}} suelos chinos que dejamos fuera. En el Chang'e-6 el mapa
+      marca unas {{s.ce6.ratio}} veces lo medido, sobre todo porque el titanio
+      visto desde la órbita es mayor que el del suelo. En el Chang'e-5 dos
+      estudios no coinciden (3,7 y 11,2 ppb), y los {{s.ce5.c}} ppb del mapa
+      quedan entre ellos. Sus puntos más ricos nunca se han muestreado. Puede
+      que parte del helio se haya escapado de las muestras en el viaje a la
+      Tierra, así que los valores reales podrían ser más altos. Nadie sabe
+      cuánto helio retienen los polos, que son muy fríos, por lo que el mapa
+      no muestra nada por encima de 70° de latitud. Y nadie ha demostrado
+      todavía que extraerlo pueda ser rentable.
 ---
 
 # Fuentes
 
 La lista `sources` de cada capítulo cubre su cifra destacada y todos los números de su texto.
 
-- **M1** Modelo LHA-1.1 de Helunar. Consulta "Cómo se hace el mapa" para ver la fórmula, los datos de entrada, la calibración con 9 lugares y el rango. Medianas: Mare Tranquillitatis 11,3 ppb, oeste de Oceanus Procellarum 10,3 ppb, tierras altas de la cara oculta 1,6 ppb; total global en los 3 m superiores con 1660 kg/m³ de unas 423.000 t en la estimación central, 67.000 t en la baja y 1.320.000 t en la alta; alrededor del 61 % del total central en celdas con poco titanio (sobre todo tierras altas), dependiente del intercepto del ajuste con 9 lugares (de 241.000 a 685.000 t dentro de su rango de validación dejando uno fuera); alrededor del 1 % por encima de 70° de latitud, donde el mapa no afirma nada (sin esa parte, la central queda en unas 419.000 t). Solo unos pocos puntos pequeños superan 18 ppb, el valor más alto medido en suelo total.
+- **M1** Modelo {{model}} de Helunar. Consulta "Cómo se hace el mapa" para ver la fórmula, los datos de entrada, la calibración con {{fitN}} lugares y el rango. Medianas: Mare Tranquillitatis {{med.tranq}} ppb, oeste de Oceanus Procellarum {{med.proc}} ppb, tierras altas de la cara oculta {{med.far}} ppb; total en los 3 m superiores de la Luna por debajo de 70° de latitud, con 1660 kg/m³, de unas {{t.central}} t en la estimación central, {{t.low}} t en la baja y {{t.high}} t en la alta; alrededor del {{highland}} % del total central en celdas con poco titanio (sobre todo tierras altas), dependiente del intercepto del ajuste con {{fitN}} lugares (de {{t.icptLow}} a {{t.icptHigh}} t dentro de su rango de validación dejando uno fuera). El total bajo se apoya en un piso de {{floor}} ppb, que es una suposición ({{floorShare}} % del total bajo; con un piso de {{floorAlt}} ppb serían {{t.lowFloorAlt}} t). Pruebas dejando uno fuera: {{cov.cal}} de {{cov.calN}} lugares de alunizaje dentro del rango, {{cov.ind}} de {{cov.indN}} lugares independientes (el Chang'e-5 contado una vez, como el intervalo entre sus dos valores publicados). Solo unos pocos puntos pequeños superan 18 ppb, el valor más alto medido en suelo total. El modelo anterior, {{prevModel}}, daba unas {{p.t.central}} t para toda la Luna (metodología, sección 13).
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 a 167. https://doi.org/10.1177/0309133314567585. Usado para: perfil de profundidad constante de 2 a 3 m en núcleos de perforación; unos 0,10 g/m² en los mares más ricos (2 × 10⁸ kg en 2 millones de km² a 3 m); 500 km² al año para el 10 % de la electricidad mundial proyectada para 2040 (40.000 TWh) con un 50 % de eficiencia; He/H del viento solar de unos 0,04; posible pérdida en las muestras de hasta el 40 %.
 - **S2** Fegley, B. y Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. En *Resources of Near-Earth Space*, University of Arizona Press. Citado a través de S1. Promedio de 4,2 ± 3,4 ppb en suelos de las misiones Apolo y Luna (Ding et al. 2023 dan un promedio Apolo de 3,59 ppb).
 - **S3** Coplan, Ogilvie, Bochsler y Geiss. The relative abundance of ³He⁺⁺ in the solar wind. Datos de la nave ISEE-3, de 1978 a 1981: ³He/⁴He del viento solar de unos 4,3 × 10⁻⁴, de acuerdo con las mediciones de las láminas del Apolo. Informe técnico de la NASA: https://ntrs.nasa.gov/citations/19840005043. Los datos de Ulysses dan unos 3,75 × 10⁻⁴; el suelo del Chang'e-5 da 4,02 × 10⁻⁴ (S32 en la metodología).
@@ -208,9 +230,9 @@ La lista `sources` de cada capítulo cubre su cifra destacada y todos los númer
 - **S34** Sviatoslavsky, I. N. (1992). Lunar He-3 mining: improvements on the design of the UW Mark II lunar miner. WCSAR-TR-AR3-9201-2, University of Wisconsin. https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/wcsar9201-2.pdf. Del 80 al 90 % del ³He liberado a 700 °C (Gibson 1971).
 - **S50** Heber, V. S. et al. (2009). Noble gas composition of the solar wind as collected by the Genesis mission. *Geochimica et Cosmochimica Acta* 73, 7414 a 7432. https://doi.org/10.1016/j.gca.2009.09.013. ³He/⁴He del viento solar de (4,64 ± 0,09) × 10⁻⁴, alrededor de 1 de cada 2200.
 - **S23** Slyuta, E. N., Abdrakhimov, A. M. y Galimov, E. M. (2007). LPSC XXXVIII, resumen 2175. https://www.lpi.usra.edu/meetings/lpsc2007/pdf/2175.pdf. Valores de helio-3 por lugar para Apolo 11, 12, 14, 15, 16, 17 y Luna 16, 20, 24; total global de unos 2,47 millones de t.
-- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. Suelo del Chang'e-5: 3,74 ppb de ³He, donde el mapa marca 8,3 ppb.
+- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. Suelo del Chang'e-5: 3,74 ppb de ³He, donde el mapa marca {{s.ce5.c}} ppb.
 - **S49** Zhang, X., Su, F., Avice, G., Stuart, F. M. et al. (2024). *Earth and Planetary Science Letters* 637, 118725. https://doi.org/10.1016/j.epsl.2024.118725. Un segundo suelo del Chang'e-5, medido del mismo modo en una porción distinta recogida con la pala: 11,2 ppb de ³He.
-- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 a 892. https://doi.org/10.1038/s41561-026-02042-w. Suelo del Chang'e-6: 4,42 ppb de ³He, donde el mapa marca 9,9 ppb (unas 2,2 veces). Con el TiO₂ medido en el suelo, el mapa marcaría 4,8 ppb; su helio sigue a la ilmenita, no a un viento solar adicional en la cara oculta.
+- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 a 892. https://doi.org/10.1038/s41561-026-02042-w. Suelo del Chang'e-6: 4,42 ppb de ³He, donde el mapa marca {{s.ce6.c}} ppb (unas {{s.ce6.ratio}} veces). Con el TiO₂ medido en el suelo, el mapa marcaría {{s.ce6.cf}} ppb; su helio sigue a la ilmenita, no a un viento solar adicional en la cara oculta.
 - **S48** GeekWire (2026). Interlune helium-3 Cold Capture. https://www.geekwire.com/2026/interlune-helium-3-cold-capture-moon/. Reportaje: los primeros envíos de helio-3 de Interlune probablemente procederán de helio terrestre.
 - **S25** Ding, C. et al. (2023). *IEEE JSTARS* 16, 2764 a 2776. https://doi.org/10.1109/JSTARS.2023.3253499. La ilmenita retiene de 10 a 100 veces más helio que el piroxeno, el olivino o la plagioclasa; de 0,083 a 0,114 g/m² en el lugar del Chang'e-3.
-- **E1** Nuestros cálculos, a partir de la revisión de ingeniería: suelo que hay que excavar = 1 g ÷ (C × 10⁻⁹ × 0,69), donde 0,69 es la recuperación total (90 % del helio retenido con el polvo fino, 85 % liberado a 700 °C, 90 % capturado). Eso da unas 130 t con 11 ppb y 72 t con 20 ppb, en línea con S22. Helio-3 por km² hasta 3 m = C × 10⁻⁹ × 1660 kg/m³ × 3 m × 10⁶ m², unos 5 kg por ppb: unos 50 kg con 10 ppb y 100 kg con 20 ppb. Un gramo de ³He libera unos 163 MWh de calor en la fusión D-³He (18,35 MeV por reacción); el carbón, con unos 24 MJ/kg, da el mismo calor con unas 24 t. "Unas tres veces más caliente": la fusión D-T funciona mejor cerca de 20 keV, y la D-³He cerca de 60 keV (NASA, https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf).
+- **E1** Nuestros cálculos, a partir de la revisión de ingeniería: suelo que hay que excavar = 1 g ÷ (C × 10⁻⁹ × 0,69), donde 0,69 es la recuperación total (90 % del helio retenido con el polvo fino, 85 % liberado a 700 °C, 90 % capturado). Eso da unas {{dig.tranq}} t con {{med.tranq0}} ppb y 72 t con 20 ppb, en línea con S22. Helio-3 por km² hasta 3 m = C × 10⁻⁹ × 1660 kg/m³ × 3 m × 10⁶ m², unos 5 kg por ppb: unos 50 kg con 10 ppb y 100 kg con 20 ppb. Un gramo de ³He libera unos 163 MWh de calor en la fusión D-³He (18,35 MeV por reacción); el carbón, con unos 24 MJ/kg, da el mismo calor con unas 24 t. "Unas tres veces más caliente": la fusión D-T funciona mejor cerca de 20 keV, y la D-³He cerca de 60 keV (NASA, https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf).

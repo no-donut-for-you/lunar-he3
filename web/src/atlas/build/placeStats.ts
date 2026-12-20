@@ -6,7 +6,7 @@ import { GROUND_GRIDS } from '../layers';
 import { HE3_MAX_LAT } from '../reading';
 import type { GridLayer, Manifest, PlaceValue, Site } from '../types';
 
-/** Build-time reads of the LHA-1.1 grids (Node only): the same area means the browser computes, without its 6 MB download. */
+/** Build-time reads of the published grids (Node only): the same area means the browser computes, without its 6 MB download. */
 const DIR = join(process.cwd(), 'public', 'grids');
 let cache: { manifest: Manifest; grids: Record<string, Int16Array> } | null = null;
 
@@ -32,6 +32,13 @@ export function placeValues(sites: Site[]): PlaceValue[] {
     return l && g ? regionStats(l, g, s, s.radiusKm, HE3_MAX_LAT)?.mean ?? null : null;
   };
   return sites.map((s) => ({ id: s.id, he3: mean('he3', s), low: mean('he3_low', s), high: mean('he3_high', s) }));
+}
+
+/** He-3 central, low and high as area means over any circle (the scoreboard's "now" column). */
+export function circleValues(at: { lat: number; lon: number }, radiusKm: number) {
+  const { manifest, grids } = load();
+  const mean = (id: string) => { const l = manifest.layers[id], g = grids[id]; return l && g ? regionStats(l, g, at, radiusKm, HE3_MAX_LAT)?.mean ?? null : null; };
+  return { central: mean('he3'), low: mean('he3_low'), high: mean('he3_high') };
 }
 
 /** Area-weighted median of the He-3 map below 70 degrees: what a typical patch of soil reads. */

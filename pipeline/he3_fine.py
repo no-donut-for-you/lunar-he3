@@ -1,11 +1,11 @@
-"""he3_fine: the LHA-1.1 model, unchanged, on native 400 m WAC TiO2 over the near-side maria box.
+"""he3_fine: the LHA-1.2 model, unchanged, on native 400 m WAC TiO2 over the near-side maria box.
 
 Inputs per 1/76 deg pixel (research/he3-fine.md):
 - WAC TiO2 at its native 76 ppd (Sato et al. 2017 tiles, no averaging), values outside 0-40 wt% = no data;
-- the WAC/Lunar Prospector blend weight of LHA-1.1 (built at 16 ppd, Gaussian sigma 0.25 deg), bilinear;
-- smoothed Lunar Prospector TiO2 (same 0.5 deg raster as LHA-1.1), bilinear;
+- the WAC/Lunar Prospector blend weight of the 0.25 deg model (built at 16 ppd, Gaussian sigma 0.25 deg), bilinear;
+- smoothed Lunar Prospector TiO2 (same 0.5 deg raster as the 0.25 deg model), bilinear;
 - fluence Fn evaluated analytically at each pixel centre; calibration read from he3_calibration.json.
-Writes data/cog/he3_fine{,_low,_high,_quality}.tif, tiles/he3_fine z4-6 and manifest["he3_fine"].
+Writes data/cog/he3_fine{,_low,_high,_alt_a,_quality}.tif, tiles/he3_fine z4-6 and manifest["he3_fine"].
 """
 import json
 import numpy as np
@@ -19,7 +19,7 @@ from .ramps import gdaldem_file
 PPD = 76                                  # WAC TiO2 native: 398.99 m = 1/76 deg on the 1737.4 km sphere
 BOX = (-90, -60, 90, 60)                  # west, south, east, north
 ZOOMS = (4, 6)                            # z6 = 91 ppd, the first level finer than the source
-OUTPUTS = ("he3_fine", "he3_fine_low", "he3_fine_high", "he3_fine_quality")
+OUTPUTS = ("he3_fine", "he3_fine_low", "he3_fine_high", "he3_fine_alt_a", "he3_fine_quality")
 VALUE = {k: WORK / f"{k}_{PPD}.tif" for k in OUTPUTS}
 MANIFEST = GRIDS / "manifest.json"
 ROWS = 760                                # 10 deg strips
@@ -44,7 +44,7 @@ def wac_native():
 
 
 def blend_weight():
-    """WAC share of the blend exactly as LHA-1.1 builds it at 16 ppd, then bilinear to the box."""
+    """WAC share of the blend exactly as the 0.25 deg model builds it at 16 ppd, then bilinear to the box."""
     src = WORK / "he3_fine_wac_weight_16.tif"
     if not done(src, he3.__file__, WORK / "tio2_64.tif"):
         lat = (90 - (np.arange(180 * he3.PPD) + 0.5) / he3.PPD)[:, None]

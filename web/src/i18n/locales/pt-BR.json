@@ -65,7 +65,7 @@
       "title": "Em três números",
       "lead": "Todo número no Helunar vem com sua faixa e sua fonte, para você julgar.",
       "he3Value": "Cerca de {n} t",
-      "he3Label": "de hélio-3 nos 3 m superiores da Lua",
+      "he3Label": "de hélio-3 nos 3 m superiores da Lua, abaixo de 70° de latitude",
       "he3Range": "Faixa de {low} a {high} t",
       "ppbValue": "{low} a {high} ppb",
       "ppbLabel": "nas planícies escuras mais ricas, mediana da nossa estimativa",
@@ -172,7 +172,7 @@
     "hover": "Sob o cursor",
     "hoverPolar": "Sem estimativa acima de 70° de latitude",
     "clickReport": "clique para ver o relatório",
-    "medianSoil": "{v} mediana do mapa, Lua inteira",
+    "medianSoil": "{v} mediana do mapa, Lua abaixo de 70°",
     "poleNote": "Acima de {lat}° de latitude: sem estimativa.",
     "whole": "Lua inteira",
     "nextRichest": "Próximo mais rico: {name}",
@@ -593,7 +593,7 @@
     "mission": "Um atlas aberto do hélio-3 na Lua: onde pode estar, quanto há e o que seria preciso para obtê-lo.",
     "explore": "Explorar",
     "sources": "Dados e créditos",
-    "license": "Dados CC BY 4.0 · Modelo LHA-1.1",
+    "license": "Dados CC BY 4.0 · Modelo {{model}}",
     "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO e pesquisas publicadas.",
     "analytics": "Usamos o Google Analytics para contar visitas e ver quais páginas as pessoas usam."
   },
@@ -656,7 +656,7 @@
     "aristarchus": {
       "name": "Planalto de Aristarco",
       "iau": "Aristarchus",
-      "blurb": "Um dos pontos mais brilhantes da Lua, uma cratera recente em terreno vulcânico. O mapa mostra cerca de 7,4 ppb aqui, mas o valor deve estar alto demais: boa parte do titânio fica em vidro vulcânico, que retém mal o hélio, e o material claro e recente lançado pela cratera teve pouco tempo para acumulá-lo. O mapa de titânio não distingue esses casos."
+      "blurb": "Um dos pontos mais brilhantes da Lua, uma cratera recente em terreno vulcânico. O mapa mostra cerca de {{place.aristarchus}} ppb aqui, mas o valor deve estar alto demais: boa parte do titânio fica em vidro vulcânico, que retém mal o hélio, e o material claro e recente lançado pela cratera teve pouco tempo para acumulá-lo. O mapa de titânio não distingue esses casos."
     },
     "tycho": {
       "name": "Cratera Tycho",
@@ -721,7 +721,7 @@
     "change6": {
       "name": "Local de pouso da Chang'e-6",
       "iau": "bacia Apollo",
-      "blurb": "O primeiro solo do lado oculto, coletado em 2024. O mapa não foi calibrado com ele e dá cerca de 2,2 vezes o hélio-3 medido."
+      "blurb": "O primeiro solo do lado oculto, coletado em 2024. O mapa não foi calibrado com ele e dá cerca de {{s.ce6.ratio}} vezes o hélio-3 medido."
     },
     "reinergamma": {
       "name": "Reiner Gamma (pouso planejado da IM-3)",
@@ -761,7 +761,7 @@
     "who": "Quem faz isto",
     "whoBody": "O Helunar é um projeto aberto e independente. Não é dirigido por nenhuma agência espacial, universidade ou empresa. O método e os dados são abertos, então você pode conferir cada número.",
     "changes": "Registro de mudanças",
-    "changesBody": "O modelo LHA-1.1 (19 de dezembro de 2026) é calibrado com os próprios dados de titânio do mapa, usa o Lunar Prospector onde o mapa de titânio feito em órbita não enxerga valores baixos e esconde o mapa acima de 70° de latitude, onde o modelo não afirma nada. O LHA-1.0, do mesmo dia, foi a primeira versão.",
+    "changesBody": "O modelo {{model}} ({{modelDate}}) segue só o titânio: a versão que também dava mais vento solar ao lado oculto, o mapa central do {{prevModel}}, é mantida como alternativa, porque o único solo do lado oculto medido até agora não a confirma. O limite inferior da faixa agora para em {{floor}} ppb, uma suposição que declaramos, e todas as camadas de hélio-3 ficam vazias acima de 70° de latitude. O {{prevModel}} ({{prevDate}}) continua disponível para download sem mudanças.",
     "changesLink": "Registro completo e downloads",
     "contactSoon": "O endereço de contato chega no lançamento."
   },
@@ -836,7 +836,7 @@
     },
     "machine": "Máquina",
     "process": "Processo",
-    "notValidated": "Não validado. Na Chang’e-6, deixada fora do ajuste, o mapa deu cerca de 2,2 vezes o hélio-3 medido. Na Chang’e-5, duas medições publicadas discordam (3,7 e 11,2 ppb); o mapa (8,3 ppb) fica entre elas.",
+    "notValidated": "Não validado. Na Chang’e-6, deixada fora do ajuste, o mapa dá cerca de {{s.ce6.ratio}} vezes o hélio-3 medido. Na Chang’e-5, duas medições publicadas discordam (3,7 e 11,2 ppb); o mapa ({{s.ce5.c}} ppb) fica entre elas.",
     "unconstrained": "Não há estimativa de hélio-3 aqui (acima de 70° de latitude), então não há pontuação de prospecção de hélio-3.",
     "inputs": "O terreno usa declive e cobertura de rochas medidos da órbita. A profundidade do solo não pesa: o regolito modelado tem pelo menos 2,5 m em toda parte, então não distingue lugares."
   },
@@ -851,7 +851,7 @@
     "apiTitle": "Ainda não há API.",
     "api": "As grades são a API: cada valor que o atlas mostra pode ser lido destes arquivos com poucas linhas de código.",
     "files": "Arquivos",
-    "filesLead": "Cada GeoTIFF cobre a Lua inteira com 0,25° por célula. Os tamanhos são de cada arquivo; o zip tem todos.",
+    "filesLead": "Cada GeoTIFF cobre a Lua inteira com 0,25° por célula; os arquivos de hélio-3 ficam vazios acima de 70° de latitude. Os tamanhos são de cada arquivo; o zip tem todos.",
     "size": "Tamanho",
     "units": "Unidades",
     "licence": "Licença",
@@ -873,10 +873,10 @@
     "changelogEnglish": "O registro de mudanças está em inglês.",
     "changelogMissing": "O registro de mudanças aparece aqui junto com a versão.",
     "file": {
-      "he3": "Hélio-3, estimativa central (LHA-1.1)",
+      "he3": "Hélio-3, estimativa central ({{model}})",
       "he3_low": "Hélio-3, limite inferior da faixa",
       "he3_high": "Hélio-3, limite superior da faixa",
-      "he3_quality": "Qualidade da entrada do hélio-3 (0 titânio da câmera, 1 titânio do Lunar Prospector, 2 acima de 70°)",
+      "he3_quality": "Qualidade da entrada do hélio-3 (0 titânio da câmera, 1 titânio do Lunar Prospector)",
       "tio2": "Dióxido de titânio",
       "feo": "Óxido de ferro",
       "omat": "Maturidade do solo (índice de maturidade óptica)",
@@ -885,9 +885,13 @@
       "temp_max": "Temperatura máxima de dia",
       "temp_min": "Temperatura mínima de noite",
       "illumination": "Parcela do tempo ao sol (polos)",
-      "psr": "Regiões permanentemente sombreadas (polos)"
+      "psr": "Regiões permanentemente sombreadas (polos)",
+      "he3_alt_a": "Hélio-3, versão alternativa com exposição ao vento solar (a central do {{prevModel}})"
     },
-    "ldDescription": "Estimativa aberta do hélio-3 no solo lunar (modelo LHA-1.1), com a faixa baixa e alta, a qualidade da entrada e as camadas de titânio, ferro, maturidade, altura, inclinação, temperatura e luz do sol que ela usa, em grades globais GeoTIFF de 0,25°, com somas de verificação."
+    "ldDescription": "Estimativa aberta do hélio-3 no solo lunar (modelo {{model}}), com a faixa baixa e alta, uma versão alternativa, a qualidade da entrada e as camadas de titânio, ferro, maturidade, altura, inclinação, temperatura e luz do sol que ela usa, em grades globais GeoTIFF de 0,25°, com somas de verificação. As camadas de hélio-3 ficam vazias acima de 70° de latitude.",
+    "previousTitle": "Versão anterior",
+    "previous": "O {{prevModel}} ({{prevDate}}) continua aqui sem mudanças, com suas próprias somas de verificação, para que trabalhos que o citam ainda possam ser conferidos.",
+    "previousZip": "Baixar o {{prevModel}} ({size})"
   },
   "kind": {
     "measured": "Medido",
@@ -967,12 +971,12 @@
       "technical": "Técnico"
     },
     "short": {
-      "clues": "{n} pistas",
-      "cluesBody": "O titânio visto da órbita e quanto vento solar um lugar recebe",
+      "cluesBody": "O titânio visto da órbita. A exposição ao vento solar fica só numa versão alternativa",
       "sites": "{n} locais",
       "sitesBody": "Solos das Apollo e Luna usados para ajustá-lo, todos no lado visível",
       "error": "cerca de {n} ppb",
-      "errorBody": "erro típico num lugar em que não foi ajustado. Nenhuma afirmação acima de {lat}° de latitude"
+      "errorBody": "erro típico num lugar em que não foi ajustado. Nenhuma afirmação acima de {lat}° de latitude",
+      "clue1": "1 pista"
     },
     "chart": {
       "fit": "R² {r2} · erro leave-one-out {loo} ppb"
@@ -1020,7 +1024,7 @@
     "returnedTitle": "Solo trazido: previsto e medido",
     "returnedLead": "Para os nove solos usados para calibrar o mapa, cada previsão vem de um ajuste aos outros oito (deixando um de fora). Chang'e-5 e Chang'e-6 nunca foram usados para calibrar o mapa.",
     "summary": "{loo} de {looN} locais de pouso dentro da faixa (leave-one-out), {ind} de {indN} valores independentes. Erro deixando um de fora: {rmse} ppb.",
-    "rangeNote": "A faixa de um local deixado de fora é a própria faixa do mapa ali, deslocada junto com o valor central previsto sem ele. Os valores são recalculados a partir da tabela de validação do modelo {model} e reproduzem seu erro deixando um de fora, de {rmse} ppb.",
+    "rangeNote": "Cada local deixado de fora recebe a faixa de um ajuste aos outros oito, com as larguras também reajustadas: o mesmo teste que decidiu o modelo {model}. Erro deixando um de fora da estimativa central: {rmse} ppb.",
     "registeredTitle": "Registradas em {date}, modelo {model}",
     "registeredLead": "Nossos valores para as próximas missões, fixados antes do pouso. Nunca serão editados, só avaliados quando o solo da área for medido. Um modelo novo acrescenta entradas; nunca substitui estas.",
     "col": {
@@ -1034,7 +1038,8 @@
       "value": "Nosso valor",
       "measures": "Mede hélio-3?",
       "score": "Como será avaliada",
-      "source": "Fontes"
+      "source": "Fontes",
+      "now": "{model} hoje"
     },
     "test": {
       "loo": "Deixado fora do ajuste",
@@ -1068,7 +1073,8 @@
       "change8": "Região do polo sul",
       "chandrayaan4": "Polo sul, perto do Mons Mouton (local MM-4, cerca de 84° S)",
       "lupex": "Polo sul, crista entre as crateras Shackleton e de Gerlache"
-    }
+    },
+    "nowNote": "o mapa atual, só para comparação; o valor congelado do {frozen} acima é o que vale na avaliação"
   },
   "place": {
     "listTitle": "Lugares com página própria",

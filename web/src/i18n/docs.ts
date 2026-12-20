@@ -1,10 +1,13 @@
 import { getEntry } from 'astro:content';
 import type { Locale } from './config';
 import { bareUrlText } from '@/lib/urlText';
+import { fillDeep, fillModel } from '@/lib/modelNumbers';
 
-/** A content doc in the locale, falling back to English. Bare URL links read without the scheme. */
+/** A content doc in the locale, falling back to English. Bare URL links read without the scheme; {{model numbers}} come
+ * from the grids manifest (lib/modelNumbers), in the locale's number format. Returns a copy: the cached entry keeps its tokens. */
 export async function getDoc(locale: Locale, id: string) {
   const doc = (await getEntry('docs', `${locale.path}/${id}`)) ?? (await getEntry('docs', `en/${id}`));
-  if (doc?.rendered?.html) doc.rendered.html = bareUrlText(doc.rendered.html);
-  return doc;
+  if (!doc) return doc;
+  const html = doc.rendered?.html ? bareUrlText(fillModel(doc.rendered.html, locale.code)) : doc.rendered?.html;
+  return { ...doc, data: fillDeep(doc.data, locale.code), rendered: doc.rendered && { ...doc.rendered, html: html ?? '' } };
 }

@@ -3,7 +3,7 @@ id: story
 title: "달의 헬륨-3: 아홉 단계로 보는 이야기"
 lang: ko
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 # view.layer: he3 | tio2 | basemap | illumination. view.zoom: 1 (whole globe) to 2.4 (closest).
 # lat/lon are camera targets in degrees, east positive.
 chapters:
@@ -67,11 +67,11 @@ chapters:
     title: "가장 좋은 곳은 어디일까"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
-      value: "약 10에서 11 ppb"
-      label: "티타늄이 가장 풍부한 평원(고요의 바다, 폭풍의 대양 서부)에서 Helunar 중심 추정값의 중앙값. 몇몇 지점은 어떤 시료보다도 높은 18 ppb를 넘으며, 각 지점의 범위는 이보다 넓습니다. 폭풍의 대양 서부에서 측정된 유일한 흙인 창어 5호 흙은 한 연구에서 3.7 ppb, 다른 연구에서 11.2 ppb였습니다"
+      value: "약 {{med.proc0}}에서 {{med.tranq0}} ppb"
+      label: "티타늄이 가장 풍부한 평원(폭풍의 대양 서부, 고요의 바다)에서 Helunar 중심 추정값의 중앙값. 몇몇 지점은 어떤 시료보다도 높은 18 ppb를 넘으며, 각 지점의 범위는 이보다 넓습니다. 폭풍의 대양 서부에서 측정된 유일한 흙인 창어 5호 흙은 한 연구에서 3.7 ppb, 다른 연구에서 11.2 ppb였습니다"
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
-      short: "10에서 11 ppb"
+      short: "{{med.proc0}}에서 {{med.tranq0}} ppb"
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -79,13 +79,16 @@ chapters:
       measured: "아폴로 11호 토양"
     map: { site: procellarum }
     body: >
-      티타늄과 태양풍을 함께 고려하면 달 앞면의 어두운 평원 두 곳이 두드러집니다.
-      아폴로 11호가 착륙한 고요의 바다와 거대한 폭풍의 대양입니다. Helunar 모델에서는
-      뒷면이 태양풍을 더 많이 받습니다. 앞면은 매달 며칠 동안 지구의 자기꼬리에
-      가려지기 때문입니다. 하지만 지금까지 측정된 유일한 뒷면 흙인 창어 6호 흙은
-      헬륨이 오히려 광물 일메나이트를 따른다는 점을 시사하므로, 이는 확인된 것이
-      아닙니다. 또
-      뒷면에는 티타늄이 풍부한 평원이 거의 없어, 고지대 값은 약 1.6 ppb에 그칩니다.
+      티타늄을 따라가면 달 앞면의 어두운 평원 두 곳이 두드러집니다.
+      아폴로 11호가 착륙한 고요의 바다와 거대한 폭풍의 대양입니다. Helunar 지도는 이제
+      티타늄만으로 헬륨-3를 읽습니다. 이전 버전은 뒷면에 태양풍을 더 주기도 했습니다.
+      앞면은 매달 며칠 동안 지구의 자기꼬리에 가려지기 때문입니다. 하지만 지금까지
+      측정된 유일한 뒷면 흙인 창어 6호 흙은 일메나이트에 비례하는 헬륨을 담고 있어,
+      그 버전은 대안으로만 남겨 둡니다. 뒷면에는 티타늄이 풍부한 평원이 거의 없어,
+      고지대 값은 약 {{med.far}} ppb에 그칩니다. 한계는 두 가지 남아 있습니다. 지도를 맞춘
+      흙은 모두 적도에서 27° 이내에서 왔으므로, 그보다 북쪽이나 남쪽은 아무것도
+      검증되지 않았습니다. 그리고 범위가 가장 낮은 값에 닿는 곳에서, 맨 아래인
+      {{floor}} ppb는 측정값이 아니라 Helunar의 가정입니다.
 
   - id: how-much
     title: "얼마나 있을까"
@@ -99,13 +102,15 @@ chapters:
       ref: inventory
       format: "{n}톤"
       unit: "톤"
-      caption: "달 전체 표층 3 m의 헬륨-3, 중앙 추정값"
+      caption: "위도 70° 아래 달의 표층 3 m 헬륨-3, 중앙 추정값"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
-      Helunar의 중심 추정값은 표층 3미터에 헬륨-3 약 42만 3천 톤이며, 범위는 약
-      6만 7천 톤에서 132만 톤입니다. 그중 약 61%는 티타늄이 적은 흙, 주로 고지대에
-      있으며, 이곳의 추정값은 단 9곳에 맞춘 결과에 기대고 있습니다. 달 전체에 대해
+      Helunar의 중심 추정값은 위도 70° 아래 달의 표층 3미터에 헬륨-3 약 {{t.central}}톤이며,
+      범위는 약 {{t.low}}톤에서 {{t.high}}톤입니다. 그중 약 {{highland}}%는 티타늄이 적은 흙,
+      주로 고지대에 있으며, 이곳의 추정값은 단 {{fitN}}곳에 맞춘 결과에 기대고 있습니다.
+      하한은 Helunar가 가정한 맨 아래 값에 기댑니다. 더 낮은 값을 쓰면 약
+      {{t.lowFloorAlt}}톤이 됩니다. 달 전체에 대해
       발표된 추정값은 약 65만 톤에서 약 250만 톤까지입니다. 차이가 큰 주된 이유는
       연구마다 흙의 깊이와 밀도, 그리고 고지대의 헬륨 양을 다르게 가정하기
       때문입니다. 어느 쪽이든 헬륨-3는 아주 얇게 퍼져 있습니다. 가장 좋은 곳에서도
@@ -116,11 +121,11 @@ chapters:
     title: "어떻게 꺼낼까"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
-      value: "약 130톤"
-      label: "가장 좋은 평원의 Helunar 중앙값인 11 ppb에서 현실적인 회수율로 헬륨-3 1그램을 얻는 데 파야 하는 흙 (20 ppb에서는 약 72톤)"
+      value: "약 {{dig.tranq}}톤"
+      label: "가장 좋은 평원의 Helunar 중앙값인 {{med.tranq0}} ppb에서 현실적인 회수율로 헬륨-3 1그램을 얻는 데 파야 하는 흙 (20 ppb에서는 약 72톤)"
       sources: [M1, S22, S34, E1]
     key:
-      short: "1그램에 130톤"
+      short: "1그램에 {{dig.tranq}}톤"
       kind: modelled
     map: { site: tranquillitatis }
     body: >
@@ -179,14 +184,14 @@ chapters:
       marks: [{ value: 11.2, kind: measured, label: "Zhang 2024" }]
     map: { site: shackleton, layer: illumination }
     body: >
-      Helunar 지도는 단 9곳의 흙으로 맞춘 추정값입니다. 맞추는 데 쓰지 않은 곳에서는 약 3.3 ppb의 차이를 예상해야 합니다. 맞춤에 넣지 않은 중국 시료와의 비교 결과는 엇갈립니다. 창어 6호에서 지도는 측정값의 약 2.2배를 보이는데, 주로 궤도에서 본 티타늄이 흙보다 높기 때문입니다. 창어 5호는 두 연구 결과가 서로 다르며(3.7 ppb와 11.2 ppb), 지도의 8.3 ppb는 그 사이에 있습니다. 지도에서 가장 풍부한 곳들은 시료를 채취한 적이 없습니다. 지구로 오는 동안 시료에서 헬륨이 일부 빠져나갔을 수 있어, 실제 값은 더 높을 수도 있습니다. 매우 추운 극지방이 헬륨을 얼마나 간직하는지는 아무도 모르기 때문에, 지도는 극지방을 "제약되지 않음"으로 표시합니다. 그리고 채굴이 수익을 낼 수 있다는 것을 보여 준 사람은 아직 없습니다.
+      Helunar 지도는 단 {{fitN}}곳의 흙으로 맞춘 추정값입니다. 맞추는 데 쓰지 않은 곳에서는 약 {{looB1}} ppb의 차이를 예상해야 합니다. 지도가 보지 못한 지점으로 검증하면, 범위 안에 든 것은 착륙 지점 {{cov.calN}}곳 중 {{cov.cal}}곳, 맞춤에 넣지 않은 중국 흙 {{cov.indN}}곳 중 {{cov.ind}}곳이었습니다. 창어 6호에서 지도는 측정값의 약 {{s.ce6.ratio}}배를 보이는데, 주로 궤도에서 본 티타늄이 흙보다 높기 때문입니다. 창어 5호는 두 연구 결과가 서로 다르며(3.7 ppb와 11.2 ppb), 지도의 {{s.ce5.c}} ppb는 그 사이에 있습니다. 지도에서 가장 풍부한 곳들은 시료를 채취한 적이 없습니다. 지구로 오는 동안 시료에서 헬륨이 일부 빠져나갔을 수 있어, 실제 값은 더 높을 수도 있습니다. 매우 추운 극지방이 헬륨을 얼마나 간직하는지는 아무도 모르기 때문에, 지도는 위도 70° 이상에 아무것도 표시하지 않습니다. 그리고 채굴이 수익을 낼 수 있다는 것을 보여 준 사람은 아직 없습니다.
 ---
 
 # 출처
 
 각 단원의 `sources` 목록은 그 단원의 수치와 본문의 모든 숫자를 뒷받침합니다.
 
-- **M1** Helunar 모델 LHA-1.1. 공식, 입력 자료, 9곳 기준 보정과 범위는 "지도를 만드는 방법"을 참고하세요. 중앙값: 고요의 바다 11.3 ppb, 폭풍의 대양 서부 10.3 ppb, 뒷면 고지대 1.6 ppb. 1,660 kg/m³ 기준 표층 3 m의 전체 양은 중심 약 423,000 t, 하한 67,000 t, 상한 1,320,000 t. 중심 전체 양의 약 61%는 티타늄이 적은(대부분 고지대) 셀에 있으며 9개 지점 맞춤의 절편에 기댐(leave-one-out 범위에서 241,000에서 685,000 t). 약 1%는 이 지도가 어떤 주장도 하지 않는 위도 70° 이상에 있음(이를 빼면 중심 약 419,000 t). 측정된 전체 흙 최고값인 18 ppb를 넘는 곳은 작은 지점 몇 곳뿐입니다.
+- **M1** Helunar 모델 {{model}}. 공식, 입력 자료, {{fitN}}곳 기준 보정과 범위는 "지도를 만드는 방법"을 참고하세요. 중앙값: 고요의 바다 {{med.tranq}} ppb, 폭풍의 대양 서부 {{med.proc}} ppb, 뒷면 고지대 {{med.far}} ppb. 1,660 kg/m³ 기준 위도 70° 아래 달의 표층 3 m 전체 양은 중심 약 {{t.central}} t, 하한 {{t.low}} t, 상한 {{t.high}} t. 중심 전체 양의 약 {{highland}}%는 티타늄이 적은(대부분 고지대) 셀에 있으며 {{fitN}}개 지점 맞춤의 절편에 기댐(leave-one-out 범위에서 {{t.icptLow}}에서 {{t.icptHigh}} t). 하한 전체 양은 가정인 {{floor}} ppb 하한값에 기댐(하한 전체 양의 {{floorShare}}%, 하한값이 {{floorAlt}} ppb이면 {{t.lowFloorAlt}} t). 하나 빼기 교차 검증: 착륙 지점 {{cov.calN}}곳 중 {{cov.cal}}곳이 범위 안, 독립 지점 {{cov.indN}}곳 중 {{cov.ind}}곳이 범위 안(창어 5호는 발표된 두 값의 폭으로 한 번만 셈). 측정된 전체 흙 최고값인 18 ppb를 넘는 곳은 작은 지점 몇 곳뿐입니다. 이전 모델 {{prevModel}}은 달 전체에 대해 약 {{p.t.central}} t을 제시했습니다(방법 페이지, 13절).
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 to 167. https://doi.org/10.1177/0309133314567585. 사용한 내용: 시추 코어의 2에서 3 m 일정 농도 분포, 가장 풍부한 월해에서 약 0.10 g/m² (3 m 깊이, 200만 km²에 2 × 10⁸ kg), 효율 50%에서 2040년 예상 세계 전력(40,000 TWh)의 10%에 연간 500 km², 태양풍 He/H 약 0.04, 시료 손실 최대 40% 가능성.
 - **S2** Fegley, B. and Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. In *Resources of Near-Earth Space*, University of Arizona Press. S1을 통해 인용. 아폴로와 루나 흙의 평균 4.2 ± 3.4 ppb (Ding et al. 2023은 아폴로 평균 3.59 ppb 제시).
 - **S3** Coplan, Ogilvie, Bochsler, Geiss. The relative abundance of ³He⁺⁺ in the solar wind. ISEE-3 우주선 자료(1978년부터 1981년까지): 태양풍 ³He/⁴He 약 4.3 × 10⁻⁴로, 아폴로 포일 측정과 잘 맞음. NASA 기술 보고서: https://ntrs.nasa.gov/citations/19840005043. Ulysses 데이터는 약 3.75 × 10⁻⁴, 창어 5호 흙은 4.02 × 10⁻⁴ (방법 페이지의 S32).
@@ -197,9 +202,9 @@ chapters:
 - **S34** Sviatoslavsky, I. N. (1992). Lunar He-3 mining: improvements on the design of the UW Mark II lunar miner. WCSAR-TR-AR3-9201-2, University of Wisconsin. https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/wcsar9201-2.pdf. 700 °C에서 ³He의 80에서 90% 방출 (Gibson 1971).
 - **S50** Heber, V. S. et al. (2009). Noble gas composition of the solar wind as collected by the Genesis mission. *Geochimica et Cosmochimica Acta* 73, 7414 to 7432. https://doi.org/10.1016/j.gca.2009.09.013. 태양풍 ³He/⁴He (4.64 ± 0.09) × 10⁻⁴, 약 2,200개 중 1개.
 - **S23** Slyuta, E. N., Abdrakhimov, A. M. and Galimov, E. M. (2007). LPSC XXXVIII, abstract 2175. https://www.lpi.usra.edu/meetings/lpsc2007/pdf/2175.pdf. 아폴로 11, 12, 14, 15, 16, 17호와 루나 16, 20, 24호 지점의 헬륨-3 값, 전체 약 247만 t.
-- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. 창어 5호 흙: ³He 3.74 ppb, 지도는 그곳에서 8.3 ppb.
+- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. 창어 5호 흙: ³He 3.74 ppb, 지도는 그곳에서 {{s.ce5.c}} ppb.
 - **S49** Zhang, X., Su, F., Avice, G., Stuart, F. M. et al. (2024). *Earth and Planetary Science Letters* 637, 118725. https://doi.org/10.1016/j.epsl.2024.118725. 다른 채취분을 같은 방법으로 측정한 두 번째 창어 5호 흙: ³He 11.2 ppb.
-- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 to 892. https://doi.org/10.1038/s41561-026-02042-w. 창어 6호 흙: ³He 4.42 ppb, 지도는 그곳에서 9.9 ppb(약 2.2배). 흙에서 측정한 TiO₂를 쓰면 지도는 4.8 ppb가 됨. 이 흙의 헬륨은 뒷면의 추가 태양풍이 아니라 일메나이트를 따름.
+- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 to 892. https://doi.org/10.1038/s41561-026-02042-w. 창어 6호 흙: ³He 4.42 ppb, 지도는 그곳에서 {{s.ce6.c}} ppb(약 {{s.ce6.ratio}}배). 흙에서 측정한 TiO₂를 쓰면 지도는 {{s.ce6.cf}} ppb가 됨. 이 흙의 헬륨은 뒷면의 추가 태양풍이 아니라 일메나이트를 따름.
 - **S48** GeekWire (2026). Interlune helium-3 Cold Capture. https://www.geekwire.com/2026/interlune-helium-3-cold-capture-moon/. Interlune의 첫 헬륨-3 출하분은 지구 헬륨에서 나올 가능성이 크다는 보도입니다.
 - **S25** Ding, C. et al. (2023). *IEEE JSTARS* 16, 2764 to 2776. https://doi.org/10.1109/JSTARS.2023.3253499. 일메나이트는 휘석, 감람석, 사장석보다 헬륨을 10에서 100배 더 잘 보존, 창어 3호 지점에서 0.083에서 0.114 g/m².
-- **E1** 공학 검토에 따른 Helunar 자체 계산: 파야 할 흙 = 1 g ÷ (C × 10⁻⁹ × 0.69). 0.69는 전체 회수율입니다 (헬륨의 90%가 고운 먼지와 함께 남고, 700 °C에서 85%가 방출되며, 90%를 포집). 11 ppb에서 약 130 t, 20 ppb에서 72 t으로 S22와 일치합니다. 3 m 깊이까지 km²당 헬륨-3 = C × 10⁻⁹ × 1,660 kg/m³ × 3 m × 10⁶ m², ppb당 약 5 kg: 10 ppb에서 약 50 kg, 20 ppb에서 100 kg. ³He 1그램은 D-³He 핵융합(반응당 18.35 MeV)에서 약 163 MWh의 열을 내며, 약 24 MJ/kg인 석탄으로는 약 24 t에서 같은 열이 나옵니다. "약 세 배 뜨거운": D-T 핵융합은 약 20 keV, D-³He는 약 60 keV에서 가장 잘 일어납니다 (NASA, https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf).
+- **E1** 공학 검토에 따른 Helunar 자체 계산: 파야 할 흙 = 1 g ÷ (C × 10⁻⁹ × 0.69). 0.69는 전체 회수율입니다 (헬륨의 90%가 고운 먼지와 함께 남고, 700 °C에서 85%가 방출되며, 90%를 포집). {{med.tranq0}} ppb에서 약 {{dig.tranq}} t, 20 ppb에서 72 t으로 S22와 일치합니다. 3 m 깊이까지 km²당 헬륨-3 = C × 10⁻⁹ × 1,660 kg/m³ × 3 m × 10⁶ m², ppb당 약 5 kg: 10 ppb에서 약 50 kg, 20 ppb에서 100 kg. ³He 1그램은 D-³He 핵융합(반응당 18.35 MeV)에서 약 163 MWh의 열을 내며, 약 24 MJ/kg인 석탄으로는 약 24 t에서 같은 열이 나옵니다. "약 세 배 뜨거운": D-T 핵융합은 약 20 keV, D-³He는 약 60 keV에서 가장 잘 일어납니다 (NASA, https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf).

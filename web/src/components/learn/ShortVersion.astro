@@ -8,7 +8,7 @@ const { t, locale } = Astro.props;
 const f = calibrationFacts();
 const n1 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 });
 const items = [
-  { value: t('method.short.clues', { n: 2 }), body: t('method.short.cluesBody') },
+  { value: t('method.short.clue1'), body: t('method.short.cluesBody') },
   { value: t('method.short.sites', { n: f.n }), body: t('method.short.sitesBody') },
   { value: t('method.short.error', { n: n1.format(f.loo) }), body: t('method.short.errorBody', { lat: f.maxLat }) },
 ];

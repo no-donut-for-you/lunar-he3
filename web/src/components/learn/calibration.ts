@@ -11,7 +11,8 @@ interface Site {
   name: string; measured: number; measuredLow?: number; measuredHigh?: number; modelled: number; low: number; high: number;
   independent?: boolean; authors?: string; year?: number; measuredHighSource?: string;
 }
-interface He3 { validation?: Site[]; fit?: { n?: number; A?: { r2?: number; looRmse?: number } }; he3UnconstrainedAboveLat?: number }
+interface Fit { r2?: number; looRmse?: number }
+interface He3 { validation?: Site[]; fit?: { n?: number; A?: Fit; B?: Fit }; he3UnconstrainedAboveLat?: number }
 
 const he3 = () => (manifest().layers?.he3 ?? {}) as He3;
 
@@ -48,8 +49,9 @@ export function calibrationFacts() {
   const ce6 = v.find((s) => /6$/.test(s.name) && s.independent);
   return {
     n: h.fit?.n ?? v.filter((s) => !s.independent).length,
-    loo: h.fit?.A?.looRmse ?? 0,
-    r2: h.fit?.A?.r2 ?? 0,
+    // The central map is B since LHA-1.2 (A, with the fluence term, is the declared alternative).
+    loo: h.fit?.B?.looRmse ?? 0,
+    r2: h.fit?.B?.r2 ?? 0,
     ratio: ce6 ? ce6.modelled / ce6.measured : 0,
     maxLat: h.he3UnconstrainedAboveLat ?? 70,
   };

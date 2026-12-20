@@ -12,15 +12,16 @@ from .config import DATA, GRIDS, WORK
 from .sources import SOURCES
 
 gdal.UseExceptions()
-PUBLIC = ["he3", "he3_low", "he3_high", "he3_quality", "tio2", "feo", "omat", "elevation", "slope",
+PUBLIC = ["he3", "he3_low", "he3_high", "he3_alt_a", "he3_quality", "tio2", "feo", "omat", "elevation", "slope",
           "temp_max", "temp_min", "illumination", "psr"]
 DOCS = Path(__file__).parent / "release_docs"
 CRS = "IAU_2015:30100"
 # Release id and date of this package. A documentation-only release keeps the model id (he3_model.VERSION),
 # the folder lha-<model> and byte-identical GeoTIFFs and grids; only README, CHANGELOG, CITATION.cff and sums change.
-RELEASE = "LHA-1.1.1"
+RELEASE = "LHA-1.2"
+CFF_VERSION = "1.2.0"
 DATE = "2026-12-20"
-MODEL_DATE = "2026-12-19"
+MODEL_DATE = he3_model.DATE
 LICENCE = {"wac": "NASA PDS, public domain", "lola": "NASA PDS, public domain",
            "tio2": "NASA PDS, public domain", "lp": "NASA PDS, public domain",
            "illum": "NASA PDS (LOLA extras), public domain",
@@ -66,7 +67,7 @@ def docs(manifest, out):
         s = SOURCES.get(key, {"title": model["central"], "credit": model["credit"], "citation": "this release"})
         sources.append(f"| {', '.join(names)} | {s['title']} | {s['credit']}; {s.get('citation', '')} | {LICENCE[key]} |")
     lp = SOURCES["lp"]
-    sources.append(f"| (He-3 TiO2 input below detection and above 70 deg) | {lp['title']} | {lp['credit']}; "
+    sources.append(f"| (He-3 TiO2 input below the WAC detection limit) | {lp['title']} | {lp['credit']}; "
                    f"{lp['citation']} | {LICENCE['lp']} |")
     files = [f"| `{n}.tif` | {LAYERS[n]['title']} ({LAYERS[n]['units']}) |" for n in PUBLIC]
     inv = he3["inventory"]
@@ -76,21 +77,37 @@ def docs(manifest, out):
     ce5, ce6 = sites["Chang'e-5"], sites["Chang'e-6"]
     cf = lambda v: (f"{v['counterfactual']['modelled']} ppb ({v['counterfactual']['ratio']}x, "
                     f"{round(100 * v['counterfactual']['shareOfMissFromTio2'])}% of the miss)")
+    loo = he3["validationLoo"]
+    ev, ev11 = loo["LHA-1.2 / 11 tests"], loo["LHA-1.1 / 11 tests"]
+    ev12, ev12_11 = loo["LHA-1.2 / 12 tests"], loo["LHA-1.1 / 12 tests"]
+    fl = inv["floor"]
+    cal_in = sum(v["inside"] for v in he3["validation"] if not v["independent"])
     values = dict(
-        version=he3_model.VERSION, release=RELEASE, date=DATE, model_date=MODEL_DATE, files="\n".join(files), sources="\n".join(sources),
-        central=model["central"].split(": ", 1)[1], alt_b=model["alternatives"]["B_tio2only"],
+        version=he3_model.VERSION, release=RELEASE, cff_version=CFF_VERSION, date=DATE, model_date=MODEL_DATE,
+        files="\n".join(files), sources="\n".join(sources),
+        central=model["central"].split(": ", 1)[1], alt_a=model["alternatives"]["A_fluence"],
         alt_c=model["alternatives"]["C_ding2023"], widen=he3["rangeWidenPpb"],
         fit_a=fmt_fit(fit["A"]), fit_b=fmt_fit(fit["B"]), fit_c=fmt_fit(fit["C_ding2023"]),
-        tonnes=f"{inv['globalTonnesTop3m']:,}", tonnes_low=f"{t['low']:,}", tonnes_high=f"{t['high']:,}",
-        tonnes_no_polar=f"{inv['centralExcludingAbove70Tonnes']:,}",
-        share_polar=f"{100 * inv['shareAbove70']:.0f}%", share_highland=f"{100 * inv['shareHighland']:.0f}%",
+        tonnes=f"{t['central']:,}", tonnes_low=f"{t['low']:,}", tonnes_high=f"{t['high']:,}",
+        tonnes_alt_a=f"{inv['altATonnesTop3m']:,}",
+        floor=fl["floorPpb"], floor_alt=fl["alternative"]["floorPpb"], low_alt=f"{fl['alternative']['lowTonnesTop3m']:,}",
+        low_nofloor=f"{fl['lowWithoutFloorTonnes']:,}", floor_share=f"{100 * fl['floorShareOfLow']:.0f}%",
+        floor_area=f"{100 * fl['lowAreaAtFloorShare']:.0f}%",
+        share_highland=f"{100 * inv['shareHighland']:.0f}%",
         sens_low=f"{sens['tonnesTop3m'][0]:,}", sens_high=f"{sens['tonnesTop3m'][1]:,}",
         a_lo=sens["interceptLooRange"][0], a_hi=sens["interceptLooRange"][1],
+        cal_in=f"{cal_in} of 9", loo_cal=ev["coverageCalibrationLoo"].replace("/", " of "),
+        loo_ind=ev["coverageIndependent"].replace("/", " of "), loo_all=ev["coverage"].replace("/", " of "),
+        score=f"{ev['meanIntervalScore']:.2f}", score11=f"{ev11['meanIntervalScore']:.2f}",
+        score12=f"{ev12['meanIntervalScore']:.2f}", score12_11=f"{ev12_11['meanIntervalScore']:.2f}",
+        ind12=ev12["coverageIndependent"].replace("/", " of "),
         ce5_low=ce5["measuredLow"], ce5_high=ce5["measuredHigh"], ce5_map=round(ce5["modelled"], 1),
         ce6=ce6["measured"], ce6_map=round(ce6["modelled"], 1), ce6_ratio=round(ce6["modelled"] / ce6["measured"], 1),
-        a11_map=sites_all["Apollo 11"]["modelled"], a11_cell=f"{cell(out / 'he3.tif', 0.674, 23.473):.2f}",
+        ce6_low=ce6["low"], ce6_high=ce6["high"],
+        a11_map=sites_all["Apollo 11"]["modelled"], a11_high=sites_all["Apollo 11"]["high"],
+        a11_cell=f"{cell(out / 'he3.tif', 0.674, 23.473):.2f}",
         ce5_cf=cf(ce5), ce6_cf=cf(ce6), tailf=f"{he3_model.F_TAIL:.3f}", shield=f"{he3_model.SHIELD:.2f}",
-        nearside=f"{float(he3_model.fluence(0, 0)):.2f}",
+        nearside=f"{float(he3_model.fluence(0, 0)):.2f}", maxlat=he3_model.UNCONSTRAINED_ABOVE_LAT,
         medians=", ".join(f"{k} {v} ppb" for k, v in inv["medianPpb"].items()))
     for doc in ("README.md", "CHANGELOG.md", "CITATION.cff"):
         (out / doc).write_text(Template((DOCS / doc).read_text()).substitute(values))
@@ -98,6 +115,8 @@ def docs(manifest, out):
 
 def run():
     out = DATA / "release" / f"lha-{he3_model.VERSION.split('-')[1].lower()}"
+    # Only this release's own folder is ever replaced; earlier releases (lha-1.1, ...) stay byte-identical.
+    assert out.parent == DATA / "release" and out.name == f"lha-{RELEASE.split('-')[1].lower()}", out
     if out.exists():
         shutil.rmtree(out)
     (out / "grids").mkdir(parents=True)

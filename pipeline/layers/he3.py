@@ -1,4 +1,4 @@
-"""He-3 layers (LHA-1.1): TiO2 composite + quality at 16 ppd, calibration, then he3_model."""
+"""He-3 layers (LHA-1.2): TiO2 composite + quality at 16 ppd, calibration, then he3_model."""
 import json
 import numpy as np
 from osgeo import gdal, osr
@@ -12,10 +12,11 @@ LP_TIO2_COL = 11            # PIXEL_INDEX, 4 bounds, AM, NEUTRON_DEN, MgO, Al2O3
 BLEND = (1.5, 2.5)          # WAC TiO2 wt%: all LP below, all WAC above (detection limit 2 wt%)
 LP_SIGMA_DEG = 2.0          # Gaussian sigma, about one Lunar Prospector bin
 W_SIGMA_DEG = 0.25          # Gaussian sigma of the WAC/LP blend weight
-OUTPUTS = ("he3", "he3_low", "he3_high", "he3_quality")
+OUTPUTS = ("he3", "he3_low", "he3_high", "he3_alt_a", "he3_quality")
 PATHS = {k: WORK / f"{k}_{PPD}.tif" for k in OUTPUTS}
 CALIBRATION = WORK / "he3_calibration.json"
-SITE_KEYS = {"he3": "modelled", "he3_low": "low", "he3_high": "high"}
+FLOOR_ALT = {f: WORK / f"he3_low_floor{str(f).replace('.', '')}_{PPD}.tif" for f in (0.0, he3_model.FLOOR_ALT_PPB)}
+SITE_KEYS = {"he3": "modelled", "he3_low": "low", "he3_high": "high", "he3_alt_a": "altA"}
 
 
 def resample(src, out, ppd=PPD):
@@ -99,7 +100,9 @@ def prepare(values):
         t, lp_weight, quality = tio2_composite(values, lat)
         cal = calibrate.fit(t, PPD)
         res = he3_model.he3_ppb(t, lp_weight, lat, lon, cal)
-        res["he3_quality"] = quality
+        res["he3_quality"] = np.where(np.broadcast_to(np.abs(lat) > he3_model.UNCONSTRAINED_ABOVE_LAT, quality.shape),
+                                      np.nan, quality).astype(np.float32)
+        cal["looValidation"] = loo_validation(t, lp_weight)
         for site in cal["sites"]:
             site["independent"] = False
         cal["sites"] += [dict(s, independent=True) for s in calibrate.INDEPENDENT]
@@ -121,7 +124,30 @@ def prepare(values):
             dst = new_like(p, ref)
             dst.GetRasterBand(1).WriteArray(res[k])
             dst = None
+        for f, p in FLOOR_ALT.items():      # floor disclosure: low without the floor and with the 0.47 ppb alternative
+            dst = new_like(p, ref)
+            dst.GetRasterBand(1).WriteArray(he3_model.he3_ppb(t, lp_weight, lat, lon, cal, floor=f)["he3_low"])
+            dst = None
     return {k: {"value": p, "display": None} for k, p in out.items()}
+
+
+def loo_validation(t, lp_weight):
+    """Nested leave-one-out test of the published range (the pre-registered gate of LHA-1.2, decisions/log.md
+    2026-12-20, amendment R1b): each calibration site refitted without itself, Chang'e-5 once as its measured
+    span 3.74 to 11.2 ppb, Chang'e-6 as a point. LHA-1.1 under the same counting for comparison."""
+    from .. import candidate_lha12 as v1, candidate_lha12_v2 as v2
+    sites = v1.site_table(t, lp_weight)
+    f_ref = float(np.mean([s["fn"] for s in sites if s["fit"]][:6]))
+    out = {"method": "nested leave-one-out: each of the 9 calibration sites predicted by a fit without it "
+                     "(coefficients and widths refitted); Chang'e-5 and Chang'e-6 never fitted. Interval score "
+                     "(Gneiting and Raftery 2007, alpha 0.1): width + 20 x distance outside",
+           "alpha": v2.v1.ALPHA}
+    for key, variant in (("LHA-1.2", v2.VARIANTS["v2 R1b"]), ("LHA-1.1", v2.VARIANTS["LHA-1.1"]),
+                         ("LHA-1.2 floor 0.47", v2.VARIANTS["v2 R1b, floor 0.47"])):
+        for n in (11, 12):
+            ev = v2.evaluate(sites, variant, n, f_ref)
+            out[f"{key} / {n} tests"] = ev
+    return out
 
 
 def counterfactual(site, lp_weight, cal):

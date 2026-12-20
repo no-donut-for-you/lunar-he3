@@ -831,33 +831,33 @@
       }
     },
     "he3": {
-      "title": "Helium-3 surface concentration (LHA-1.1, central)",
+      "title": "Helium-3 surface concentration (LHA-1.2, central)",
       "units": "ppb",
-      "note": "Values above 18 ppb are extrapolation (highest bulk sample 17.9 ppb); model unconstrained above 70 deg latitude; see he3_quality",
-      "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)",
+      "note": "Central B = a + b TiO2. Values above 18 ppb are extrapolation (highest bulk sample 17.9 ppb); no data above 70 deg latitude, where no sample constrains the model; see he3_quality",
+      "credit": "Helunar LHA-1.2, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative A after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); alternative C Ding et al. (2023)",
       "source": {
-        "title": "Helunar He-3 model LHA-1.1",
-        "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)"
+        "title": "Helunar He-3 model LHA-1.2",
+        "credit": "Helunar LHA-1.2, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative A after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); alternative C Ding et al. (2023)"
       },
       "cog": "cog/he3.tif",
       "grid": {
         "file": "he3.i16",
         "bytes": 2073600,
-        "sha256": "6a32b91920e2b6c1",
+        "sha256": "19992c33149a1c0d",
         "dtype": "int16",
         "scale": 0.01,
         "offset": 0.0,
         "nodata": -32768,
         "stats": {
-          "min": 0.0022,
-          "max": 18.335,
-          "area_weighted_mean": 2.241,
-          "valid_fraction": 1.0
+          "min": 1.2537,
+          "max": 18.5717,
+          "area_weighted_mean": 2.5322,
+          "valid_fraction": 0.7778
         },
         "lat_coverage": [
           [
-            -90.0,
-            90.0
+            -70.0,
+            70.0
           ]
         ]
       },
@@ -913,13 +913,17 @@
         "transparentBelow": 0.083333,
         "overflowAbove": 18
       },
+      "images": [
+        "images/he3_2048.webp",
+        "images/he3_1024.webp"
+      ],
       "tiles": {
         "url": "tiles/he3/{z}/{x}/{y}.webp",
         "minimumLevel": 0,
         "maximumLevel": 3
       },
       "maskAboveLat": 70,
-      "model": "LHA-1.1",
+      "model": "LHA-1.2",
       "he3UnconstrainedAboveLat": 70,
       "rangeWidenPpb": 3.34,
       "lowTiExtraPpb": 1.0,
@@ -993,12 +997,13 @@
           "tio2Map": 7.69,
           "fn": 0.675,
           "independent": false,
-          "modelled": 11.07,
+          "modelled": 11.82,
           "low": 6.28,
           "high": 15.16,
+          "altA": 11.07,
           "inside": true,
-          "residual": -4.03,
-          "residualNote": "map underestimates by 4.0 ppb (0.73x); measured value inside the map range"
+          "residual": -3.28,
+          "residualNote": "map underestimates by 3.3 ppb (0.78x); measured value inside the map range"
         },
         {
           "name": "Apollo 12",
@@ -1008,12 +1013,13 @@
           "tio2Map": 2.21,
           "fn": 0.674,
           "independent": false,
-          "modelled": 3.65,
-          "low": 0.31,
+          "modelled": 3.98,
+          "low": 0.85,
           "high": 7.42,
+          "altA": 3.65,
           "inside": true,
-          "residual": -3.45,
-          "residualNote": "map underestimates by 3.4 ppb (0.51x); measured value inside the map range"
+          "residual": -3.12,
+          "residualNote": "map underestimates by 3.1 ppb (0.56x); measured value inside the map range"
         },
         {
           "name": "Apollo 14",
@@ -1023,12 +1029,13 @@
           "tio2Map": 3.46,
           "fn": 0.661,
           "independent": false,
-          "modelled": 5.23,
-          "low": 0.74,
+          "modelled": 5.77,
+          "low": 0.85,
           "high": 10.11,
+          "altA": 5.23,
           "inside": true,
-          "residual": -0.47,
-          "residualNote": "map underestimates by 0.5 ppb (0.92x); measured value inside the map range"
+          "residual": 0.07,
+          "residualNote": "map overestimates by 0.1 ppb (1.01x); measured value inside the map range"
         },
         {
           "name": "Apollo 15",
@@ -1038,12 +1045,13 @@
           "tio2Map": 2.02,
           "fn": 0.581,
           "independent": false,
-          "modelled": 2.92,
-          "low": 0.0,
+          "modelled": 3.71,
+          "low": 0.85,
           "high": 7.94,
+          "altA": 2.92,
           "inside": true,
-          "residual": -1.48,
-          "residualNote": "map underestimates by 1.5 ppb (0.66x); measured value inside the map range"
+          "residual": -0.69,
+          "residualNote": "map underestimates by 0.7 ppb (0.84x); measured value inside the map range"
         },
         {
           "name": "Apollo 16",
@@ -1053,12 +1061,13 @@
           "tio2Map": 0.64,
           "fn": 0.651,
           "independent": false,
-          "modelled": 1.48,
-          "low": 0.0,
+          "modelled": 1.74,
+          "low": 0.85,
           "high": 6.38,
+          "altA": 1.48,
           "inside": true,
-          "residual": 0.08,
-          "residualNote": "map overestimates by 0.1 ppb (1.06x); measured value inside the map range"
+          "residual": 0.34,
+          "residualNote": "map overestimates by 0.3 ppb (1.24x); measured value inside the map range"
         },
         {
           "name": "Apollo 17",
@@ -1068,12 +1077,13 @@
           "tio2Map": 6.31,
           "fn": 0.653,
           "independent": false,
-          "modelled": 8.9,
+          "modelled": 9.86,
           "low": 4.62,
           "high": 13.39,
+          "altA": 8.9,
           "inside": true,
-          "residual": 0.9,
-          "residualNote": "map overestimates by 0.9 ppb (1.11x); measured value inside the map range"
+          "residual": 1.86,
+          "residualNote": "map overestimates by 1.9 ppb (1.23x); measured value inside the map range"
         },
         {
           "name": "Luna 16",
@@ -1083,12 +1093,13 @@
           "tio2Map": 6.3,
           "fn": 0.804,
           "independent": false,
-          "modelled": 10.93,
+          "modelled": 9.83,
           "low": 4.79,
           "high": 14.27,
+          "altA": 10.93,
           "inside": true,
-          "residual": 3.03,
-          "residualNote": "map overestimates by 3.0 ppb (1.38x); measured value inside the map range"
+          "residual": 1.93,
+          "residualNote": "map overestimates by 1.9 ppb (1.24x); measured value inside the map range"
         },
         {
           "name": "Luna 20",
@@ -1098,12 +1109,13 @@
           "tio2Map": 1.97,
           "fn": 0.803,
           "independent": false,
-          "modelled": 3.96,
-          "low": 0.0,
+          "modelled": 3.64,
+          "low": 0.85,
           "high": 8.3,
+          "altA": 3.96,
           "inside": true,
-          "residual": 0.86,
-          "residualNote": "map overestimates by 0.9 ppb (1.28x); measured value inside the map range"
+          "residual": 0.54,
+          "residualNote": "map overestimates by 0.5 ppb (1.17x); measured value inside the map range"
         },
         {
           "name": "Luna 24",
@@ -1113,12 +1125,13 @@
           "tio2Map": 3.44,
           "fn": 0.814,
           "independent": false,
-          "modelled": 6.42,
+          "modelled": 5.75,
           "low": 1.7,
           "high": 9.79,
+          "altA": 6.42,
           "inside": true,
-          "residual": 3.02,
-          "residualNote": "map overestimates by 3.0 ppb (1.89x); measured value inside the map range"
+          "residual": 2.35,
+          "residualNote": "map overestimates by 2.4 ppb (1.69x); measured value inside the map range"
         },
         {
           "name": "Chang'e-5",
@@ -1144,23 +1157,24 @@
           "sampleTio2": 5.0,
           "sampleTio2Source": "Li, C. et al. (2022) Natl Sci. Rev. 9, nwab188, doi:10.1093/nsr/nwab188, Table 1 (XRF bulk soil)",
           "independent": true,
-          "modelled": 8.34,
+          "modelled": 10.54,
           "low": 4.98,
           "high": 13.89,
+          "altA": 8.34,
           "tio2Map": 6.79,
           "inside": false,
-          "residual": 4.6,
-          "residualNote": "map overestimates by 4.6 ppb (2.23x); measured value outside the map range",
+          "residual": 6.8,
+          "residualNote": "map overestimates by 6.8 ppb (2.82x); measured value outside the map range",
           "insideMeasuredRange": true,
           "counterfactual": {
             "tio2": 5.0,
-            "modelled": 6.28,
+            "modelled": 7.98,
             "low": 2.93,
             "high": 11.33,
-            "residual": 2.54,
-            "ratio": 1.68,
+            "residual": 4.24,
+            "ratio": 2.13,
             "inside": true,
-            "shareOfMissFromTio2": 0.45
+            "shareOfMissFromTio2": 0.38
           }
         },
         {
@@ -1180,90 +1194,953 @@
           "sampleTio2": 2.7,
           "sampleTio2Source": "Li, C. et al. (2024) Natl Sci. Rev. 11, nwae328, doi:10.1093/nsr/nwae328, Table 2 (two scooped soils, 2.7 wt% each; local basalt 5.08 wt%)",
           "independent": true,
-          "modelled": 9.9,
+          "modelled": 9.57,
           "low": 4.59,
           "high": 13.24,
+          "altA": 9.9,
           "tio2Map": 6.11,
           "inside": false,
-          "residual": 5.48,
-          "residualNote": "map overestimates by 5.5 ppb (2.24x); measured value outside the map range",
+          "residual": 5.15,
+          "residualNote": "map overestimates by 5.2 ppb (2.17x); measured value outside the map range",
           "counterfactual": {
             "tio2": 2.7,
-            "modelled": 4.78,
+            "modelled": 4.69,
             "low": 0.93,
             "high": 8.13,
-            "residual": 0.36,
-            "ratio": 1.08,
+            "residual": 0.27,
+            "ratio": 1.06,
             "inside": true,
-            "shareOfMissFromTio2": 0.93
+            "shareOfMissFromTio2": 0.95
           }
         }
       ],
-      "inventory": {
-        "globalTonnesTop3m": 423327,
-        "tonnesTop3m": {
-          "low": 66632,
-          "central": 423327,
-          "high": 1323902
+      "validationLoo": {
+        "method": "nested leave-one-out: each of the 9 calibration sites predicted by a fit without it (coefficients and widths refitted); Chang'e-5 and Chang'e-6 never fitted. Interval score (Gneiting and Raftery 2007, alpha 0.1): width + 20 x distance outside",
+        "alpha": 0.1,
+        "LHA-1.2 / 11 tests": {
+          "rows": [
+            {
+              "site": "Apollo 11",
+              "measured": 15.1,
+              "central": 9.29,
+              "low": 6.22,
+              "high": 11.75,
+              "inside": false,
+              "intervalScore": 72.46,
+              "intervalScoreAlpha1/3": 25.61,
+              "intervalScoreContainSpan": 72.46
+            },
+            {
+              "site": "Apollo 12",
+              "measured": 7.1,
+              "central": 3.37,
+              "low": 0.85,
+              "high": 7.0,
+              "inside": false,
+              "intervalScore": 8.12,
+              "intervalScoreAlpha1/3": 6.74,
+              "intervalScoreContainSpan": 8.12
+            },
+            {
+              "site": "Apollo 14",
+              "measured": 5.7,
+              "central": 5.78,
+              "low": 0.85,
+              "high": 10.36,
+              "inside": true,
+              "intervalScore": 9.51,
+              "intervalScoreAlpha1/3": 9.51,
+              "intervalScoreContainSpan": 9.51
+            },
+            {
+              "site": "Apollo 15",
+              "measured": 4.4,
+              "central": 3.56,
+              "low": 0.85,
+              "high": 7.95,
+              "inside": true,
+              "intervalScore": 7.1,
+              "intervalScoreAlpha1/3": 7.1,
+              "intervalScoreContainSpan": 7.1
+            },
+            {
+              "site": "Apollo 16",
+              "measured": 1.4,
+              "central": 1.9,
+              "low": 0.85,
+              "high": 6.75,
+              "inside": true,
+              "intervalScore": 5.9,
+              "intervalScoreAlpha1/3": 5.9,
+              "intervalScoreContainSpan": 5.9
+            },
+            {
+              "site": "Apollo 17",
+              "measured": 8.0,
+              "central": 10.47,
+              "low": 4.05,
+              "high": 14.56,
+              "inside": true,
+              "intervalScore": 10.51,
+              "intervalScoreAlpha1/3": 10.51,
+              "intervalScoreContainSpan": 10.51
+            },
+            {
+              "site": "Luna 16",
+              "measured": 7.9,
+              "central": 10.46,
+              "low": 4.92,
+              "high": 15.54,
+              "inside": true,
+              "intervalScore": 10.62,
+              "intervalScoreAlpha1/3": 10.62,
+              "intervalScoreContainSpan": 10.62
+            },
+            {
+              "site": "Luna 20",
+              "measured": 3.1,
+              "central": 3.76,
+              "low": 0.85,
+              "high": 8.85,
+              "inside": true,
+              "intervalScore": 8.0,
+              "intervalScoreAlpha1/3": 8.0,
+              "intervalScoreContainSpan": 8.0
+            },
+            {
+              "site": "Luna 24",
+              "measured": 3.4,
+              "central": 6.05,
+              "low": 1.71,
+              "high": 10.33,
+              "inside": true,
+              "intervalScore": 8.61,
+              "intervalScoreAlpha1/3": 8.61,
+              "intervalScoreContainSpan": 8.61
+            },
+            {
+              "site": "Chang'e-5 (span)",
+              "measured": [
+                3.74,
+                11.2
+              ],
+              "central": 10.54,
+              "low": 4.98,
+              "high": 13.89,
+              "inside": true,
+              "intervalScore": 8.91,
+              "intervalScoreAlpha1/3": 8.91,
+              "intervalScoreContainSpan": 33.71
+            },
+            {
+              "site": "Chang'e-6",
+              "measured": 4.42,
+              "central": 9.57,
+              "low": 4.59,
+              "high": 13.24,
+              "inside": false,
+              "intervalScore": 12.0,
+              "intervalScoreAlpha1/3": 9.66,
+              "intervalScoreContainSpan": 12.0
+            }
+          ],
+          "coverage": "8/11",
+          "coverageCalibrationLoo": "7/9",
+          "coverageIndependent": "1/2",
+          "meanIntervalScore": 14.7,
+          "medianIntervalScore": 8.91,
+          "meanIntervalScoreAlpha1/3": 10.11,
+          "meanIntervalScoreContainSpan": 16.96,
+          "meanWidth": 8.14
         },
-        "centralExcludingAbove70Tonnes": 419273,
-        "shareAbove70": 0.01,
-        "shareHighland": 0.612,
+        "LHA-1.2 / 12 tests": {
+          "rows": [
+            {
+              "site": "Apollo 11",
+              "measured": 15.1,
+              "central": 9.29,
+              "low": 6.22,
+              "high": 11.75,
+              "inside": false,
+              "intervalScore": 72.46,
+              "intervalScoreAlpha1/3": 25.61,
+              "intervalScoreContainSpan": 72.46
+            },
+            {
+              "site": "Apollo 12",
+              "measured": 7.1,
+              "central": 3.37,
+              "low": 0.85,
+              "high": 7.0,
+              "inside": false,
+              "intervalScore": 8.12,
+              "intervalScoreAlpha1/3": 6.74,
+              "intervalScoreContainSpan": 8.12
+            },
+            {
+              "site": "Apollo 14",
+              "measured": 5.7,
+              "central": 5.78,
+              "low": 0.85,
+              "high": 10.36,
+              "inside": true,
+              "intervalScore": 9.51,
+              "intervalScoreAlpha1/3": 9.51,
+              "intervalScoreContainSpan": 9.51
+            },
+            {
+              "site": "Apollo 15",
+              "measured": 4.4,
+              "central": 3.56,
+              "low": 0.85,
+              "high": 7.95,
+              "inside": true,
+              "intervalScore": 7.1,
+              "intervalScoreAlpha1/3": 7.1,
+              "intervalScoreContainSpan": 7.1
+            },
+            {
+              "site": "Apollo 16",
+              "measured": 1.4,
+              "central": 1.9,
+              "low": 0.85,
+              "high": 6.75,
+              "inside": true,
+              "intervalScore": 5.9,
+              "intervalScoreAlpha1/3": 5.9,
+              "intervalScoreContainSpan": 5.9
+            },
+            {
+              "site": "Apollo 17",
+              "measured": 8.0,
+              "central": 10.47,
+              "low": 4.05,
+              "high": 14.56,
+              "inside": true,
+              "intervalScore": 10.51,
+              "intervalScoreAlpha1/3": 10.51,
+              "intervalScoreContainSpan": 10.51
+            },
+            {
+              "site": "Luna 16",
+              "measured": 7.9,
+              "central": 10.46,
+              "low": 4.92,
+              "high": 15.54,
+              "inside": true,
+              "intervalScore": 10.62,
+              "intervalScoreAlpha1/3": 10.62,
+              "intervalScoreContainSpan": 10.62
+            },
+            {
+              "site": "Luna 20",
+              "measured": 3.1,
+              "central": 3.76,
+              "low": 0.85,
+              "high": 8.85,
+              "inside": true,
+              "intervalScore": 8.0,
+              "intervalScoreAlpha1/3": 8.0,
+              "intervalScoreContainSpan": 8.0
+            },
+            {
+              "site": "Luna 24",
+              "measured": 3.4,
+              "central": 6.05,
+              "low": 1.71,
+              "high": 10.33,
+              "inside": true,
+              "intervalScore": 8.61,
+              "intervalScoreAlpha1/3": 8.61,
+              "intervalScoreContainSpan": 8.61
+            },
+            {
+              "site": "Chang'e-5",
+              "measured": 3.74,
+              "central": 10.54,
+              "low": 4.98,
+              "high": 13.89,
+              "inside": false,
+              "intervalScore": 33.71,
+              "intervalScoreAlpha1/3": 16.35,
+              "intervalScoreContainSpan": 33.71
+            },
+            {
+              "site": "Chang'e-5 (Zhang 2024)",
+              "measured": 11.2,
+              "central": 10.54,
+              "low": 4.98,
+              "high": 13.89,
+              "inside": true,
+              "intervalScore": 8.91,
+              "intervalScoreAlpha1/3": 8.91,
+              "intervalScoreContainSpan": 8.91
+            },
+            {
+              "site": "Chang'e-6",
+              "measured": 4.42,
+              "central": 9.57,
+              "low": 4.59,
+              "high": 13.24,
+              "inside": false,
+              "intervalScore": 12.0,
+              "intervalScoreAlpha1/3": 9.66,
+              "intervalScoreContainSpan": 12.0
+            }
+          ],
+          "coverage": "8/12",
+          "coverageCalibrationLoo": "7/9",
+          "coverageIndependent": "1/3",
+          "meanIntervalScore": 16.29,
+          "medianIntervalScore": 9.21,
+          "meanIntervalScoreAlpha1/3": 10.63,
+          "meanIntervalScoreContainSpan": 16.29,
+          "meanWidth": 8.2
+        },
+        "LHA-1.1 / 11 tests": {
+          "rows": [
+            {
+              "site": "Apollo 11",
+              "measured": 15.1,
+              "central": 8.35,
+              "low": 6.22,
+              "high": 11.75,
+              "inside": false,
+              "intervalScore": 72.46,
+              "intervalScoreAlpha1/3": 25.61,
+              "intervalScoreContainSpan": 72.46
+            },
+            {
+              "site": "Apollo 12",
+              "measured": 7.1,
+              "central": 3.01,
+              "low": 0.0,
+              "high": 7.0,
+              "inside": false,
+              "intervalScore": 8.97,
+              "intervalScoreAlpha1/3": 7.59,
+              "intervalScoreContainSpan": 8.97
+            },
+            {
+              "site": "Apollo 14",
+              "measured": 5.7,
+              "central": 5.17,
+              "low": 0.5,
+              "high": 10.36,
+              "inside": true,
+              "intervalScore": 9.86,
+              "intervalScoreAlpha1/3": 9.86,
+              "intervalScoreContainSpan": 9.86
+            },
+            {
+              "site": "Apollo 15",
+              "measured": 4.4,
+              "central": 2.7,
+              "low": 0.0,
+              "high": 7.95,
+              "inside": true,
+              "intervalScore": 7.95,
+              "intervalScoreAlpha1/3": 7.95,
+              "intervalScoreContainSpan": 7.95
+            },
+            {
+              "site": "Apollo 16",
+              "measured": 1.4,
+              "central": 1.51,
+              "low": 0.0,
+              "high": 6.75,
+              "inside": true,
+              "intervalScore": 6.75,
+              "intervalScoreAlpha1/3": 6.75,
+              "intervalScoreContainSpan": 6.75
+            },
+            {
+              "site": "Apollo 17",
+              "measured": 8.0,
+              "central": 9.14,
+              "low": 4.05,
+              "high": 14.56,
+              "inside": true,
+              "intervalScore": 10.51,
+              "intervalScoreAlpha1/3": 10.51,
+              "intervalScoreContainSpan": 10.51
+            },
+            {
+              "site": "Luna 16",
+              "measured": 7.9,
+              "central": 12.33,
+              "low": 4.92,
+              "high": 15.54,
+              "inside": true,
+              "intervalScore": 10.62,
+              "intervalScoreAlpha1/3": 10.62,
+              "intervalScoreContainSpan": 10.62
+            },
+            {
+              "site": "Luna 20",
+              "measured": 3.1,
+              "central": 4.24,
+              "low": 0.0,
+              "high": 8.85,
+              "inside": true,
+              "intervalScore": 8.85,
+              "intervalScoreAlpha1/3": 8.85,
+              "intervalScoreContainSpan": 8.85
+            },
+            {
+              "site": "Luna 24",
+              "measured": 3.4,
+              "central": 6.97,
+              "low": 1.71,
+              "high": 10.33,
+              "inside": true,
+              "intervalScore": 8.61,
+              "intervalScoreAlpha1/3": 8.61,
+              "intervalScoreContainSpan": 8.61
+            },
+            {
+              "site": "Chang'e-5 (span)",
+              "measured": [
+                3.74,
+                11.2
+              ],
+              "central": 8.33,
+              "low": 4.98,
+              "high": 13.89,
+              "inside": true,
+              "intervalScore": 8.91,
+              "intervalScoreAlpha1/3": 8.91,
+              "intervalScoreContainSpan": 33.71
+            },
+            {
+              "site": "Chang'e-6",
+              "measured": 4.42,
+              "central": 9.89,
+              "low": 4.59,
+              "high": 13.24,
+              "inside": false,
+              "intervalScore": 12.0,
+              "intervalScoreAlpha1/3": 9.66,
+              "intervalScoreContainSpan": 12.0
+            }
+          ],
+          "coverage": "8/11",
+          "coverageCalibrationLoo": "7/9",
+          "coverageIndependent": "1/2",
+          "meanIntervalScore": 15.04,
+          "medianIntervalScore": 8.97,
+          "meanIntervalScoreAlpha1/3": 10.45,
+          "meanIntervalScoreContainSpan": 17.3,
+          "meanWidth": 8.48
+        },
+        "LHA-1.1 / 12 tests": {
+          "rows": [
+            {
+              "site": "Apollo 11",
+              "measured": 15.1,
+              "central": 8.35,
+              "low": 6.22,
+              "high": 11.75,
+              "inside": false,
+              "intervalScore": 72.46,
+              "intervalScoreAlpha1/3": 25.61,
+              "intervalScoreContainSpan": 72.46
+            },
+            {
+              "site": "Apollo 12",
+              "measured": 7.1,
+              "central": 3.01,
+              "low": 0.0,
+              "high": 7.0,
+              "inside": false,
+              "intervalScore": 8.97,
+              "intervalScoreAlpha1/3": 7.59,
+              "intervalScoreContainSpan": 8.97
+            },
+            {
+              "site": "Apollo 14",
+              "measured": 5.7,
+              "central": 5.17,
+              "low": 0.5,
+              "high": 10.36,
+              "inside": true,
+              "intervalScore": 9.86,
+              "intervalScoreAlpha1/3": 9.86,
+              "intervalScoreContainSpan": 9.86
+            },
+            {
+              "site": "Apollo 15",
+              "measured": 4.4,
+              "central": 2.7,
+              "low": 0.0,
+              "high": 7.95,
+              "inside": true,
+              "intervalScore": 7.95,
+              "intervalScoreAlpha1/3": 7.95,
+              "intervalScoreContainSpan": 7.95
+            },
+            {
+              "site": "Apollo 16",
+              "measured": 1.4,
+              "central": 1.51,
+              "low": 0.0,
+              "high": 6.75,
+              "inside": true,
+              "intervalScore": 6.75,
+              "intervalScoreAlpha1/3": 6.75,
+              "intervalScoreContainSpan": 6.75
+            },
+            {
+              "site": "Apollo 17",
+              "measured": 8.0,
+              "central": 9.14,
+              "low": 4.05,
+              "high": 14.56,
+              "inside": true,
+              "intervalScore": 10.51,
+              "intervalScoreAlpha1/3": 10.51,
+              "intervalScoreContainSpan": 10.51
+            },
+            {
+              "site": "Luna 16",
+              "measured": 7.9,
+              "central": 12.33,
+              "low": 4.92,
+              "high": 15.54,
+              "inside": true,
+              "intervalScore": 10.62,
+              "intervalScoreAlpha1/3": 10.62,
+              "intervalScoreContainSpan": 10.62
+            },
+            {
+              "site": "Luna 20",
+              "measured": 3.1,
+              "central": 4.24,
+              "low": 0.0,
+              "high": 8.85,
+              "inside": true,
+              "intervalScore": 8.85,
+              "intervalScoreAlpha1/3": 8.85,
+              "intervalScoreContainSpan": 8.85
+            },
+            {
+              "site": "Luna 24",
+              "measured": 3.4,
+              "central": 6.97,
+              "low": 1.71,
+              "high": 10.33,
+              "inside": true,
+              "intervalScore": 8.61,
+              "intervalScoreAlpha1/3": 8.61,
+              "intervalScoreContainSpan": 8.61
+            },
+            {
+              "site": "Chang'e-5",
+              "measured": 3.74,
+              "central": 8.33,
+              "low": 4.98,
+              "high": 13.89,
+              "inside": false,
+              "intervalScore": 33.71,
+              "intervalScoreAlpha1/3": 16.35,
+              "intervalScoreContainSpan": 33.71
+            },
+            {
+              "site": "Chang'e-5 (Zhang 2024)",
+              "measured": 11.2,
+              "central": 8.33,
+              "low": 4.98,
+              "high": 13.89,
+              "inside": true,
+              "intervalScore": 8.91,
+              "intervalScoreAlpha1/3": 8.91,
+              "intervalScoreContainSpan": 8.91
+            },
+            {
+              "site": "Chang'e-6",
+              "measured": 4.42,
+              "central": 9.89,
+              "low": 4.59,
+              "high": 13.24,
+              "inside": false,
+              "intervalScore": 12.0,
+              "intervalScoreAlpha1/3": 9.66,
+              "intervalScoreContainSpan": 12.0
+            }
+          ],
+          "coverage": "8/12",
+          "coverageCalibrationLoo": "7/9",
+          "coverageIndependent": "1/3",
+          "meanIntervalScore": 16.6,
+          "medianIntervalScore": 9.41,
+          "meanIntervalScoreAlpha1/3": 10.94,
+          "meanIntervalScoreContainSpan": 16.6,
+          "meanWidth": 8.51
+        },
+        "LHA-1.2 floor 0.47 / 11 tests": {
+          "rows": [
+            {
+              "site": "Apollo 11",
+              "measured": 15.1,
+              "central": 9.29,
+              "low": 6.22,
+              "high": 11.75,
+              "inside": false,
+              "intervalScore": 72.46,
+              "intervalScoreAlpha1/3": 25.61,
+              "intervalScoreContainSpan": 72.46
+            },
+            {
+              "site": "Apollo 12",
+              "measured": 7.1,
+              "central": 3.37,
+              "low": 0.47,
+              "high": 7.0,
+              "inside": false,
+              "intervalScore": 8.5,
+              "intervalScoreAlpha1/3": 7.12,
+              "intervalScoreContainSpan": 8.5
+            },
+            {
+              "site": "Apollo 14",
+              "measured": 5.7,
+              "central": 5.78,
+              "low": 0.5,
+              "high": 10.36,
+              "inside": true,
+              "intervalScore": 9.86,
+              "intervalScoreAlpha1/3": 9.86,
+              "intervalScoreContainSpan": 9.86
+            },
+            {
+              "site": "Apollo 15",
+              "measured": 4.4,
+              "central": 3.56,
+              "low": 0.47,
+              "high": 7.95,
+              "inside": true,
+              "intervalScore": 7.48,
+              "intervalScoreAlpha1/3": 7.48,
+              "intervalScoreContainSpan": 7.48
+            },
+            {
+              "site": "Apollo 16",
+              "measured": 1.4,
+              "central": 1.9,
+              "low": 0.47,
+              "high": 6.75,
+              "inside": true,
+              "intervalScore": 6.28,
+              "intervalScoreAlpha1/3": 6.28,
+              "intervalScoreContainSpan": 6.28
+            },
+            {
+              "site": "Apollo 17",
+              "measured": 8.0,
+              "central": 10.47,
+              "low": 4.05,
+              "high": 14.56,
+              "inside": true,
+              "intervalScore": 10.51,
+              "intervalScoreAlpha1/3": 10.51,
+              "intervalScoreContainSpan": 10.51
+            },
+            {
+              "site": "Luna 16",
+              "measured": 7.9,
+              "central": 10.46,
+              "low": 4.92,
+              "high": 15.54,
+              "inside": true,
+              "intervalScore": 10.62,
+              "intervalScoreAlpha1/3": 10.62,
+              "intervalScoreContainSpan": 10.62
+            },
+            {
+              "site": "Luna 20",
+              "measured": 3.1,
+              "central": 3.76,
+              "low": 0.47,
+              "high": 8.85,
+              "inside": true,
+              "intervalScore": 8.38,
+              "intervalScoreAlpha1/3": 8.38,
+              "intervalScoreContainSpan": 8.38
+            },
+            {
+              "site": "Luna 24",
+              "measured": 3.4,
+              "central": 6.05,
+              "low": 1.71,
+              "high": 10.33,
+              "inside": true,
+              "intervalScore": 8.61,
+              "intervalScoreAlpha1/3": 8.61,
+              "intervalScoreContainSpan": 8.61
+            },
+            {
+              "site": "Chang'e-5 (span)",
+              "measured": [
+                3.74,
+                11.2
+              ],
+              "central": 10.54,
+              "low": 4.98,
+              "high": 13.89,
+              "inside": true,
+              "intervalScore": 8.91,
+              "intervalScoreAlpha1/3": 8.91,
+              "intervalScoreContainSpan": 33.71
+            },
+            {
+              "site": "Chang'e-6",
+              "measured": 4.42,
+              "central": 9.57,
+              "low": 4.59,
+              "high": 13.24,
+              "inside": false,
+              "intervalScore": 12.0,
+              "intervalScoreAlpha1/3": 9.66,
+              "intervalScoreContainSpan": 12.0
+            }
+          ],
+          "coverage": "8/11",
+          "coverageCalibrationLoo": "7/9",
+          "coverageIndependent": "1/2",
+          "meanIntervalScore": 14.87,
+          "medianIntervalScore": 8.91,
+          "meanIntervalScoreAlpha1/3": 10.28,
+          "meanIntervalScoreContainSpan": 17.13,
+          "meanWidth": 8.31
+        },
+        "LHA-1.2 floor 0.47 / 12 tests": {
+          "rows": [
+            {
+              "site": "Apollo 11",
+              "measured": 15.1,
+              "central": 9.29,
+              "low": 6.22,
+              "high": 11.75,
+              "inside": false,
+              "intervalScore": 72.46,
+              "intervalScoreAlpha1/3": 25.61,
+              "intervalScoreContainSpan": 72.46
+            },
+            {
+              "site": "Apollo 12",
+              "measured": 7.1,
+              "central": 3.37,
+              "low": 0.47,
+              "high": 7.0,
+              "inside": false,
+              "intervalScore": 8.5,
+              "intervalScoreAlpha1/3": 7.12,
+              "intervalScoreContainSpan": 8.5
+            },
+            {
+              "site": "Apollo 14",
+              "measured": 5.7,
+              "central": 5.78,
+              "low": 0.5,
+              "high": 10.36,
+              "inside": true,
+              "intervalScore": 9.86,
+              "intervalScoreAlpha1/3": 9.86,
+              "intervalScoreContainSpan": 9.86
+            },
+            {
+              "site": "Apollo 15",
+              "measured": 4.4,
+              "central": 3.56,
+              "low": 0.47,
+              "high": 7.95,
+              "inside": true,
+              "intervalScore": 7.48,
+              "intervalScoreAlpha1/3": 7.48,
+              "intervalScoreContainSpan": 7.48
+            },
+            {
+              "site": "Apollo 16",
+              "measured": 1.4,
+              "central": 1.9,
+              "low": 0.47,
+              "high": 6.75,
+              "inside": true,
+              "intervalScore": 6.28,
+              "intervalScoreAlpha1/3": 6.28,
+              "intervalScoreContainSpan": 6.28
+            },
+            {
+              "site": "Apollo 17",
+              "measured": 8.0,
+              "central": 10.47,
+              "low": 4.05,
+              "high": 14.56,
+              "inside": true,
+              "intervalScore": 10.51,
+              "intervalScoreAlpha1/3": 10.51,
+              "intervalScoreContainSpan": 10.51
+            },
+            {
+              "site": "Luna 16",
+              "measured": 7.9,
+              "central": 10.46,
+              "low": 4.92,
+              "high": 15.54,
+              "inside": true,
+              "intervalScore": 10.62,
+              "intervalScoreAlpha1/3": 10.62,
+              "intervalScoreContainSpan": 10.62
+            },
+            {
+              "site": "Luna 20",
+              "measured": 3.1,
+              "central": 3.76,
+              "low": 0.47,
+              "high": 8.85,
+              "inside": true,
+              "intervalScore": 8.38,
+              "intervalScoreAlpha1/3": 8.38,
+              "intervalScoreContainSpan": 8.38
+            },
+            {
+              "site": "Luna 24",
+              "measured": 3.4,
+              "central": 6.05,
+              "low": 1.71,
+              "high": 10.33,
+              "inside": true,
+              "intervalScore": 8.61,
+              "intervalScoreAlpha1/3": 8.61,
+              "intervalScoreContainSpan": 8.61
+            },
+            {
+              "site": "Chang'e-5",
+              "measured": 3.74,
+              "central": 10.54,
+              "low": 4.98,
+              "high": 13.89,
+              "inside": false,
+              "intervalScore": 33.71,
+              "intervalScoreAlpha1/3": 16.35,
+              "intervalScoreContainSpan": 33.71
+            },
+            {
+              "site": "Chang'e-5 (Zhang 2024)",
+              "measured": 11.2,
+              "central": 10.54,
+              "low": 4.98,
+              "high": 13.89,
+              "inside": true,
+              "intervalScore": 8.91,
+              "intervalScoreAlpha1/3": 8.91,
+              "intervalScoreContainSpan": 8.91
+            },
+            {
+              "site": "Chang'e-6",
+              "measured": 4.42,
+              "central": 9.57,
+              "low": 4.59,
+              "high": 13.24,
+              "inside": false,
+              "intervalScore": 12.0,
+              "intervalScoreAlpha1/3": 9.66,
+              "intervalScoreContainSpan": 12.0
+            }
+          ],
+          "coverage": "8/12",
+          "coverageCalibrationLoo": "7/9",
+          "coverageIndependent": "1/3",
+          "meanIntervalScore": 16.44,
+          "medianIntervalScore": 9.38,
+          "meanIntervalScoreAlpha1/3": 10.78,
+          "meanIntervalScoreContainSpan": 16.44,
+          "meanWidth": 8.36
+        }
+      },
+      "inventory": {
+        "scope": "Moon below 70 deg latitude (no estimate above)",
+        "tonnesTop3m": {
+          "low": 197187,
+          "central": 449491,
+          "high": 1254139
+        },
+        "altATonnesTop3m": 419273,
+        "shareHighland": 0.623,
         "highlandDefinition": "he3_quality == 1: TiO2 mostly from Lunar Prospector because WAC TiO2 is near or below 2 wt% (a low-titanium proxy for highlands; it also takes in the lowest-Ti mare)",
+        "floor": {
+          "floorPpb": 0.85,
+          "lowAreaAtFloorShare": 0.816,
+          "lowWithoutFloorTonnes": 66632,
+          "floorShareOfLow": 0.662,
+          "alternative": {
+            "floorPpb": 0.47,
+            "lowTonnesTop3m": 139622
+          }
+        },
         "interceptSensitivity": {
-          "note": "central total with the A intercept at the lowest and highest value of the nine leave-one-out refits (slope unchanged)",
-          "intercept": 0.6408,
+          "note": "central total with the B intercept at the lowest and highest value of the nine leave-one-out refits (slope unchanged)",
+          "intercept": 0.8246,
           "interceptLooRange": [
-            -0.2642,
-            1.9381
+            -0.0613,
+            2.0077
           ],
           "tonnesTop3m": [
-            240697,
-            685123
+            292234,
+            659504
+          ]
+        },
+        "overflow": {
+          "aboveCentralPpb": 18,
+          "shareOfArea": 7e-06,
+          "maxPpb": 24.6,
+          "maxAt": [
+            5.53,
+            -9.22
           ]
         },
         "depthM": 3.0,
         "densityKgM3": 1660.0,
         "medianPpb": {
-          "Mare Tranquillitatis": 11.33,
-          "Western Oceanus Procellarum": 10.27,
-          "Far-side highlands": 1.6
+          "Mare Tranquillitatis": 11.99,
+          "Western Oceanus Procellarum": 9.65,
+          "Far-side highlands": 1.29
         }
       }
     },
     "he3_low": {
       "title": "Helium-3, low bound",
       "units": "ppb",
-      "note": "max(0, min(A, B, C) - w); w = leave-one-out RMSE of A, +1 ppb where he3_quality >= 1",
-      "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)",
+      "note": "min(A, max(0.85, min(A, B, C) - w)); w = larger leave-one-out RMSE of A and B, +1 ppb x Lunar Prospector share; 0.85 ppb floor is an assumption (alternative 0.47 ppb)",
+      "credit": "Helunar LHA-1.2, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative A after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); alternative C Ding et al. (2023)",
       "source": {
-        "title": "Helunar He-3 model LHA-1.1",
-        "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)"
+        "title": "Helunar He-3 model LHA-1.2",
+        "credit": "Helunar LHA-1.2, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative A after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); alternative C Ding et al. (2023)"
       },
       "cog": "cog/he3_low.tif",
       "grid": {
         "file": "he3_low.i16",
         "bytes": 2073600,
-        "sha256": "31db33f405609125",
+        "sha256": "bb0cc361ec31d19f",
         "dtype": "int16",
         "scale": 0.01,
         "offset": 0.0,
         "nodata": -32768,
         "stats": {
-          "min": 0.0,
+          "min": 0.3529,
           "max": 11.3404,
-          "area_weighted_mean": 0.3527,
-          "valid_fraction": 1.0
+          "area_weighted_mean": 1.1108,
+          "valid_fraction": 0.7778
         },
         "lat_coverage": [
           [
-            -90.0,
-            90.0
+            -70.0,
+            70.0
           ]
         ]
       },
       "maskAboveLat": 70,
-      "model": "LHA-1.1",
+      "model": "LHA-1.2",
       "he3UnconstrainedAboveLat": 70,
       "rangeWidenPpb": 3.34,
       "lowTiExtraPpb": 1.0
@@ -1271,17 +2148,17 @@
     "he3_high": {
       "title": "Helium-3, high bound",
       "units": "ppb",
-      "note": "max(A, B, C) + w; w = leave-one-out RMSE of A, +1 ppb where he3_quality >= 1",
-      "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)",
+      "note": "max(A, B, C) + w; w = larger leave-one-out RMSE of A and B, +1 ppb x Lunar Prospector share",
+      "credit": "Helunar LHA-1.2, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative A after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); alternative C Ding et al. (2023)",
       "source": {
-        "title": "Helunar He-3 model LHA-1.1",
-        "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)"
+        "title": "Helunar He-3 model LHA-1.2",
+        "credit": "Helunar LHA-1.2, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative A after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); alternative C Ding et al. (2023)"
       },
       "cog": "cog/he3_high.tif",
       "grid": {
         "file": "he3_high.i16",
         "bytes": 2073600,
-        "sha256": "f951891a7a3fb1a5",
+        "sha256": "5ac787c6980ce90e",
         "dtype": "int16",
         "scale": 0.01,
         "offset": 0.0,
@@ -1289,18 +2166,55 @@
         "stats": {
           "min": 5.8658,
           "max": 21.9117,
-          "area_weighted_mean": 7.0084,
-          "valid_fraction": 1.0
+          "area_weighted_mean": 7.0651,
+          "valid_fraction": 0.7778
         },
         "lat_coverage": [
           [
-            -90.0,
-            90.0
+            -70.0,
+            70.0
           ]
         ]
       },
       "maskAboveLat": 70,
-      "model": "LHA-1.1",
+      "model": "LHA-1.2",
+      "he3UnconstrainedAboveLat": 70,
+      "rangeWidenPpb": 3.34,
+      "lowTiExtraPpb": 1.0
+    },
+    "he3_alt_a": {
+      "title": "Helium-3, alternative A (with solar-wind fluence)",
+      "units": "ppb",
+      "note": "A = (a + b TiO2) Fn / F_ref, the LHA-1.1 central, kept as the declared alternative",
+      "credit": "Helunar LHA-1.2, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative A after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); alternative C Ding et al. (2023)",
+      "source": {
+        "title": "Helunar He-3 model LHA-1.2",
+        "credit": "Helunar LHA-1.2, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative A after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); alternative C Ding et al. (2023)"
+      },
+      "cog": "cog/he3_alt_a.tif",
+      "grid": {
+        "file": "he3_alt_a.i16",
+        "bytes": 2073600,
+        "sha256": "e9a5e3865447eff2",
+        "dtype": "int16",
+        "scale": 0.01,
+        "offset": 0.0,
+        "nodata": -32768,
+        "stats": {
+          "min": 0.3529,
+          "max": 18.335,
+          "area_weighted_mean": 2.362,
+          "valid_fraction": 0.7778
+        },
+        "lat_coverage": [
+          [
+            -70.0,
+            70.0
+          ]
+        ]
+      },
+      "maskAboveLat": 70,
+      "model": "LHA-1.2",
       "he3UnconstrainedAboveLat": 70,
       "rangeWidenPpb": 3.34,
       "lowTiExtraPpb": 1.0
@@ -1308,35 +2222,36 @@
     "he3_quality": {
       "title": "He-3 input quality",
       "units": "code",
-      "note": "Majority code per cell: 0 = WAC TiO2 >= 2 wt%, 1 = Lunar Prospector TiO2 (WAC below detection limit, range +1 ppb), 2 = above 70 deg, unconstrained",
-      "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)",
+      "note": "Majority code per cell: 0 = WAC TiO2 >= 2 wt%, 1 = Lunar Prospector TiO2 (WAC below detection limit, range +1 ppb); no data above 70 deg",
+      "credit": "Helunar LHA-1.2, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative A after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); alternative C Ding et al. (2023)",
       "source": {
-        "title": "Helunar He-3 model LHA-1.1",
-        "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)"
+        "title": "Helunar He-3 model LHA-1.2",
+        "credit": "Helunar LHA-1.2, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative A after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); alternative C Ding et al. (2023)"
       },
       "cog": "cog/he3_quality.tif",
       "grid": {
         "file": "he3_quality.i16",
         "bytes": 2073600,
-        "sha256": "c0a1b000540c987b",
+        "sha256": "694b415257ac5dbf",
         "dtype": "int16",
         "scale": 1.0,
         "offset": 0.0,
         "nodata": -32768,
         "stats": {
           "min": 0.0,
-          "max": 2.0,
-          "area_weighted_mean": 0.9394,
-          "valid_fraction": 1.0
+          "max": 1.0,
+          "area_weighted_mean": 0.8713,
+          "valid_fraction": 0.7778
         },
         "lat_coverage": [
           [
-            -90.0,
-            90.0
+            -70.0,
+            70.0
           ]
         ]
       },
-      "model": "LHA-1.1",
+      "maskAboveLat": 70,
+      "model": "LHA-1.2",
       "he3UnconstrainedAboveLat": 70,
       "rangeWidenPpb": 3.34,
       "lowTiExtraPpb": 1.0
@@ -1870,17 +2785,24 @@
     "cesium": "UrlTemplateImageryProvider + GeographicTilingScheme({ellipsoid: Ellipsoid.MOON})",
     "format": "webp"
   },
-  "model": "LHA-1.1",
+  "model": "LHA-1.2",
   "he3Model": {
-    "id": "LHA-1.1",
-    "central": "A: C0 = (0.641 + 1.300 T) * Fn / 0.649",
+    "id": "LHA-1.2",
+    "date": "2026-12-20",
+    "central": "B: C0 = 0.825 + 1.430 T",
     "alternatives": {
-      "B_tio2only": "C0 = 0.825 + 1.430 T",
+      "A_fluence": "C0 = (0.641 + 1.300 T) * Fn / 0.649 (layer he3_alt_a)",
       "C_ding2023": "C0 = 1.379 + 1.072 T"
     },
-    "bounds": "low = max(0, min(A, B, C) - w), high = max(A, B, C) + w, w = 3.34 ppb (leave-one-out RMSE of A) + 1.0 ppb x Lunar Prospector share of the TiO2 blend",
+    "bounds": "low = min(A, max(0.85, min(A, B, C) - w)), high = max(A, B, C) + w, w = 3.34 ppb (the larger leave-one-out RMSE of A and B) + 1.0 ppb x Lunar Prospector share of the TiO2 blend",
     "rangeWidenPpb": 3.34,
-    "fluence": "Fn = cos(lat) * (2 - s (2 - g(p))) / 2, magnetotail f = 4.5/29.53 = 0.152 of the orbit, s = 0.77 (plasma sheet ~25 h of ~108 h in the tail); near-side centre = 0.65 of far side. Hapgood (2007) Ann. Geophys. 25, 2037-2044, doi:10.5194/angeo-25-2037-2007",
+    "fRef": 0.6491,
+    "floorPpb": 0.85,
+    "floorIsAssumption": true,
+    "floorAlternativePpb": 0.47,
+    "floor": "0.85 ppb = Apollo 16 site value 1.4 ppb (Slyuta et al. 2007) x 2.53 / 3.74, the lowest ratio of a single bulk analysis to its site mean (Chang'e-5, Li, J. et al. 2023); with the Chang'e-5 mean of both published studies it would be 0.47 ppb. An assumption, not a measurement",
+    "fluence": "Fn = cos(lat) * (2 - s (2 - g(p))) / 2, magnetotail f = 4.5/29.53 = 0.152 of the orbit, s = 0.77 (plasma sheet ~25 h of ~108 h in the tail); near-side centre = 0.65 of far side. Used by alternative A only. Hapgood (2007) Ann. Geophys. 25, 2037-2044, doi:10.5194/angeo-25-2037-2007",
+    "latitudeAssumption": "B has no latitude term: it assumes He-3 retention does not fall with latitude between 26 deg (the highest sample site) and 70 deg; no sample tests this",
     "fit": {
       "A": {
         "coef": [
@@ -1946,19 +2868,64 @@
     "quality": {
       "0": "mostly WAC TiO2 (blend weight >= 0.5)",
       "1": "mostly Lunar Prospector GRS TiO2 (WAC near or below its 2 wt% detection limit)",
-      "2": "above 70 deg latitude: model unconstrained (Lunar Prospector TiO2)"
+      "nodata": "above 70 deg latitude: no estimate (model unconstrained)"
     },
     "unconstrainedAboveLat": 70,
+    "polarMask": "every He-3 layer (central, low, high, alt A, quality, fine) is no data poleward of 70 deg; totals are for the Moon below 70 deg",
     "overflowAbove": 18,
-    "credit": "Helunar LHA-1.1, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; fluence after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative C Ding et al. (2023)"
+    "previous": {
+      "id": "LHA-1.1",
+      "date": "2026-12-19",
+      "release": "downloads/lha-1.1/",
+      "central": "A (with fluence)",
+      "rangeWidenPpb": 3.34,
+      "looRmseCentral": 3.34,
+      "floorPpb": 0.0,
+      "polarMask": "tiles only",
+      "tonnesTop3m": {
+        "low": 66632,
+        "central": 423327,
+        "high": 1323902
+      },
+      "tonnesTop3mBelow70": {
+        "low": 66632,
+        "central": 419273,
+        "high": 1254139
+      },
+      "medianPpb": {
+        "Mare Tranquillitatis": 11.33,
+        "Western Oceanus Procellarum": 10.27,
+        "Far-side highlands": 1.6
+      },
+      "shareHighland": 0.612,
+      "interceptSensitivity": [
+        240697,
+        685123
+      ],
+      "sites": {
+        "Apollo 11": 11.07,
+        "Chang'e-5": 8.34,
+        "Chang'e-6": 9.9
+      },
+      "coverage": {
+        "calibrationLoo": "7/9",
+        "independent12": "1/3",
+        "independent11": "1/2"
+      },
+      "intervalScore": {
+        "11 tests": 15.04,
+        "12 tests": 16.6
+      }
+    },
+    "credit": "Helunar LHA-1.2, calibrated on Slyuta et al. (2007) site values with the map's own TiO2; TiO2 Sato et al. (2017) and Prettyman et al. (2006); alternative A after Fa and Jin (2007) / Shukla et al. (2020) with magnetotail timing from Hapgood (2007); alternative C Ding et al. (2023)"
   },
   "he3UnconstrainedAboveLat": 70,
   "images": "images/<layer>_{2048,1024}.webp: whole globe, equirectangular 2:1, lon -180 at left, north up, same colours as the tiles, transparent where no data",
   "he3_fine": {
     "id": "he3_fine",
-    "model": "LHA-1.1",
-    "caveat": "same model as LHA-1.1, finer TiO2 input; the uncertainty is not smaller: calibration still on 9 sites",
-    "title": "Helium-3, near-side maria box at 400 m (LHA-1.1, finer TiO2 input)",
+    "model": "LHA-1.2",
+    "caveat": "same model as LHA-1.2, finer TiO2 input; the uncertainty is not smaller: calibration still on 9 sites",
+    "title": "Helium-3, near-side maria box at 400 m (LHA-1.2, finer TiO2 input)",
     "units": "ppb",
     "resolution": {
       "ppd": 76,
@@ -1978,6 +2945,7 @@
       "he3_fine": "cog/he3_fine.tif",
       "he3_fine_low": "cog/he3_fine_low.tif",
       "he3_fine_high": "cog/he3_fine_high.tif",
+      "he3_fine_alt_a": "cog/he3_fine_alt_a.tif",
       "he3_fine_quality": "cog/he3_fine_quality.tif"
     },
     "tiles": {
@@ -1992,29 +2960,29 @@
       },
       "use": "draw over tiles/he3 (z0-3), only inside the rectangle; same colours (helio ramp)",
       "countByZoom": {
-        "4": 184,
-        "5": 619,
-        "6": 2242
+        "4": 191,
+        "5": 699,
+        "6": 2736
       }
     },
     "sizes": {
-      "cogMB": 459.2,
-      "tilesMB": 12.3,
-      "tiles": 3045
+      "cogMB": 618.8,
+      "tilesMB": 13.6,
+      "tiles": 3626
     },
     "inputs": {
-      "tio2": "LROC WAC TiO2 at native 1/76 deg (~400 m), Sato et al. (2017) Icarus 296, 216-238, doi:10.1016/j.icarus.2017.06.013, the same 8 PDS tiles as LHA-1.1, no averaging",
-      "blend": "WAC/Lunar Prospector blend weight of LHA-1.1 (16 ppd, sigma 0.25 deg), bilinear to 76 ppd; Lunar Prospector TiO2 (Prettyman et al. 2006) smoothed as in LHA-1.1, bilinear",
-      "fluence": "Fn of LHA-1.1 evaluated at each pixel centre (analytic, s = 0.77)",
-      "calibration": "A = (0.6408 + 1.2999 T) Fn / 0.6491, B and C, w = 3.34 ppb: read from LHA-1.1, not refitted"
+      "tio2": "LROC WAC TiO2 at native 1/76 deg (~400 m), Sato et al. (2017) Icarus 296, 216-238, doi:10.1016/j.icarus.2017.06.013, the same 8 PDS tiles as the 0.25 deg model, no averaging",
+      "blend": "WAC/Lunar Prospector blend weight of the 0.25 deg model (16 ppd, sigma 0.25 deg), bilinear to 76 ppd; Lunar Prospector TiO2 (Prettyman et al. 2006) smoothed as in the 0.25 deg model, bilinear",
+      "fluence": "Fn evaluated at each pixel centre (analytic, s = 0.77), used by alternative A only",
+      "calibration": "central B = 0.8246 + 1.4303 T; alternative A = (0.6408 + 1.2999 T) Fn / 0.6491; C; w = 3.34 ppb, floor 0.85 ppb: read from LHA-1.2, not refitted"
     },
     "quality": "he3_fine_quality: 0 = WAC share of the blend >= 0.5, 1 = mostly Lunar Prospector (range +1 ppb)",
     "limits": [
-      "same model as LHA-1.1, finer TiO2 input; the uncertainty is not smaller: calibration still on 9 sites",
+      "same model as LHA-1.2, finer TiO2 input; the uncertainty is not smaller: calibration still on 9 sites",
       "WAC TiO2 below 2 wt% is a 1 wt% placeholder; inside WAC-dominated areas such pixels read 1 wt%",
-      "the low/high range is LHA-1.1's (leave-one-out RMSE 3.34 ppb plus model spread); a 400 m pixel does not have a 400 m-scale error",
-      "Chang'e-5 and Chang'e-6 checks of LHA-1.1 apply unchanged (map about 2.2x high at Chang'e-6)",
-      "values above 18 ppb are extrapolation, as in LHA-1.1"
+      "the low/high range is the 0.25 deg model's (w = 3.34 ppb plus model spread); a 400 m pixel does not have a 400 m-scale error",
+      "the Chang'e-5 and Chang'e-6 checks of the 0.25 deg model apply unchanged",
+      "values above 18 ppb are extrapolation"
     ],
     "consistency": {
       "method": "mean of the 19 x 19 fine pixels in each 0.25 deg cell minus the published Int16 grid (0.01 ppb steps) over the box",
@@ -2022,23 +2990,23 @@
       "he3": {
         "all": {
           "cells": 345600,
-          "meanDiffPpb": -0.0001,
+          "meanDiffPpb": -0.0002,
           "meanAbsDiffPpb": 0.0026,
-          "rmsePpb": 0.0057,
+          "rmsePpb": 0.0096,
           "p95AbsPpb": 0.0049,
-          "p99AbsPpb": 0.0073,
-          "maxAbsPpb": 1.1581,
+          "p99AbsPpb": 0.0075,
+          "maxAbsPpb": 2.5509,
           "shareWithinTolerance": 0.9999,
-          "meanAbsDiffRelative": 0.0008
+          "meanAbsDiffRelative": 0.0007
         },
         "wacCells": {
           "cells": 84375,
           "meanDiffPpb": -0.0001,
           "meanAbsDiffPpb": 0.0028,
-          "rmsePpb": 0.0043,
-          "p95AbsPpb": 0.0056,
-          "p99AbsPpb": 0.009,
-          "maxAbsPpb": 0.6807,
+          "rmsePpb": 0.0061,
+          "p95AbsPpb": 0.0057,
+          "p99AbsPpb": 0.0091,
+          "maxAbsPpb": 1.3221,
           "shareWithinTolerance": 1.0,
           "meanAbsDiffRelative": 0.0004
         }
@@ -2046,25 +3014,25 @@
       "he3_low": {
         "all": {
           "cells": 345600,
-          "meanDiffPpb": 0.0125,
-          "meanAbsDiffPpb": 0.0129,
-          "rmsePpb": 0.0402,
-          "p95AbsPpb": 0.097,
-          "p99AbsPpb": 0.1954,
-          "maxAbsPpb": 0.5179,
-          "shareWithinTolerance": 0.9974,
-          "meanAbsDiffRelative": 0.0181
+          "meanDiffPpb": 0.0153,
+          "meanAbsDiffPpb": 0.0157,
+          "rmsePpb": 0.0465,
+          "p95AbsPpb": 0.1168,
+          "p99AbsPpb": 0.2137,
+          "maxAbsPpb": 0.6855,
+          "shareWithinTolerance": 0.9953,
+          "meanAbsDiffRelative": 0.0115
         },
         "wacCells": {
           "cells": 84375,
-          "meanDiffPpb": 0.0478,
-          "meanAbsDiffPpb": 0.0492,
-          "rmsePpb": 0.0798,
-          "p95AbsPpb": 0.1855,
-          "p99AbsPpb": 0.2522,
-          "maxAbsPpb": 0.5179,
-          "shareWithinTolerance": 0.9893,
-          "meanAbsDiffRelative": 0.0175
+          "meanDiffPpb": 0.0613,
+          "meanAbsDiffPpb": 0.0621,
+          "rmsePpb": 0.0936,
+          "p95AbsPpb": 0.2037,
+          "p99AbsPpb": 0.282,
+          "maxAbsPpb": 0.6855,
+          "shareWithinTolerance": 0.9809,
+          "meanAbsDiffRelative": 0.0211
         }
       },
       "he3_high": {
@@ -2094,5 +3062,50 @@
       "pass": true
     },
     "doc": "research/he3-fine.md"
+  },
+  "modelDate": "2026-12-20",
+  "previousModel": {
+    "id": "LHA-1.1",
+    "date": "2026-12-19",
+    "release": "downloads/lha-1.1/",
+    "central": "A (with fluence)",
+    "rangeWidenPpb": 3.34,
+    "looRmseCentral": 3.34,
+    "floorPpb": 0.0,
+    "polarMask": "tiles only",
+    "tonnesTop3m": {
+      "low": 66632,
+      "central": 423327,
+      "high": 1323902
+    },
+    "tonnesTop3mBelow70": {
+      "low": 66632,
+      "central": 419273,
+      "high": 1254139
+    },
+    "medianPpb": {
+      "Mare Tranquillitatis": 11.33,
+      "Western Oceanus Procellarum": 10.27,
+      "Far-side highlands": 1.6
+    },
+    "shareHighland": 0.612,
+    "interceptSensitivity": [
+      240697,
+      685123
+    ],
+    "sites": {
+      "Apollo 11": 11.07,
+      "Chang'e-5": 8.34,
+      "Chang'e-6": 9.9
+    },
+    "coverage": {
+      "calibrationLoo": "7/9",
+      "independent12": "1/3",
+      "independent11": "1/2"
+    },
+    "intervalScore": {
+      "11 tests": 15.04,
+      "12 tests": 16.6
+    }
   }
 }

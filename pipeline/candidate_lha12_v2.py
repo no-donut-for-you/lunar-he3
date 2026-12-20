@@ -104,7 +104,7 @@ def run():
     layers = {k: mask(a) for k, a in {"he3": c, "he3_low": lo, "he3_high": hi, "he3_alt_a": alt_a}.items()}
     quality = mask(quality.astype(np.float64))
 
-    old = {k: gdal.Open(str(p)).ReadAsArray().astype(np.float64) for k, p in he3.PATHS.items() if k != "he3_quality"}
+    old = {k: gdal.Open(str(p)).ReadAsArray().astype(np.float64) for k, p in v1.LHA11_PATHS.items()}
     tons, kg = v1.tonnes_all(layers, lat)
     tons11, _ = v1.tonnes_all(old, lat)
     # floor disclosure: low total without the floor, and with the 0.47 alternative

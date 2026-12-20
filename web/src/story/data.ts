@@ -26,11 +26,11 @@ export interface KeyFigure {
 
 interface Inventory { tonnesTop3m: { low: number; central: number; high: number }; shareHighland: number; medianPpb: Record<string, number> }
 interface Site { name: string; measured: number; modelled: number; low: number; high: number }
-const he3 = () => (manifest().layers.he3 ?? {}) as { inventory?: Inventory; validation?: Site[]; rangeWidenPpb?: number; fit?: { n: number } };
+const he3 = () => (manifest().layers.he3 ?? {}) as { inventory?: Inventory; validation?: Site[]; rangeWidenPpb?: number; fit?: { n: number; B?: { looRmse: number } } };
 
 export const inventory = () => he3().inventory;
-/** Out-of-sample error of the fit (leave-one-out RMSE), ppb. */
-export const looPpb = () => he3().rangeWidenPpb ?? 0;
+/** Out-of-sample error of the central fit (B, leave-one-out RMSE), ppb. */
+export const looPpb = () => he3().fit?.B?.looRmse ?? 0;
 /** Number of landing sites the fit is tuned on. */
 export const fitSites = () => he3().fit?.n ?? 0;
 

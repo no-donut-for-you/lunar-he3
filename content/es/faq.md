@@ -28,10 +28,12 @@ questions:
   - id: how-much
     q: "¿Cuánto hay?"
     a: >
-      Nuestra estimación central es de unas 423.000 toneladas en los 3 metros
-      superiores, dentro de un rango de unas 67.000 a 1.320.000 toneladas;
-      alrededor del 61 % está en suelo de tierras altas con poco titanio,
-      donde depende de un ajuste con 9 lugares. Las
+      Nuestra estimación central es de unas {{t.central}} toneladas en los 3
+      metros superiores de la Luna por debajo de 70° de latitud, dentro de un
+      rango de unas {{t.low}} a {{t.high}} toneladas; alrededor del
+      {{highland}} % está en suelo de tierras altas con poco titanio, donde
+      depende de un ajuste con {{fitN}} lugares. Por encima de 70° no damos
+      ninguna estimación. Las
       estimaciones publicadas para toda la Luna van de unas 650.000 a unos 2,5
       millones de toneladas, sobre todo porque los estudios suponen distintas
       profundidades del suelo. Está muy disperso: un metro cúbico de suelo
@@ -42,7 +44,19 @@ questions:
   - id: how-sure
     q: "¿Qué tan seguros están del mapa?"
     a: >
-      No mucho, y lo mostramos. En un lugar que no entró en el ajuste, cuenta con un error de unos 3,3 ppb. En el Chang'e-6, una muestra china que dejamos fuera del ajuste, el mapa da unas 2,2 veces lo medido, sobre todo porque el titanio visto desde la órbita es mayor que el del suelo. En el Chang'e-5 dos mediciones publicadas no coinciden (3,7 y 11,2 ppb), y los 8,3 ppb del mapa quedan entre ellas. Ajustamos el mapa con suelo de 9 lugares de alunizaje, todos en la cara visible. La prueba justa: 7 de 9 lugares de alunizaje dentro del rango (leave-one-out), 1 de 3 valores independientes. Lee el rango, no solo el valor central. Por encima de 70° de latitud no afirmamos nada.
+      No mucho, y lo mostramos. En un lugar que no entró en el ajuste, cuenta
+      con un error de unos {{looB1}} ppb. En el Chang'e-6, una muestra china
+      que dejamos fuera del ajuste, el mapa da unas {{s.ce6.ratio}} veces lo
+      medido, sobre todo porque el titanio visto desde la órbita es mayor que
+      el del suelo. En el Chang'e-5 dos mediciones publicadas no coinciden
+      (3,7 y 11,2 ppb), y los {{s.ce5.c}} ppb del mapa quedan entre ellas.
+      Ajustamos el mapa con suelo de {{fitN}} lugares de alunizaje, todos en
+      la cara visible. La prueba justa, dejando fuera del ajuste cada lugar
+      por turno: {{cov.cal}} de {{cov.calN}} lugares de alunizaje dentro del
+      rango, y {{cov.ind}} de {{cov.indN}} lugares independientes. El extremo
+      inferior del rango, {{floor}} ppb, es una suposición. Lee el rango, no
+      solo el valor central. Por encima de 70° de latitud el mapa no muestra
+      nada.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best
@@ -50,12 +64,13 @@ questions:
     a: >
       En las llanuras oscuras de lava ricas en titanio, sobre todo Mare
       Tranquillitatis y Oceanus Procellarum, en la cara visible. Nuestro modelo
-      sitúa su valor central en unos 10 a 11 ppb, con unos pocos puntos por encima
-      de 18; un modelo anterior da más de 20 ppb. El único suelo medido en el
-      oeste de Oceanus Procellarum, el del Chang'e-5, dio 3,7 ppb en un estudio
-      y 11,2 ppb en otro. En nuestro modelo la cara oculta recibe más viento
-      solar, pero el único suelo de la cara oculta medido hasta ahora
-      (Chang'e-6) sugiere que el helio sigue a la ilmenita, y la cara oculta
+      sitúa su valor central en unos {{med.proc0}} a {{med.tranq0}} ppb, con
+      unos pocos puntos por encima de 18; un modelo anterior da más de 20 ppb.
+      El único suelo medido en el oeste de Oceanus Procellarum, el del
+      Chang'e-5, dio 3,7 ppb en un estudio y 11,2 ppb en otro. Nuestro mapa
+      sigue solo al titanio: el único suelo de la cara oculta medido hasta
+      ahora (Chang'e-6) guarda helio en proporción a su ilmenita, no al viento
+      solar adicional que recibe la cara oculta, y la cara oculta
       tiene pocas llanuras de ese tipo. Los polos son una pregunta abierta.
     sources: [M1, S5, S7, S32, S49, S46]
 
@@ -64,7 +79,7 @@ questions:
     a: >
       Nadie lo sabe todavía. El helio-3 se vende a un precio muy alto porque es
       escaso, y algunos compradores han firmado acuerdos tempranos. Pero incluso
-      en las llanuras más ricas habría que excavar unas 130 toneladas por cada
+      en las llanuras más ricas habría que excavar unas {{dig.tranq}} toneladas por cada
       gramo con nuestra ley mediana. Una máquina que excavara 100 toneladas por
       hora durante el día solo produciría allí unos 3 kilogramos al año. No se ha
       demostrado que eso pueda ser rentable.

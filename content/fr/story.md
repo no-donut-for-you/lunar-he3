@@ -3,7 +3,7 @@ id: story
 title: "L’hélium 3 sur la Lune : l’histoire en neuf étapes"
 lang: fr
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 # view.layer: he3 | tio2 | basemap | illumination. view.zoom: 1 (whole globe) to 2.4 (closest).
 # lat/lon are camera targets in degrees, east positive.
 chapters:
@@ -72,11 +72,11 @@ chapters:
     title: "Où sont les meilleurs endroits"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
-      value: "environ 10 à 11 ppb"
-      label: "Médiane de notre estimation centrale sur les plaines les plus riches en titane (mer de la Tranquillité, ouest de l’océan des Tempêtes) ; quelques points dépassent 18 ppb, au-delà de tout échantillon, et la fourchette en chaque point est plus large. Le seul sol mesuré dans l’ouest de l’océan des Tempêtes, celui de Chang'e-5, a donné 3,7 ppb dans une étude et 11,2 ppb dans une autre"
+      value: "environ {{med.proc0}} à {{med.tranq0}} ppb"
+      label: "Médiane de notre estimation centrale sur les plaines les plus riches en titane (ouest de l’océan des Tempêtes, mer de la Tranquillité) ; quelques points dépassent 18 ppb, au-delà de tout échantillon, et la fourchette en chaque point est plus large. Le seul sol mesuré dans l’ouest de l’océan des Tempêtes, celui de Chang'e-5, a donné 3,7 ppb dans une étude et 11,2 ppb dans une autre"
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
-      short: "10 à 11 ppb"
+      short: "{{med.proc0}} à {{med.tranq0}} ppb"
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -84,15 +84,20 @@ chapters:
       measured: "Sol d’Apollo 11"
     map: { site: procellarum }
     body: >
-      Croisez le titane et le vent solaire : deux plaines sombres de la
-      face visible ressortent, la mer de la Tranquillité, où s’est posé
-      Apollo 11, et l’immense océan des Tempêtes. Dans notre modèle, la face
-      cachée reçoit davantage de vent solaire, car la face visible est abritée
-      quelques jours par mois par la queue magnétique de la Terre. Mais le seul
-      sol de la face cachée mesuré à ce jour, celui de Chang'e-6, suggère que
-      son hélium suit plutôt le minéral ilménite : ce n’est donc pas confirmé.
-      Et la face cachée compte peu de plaines riches en
-      titane : ses hautes terres ressortent à environ 1,6 ppb.
+      Suivez le titane : deux plaines sombres de la face visible ressortent,
+      la mer de la Tranquillité, où s’est posé Apollo 11, et l’immense océan
+      des Tempêtes. Notre carte lit désormais l’hélium 3 à partir du seul
+      titane. Une version antérieure donnait aussi plus de vent solaire à la
+      face cachée, car la queue magnétique de la Terre abrite la face visible
+      quelques jours par mois. Le seul sol de la face cachée mesuré à ce jour,
+      celui de Chang'e-6, contient plutôt de l’hélium en proportion de son
+      ilménite : cette version n’est donc conservée que comme alternative. La
+      face cachée compte peu de plaines riches en titane : ses hautes terres
+      ressortent à environ {{med.far}} ppb. Deux limites demeurent. Tous les
+      sols sur lesquels la carte est calée viennent de moins de 27° de
+      l’équateur : rien ne la vérifie plus au nord ni plus au sud. Et là où la
+      fourchette atteint ses valeurs les plus basses, le plancher de
+      {{floor}} ppb est notre hypothèse, pas une mesure.
 
   - id: how-much
     title: "Quelle quantité"
@@ -106,16 +111,19 @@ chapters:
       ref: inventory
       format: "{n} t"
       unit: "t"
-      caption: "hélium 3 dans les 3 premiers mètres, toute la Lune, estimation centrale"
+      caption: "hélium 3 dans les 3 premiers mètres, Lune en deçà de 70° de latitude, estimation centrale"
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
-      Notre estimation centrale est d’environ 423 000 tonnes d’hélium 3 dans
-      les 3 premiers mètres, dans une fourchette d’environ 67 000 à 1 320 000
-      tonnes. Environ 61 % de ce total se trouve dans des sols pauvres en
-      titane, surtout des hautes terres, où l’estimation repose sur un
-      ajustement sur 9 sites seulement. Les estimations publiées pour toute la Lune vont d’environ
-      650 000 à environ 2,5 millions de tonnes. L’écart tient surtout aux
+      Notre estimation centrale est d’environ {{t.central}} tonnes d’hélium 3
+      dans les 3 premiers mètres de la Lune en deçà de 70° de latitude, dans
+      une fourchette d’environ {{t.low}} à {{t.high}} tonnes. Environ
+      {{highland}} % de ce total se trouve dans des sols pauvres en titane,
+      surtout des hautes terres, où l’estimation repose sur un ajustement sur
+      {{fitN}} sites seulement. Le bas de la fourchette s’appuie sur une
+      valeur plancher que nous supposons : avec une valeur plus basse, il
+      serait d’environ {{t.lowFloorAlt}} tonnes. Les estimations publiées pour
+      toute la Lune vont d’environ 650 000 à environ 2,5 millions de tonnes. L’écart tient surtout aux
       hypothèses des études sur l’épaisseur et la densité du sol, et sur la
       teneur en hélium des hautes terres. Dans tous les cas, l’hélium 3 est très
       dispersé. Même aux meilleurs endroits, un kilomètre carré de terrain,
@@ -126,11 +134,11 @@ chapters:
     title: "Comment l’extraire"
     view: { layer: he3, lat: 8.5, lon: 31.4, zoom: 2.4 }
     figure:
-      value: "environ 130 tonnes"
-      label: "Sol à excaver pour 1 gramme d’hélium 3 à 11 ppb, notre médiane sur les meilleures plaines, avec un rendement réaliste (environ 72 tonnes à 20 ppb)"
+      value: "environ {{dig.tranq}} tonnes"
+      label: "Sol à excaver pour 1 gramme d’hélium 3 à {{med.tranq0}} ppb, notre médiane sur les meilleures plaines, avec un rendement réaliste (environ 72 tonnes à 20 ppb)"
       sources: [M1, S22, S34, E1]
     key:
-      short: "130 t par gramme"
+      short: "{{dig.tranq}} t par gramme"
       kind: modelled
     map: { site: tranquillitatis }
     body: >
@@ -193,14 +201,28 @@ chapters:
       marks: [{ value: 11.2, kind: measured, label: "Zhang 2024" }]
     map: { site: shackleton, layer: illumination }
     body: >
-      Notre carte est une estimation calée sur le sol de 9 lieux seulement. Sur un lieu qui n’a pas servi au calage, comptez sur un écart d’environ 3,3 ppb. Les échantillons chinois laissés hors du calage donnent une vérification contrastée. À Chang'e-6, la carte indique environ 2,2 fois la valeur mesurée, surtout parce que le titane vu depuis l’orbite y est plus élevé que dans le sol. À Chang'e-5, deux études divergent (3,7 et 11,2 ppb), et les 8,3 ppb de la carte se situent entre les deux. Ses points les plus riches n’ont jamais été échantillonnés. Une partie de l’hélium s’est peut-être échappée des échantillons pendant le trajet vers la Terre : les valeurs réelles pourraient être plus élevées. Personne ne sait combien d’hélium retiennent les pôles très froids, si bien que la carte les indique « non contraints ». Et personne n’a encore montré que son exploitation puisse être rentable.
+      Notre carte est une estimation calée sur le sol de {{fitN}} lieux
+      seulement. Sur un lieu qui n’a pas servi au calage, comptez sur un écart
+      d’environ {{looB1}} ppb. Testée sur des sites qu’elle n’avait jamais
+      vus, la fourchette a contenu {{cov.cal}} sites d’alunissage sur
+      {{cov.calN}}, et {{cov.ind}} des {{cov.indN}} sols chinois laissés de
+      côté. À Chang'e-6, la carte indique environ {{s.ce6.ratio}} fois la
+      valeur mesurée, surtout parce que le titane vu depuis l’orbite y est
+      plus élevé que dans le sol. À Chang'e-5, deux études divergent (3,7 et
+      11,2 ppb), et les {{s.ce5.c}} ppb de la carte se situent entre les deux.
+      Ses points les plus riches n’ont jamais été échantillonnés. Une partie
+      de l’hélium s’est peut-être échappée des échantillons pendant le trajet
+      vers la Terre : les valeurs réelles pourraient être plus élevées.
+      Personne ne sait combien d’hélium retiennent les pôles très froids, si
+      bien que la carte n’affiche rien au-delà de 70° de latitude. Et personne
+      n’a encore montré que son exploitation puisse être rentable.
 ---
 
 # Sources
 
 La liste `sources` de chaque chapitre couvre son chiffre clé et chaque nombre de son texte.
 
-- **M1** Modèle Helunar LHA-1.1. Voir « Comment la carte est faite » pour la formule, les données d’entrée, le calage sur 9 sites et la fourchette. Médianes : mer de la Tranquillité 11,3 ppb, ouest de l’océan des Tempêtes 10,3 ppb, hautes terres de la face cachée 1,6 ppb ; total mondial dans les 3 premiers mètres à 1 660 kg/m³ d’environ 423 000 t en valeur centrale, 67 000 t en bas et 1 320 000 t en haut de fourchette ; environ 61 % du total central dans des cellules pauvres en titane (surtout des hautes terres), reposant sur l’ordonnée à l’origine de l’ajustement sur 9 sites (de 241 000 à 685 000 t sur sa plage en validation par exclusion d’un site) ; environ 1 % au-delà de 70° de latitude, où la carte n’avance rien (total central sans cette part : environ 419 000 t). Seuls quelques petits points dépassent 18 ppb, la valeur la plus élevée mesurée sur un sol brut.
+- **M1** Modèle Helunar {{model}}. Voir « Comment la carte est faite » pour la formule, les données d’entrée, le calage sur {{fitN}} sites et la fourchette. Médianes : mer de la Tranquillité {{med.tranq}} ppb, ouest de l’océan des Tempêtes {{med.proc}} ppb, hautes terres de la face cachée {{med.far}} ppb ; total dans les 3 premiers mètres de la Lune en deçà de 70° de latitude, à 1 660 kg/m³, d’environ {{t.central}} t en valeur centrale, {{t.low}} t en bas et {{t.high}} t en haut de fourchette ; environ {{highland}} % du total central dans des cellules pauvres en titane (surtout des hautes terres), reposant sur l’ordonnée à l’origine de l’ajustement sur {{fitN}} sites (de {{t.icptLow}} à {{t.icptHigh}} t sur sa plage en validation par exclusion d’un site). Le total bas s’appuie sur un plancher de {{floor}} ppb, une hypothèse ({{floorShare}} % du total bas ; avec un plancher de {{floorAlt}} ppb, il serait de {{t.lowFloorAlt}} t). Tests leave-one-out : {{cov.cal}} sites d’alunissage sur {{cov.calN}} dans la fourchette, {{cov.ind}} sites indépendants sur {{cov.indN}} (Chang'e-5 compté une fois, comme l’intervalle entre ses deux valeurs publiées). Seuls quelques petits points dépassent 18 ppb, la valeur la plus élevée mesurée sur un sol brut. Le modèle précédent, {{prevModel}}, donnait environ {{p.t.central}} t pour toute la Lune (méthodologie, section 13).
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 à 167. https://doi.org/10.1177/0309133314567585. Utilisé pour : profil constant sur 2 à 3 m dans les carottes ; environ 0,10 g/m² pour les mers les plus riches (2 × 10⁸ kg sur 2 millions de km² sur 3 m) ; 500 km² par an pour 10 % de l’électricité mondiale projetée en 2040 (40 000 TWh) avec un rendement de 50 % ; rapport He/H du vent solaire d’environ 0,04 ; perte possible dans les échantillons jusqu’à 40 %.
 - **S2** Fegley, B. et Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. Dans *Resources of Near-Earth Space*, University of Arizona Press. Cité via S1. Moyenne de 4,2 ± 3,4 ppb dans les sols d’Apollo et de Luna (Ding et al. 2023 donnent une moyenne Apollo de 3,59 ppb).
 - **S3** Coplan, Ogilvie, Bochsler et Geiss. The relative abundance of ³He⁺⁺ in the solar wind. Données de la sonde ISEE-3, de 1978 à 1981 : rapport ³He/⁴He du vent solaire d’environ 4,3 × 10⁻⁴, en accord avec les mesures des feuilles d’Apollo. Rapport technique de la NASA : https://ntrs.nasa.gov/citations/19840005043. Les données d’Ulysses donnent environ 3,75 × 10⁻⁴ ; le sol de Chang'e-5 donne 4,02 × 10⁻⁴ (S32 dans la méthodologie).
@@ -211,9 +233,9 @@ La liste `sources` de chaque chapitre couvre son chiffre clé et chaque nombre d
 - **S34** Sviatoslavsky, I. N. (1992). Lunar He-3 mining: improvements on the design of the UW Mark II lunar miner. WCSAR-TR-AR3-9201-2, University of Wisconsin. https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/wcsar9201-2.pdf. De 80 à 90 % du ³He libérés à 700 °C (Gibson 1971).
 - **S50** Heber, V. S. et al. (2009). Noble gas composition of the solar wind as collected by the Genesis mission. *Geochimica et Cosmochimica Acta* 73, 7414 à 7432. https://doi.org/10.1016/j.gca.2009.09.013. Rapport ³He/⁴He du vent solaire (4,64 ± 0,09) × 10⁻⁴, soit environ 1 sur 2 200.
 - **S23** Slyuta, E. N., Abdrakhimov, A. M. et Galimov, E. M. (2007). LPSC XXXVIII, résumé 2175. https://www.lpi.usra.edu/meetings/lpsc2007/pdf/2175.pdf. Valeurs d’hélium 3 des sites Apollo 11, 12, 14, 15, 16, 17 et Luna 16, 20, 24 ; total mondial d’environ 2,47 millions de t.
-- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. Sol de Chang'e-5 : 3,74 ppb de ³He, là où la carte indique 8,3 ppb.
+- **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. Sol de Chang'e-5 : 3,74 ppb de ³He, là où la carte indique {{s.ce5.c}} ppb.
 - **S49** Zhang, X., Su, F., Avice, G., Stuart, F. M. et al. (2024). *Earth and Planetary Science Letters* 637, 118725. https://doi.org/10.1016/j.epsl.2024.118725. Un second sol de Chang'e-5, mesuré de la même façon sur un autre prélèvement : 11,2 ppb de ³He.
-- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 à 892. https://doi.org/10.1038/s41561-026-02042-w. Sol de Chang'e-6 : 4,42 ppb de ³He, là où la carte indique 9,9 ppb (environ 2,2 fois plus). Avec le TiO₂ mesuré dans le sol, la carte indiquerait 4,8 ppb ; son hélium suit l’ilménite, et non un surplus de vent solaire sur la face cachée.
+- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 à 892. https://doi.org/10.1038/s41561-026-02042-w. Sol de Chang'e-6 : 4,42 ppb de ³He, là où la carte indique {{s.ce6.c}} ppb (environ {{s.ce6.ratio}} fois plus). Avec le TiO₂ mesuré dans le sol, la carte indiquerait {{s.ce6.cf}} ppb ; son hélium suit l’ilménite, et non un surplus de vent solaire sur la face cachée.
 - **S48** GeekWire (2026). Interlune helium-3 Cold Capture. https://www.geekwire.com/2026/interlune-helium-3-cold-capture-moon/. Reportage : les premières livraisons d’hélium 3 d’Interlune viendraient probablement d’hélium terrestre.
 - **S25** Ding, C. et al. (2023). *IEEE JSTARS* 16, 2764 à 2776. https://doi.org/10.1109/JSTARS.2023.3253499. L’ilménite retient de 10 à 100 fois plus d’hélium que le pyroxène, l’olivine ou le plagioclase ; de 0,083 à 0,114 g/m² au site de Chang'e-3.
-- **E1** Nos calculs, issus de la revue d’ingénierie : sol à excaver = 1 g ÷ (C × 10⁻⁹ × 0,69), où 0,69 est le rendement global (90 % de l’hélium conservé avec la poussière fine, 85 % libéré à 700 °C, 90 % capté). Cela donne environ 130 t à 11 ppb et 72 t à 20 ppb, en accord avec S22. Hélium 3 par km² sur 3 m = C × 10⁻⁹ × 1 660 kg/m³ × 3 m × 10⁶ m², soit environ 5 kg par ppb : environ 50 kg à 10 ppb, 100 kg à 20 ppb. Un gramme de ³He dégage environ 163 MWh de chaleur par fusion D-³He (18,35 MeV par réaction) ; le charbon, à environ 24 MJ/kg, fournit la même chaleur avec environ 24 t. « Environ trois fois plus chaud » : la fusion D-T fonctionne au mieux vers 20 keV, la fusion D-³He vers 60 keV (NASA, https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf).
+- **E1** Nos calculs, issus de la revue d’ingénierie : sol à excaver = 1 g ÷ (C × 10⁻⁹ × 0,69), où 0,69 est le rendement global (90 % de l’hélium conservé avec la poussière fine, 85 % libéré à 700 °C, 90 % capté). Cela donne environ {{dig.tranq}} t à {{med.tranq0}} ppb et 72 t à 20 ppb, en accord avec S22. Hélium 3 par km² sur 3 m = C × 10⁻⁹ × 1 660 kg/m³ × 3 m × 10⁶ m², soit environ 5 kg par ppb : environ 50 kg à 10 ppb, 100 kg à 20 ppb. Un gramme de ³He dégage environ 163 MWh de chaleur par fusion D-³He (18,35 MeV par réaction) ; le charbon, à environ 24 MJ/kg, fournit la même chaleur avec environ 24 t. « Environ trois fois plus chaud » : la fusion D-T fonctionne au mieux vers 20 keV, la fusion D-³He vers 60 keV (NASA, https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf).

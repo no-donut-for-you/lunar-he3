@@ -65,7 +65,7 @@
       "title": "In drei Zahlen",
       "lead": "Jede Zahl auf Helunar kommt mit ihrer Spanne und ihrer Quelle, damit Sie sie selbst beurteilen können.",
       "he3Value": "Etwa {n} t",
-      "he3Label": "Helium-3 in den obersten 3 m des Mondes",
+      "he3Label": "Helium-3 in den obersten 3 m des Mondes, unterhalb von 70° Breite",
       "he3Range": "Spanne {low} bis {high} t",
       "ppbValue": "{low} bis {high} ppb",
       "ppbLabel": "auf den reichsten dunklen Ebenen, Median unserer Schätzung",
@@ -172,7 +172,7 @@
     "hover": "Unter dem Mauszeiger",
     "hoverPolar": "Keine Schätzung über 70° Breite",
     "clickReport": "klicken für den Bericht",
-    "medianSoil": "{v} Kartenmedian, ganzer Mond",
+    "medianSoil": "{v} Kartenmedian, Mond unterhalb von 70°",
     "poleNote": "Über {lat}° Breite: keine Schätzung.",
     "whole": "Ganzer Mond",
     "nextRichest": "Nächstreicher Ort: {name}",
@@ -593,7 +593,7 @@
     "mission": "Ein offener Atlas des Helium-3 auf dem Mond: wo es liegen könnte, wie viel und was nötig wäre, um es zu gewinnen.",
     "explore": "Erkunden",
     "sources": "Daten und Nachweise",
-    "license": "Daten CC BY 4.0 · Modell LHA-1.1",
+    "license": "Daten CC BY 4.0 · Modell {{model}}",
     "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO und veröffentlichte Forschung.",
     "analytics": "Wir verwenden Google Analytics, um Besuche zu zählen und zu sehen, welche Seiten genutzt werden."
   },
@@ -656,7 +656,7 @@
     "aristarchus": {
       "name": "Aristarchus-Plateau",
       "iau": "Aristarchus",
-      "blurb": "Eine der hellsten Stellen des Mondes, ein frischer Krater auf vulkanischem Grund. Die Karte zeigt hier etwa 7,4 ppb, doch das ist wahrscheinlich zu hoch: Ein großer Teil des Titans steckt in vulkanischem Glas, das Helium schlecht hält, und der helle, frische Auswurf hatte kaum Zeit, welches zu sammeln. Die Titankarte kann das nicht unterscheiden."
+      "blurb": "Eine der hellsten Stellen des Mondes, ein frischer Krater auf vulkanischem Grund. Die Karte zeigt hier etwa {{place.aristarchus}} ppb, doch das ist wahrscheinlich zu hoch: Ein großer Teil des Titans steckt in vulkanischem Glas, das Helium schlecht hält, und der helle, frische Auswurf hatte kaum Zeit, welches zu sammeln. Die Titankarte kann das nicht unterscheiden."
     },
     "tycho": {
       "name": "Krater Tycho",
@@ -721,7 +721,7 @@
     "change6": {
       "name": "Landestelle von Chang'e-6",
       "iau": "Apollo-Becken",
-      "blurb": "Der erste Boden von der Rückseite, 2024 gesammelt. Die Karte ist nicht darauf abgestimmt und zeigt etwa das 2,2-Fache des gemessenen Helium-3."
+      "blurb": "Der erste Boden von der Rückseite, 2024 gesammelt. Die Karte ist nicht darauf abgestimmt und zeigt etwa das {{s.ce6.ratio}}-Fache des gemessenen Helium-3."
     },
     "reinergamma": {
       "name": "Reiner Gamma (geplante Landung von IM-3)",
@@ -761,7 +761,7 @@
     "who": "Wer steht dahinter",
     "whoBody": "Helunar ist ein unabhängiges offenes Projekt. Es wird von keiner Raumfahrtagentur, keiner Hochschule und keinem Unternehmen betrieben. Methode und Daten sind offen, damit Sie jede Zahl selbst prüfen können.",
     "changes": "Änderungen",
-    "changesBody": "Modell LHA-1.1 (19. Dezember 2026) ist an den eigenen Titandaten der Karte kalibriert, nutzt Lunar Prospector dort, wo die Titankarte aus der Umlaufbahn niedrige Werte nicht erfasst, und blendet die Karte oberhalb von 70° Breite aus, wo das Modell keine Aussage macht. LHA-1.0 vom selben Tag war die erste Veröffentlichung.",
+    "changesBody": "Modell {{model}} ({{modelDate}}) folgt allein dem Titan: Die Version, die der Rückseite zusätzlich mehr Sonnenwind gab, die zentrale Karte von {{prevModel}}, bleibt als Alternative erhalten, weil der bisher einzige gemessene Boden der Rückseite sie nicht stützt. Das untere Ende der Spanne endet jetzt bei {{floor}} ppb, einer Annahme, die wir offenlegen, und jede Helium-3-Ebene ist oberhalb von 70° Breite leer. {{prevModel}} ({{prevDate}}) bleibt unverändert herunterladbar.",
     "changesLink": "Alle Änderungen und Downloads",
     "contactSoon": "Eine Kontaktadresse folgt zum Start."
   },
@@ -836,7 +836,7 @@
     },
     "machine": "Maschine",
     "process": "Verfahren",
-    "notValidated": "Nicht validiert. Bei Chang’e-6, das nicht in die Anpassung einging, zeigte die Karte etwa das 2,2-Fache des gemessenen Helium-3. Bei Chang’e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb); die Karte (8,3 ppb) liegt dazwischen.",
+    "notValidated": "Nicht validiert. Bei Chang’e-6, das nicht in die Anpassung einging, zeigt die Karte etwa das {{s.ce6.ratio}}-Fache des gemessenen Helium-3. Bei Chang’e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb); die Karte ({{s.ce5.c}} ppb) liegt dazwischen.",
     "unconstrained": "Hier gibt es keine Helium-3-Schätzung (oberhalb von 70° Breite), daher keinen Helium-3-Prospektionswert.",
     "inputs": "Gelände nutzt Hangneigung und Gesteinsbedeckung, aus der Umlaufbahn gemessen. Die Bodentiefe hat kein Gewicht: Der modellierte Regolith ist überall mindestens 2,5 m dick und unterscheidet daher keine Orte."
   },
@@ -851,7 +851,7 @@
     "apiTitle": "Noch keine API.",
     "api": "Die Raster sind die API: Jeder Wert, den der Atlas zeigt, lässt sich mit wenigen Zeilen Code aus diesen Dateien lesen.",
     "files": "Dateien",
-    "filesLead": "Jedes GeoTIFF deckt den ganzen Mond mit 0,25° pro Zelle ab. Die Größen gelten für die einzelne Datei; das ZIP enthält alle.",
+    "filesLead": "Jedes GeoTIFF deckt den ganzen Mond mit 0,25° pro Zelle ab; die Helium-3-Dateien sind oberhalb von 70° Breite leer. Die Größen gelten für die einzelne Datei; das ZIP enthält alle.",
     "size": "Größe",
     "units": "Einheit",
     "licence": "Lizenz",
@@ -873,10 +873,10 @@
     "changelogEnglish": "Die Liste der Änderungen ist auf Englisch.",
     "changelogMissing": "Die Änderungen erscheinen hier mit der Veröffentlichung.",
     "file": {
-      "he3": "Helium-3, zentrale Schätzung (LHA-1.1)",
+      "he3": "Helium-3, zentrale Schätzung ({{model}})",
       "he3_low": "Helium-3, unteres Ende der Spanne",
       "he3_high": "Helium-3, oberes Ende der Spanne",
-      "he3_quality": "Eingangsqualität Helium-3 (0 Titan aus Kamera, 1 Titan aus Lunar Prospector, 2 oberhalb von 70°)",
+      "he3_quality": "Eingangsqualität Helium-3 (0 Titan aus Kamera, 1 Titan aus Lunar Prospector)",
       "tio2": "Titandioxid",
       "feo": "Eisenoxid",
       "omat": "Bodenreife (optischer Reifeindex)",
@@ -885,9 +885,13 @@
       "temp_max": "Tageshöchsttemperatur",
       "temp_min": "Nachttiefsttemperatur",
       "illumination": "Anteil der Zeit im Sonnenlicht (Pole)",
-      "psr": "Dauerhaft beschattete Regionen (Pole)"
+      "psr": "Dauerhaft beschattete Regionen (Pole)",
+      "he3_alt_a": "Helium-3, alternative Version mit Sonnenwindexposition (die zentrale Karte von {{prevModel}})"
     },
-    "ldDescription": "Offene Schätzung von Helium-3 im Mondboden (Modell LHA-1.1) mit unterer und oberer Spanne, Eingangsqualität und den verwendeten Schichten für Titan, Eisen, Reife, Höhe, Hangneigung, Temperatur und Sonnenlicht, als globale GeoTIFF-Raster mit 0,25° und Prüfsummen."
+    "ldDescription": "Offene Schätzung von Helium-3 im Mondboden (Modell {{model}}) mit unterer und oberer Spanne, einer alternativen Version, Eingangsqualität und den verwendeten Schichten für Titan, Eisen, Reife, Höhe, Hangneigung, Temperatur und Sonnenlicht, als globale GeoTIFF-Raster mit 0,25° und Prüfsummen. Die Helium-3-Ebenen sind oberhalb von 70° Breite leer.",
+    "previousTitle": "Vorige Version",
+    "previous": "{{prevModel}} ({{prevDate}}) bleibt hier unverändert, mit eigenen Prüfsummen, damit Arbeiten, die sie zitieren, weiter überprüfbar sind.",
+    "previousZip": "{{prevModel}} herunterladen ({size})"
   },
   "kind": {
     "measured": "Gemessen",
@@ -967,12 +971,12 @@
       "technical": "Technisch"
     },
     "short": {
-      "clues": "{n} Hinweise",
-      "cluesBody": "Titan, aus der Umlaufbahn gemessen, und wie viel Sonnenwind ein Ort abbekommt",
+      "cluesBody": "Titan, aus der Umlaufbahn gemessen. Die Sonnenwindexposition steckt nur noch in einer alternativen Version",
       "sites": "{n} Orte",
       "sitesBody": "Böden von Apollo und Luna, auf die das Modell abgestimmt ist, alle auf der Vorderseite",
       "error": "etwa {n} ppb",
-      "errorBody": "typischer Fehler an einem Ort, auf den es nicht abgestimmt wurde. Keine Aussage oberhalb von {lat}° Breite"
+      "errorBody": "typischer Fehler an einem Ort, auf den es nicht abgestimmt wurde. Keine Aussage oberhalb von {lat}° Breite",
+      "clue1": "1 Hinweis"
     },
     "chart": {
       "fit": "R² {r2} · Leave-one-out-Fehler {loo} ppb"
@@ -1020,7 +1024,7 @@
     "returnedTitle": "Zurückgebrachter Boden: vorhergesagt und gemessen",
     "returnedLead": "Für die neun Böden, auf die die Karte abgestimmt ist, stammt jede Vorhersage aus einer Anpassung an die anderen acht (Leave-one-out). Chang'e-5 und Chang'e-6 wurden nie zur Abstimmung genutzt.",
     "summary": "{loo} von {looN} Landestellen innerhalb der Spanne (Leave-one-out), {ind} von {indN} unabhängigen Werten. Leave-one-out-Fehler: {rmse} ppb.",
-    "rangeNote": "Die Spanne eines ausgelassenen Ortes ist die Spanne der Karte dort, verschoben mit dem Leave-one-out-Zentralwert. Die Werte sind aus der Validierungstabelle des Modells {model} neu berechnet und ergeben wieder seinen Leave-one-out-Fehler von {rmse} ppb.",
+    "rangeNote": "Jeder ausgelassene Ort erhält die Spanne einer Anpassung an die übrigen acht, wobei auch die Breite der Spanne neu angepasst wird: derselbe Test, der über Modell {model} entschieden hat. Leave-one-out-Fehler der zentralen Schätzung: {rmse} ppb.",
     "registeredTitle": "Registriert am {date}, Modell {model}",
     "registeredLead": "Unsere Werte für kommende Missionen, vor der Landung festgelegt. Sie werden nie bearbeitet, nur bewertet, sobald Boden aus dem Gebiet gemessen ist. Ein neues Modell fügt Einträge hinzu; es ersetzt diese nie.",
     "col": {
@@ -1034,7 +1038,8 @@
       "value": "Unser Wert",
       "measures": "Misst Helium-3?",
       "score": "Wie bewertet wird",
-      "source": "Quellen"
+      "source": "Quellen",
+      "now": "{model} heute"
     },
     "test": {
       "loo": "Aus der Anpassung ausgelassen",
@@ -1068,7 +1073,8 @@
       "change8": "Südpolregion",
       "chandrayaan4": "Südpol, nahe Mons Mouton (Ort MM-4, etwa 84° S)",
       "lupex": "Südpol, Grat zwischen den Kratern Shackleton und de Gerlache"
-    }
+    },
+    "nowNote": "die aktuelle Karte, nur zum Vergleich; gewertet wird der eingefrorene {frozen}-Wert oben"
   },
   "place": {
     "listTitle": "Orte mit eigener Seite",

@@ -45,11 +45,11 @@ terms:
 
   - term: "Titanium dioxide (TiO₂)"
     plain: "The amount of titanium in the soil, used on our map as a clue to where ilmenite is."
-    science: "Weight percent, blended from the LROC WAC map (Sato et al. 2017) at 2.5 wt% or more and Lunar Prospector (Prettyman et al. 2006) at 1.5 wt% or less, where WAC is near or below its 2 wt% detection limit, mixed in between and used alone above 70° (S26, S28). A proxy for ilmenite, not a direct measurement of it."
+    science: "Weight percent, blended from the LROC WAC map (Sato et al. 2017) at 2.5 wt% or more and Lunar Prospector (Prettyman et al. 2006) at 1.5 wt% or less, where WAC is near or below its 2 wt% detection limit, mixed in between (S26, S28). A proxy for ilmenite, not a direct measurement of it."
 
   - term: "Maturity"
     plain: "How long a patch of soil has been exposed at the surface to the Sun."
-    science: "Measured from orbit as the optical maturity index (OMAT; lower means more mature). Shown as context; LHA-1.1 does not use it."
+    science: "Measured from orbit as the optical maturity index (OMAT; lower means more mature). Shown as context; {{model}} does not use it."
 
   - term: "Gardening"
     plain: "The slow stirring of the Moon's top layer by small meteorite hits."
@@ -57,11 +57,11 @@ terms:
 
   - term: "Magnetotail"
     plain: "The long tail of Earth's magnetic field, which shades the Moon from the solar wind for a few days each month."
-    science: "The Moon is inside it for about 4.5 days of each 29.5-day orbit, around full Moon, and still meets the plasma sheet for part of that time (Hapgood 2007, S44). In LHA-1.1 the near-side center gets 0.65 of the far-side fluence; the samples cannot confirm this, and the Chang'e-6 soil argues against the extra far-side fluence (S46)."
+    science: "The Moon is inside it for about 4.5 days of each 29.5-day orbit, around full Moon, and still meets the plasma sheet for part of that time (Hapgood 2007, S44). In the alternative version A the near-side center gets 0.65 of the far-side fluence; the samples cannot confirm this, and the Chang'e-6 soil argues against the extra far-side fluence (S46), so the central map of {{model}} does not use it."
 
   - term: "Fluence"
     plain: "The total number of particles that have hit a surface over time."
-    science: "Time-integrated flux. LHA-1 uses a normalized fluence that falls with cos(latitude) and is lower on the near side (methodology, step 2)."
+    science: "Time-integrated flux. Version A of LHA-1 uses a normalized fluence that falls with cos(latitude) and is lower on the near side (methodology, step 2); the central version B does not."
 
   - term: "ppb (parts per billion)"
     plain: "A way to count something very rare: 1 ppb means 1 gram in every 1,000 tonnes."
@@ -69,7 +69,7 @@ terms:
 
   - term: "Inventory"
     plain: "Our estimate of the total helium-3 held in the soil of a given area."
-    science: "Concentration × bulk density × depth × area. The atlas uses 1,660 kg/m³ and 3 m, so 1 ppb is about 5 mg per m² (S1, S33). LHA-1.1, top 3 m: about 67,000 t low, 423,000 t central, 1,320,000 t high; about 61% of the central total in low-titanium (mostly highland) cells, resting on a 9-site fit intercept (241,000 to 685,000 t across its range); about 1% above 70°, not claimed."
+    science: "Concentration × bulk density × depth × area. The atlas uses 1,660 kg/m³ and 3 m, so 1 ppb is about 5 mg per m² (S1, S33). {{model}}, top 3 m, Moon below 70°: about {{t.low}} t low, {{t.central}} t central, {{t.high}} t high; about {{highland}}% of the central total in low-titanium (mostly highland) cells, resting on a {{fitN}}-site fit intercept ({{t.icptLow}} to {{t.icptHigh}} t across its range); no estimate above 70°."
 
   - term: "Bulk density"
     plain: "How much a given volume of loose soil weighs, including the air gaps."
@@ -77,11 +77,11 @@ terms:
 
   - term: "LHA-1"
     plain: "The name of our helium-3 model, so you always know which version made a map."
-    science: "Version 1.1: C = (0.641 + 1.300·TiO₂) · Fn / 0.649, fitted on 9 Apollo and Luna sites with the map's own titanium; R² 0.61, RMSE 2.37 ppb, leave-one-out error 3.34 ppb (methodology)."
+    science: "Version {{model}}: C = {{fx.B0}} + {{fx.B1}}·TiO₂, fitted on {{fitN}} Apollo and Luna sites with the map's own titanium; R² {{r2B}}, RMSE {{rmseB}} ppb, leave-one-out error {{looB}} ppb. The fluence version of {{prevModel}} is kept as alternative A (methodology)."
 
   - term: "Range"
     plain: "The low and high values we think the true number probably falls between."
-    science: "Per cell: the minimum and maximum of three model versions (LHA-1, TiO₂ only, Ding et al. 2023), widened by 3.34 ppb (the model's leave-one-out error at the sample sites), plus up to 1 ppb where titanium comes from Lunar Prospector. A model spread, not a formal confidence interval."
+    science: "Per cell: the minimum and maximum of three model versions (B, titanium only; A, with fluence; Ding et al. 2023), widened by {{w}} ppb (the larger leave-one-out error of A and B at the sample sites), plus up to 1 ppb where titanium comes from Lunar Prospector, with a low end of at least {{floor}} ppb, an assumption. A model spread, not a formal confidence interval."
 
   - term: "Permanently shadowed region (PSR)"
     plain: "A spot near the poles, usually a crater floor, that sunlight never reaches."
@@ -89,7 +89,7 @@ terms:
 
   - term: "Cold trap"
     plain: "A place so cold that gases landing there may freeze and stay."
-    science: "Whether very volatile helium is retained better in cold polar regolith is not known (S1); the atlas shows the model as not constrained above 70° latitude."
+    science: "Whether very volatile helium is retained better in cold polar regolith is not known (S1); the atlas gives no helium-3 estimate above 70° latitude."
 
   - term: "Remote sensing"
     plain: "Measuring the Moon from orbit with cameras and other instruments instead of touching it."

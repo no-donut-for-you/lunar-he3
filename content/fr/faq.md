@@ -28,10 +28,12 @@ questions:
   - id: how-much
     q: "Quelle quantité y a-t-il ?"
     a: >
-      Notre estimation centrale est d’environ 423 000 tonnes dans les 3
-      premiers mètres, dans une fourchette d’environ 67 000 à 1 320 000
-      tonnes ; environ 61 % se trouve dans le sol des hautes terres, pauvre en
-      titane, où il repose sur un ajustement sur 9 sites. Les estimations publiées pour toute la Lune vont d’environ 650 000 à environ
+      Notre estimation centrale est d’environ {{t.central}} tonnes dans les 3
+      premiers mètres de la Lune en deçà de 70° de latitude, dans une
+      fourchette d’environ {{t.low}} à {{t.high}} tonnes ; environ
+      {{highland}} % se trouve dans le sol des hautes terres, pauvre en titane,
+      où il repose sur un ajustement sur {{fitN}} sites. Au-delà de 70°, nous
+      ne donnons pas d’estimation. Les estimations publiées pour toute la Lune vont d’environ 650 000 à environ
       2,5 millions de tonnes, surtout parce que les études supposent des
       épaisseurs de sol différentes. Il est très dispersé : un mètre cube de sol
       à la moyenne mesurée dans les échantillons, environ 4 ppb, en contient
@@ -41,7 +43,19 @@ questions:
   - id: how-sure
     q: "Quel crédit accorder à la carte ?"
     a: >
-      Un crédit limité, et nous le montrons. Sur un site qui n’a pas servi au calage, comptez sur un écart d’environ 3,3 ppb. À Chang'e-6, un échantillon chinois laissé hors du calage, la carte indique environ 2,2 fois la valeur mesurée, surtout parce que le titane vu depuis l’orbite y est plus élevé que dans le sol. À Chang'e-5, deux mesures publiées divergent (3,7 et 11,2 ppb), et les 8,3 ppb de la carte se situent entre les deux. Nous calons la carte sur le sol de 9 sites d’alunissage, tous sur la face visible. Le test honnête : 7 sites d’alunissage sur 9 dans la fourchette (leave-one-out), 1 valeur indépendante sur 3. Lisez la fourchette, pas seulement sa valeur centrale. Au-delà de 70° de latitude, nous n’avançons rien.
+      Un crédit limité, et nous le montrons. Sur un site qui n’a pas servi au
+      calage, comptez sur un écart d’environ {{looB1}} ppb. À Chang'e-6, un
+      échantillon chinois laissé hors du calage, la carte indique environ
+      {{s.ce6.ratio}} fois la valeur mesurée, surtout parce que le titane vu
+      depuis l’orbite y est plus élevé que dans le sol. À Chang'e-5, deux
+      mesures publiées divergent (3,7 et 11,2 ppb), et les {{s.ce5.c}} ppb de
+      la carte se situent entre les deux. Nous calons la carte sur le sol de
+      {{fitN}} sites d’alunissage, tous sur la face visible. Testée
+      honnêtement, en excluant chaque site de l’ajustement à tour de rôle :
+      {{cov.cal}} sites d’alunissage sur {{cov.calN}} dans la fourchette, et
+      {{cov.ind}} sites indépendants sur {{cov.indN}}. Le bas de la fourchette,
+      {{floor}} ppb, est une hypothèse. Lisez la fourchette, pas seulement sa
+      valeur centrale. Au-delà de 70° de latitude, la carte n’affiche rien.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best
@@ -49,13 +63,14 @@ questions:
     a: >
       Les plaines de lave sombres riches en titane, en particulier la mer de la
       Tranquillité et l’océan des Tempêtes, sur la face visible. Notre modèle y
-      situe la valeur centrale vers 10 à 11 ppb, avec quelques points au-delà
-      de 18 ; un modèle plus ancien donne plus de 20 ppb. Le seul sol mesuré
-      dans l’ouest de l’océan des Tempêtes, celui de Chang'e-5, a donné 3,7 ppb
-      dans une étude et 11,2 ppb dans une autre. Dans notre modèle, la face
-      cachée reçoit davantage de vent solaire, mais le seul sol de la face
-      cachée mesuré à ce jour (Chang'e-6) suggère que l’hélium suit plutôt
-      l’ilménite, et la face cachée compte peu de plaines de ce type. Les pôles
+      situe la valeur centrale vers {{med.proc0}} à {{med.tranq0}} ppb, avec
+      quelques points au-delà de 18 ; un modèle plus ancien donne plus de
+      20 ppb. Le seul sol mesuré dans l’ouest de l’océan des Tempêtes, celui
+      de Chang'e-5, a donné 3,7 ppb dans une étude et 11,2 ppb dans une autre.
+      Notre carte suit le titane seul : le seul sol de la face cachée mesuré à
+      ce jour (Chang'e-6) contient de l’hélium en proportion de son ilménite,
+      et non du surplus de vent solaire que reçoit la face cachée, et celle-ci
+      compte peu de plaines de ce type. Les pôles
       restent une question ouverte.
     sources: [M1, S5, S7, S32, S49, S46]
 
@@ -64,8 +79,8 @@ questions:
     a: >
       Personne ne le sait encore. L’hélium 3 se vend très cher parce qu’il est
       rare, et quelques acheteurs ont signé des contrats anticipés. Mais même
-      dans les plaines les plus riches, il faudrait excaver environ 130 tonnes
-      pour un gramme, à notre teneur médiane. Une machine excavant 100 tonnes
+      dans les plaines les plus riches, il faudrait excaver environ
+      {{dig.tranq}} tonnes pour un gramme, à notre teneur médiane. Une machine excavant 100 tonnes
       par heure de jour n’en produirait là qu’environ 3 kilogrammes par an.
       Rien ne montre encore que cela puisse être rentable.
     sources: [S22, E1, M1, S40]

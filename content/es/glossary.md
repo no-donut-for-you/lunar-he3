@@ -45,11 +45,11 @@ terms:
 
   - term: "Dióxido de titanio (TiO₂)"
     plain: "La cantidad de titanio en el suelo, que nuestro mapa usa como pista de dónde hay ilmenita."
-    science: "Porcentaje en peso, mezcla del mapa LROC WAC (Sato et al. 2017) a partir del 2,5 % en peso y de Lunar Prospector (Prettyman et al. 2006) con 1,5 % en peso o menos, donde WAC está cerca o por debajo de su límite de detección de 2 % en peso, combinados entre ambos valores y solo Lunar Prospector por encima de 70° (S26, S28). Un indicador indirecto de la ilmenita, no una medición directa."
+    science: "Porcentaje en peso, mezcla del mapa LROC WAC (Sato et al. 2017) a partir del 2,5 % en peso y de Lunar Prospector (Prettyman et al. 2006) con 1,5 % en peso o menos, donde WAC está cerca o por debajo de su límite de detección de 2 % en peso, combinados entre ambos valores (S26, S28). Un indicador indirecto de la ilmenita, no una medición directa."
 
   - term: "Madurez"
     plain: "Cuánto tiempo ha estado expuesto al Sol un trozo de suelo en la superficie."
-    science: "Se mide desde la órbita con el índice de madurez óptica (OMAT; más bajo significa más maduro). Se muestra como contexto; LHA-1.1 no lo usa."
+    science: "Se mide desde la órbita con el índice de madurez óptica (OMAT; más bajo significa más maduro). Se muestra como contexto; {{model}} no lo usa."
 
   - term: "Remoción por impactos (gardening)"
     plain: "La lenta mezcla de la capa superior de la Luna por los golpes de pequeños meteoritos."
@@ -57,11 +57,11 @@ terms:
 
   - term: "Cola magnética (magnetocola)"
     plain: "La larga cola del campo magnético de la Tierra, que protege a la Luna del viento solar durante unos días cada mes."
-    science: "La Luna está dentro de ella unos 4,5 días de cada órbita de 29,5 días, alrededor de la luna llena, y aun así atraviesa la lámina de plasma durante parte de ese tiempo (Hapgood 2007, S44). En LHA-1.1 el centro de la cara visible recibe 0,65 de la fluencia de la cara oculta; las muestras no pueden confirmarlo, y el suelo del Chang'e-6 va en contra de la fluencia adicional en la cara oculta (S46)."
+    science: "La Luna está dentro de ella unos 4,5 días de cada órbita de 29,5 días, alrededor de la luna llena, y aun así atraviesa la lámina de plasma durante parte de ese tiempo (Hapgood 2007, S44). En la versión alternativa A el centro de la cara visible recibe 0,65 de la fluencia de la cara oculta; las muestras no pueden confirmarlo, y el suelo del Chang'e-6 va en contra de la fluencia adicional en la cara oculta (S46), así que el mapa central de {{model}} no la usa."
 
   - term: "Fluencia"
     plain: "El número total de partículas que han chocado contra una superficie a lo largo del tiempo."
-    science: "Flujo integrado en el tiempo. LHA-1 usa una fluencia normalizada que disminuye con cos(latitud) y es menor en la cara visible (metodología, paso 2)."
+    science: "Flujo integrado en el tiempo. La versión A de LHA-1 usa una fluencia normalizada que disminuye con cos(latitud) y es menor en la cara visible (metodología, paso 2); la versión central B no la usa."
 
   - term: "ppb (partes por mil millones)"
     plain: "Una forma de contar algo muy escaso: 1 ppb significa 1 gramo por cada 1000 toneladas."
@@ -69,7 +69,7 @@ terms:
 
   - term: "Inventario"
     plain: "Nuestra estimación del total de helio-3 que contiene el suelo de una zona."
-    science: "Concentración × densidad aparente × profundidad × área. El atlas usa 1660 kg/m³ y 3 m, de modo que 1 ppb equivale a unos 5 mg por m² (S1, S33). LHA-1.1, 3 m superiores: unas 67.000 t en la estimación baja, 423.000 t en la central y 1.320.000 t en la alta; alrededor del 61 % del total central en celdas con poco titanio (sobre todo tierras altas), dependiente del intercepto de un ajuste con 9 lugares (de 241.000 a 685.000 t dentro de su rango); alrededor del 1 % por encima de 70°, sin afirmación."
+    science: "Concentración × densidad aparente × profundidad × área. El atlas usa 1660 kg/m³ y 3 m, de modo que 1 ppb equivale a unos 5 mg por m² (S1, S33). {{model}}, 3 m superiores, Luna por debajo de 70°: unas {{t.low}} t en la estimación baja, {{t.central}} t en la central y {{t.high}} t en la alta; alrededor del {{highland}} % del total central en celdas con poco titanio (sobre todo tierras altas), dependiente del intercepto de un ajuste con {{fitN}} lugares (de {{t.icptLow}} a {{t.icptHigh}} t dentro de su rango); ninguna estimación por encima de 70°."
 
   - term: "Densidad aparente"
     plain: "Cuánto pesa un volumen dado de suelo suelto, incluidos los huecos de aire."
@@ -77,11 +77,11 @@ terms:
 
   - term: "LHA-1"
     plain: "El nombre de nuestro modelo de helio-3, para que siempre sepas qué versión hizo un mapa."
-    science: "Versión 1.1: C = (0.641 + 1.300·TiO₂) · Fn / 0.649, ajustada con 9 lugares de las misiones Apolo y Luna usando el titanio del propio mapa; R² 0,61, RMSE 2,37 ppb, error dejando uno fuera (leave-one-out) 3,34 ppb (metodología)."
+    science: "Versión {{model}}: C = {{fx.B0}} + {{fx.B1}}·TiO₂, ajustada con {{fitN}} lugares de las misiones Apolo y Luna usando el titanio del propio mapa; R² {{r2B}}, RMSE {{rmseB}} ppb, error dejando uno fuera (leave-one-out) {{looB}} ppb. La versión con fluencia de {{prevModel}} se conserva como alternativa A (metodología)."
 
   - term: "Rango"
     plain: "Los valores bajo y alto entre los que creemos que probablemente está el número real."
-    science: "Por celda: el mínimo y el máximo de tres versiones del modelo (LHA-1, solo TiO₂, Ding et al. 2023), ampliados en 3,34 ppb (el error dejando uno fuera del modelo en los lugares de muestreo), más hasta 1 ppb donde el titanio proviene de Lunar Prospector. Es una dispersión entre modelos, no un intervalo de confianza formal."
+    science: "Por celda: el mínimo y el máximo de tres versiones del modelo (B, solo titanio; A, con fluencia; Ding et al. 2023), ampliados en {{w}} ppb (el mayor de los errores dejando uno fuera de A y B en los lugares de muestreo), más hasta 1 ppb donde el titanio proviene de Lunar Prospector, con un extremo inferior de al menos {{floor}} ppb, que es una suposición. Es una dispersión entre modelos, no un intervalo de confianza formal."
 
   - term: "Región en sombra permanente (PSR)"
     plain: "Un lugar cerca de los polos, normalmente el fondo de un cráter, al que nunca llega la luz del Sol."
@@ -89,7 +89,7 @@ terms:
 
   - term: "Trampa fría"
     plain: "Un lugar tan frío que los gases que llegan allí podrían congelarse y quedarse."
-    science: "No se sabe si el helio, muy volátil, se retiene mejor en el regolito polar frío (S1); el atlas muestra el modelo como no acotado por encima de 70° de latitud."
+    science: "No se sabe si el helio, muy volátil, se retiene mejor en el regolito polar frío (S1); el atlas no da ninguna estimación de helio-3 por encima de 70° de latitud."
 
   - term: "Teledetección"
     plain: "Medir la Luna desde la órbita con cámaras y otros instrumentos, en lugar de tocarla."

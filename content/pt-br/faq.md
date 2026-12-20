@@ -27,10 +27,12 @@ questions:
   - id: how-much
     q: "Quanto existe?"
     a: >
-      Nossa estimativa central é de cerca de 423 mil toneladas nos 3 metros
-      superiores, numa faixa de cerca de 67 mil a 1,32 milhão de toneladas;
-      cerca de 61% disso está em solo das terras altas pobre em titânio, onde
-      depende de um ajuste com 9 locais. As estimativas publicadas para a Lua inteira vão de cerca de 650 mil a
+      Nossa estimativa central é de cerca de {{t.central}} toneladas nos 3
+      metros superiores da Lua abaixo de 70° de latitude, numa faixa de cerca
+      de {{t.low}} a {{t.high}} toneladas; cerca de {{highland}}% disso está em
+      solo das terras altas pobre em titânio, onde depende de um ajuste com
+      {{fitN}} locais. Acima de 70° não damos estimativa. As estimativas
+      publicadas para a Lua inteira vão de cerca de 650 mil a
       cerca de 2,5 milhões de toneladas, principalmente porque os estudos
       supõem profundidades de solo diferentes. Ele está muito espalhado: um
       metro cúbico de solo com a média medida nas amostras, cerca de 4 ppb,
@@ -40,7 +42,18 @@ questions:
   - id: how-sure
     q: "Qual é o grau de certeza do mapa?"
     a: >
-      Não muito grande, e mostramos isso. Num local que não entrou no ajuste, espere um erro de cerca de 3,3 ppb. Na Chang'e-6, uma amostra chinesa que deixamos fora do ajuste, o mapa dá cerca de 2,2 vezes o valor medido, sobretudo porque o titânio visto da órbita é maior que o do solo. Na Chang'e-5, duas medições publicadas discordam (3,7 e 11,2 ppb), e os 8,3 ppb do mapa ficam entre elas. Ajustamos o mapa com solo de 9 locais de pouso, todos no lado visível. O teste justo: 7 de 9 locais de pouso dentro da faixa (leave-one-out), 1 de 3 valores independentes. Leia a faixa, não só o meio dela. Acima de 70° de latitude, não afirmamos nada.
+      Não muito grande, e mostramos isso. Num local que não entrou no ajuste,
+      espere um erro de cerca de {{looB1}} ppb. Na Chang'e-6, uma amostra
+      chinesa que deixamos fora do ajuste, o mapa dá cerca de {{s.ce6.ratio}}
+      vezes o valor medido, sobretudo porque o titânio visto da órbita é maior
+      que o do solo. Na Chang'e-5, duas medições publicadas discordam (3,7 e
+      11,2 ppb), e os {{s.ce5.c}} ppb do mapa ficam entre elas. Ajustamos o
+      mapa com solo de {{fitN}} locais de pouso, todos no lado visível. O
+      teste justo, deixando cada local fora do ajuste por vez: {{cov.cal}} de
+      {{cov.calN}} locais de pouso dentro da faixa, e {{cov.ind}} de
+      {{cov.indN}} locais independentes. O limite inferior da faixa,
+      {{floor}} ppb, é uma suposição. Leia a faixa, não só o meio dela. Acima
+      de 70° de latitude, o mapa não mostra nada.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best
@@ -48,12 +61,13 @@ questions:
     a: >
       Nas planícies escuras de lava ricas em titânio, sobretudo o Mar da
       Tranquilidade e o Oceano das Tempestades, no lado visível. Nosso modelo
-      põe o meio delas em cerca de 10 a 11 ppb, com alguns pontos acima de 18;
-      um modelo mais antigo dá mais de 20 ppb. O único solo medido no oeste do
-      Oceano das Tempestades, o da Chang'e-5, deu 3,7 ppb num estudo e 11,2
-      ppb em outro. No nosso modelo, o lado oculto recebe mais vento solar,
-      mas o único solo do lado oculto medido até agora (Chang'e-6) sugere que
-      o hélio acompanha a ilmenita, e o lado oculto tem poucas planícies
+      põe o meio delas em cerca de {{med.proc0}} a {{med.tranq0}} ppb, com
+      alguns pontos acima de 18; um modelo mais antigo dá mais de 20 ppb. O
+      único solo medido no oeste do Oceano das Tempestades, o da Chang'e-5,
+      deu 3,7 ppb num estudo e 11,2 ppb em outro. Nosso mapa segue só o
+      titânio: o único solo do lado oculto medido até agora (Chang'e-6) guarda
+      hélio na proporção da sua ilmenita, não do vento solar extra que o lado
+      oculto recebe, e o lado oculto tem poucas planícies
       desse tipo. Os polos são uma questão em aberto.
     sources: [M1, S5, S7, S32, S49, S46]
 
@@ -62,7 +76,7 @@ questions:
     a: >
       Ninguém sabe ainda. O hélio-3 é vendido por um preço muito alto porque
       é escasso, e alguns compradores já assinaram contratos antecipados. Mas,
-      mesmo nas planícies mais ricas, seria preciso escavar cerca de 130
+      mesmo nas planícies mais ricas, seria preciso escavar cerca de {{dig.tranq}}
       toneladas para obter um grama, com o nosso teor mediano. Uma máquina
       escavando 100 toneladas por hora durante o dia produziria ali só uns 3
       quilos por ano. Ninguém mostrou ainda que isso pode dar lucro.

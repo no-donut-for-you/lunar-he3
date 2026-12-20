@@ -65,7 +65,7 @@
       "title": "In three numbers",
       "lead": "Every number on Helunar comes with its range and its source, so you can judge it.",
       "he3Value": "About {n} t",
-      "he3Label": "helium-3 in the top 3 m of the Moon",
+      "he3Label": "helium-3 in the top 3 m of the Moon, below 70° latitude",
       "he3Range": "Range {low} to {high} t",
       "ppbValue": "{low} to {high} ppb",
       "ppbLabel": "on the richest dark plains, median of our estimate",
@@ -172,7 +172,7 @@
     "hover": "Under your cursor",
     "hoverPolar": "No estimate above 70° latitude",
     "clickReport": "click for the report",
-    "medianSoil": "{v} map median, whole Moon",
+    "medianSoil": "{v} map median, Moon below 70°",
     "poleNote": "Above {lat}° latitude: no estimate.",
     "whole": "Whole Moon",
     "nextRichest": "Next richest: {name}",
@@ -593,7 +593,7 @@
     "mission": "An open atlas of helium-3 on the Moon: where it may be, how much, and what it would take to get it.",
     "explore": "Explore",
     "sources": "Data and credits",
-    "license": "Data CC BY 4.0 · Model LHA-1.1",
+    "license": "Data CC BY 4.0 · Model {{model}}",
     "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO and published research.",
     "analytics": "We use Google Analytics to count visits and see which pages people use."
   },
@@ -656,7 +656,7 @@
     "aristarchus": {
       "name": "Aristarchus plateau",
       "iau": "Aristarchus",
-      "blurb": "One of the brightest spots on the Moon, a fresh crater on volcanic ground. The map reads about 7.4 ppb here, but that is probably too high: much of the titanium sits in volcanic glass, which holds helium poorly, and the bright fresh ejecta have had little time to collect any. The titanium map cannot tell these apart."
+      "blurb": "One of the brightest spots on the Moon, a fresh crater on volcanic ground. The map reads about {{place.aristarchus}} ppb here, but that is probably too high: much of the titanium sits in volcanic glass, which holds helium poorly, and the bright fresh ejecta have had little time to collect any. The titanium map cannot tell these apart."
     },
     "tycho": {
       "name": "Tycho crater",
@@ -721,7 +721,7 @@
     "change6": {
       "name": "Chang'e-6 landing site",
       "iau": "Apollo basin",
-      "blurb": "The first soil from the far side, collected in 2024. The map was not tuned on it and reads about 2.2 times its measured helium-3."
+      "blurb": "The first soil from the far side, collected in 2024. The map was not tuned on it and reads about {{s.ce6.ratio}} times its measured helium-3."
     },
     "reinergamma": {
       "name": "Reiner Gamma (planned IM-3 landing)",
@@ -761,7 +761,7 @@
     "who": "Who makes this",
     "whoBody": "Helunar is an independent open project. It is not run by a space agency, a university or a company. The method and the data are open, so anyone can check every number.",
     "changes": "Change log",
-    "changesBody": "Model LHA-1.1 (19 December 2026) is calibrated on the map’s own titanium data, uses Lunar Prospector where the orbital titanium map cannot see low values, and hides the map above 70° latitude, where the model makes no claim. LHA-1.0, the same day, was the first release.",
+    "changesBody": "Model {{model}} ({{modelDate}}) follows titanium alone: the version that also gave the far side more solar wind, the central map of {{prevModel}}, is kept as an alternative, because the one far-side soil measured so far does not support it. The low end of the range now stops at {{floor}} ppb, an assumption we state, and every helium-3 layer is empty above 70° latitude. {{prevModel}} ({{prevDate}}) stays downloadable unchanged.",
     "changesLink": "Full change log and downloads",
     "contactSoon": "Contact address coming at launch."
   },
@@ -836,7 +836,7 @@
     },
     "machine": "Machine",
     "process": "Process",
-    "notValidated": "Not validated. At Chang’e-6, kept out of the fit, the map read about 2.2 times the measured helium-3. At Chang’e-5 two published measurements disagree (3.7 and 11.2 ppb); the map (8.3 ppb) falls between them.",
+    "notValidated": "Not validated. At Chang’e-6, kept out of the fit, the map reads about {{s.ce6.ratio}} times the measured helium-3. At Chang’e-5 two published measurements disagree (3.7 and 11.2 ppb); the map ({{s.ce5.c}} ppb) falls between them.",
     "unconstrained": "No helium-3 estimate here (above 70° latitude), so no helium-3 prospect score.",
     "inputs": "Terrain uses slope and rock cover measured from orbit. Soil depth has no weight: the modeled regolith is at least 2.5 m everywhere, so it cannot tell places apart."
   },
@@ -851,7 +851,7 @@
     "apiTitle": "No API yet.",
     "api": "The grids are the API: every value the atlas shows can be read from these files with a few lines of code.",
     "files": "Files",
-    "filesLead": "Each GeoTIFF covers the whole Moon at 0.25° per cell. Sizes are for the single file; the zip holds them all.",
+    "filesLead": "Each GeoTIFF covers the whole Moon at 0.25° per cell; the helium-3 files are empty above 70° latitude. Sizes are for the single file; the zip holds them all.",
     "size": "Size",
     "units": "Units",
     "licence": "Licence",
@@ -872,12 +872,12 @@
     "changelog": "Change log",
     "changelogEnglish": "The change log is written in English.",
     "changelogMissing": "The change log will appear here with the release.",
-    "ldDescription": "Open estimate of helium-3 in the lunar soil (model LHA-1.1) with its low and high range, input quality, and the titanium, iron, maturity, elevation, slope, temperature and illumination layers it uses, as global 0.25° GeoTIFF grids with checksums.",
+    "ldDescription": "Open estimate of helium-3 in the lunar soil (model {{model}}) with its low and high range, an alternative version, input quality, and the titanium, iron, maturity, elevation, slope, temperature and illumination layers it uses, as global 0.25° GeoTIFF grids with checksums. Helium-3 layers are empty above 70° latitude.",
     "file": {
-      "he3": "Helium-3, central estimate (LHA-1.1)",
+      "he3": "Helium-3, central estimate ({{model}})",
       "he3_low": "Helium-3, low end of the range",
       "he3_high": "Helium-3, high end of the range",
-      "he3_quality": "Helium-3 input quality (0 camera titanium, 1 Lunar Prospector titanium, 2 above 70°)",
+      "he3_quality": "Helium-3 input quality (0 camera titanium, 1 Lunar Prospector titanium)",
       "tio2": "Titanium dioxide",
       "feo": "Iron oxide",
       "omat": "Soil maturity (optical maturity index)",
@@ -886,8 +886,12 @@
       "temp_max": "Daytime high temperature",
       "temp_min": "Night low temperature",
       "illumination": "Share of time in sunlight (poles)",
-      "psr": "Permanently shadowed regions (poles)"
-    }
+      "psr": "Permanently shadowed regions (poles)",
+      "he3_alt_a": "Helium-3, alternative version with solar wind exposure (the {{prevModel}} central)"
+    },
+    "previousTitle": "Previous version",
+    "previous": "{{prevModel}} ({{prevDate}}) stays here unchanged, with its own checksums, so work that cites it can still be checked.",
+    "previousZip": "Download {{prevModel}} ({size})"
   },
   "kind": {
     "measured": "Measured",
@@ -967,12 +971,12 @@
       "technical": "Technical"
     },
     "short": {
-      "clues": "{n} clues",
-      "cluesBody": "Titanium seen from orbit, and how much solar wind a place gets",
+      "cluesBody": "Titanium seen from orbit. Solar wind exposure is kept only in an alternative version",
       "sites": "{n} sites",
       "sitesBody": "Apollo and Luna soils used to tune it, all on the near side",
       "error": "about {n} ppb",
-      "errorBody": "typical error at a place it was not tuned on. No claim above {lat}° latitude"
+      "errorBody": "typical error at a place it was not tuned on. No claim above {lat}° latitude",
+      "clue1": "1 clue"
     },
     "chart": {
       "fit": "R² {r2} · leave-one-out error {loo} ppb"
@@ -1020,7 +1024,7 @@
     "returnedTitle": "Returned soil: predicted and measured",
     "returnedLead": "For the nine soils the map is tuned on, each prediction comes from a fit to the other eight (leave-one-out). Chang'e-5 and Chang'e-6 were never used to tune the map.",
     "summary": "{loo} of {looN} landing sites inside the range (leave-one-out), {ind} of {indN} independent values. Leave-one-out error: {rmse} ppb.",
-    "rangeNote": "The range for a left-out site is the map's own range there, moved with the leave-one-out central. The values are recomputed from the validation table of model {model} and reproduce its leave-one-out error of {rmse} ppb.",
+    "rangeNote": "Each left-out site gets the range of a fit to the other eight, with the widths refitted too: the same test that decided model {model}. Leave-one-out error of the central estimate: {rmse} ppb.",
     "registeredTitle": "Registered on {date}, model {model}",
     "registeredLead": "Our values for coming missions, fixed before they land. They will never be edited, only scored when soil from the area is measured. A new model adds new entries; it never replaces these.",
     "col": {
@@ -1034,7 +1038,8 @@
       "value": "Our value",
       "measures": "Measures helium-3?",
       "score": "How it will be scored",
-      "source": "Sources"
+      "source": "Sources",
+      "now": "{model} today"
     },
     "test": {
       "loo": "Left out of the fit",
@@ -1068,7 +1073,8 @@
       "change8": "South pole region",
       "chandrayaan4": "South pole, near Mons Mouton (site MM-4, about 84° S)",
       "lupex": "South pole, ridge between Shackleton and de Gerlache craters"
-    }
+    },
+    "nowNote": "the current map, for comparison only; the frozen {frozen} value above is the one that gets scored"
   },
   "place": {
     "listTitle": "Places with their own page",
