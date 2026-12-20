@@ -48,7 +48,7 @@ export function Legend({ t, f, id, layer, basemapCredit, methodHref, median, mod
   );
 }
 
-/** "Below 1.5 ppb: a faint violet wash. Very low, not missing." with a swatch of the wash over the grey Moon. */
+/** "Below 1.5 ppb: a faint dark red wash. Very low, not missing." with a swatch of the wash over the grey Moon. */
 function LowBand({ t, f, layer }: { t: ClientT; f: Format; layer: GridLayer }) {
   const tint = lowTint(layer);
   return (

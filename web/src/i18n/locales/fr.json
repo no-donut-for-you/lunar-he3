@@ -188,7 +188,7 @@
       "download": "Télécharger les grilles",
       "downloadSize": "Télécharger les grilles ({size})"
     },
-    "lowBand": "Sous {v} ppb : un léger voile violet. Très faible, pas une donnée manquante.",
+    "lowBand": "Sous {v} ppb : un léger voile rouge sombre. Très faible, pas une donnée manquante.",
     "hoverLow": "Sous {v} ppb : très faible, pas une donnée manquante.",
     "layerNote": {
       "workable10": "Mesurée depuis l’orbite sur une base de 474 m, qui masque les blocs et les petits cratères : le terrain réel est plus accidenté. Une aide au tri, pas la validation d’un site d’alunissage.",

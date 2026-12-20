@@ -188,7 +188,7 @@
       "download": "Die Grids herunterladen",
       "downloadSize": "Die Grids herunterladen ({size})"
     },
-    "lowBand": "Unter {v} ppb: ein schwacher violetter Schimmer. Sehr wenig, keine fehlenden Daten.",
+    "lowBand": "Unter {v} ppb: ein schwacher dunkelroter Schimmer. Sehr wenig, keine fehlenden Daten.",
     "hoverLow": "Unter {v} ppb: sehr wenig, keine fehlenden Daten.",
     "layerNote": {
       "workable10": "Aus der Umlaufbahn über eine Basis von 474 m gemessen, die Blöcke und kleine Krater verbirgt: Das Gelände ist rauer. Eine Hilfe zur Vorauswahl, keine Prüfung eines Landeplatzes.",

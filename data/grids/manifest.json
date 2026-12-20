@@ -869,31 +869,31 @@
         "stops": [
           {
             "value": 0,
-            "color": "#1c1640"
+            "color": "#3b1b2e"
           },
           {
             "value": 3.6,
-            "color": "#3e1f6e"
+            "color": "#6d2a38"
           },
           {
             "value": 7.2,
-            "color": "#7a2b7c"
+            "color": "#b34530"
           },
           {
             "value": 9.9,
-            "color": "#b8406c"
+            "color": "#e15f31"
           },
           {
             "value": 12.6,
-            "color": "#e2664c"
+            "color": "#f77f45"
           },
           {
             "value": 15.3,
-            "color": "#f4a142"
+            "color": "#ffac77"
           },
           {
             "value": 18.0,
-            "color": "#fff1c2"
+            "color": "#ffe0b8"
           }
         ],
         "alphaRamp": [

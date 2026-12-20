@@ -49,13 +49,16 @@ export const rgbOf = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i +
 /** Overlay opacity on the globe (Cesium) and in the poster, so both match. */
 export const OVERLAY_ALPHA = 0.85;
 
+/** The basemap drawn darker (design v2: a dark grey Moon under the helium-3 colours), on the globe and in the poster. */
+export const BASE_BRIGHTNESS = 0.9;
+
 export interface LowTint { color: string; alpha: number; maxLat: number }
 
 /** Opacity of the low-band wash: the ramp's own opacity there (about 0.1) disappears on the grey Moon, so the wash is stronger. */
-const TINT_ALPHA = 0.4;
+const TINT_ALPHA = 0.3;
 
 /**
- * The faint wash for the band the tiles leave clear (He-3 below 1.5 ppb): the ramp's first violet stop above the band,
+ * The faint wash for the band the tiles leave clear (He-3 below 1.5 ppb): the ramp's first (dark red) stop above the band,
  * only where the model makes an estimate, so very low soil never looks like missing data.
  */
 export function lowTint(layer: GridLayer | null): LowTint | null {

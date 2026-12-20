@@ -188,7 +188,7 @@
       "download": "Download the grids",
       "downloadSize": "Download the grids ({size})"
     },
-    "lowBand": "Below {v} ppb: a faint violet wash. Very low, not missing.",
+    "lowBand": "Below {v} ppb: a faint dark red wash. Very low, not missing.",
     "hoverLow": "Below {v} ppb: very low, not missing.",
     "layerNote": {
       "workable10": "Measured from orbit over a 474 m baseline, which hides boulders and small craters: real ground is rougher. A screening aid, not a landing-site check.",

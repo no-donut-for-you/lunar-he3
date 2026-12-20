@@ -46,12 +46,13 @@ export function createCpuGlobe(canvas: HTMLCanvasElement): Globe {
         const lat = Math.asin(y * cp + z * sp), lon = v.lon * RAD + Math.atan2(x, z * cp - y * sp);
         const u = (((lon / (2 * Math.PI) + 0.5) % 1) + 1) % 1, w = 0.5 - lat / Math.PI;
         const lam = Math.max(0, x * L[0] + y * L[1] + z * L[2]);
-        const shade = (0.16 + 0.98 * lam) * (0.82 + 0.18 * z ** 0.35);
+        const shade = (0.55 + 0.5 * lam) * (0.8 + 0.2 * z ** 0.35);
         bilinear(base, u, w, px);
-        const k0 = 1.7 * shade; let r = px[0] * k0, g = px[1] * k0, b = px[2] * k0;
+        // Dark grey Moon, as the shader: luminance lifted a little.
+        const grey = (18 + 0.299 * px[0] + 0.587 * px[1] + 0.114 * px[2]) * shade; let r = grey, g = grey, b = grey;
         if (over && v.mix > 0) {
           bilinear(over, u, w, po);
-          const a = (po[3] / 255) * v.mix, k = 0.5 + 0.55 * lam;
+          const a = (po[3] / 255) * v.mix, k = 0.72 + 0.34 * lam;
           r += (po[0] * k - r) * a; g += (po[1] * k - g) * a; b += (po[2] * k - b) * a;
         }
         const i = (py * W + qx) * 4;

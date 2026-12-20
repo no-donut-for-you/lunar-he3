@@ -23,9 +23,8 @@
   --warn: #ff8a7a;
   --ok: #6FCF97;
   --info: #8DB8F2;
-  /* He-3 signature ramp "Helio": must match the map tiles, so it moves to the v2 ramp
-     (#3B1B2E, #7A2E3A, #D9542A, #FF8A4C, #FFE0B8) together with pipeline/ramps.py in phase 2. */
-  --helio: linear-gradient(90deg, #1c1640, #3e1f6e 20%, #7a2b7c 40%, #b8406c 55%, #e2664c 70%, #f4a142 85%, #fff1c2);
+  /* He-3 signature ramp "Helio" v2, wine to peach: the same colours as the map tiles (pipeline/ramps.py) */
+  --helio: linear-gradient(90deg, #3B1B2E, #7A2E3A, #D9542A, #FF8A4C, #FFE0B8);
   /* type */
   --font: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;

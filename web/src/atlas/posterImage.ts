@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { posterPoint, type Framing } from './poster';
 import { normalizeManifest } from './grid';
-import { OVERLAY_ALPHA, lowTint, rgbOf } from './layers';
+import { BASE_BRIGHTNESS, OVERLAY_ALPHA, lowTint, rgbOf } from './layers';
 
 /** The faint wash for He-3 below 1.5 ppb, as Cesium draws it: [r, g, b, alpha, max latitude]. */
 function tint(): [number, number, number, number, number] | null {
@@ -66,6 +66,7 @@ export async function posterWebp(framing: Framing, size: number): Promise<Buffer
         const p = posterPoint(framing, x, y);
         if (!p) continue;
         sample(base, p.lat, p.lon, b); sample(he3, p.lat, p.lon, h);
+        for (let k = 0; k < 3; k++) b[k] *= BASE_BRIGHTNESS;
         if (w && Math.abs(p.lat) <= w[4]) for (let k = 0; k < 3; k++) b[k] += (w[k] - b[k]) * w[3];
         const a = OVERLAY_ALPHA * (h[3] / 255);
         r += b[0] * (1 - a) + h[0] * a; g += b[1] * (1 - a) + h[1] * a; bl += b[2] * (1 - a) + h[2] * a; cov++;

@@ -188,7 +188,7 @@
       "download": "Descargar las cuadrículas",
       "downloadSize": "Descargar las cuadrículas ({size})"
     },
-    "lowBand": "Por debajo de {v} ppb: un leve tono violeta. Muy bajo, no faltan datos.",
+    "lowBand": "Por debajo de {v} ppb: un leve tono rojo oscuro. Muy bajo, no faltan datos.",
     "hoverLow": "Por debajo de {v} ppb: muy bajo, no faltan datos.",
     "layerNote": {
       "workable10": "Medido desde órbita con una base de 474 m, que oculta bloques y cráteres pequeños: el terreno real es más irregular. Sirve para filtrar, no para aprobar un sitio de alunizaje.",

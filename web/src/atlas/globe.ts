@@ -7,7 +7,7 @@ import {
 import widgetsCss from 'cesium/Build/Cesium/Widgets/widgets.css?url';
 import type { Mission, Point, Rect } from './types';
 import { MOON_RADIUS_KM } from './geo';
-import { OVERLAY_ALPHA, type LowTint } from './layers';
+import { BASE_BRIGHTNESS, OVERLAY_ALPHA, type LowTint } from './layers';
 
 Ellipsoid.default = Ellipsoid.MOON;
 const MOON = Ellipsoid.MOON;
@@ -95,7 +95,7 @@ export class Globe {
   constructor(container: HTMLElement, base: TileSource, onPick: (p: Point) => void) {
     this.viewer = new Viewer(container, {
       ellipsoid: MOON,
-      baseLayer: layerFrom(base),
+      baseLayer: layerFrom(base, 1, { brightness: BASE_BRIGHTNESS }),
       baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false, navigationHelpButton: false,
       animation: false, timeline: false, fullscreenButton: false, infoBox: false, selectionIndicator: false,
       skyAtmosphere: false, requestRenderMode: true, maximumRenderTimeChange: Infinity,

@@ -188,7 +188,7 @@
       "download": "Baixar as grades",
       "downloadSize": "Baixar as grades ({size})"
     },
-    "lowBand": "Abaixo de {v} ppb: um leve tom violeta. Muito baixo, não falta de dados.",
+    "lowBand": "Abaixo de {v} ppb: um leve tom vermelho-escuro. Muito baixo, não falta de dados.",
     "hoverLow": "Abaixo de {v} ppb: muito baixo, não falta de dados.",
     "layerNote": {
       "workable10": "Medido da órbita numa base de 474 m, que esconde blocos e crateras pequenas: o chão real é mais acidentado. Serve para triagem, não para aprovar um local de pouso.",

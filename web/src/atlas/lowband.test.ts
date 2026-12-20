@@ -10,7 +10,7 @@ describe('He-3 low band', () => {
   it('reads the clear band from the manifest (1.5 ppb)', () => {
     expect(manifest.layers.he3.lowBand?.below).toBe(1.5);
   });
-  it('washes it with a visible violet only below 70 degrees', () => {
+  it('washes it with a visible dark red only below 70 degrees', () => {
     const t = lowTint(manifest.layers.he3);
     expect(t?.color).toMatch(/^#[0-9a-f]{6}$/);
     expect(t?.alpha).toBeGreaterThanOrEqual(0.3);

@@ -1,4 +1,4 @@
-/** GLSL for the story globe: orthographic projection of an equirectangular texture, mip-filtered, lit, with an anti-aliased limb and a gold rim on the sunward side. */
+/** GLSL for the story globe: orthographic projection of an equirectangular texture, mip-filtered, softly lit, with an anti-aliased limb. The Moon is drawn dark grey so helium-3 is the only colour. */
 export const VERT = `#version 300 es
 in vec2 p;
 out vec2 v;
@@ -16,8 +16,11 @@ uniform float lon0;
 uniform float zoom;
 uniform float px;
 const float PI = 3.14159265;
+const vec3 LUMA = vec3(0.299, 0.587, 0.114);
+const float BASE_LIFT = 0.07;
+const float SHADE_MIN = 0.55;
+const float SHADE_LAM = 0.5;
 const vec3 L = normalize(vec3(-0.55, 0.45, 0.70));
-const vec3 GOLD = vec3(0.949, 0.710, 0.267);
 
 vec4 sampleEq(sampler2D t, float u, float w) {
   // Two copies of u, one with the seam moved to the front, so mip selection never jumps at the date line.
@@ -42,18 +45,16 @@ void main() {
   float lon = lon0 + atan(q.x, z * cp - q.y * sp);
   float u = fract(lon / (2.0 * PI) + 0.5);
   float w = 0.5 - lat / PI;
-  vec3 c = min(sampleEq(base, u, w).rgb * 1.7, vec3(1.0));
+  // Dark grey Moon (design v2): the mosaic as luminance, lifted a little, so craters read as soft relief.
+  vec3 c = vec3(BASE_LIFT + dot(sampleEq(base, u, w).rgb, LUMA));
   vec3 n = vec3(q, z);
   float lam = max(0.0, dot(n, L));
-  float shade = clamp(0.16 + 0.98 * lam, 0.0, 1.15) * mix(0.82, 1.0, pow(z, 0.35));
+  float shade = (SHADE_MIN + SHADE_LAM * lam) * mix(0.8, 1.0, pow(z, 0.35));
   vec3 col = c * shade;
   if (mixA > 0.0) {
     vec4 ov = sampleEq(over, u, w);
-    col = mix(col, ov.rgb * (0.5 + 0.55 * lam), ov.a * mixA);
+    col = mix(col, ov.rgb * (0.72 + 0.34 * lam), ov.a * mixA);
   }
-  float side = max(0.0, dot(normalize(q + 1e-6), normalize(L.xy)));
-  float rim = smoothstep(0.93, 1.0, r) * pow(side, 1.6);
-  col += GOLD * rim * 0.32;
   // Zoomed views: a soft circular porthole instead of a square crop.
   float port = mix(1.0, 1.0 - smoothstep(0.78, 0.99, length(v)), clamp((zoom - 1.0) * 4.0, 0.0, 1.0));
   float a = edge * port;
