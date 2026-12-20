@@ -9,12 +9,13 @@ import MenuSheet from './MenuSheet.astro';
 import { STEPS, stepOf } from './nav';
 
 /** Site bar (design v2): logo, the four sections in the middle (current underlined, visited with a green dot), data version and language. */
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; context?: string }
+const { locale, context } = Astro.props;
 const t = translator(locale);
 const current = stepOf(pageOf(Astro.url.pathname));
 const model = modelInfo();
 const label = (id: string) => t(`nav.${id === 'story' ? 'home' : id}`);
+const ctx = context ?? (current ? label(current) : '');
 ---
 <header class="site-header" data-current={current ?? ''} data-done-label={t('nav.done')}>
   <a class="brand" href={href(locale, '')} aria-label={t('meta.siteName')}><Logo size={28} /><span>Helunar</span></a>
@@ -28,6 +29,7 @@ const label = (id: string) => t(`nav.${id === 'story' ? 'home' : id}`);
     </ul>
   </nav>
   <div class="end">
+  {ctx && <span class="ctx" aria-hidden="true">{ctx}</span>}
   <a class="data-link" href={href(locale, 'learn/data')} title={t('nav.modelHint')}>{t('nav.data', { version: model.version })}</a>
   <label class="lang">
     <span class="lang-face" aria-hidden="true">
@@ -84,5 +86,6 @@ const label = (id: string) => t(`nav.${id === 'story' ? 'home' : id}`);
   /* Wide screens: the inner content lines up with the 2000px page container (80px gutters); the bar stays full width. */
   @media (min-width: 1800px) { .site-header { padding-inline: max(80px, calc((100% - 2000px) / 2 + 80px)); } }
   @media (max-width: 900px) { .data-link { display: none; } }
-  @media (max-width: 760px) { nav, .lang { display: none; } }
+  .ctx { display: none; color: var(--text-2); font-size: var(--fs-ui); white-space: nowrap; }
+  @media (max-width: 760px) { nav, .lang { display: none; } .ctx { display: inline; } }
 </style>

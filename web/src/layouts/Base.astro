@@ -17,8 +17,8 @@ import { DEFAULT_LOCALE } from '@/i18n/config';
 
 import { LOCALES } from '@/i18n/config';
 
-interface Props { locale: Locale; title?: string; description?: string; fullBleed?: boolean; noindex?: boolean; /** Share image path (default: the locale card) and its alt text. */ ogImage?: string; ogAlt?: string }
-const { locale, title, description, fullBleed = false, noindex = false, ogImage, ogAlt } = Astro.props;
+interface Props { locale: Locale; title?: string; description?: string; fullBleed?: boolean; noindex?: boolean; /** Share image path (default: the locale card) and its alt text. */ ogImage?: string; ogAlt?: string; /** Phones: the words beside the menu button (default: the current section). */ context?: string }
+const { locale, title, description, fullBleed = false, noindex = false, ogImage, ogAlt, context } = Astro.props;
 const t = translator(locale);
 const pageTitle = title ? `${title} · ${t('meta.siteName')}` : `${t('meta.siteName')} · ${t('meta.tagline')}`;
 const desc = description ?? t('meta.description');
@@ -76,7 +76,7 @@ const siteLd = {
   <body class={fullBleed ? 'full' : ''}>
     <a class="skip" href="#main">{t('nav.skip')}</a>
     <span id={EXT_HINT_ID} hidden>{t('nav.newTab')}</span>
-    <Header locale={locale} />
+    <Header locale={locale} context={context} />
     <main id="main"><slot /></main>
     {!fullBleed && <Footer locale={locale} />}
   </body>

@@ -27,10 +27,15 @@ export function Panel(p: PanelProps) {
   const { t, f, sum } = p;
   const name = p.title ?? formatCoord(sum.point, 2);
   const line = oneLine(t, f, sum, p.percentile);
-  // Phones: drag the sheet down to close it.
+  // Phones: drag the sheet down to close it, up to open the full report (the place page, or the report in the sheet).
   let y0: number | null = null;
   const onTouchStart = (e: TouchEvent) => { y0 = (e.currentTarget as HTMLElement).scrollTop <= 0 ? e.touches[0].clientY : null; };
-  const onTouchEnd = (e: TouchEvent) => { if (y0 != null && e.changedTouches[0].clientY - y0 > 80) (p.expanded ? p.onCollapse : p.onClose)(); y0 = null; };
+  const onTouchEnd = (e: TouchEvent) => {
+    const dy = y0 == null ? 0 : e.changedTouches[0].clientY - y0;
+    y0 = null;
+    if (dy > 80) (p.expanded ? p.onCollapse : p.onClose)();
+    else if (dy < -60 && !p.expanded) { if (p.placeHref) location.assign(p.placeHref); else p.onExpand(); }
+  };
   return (
     <section class={`sheet report${p.expanded ? ' open' : ''}`} aria-labelledby="place-h" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <div class="grab" aria-hidden="true" />

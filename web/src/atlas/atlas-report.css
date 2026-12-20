@@ -90,8 +90,8 @@
 .how > summary { min-height: 48px; display: flex; align-items: center; color: var(--text-2); font-size: var(--fs-ui); cursor: pointer; }
 
 @media (max-width: 900px) {
-  .sheet.report { top: auto; inset-inline: 0; width: 100%; max-height: 64dvh; padding: 6px 22px calc(20px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line-2); border-radius: 0; animation-name: sheet-up; }
-  .sheet.report.open { max-height: calc(100% - 8px); }
+  .sheet.report { top: auto; inset-inline: 0; width: 100%; height: min(372px, 64dvh); max-height: 64dvh; padding: 6px 22px calc(20px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line-2); border-radius: 0; animation-name: sheet-up; }
+  .sheet.report.open { height: auto; max-height: calc(100% - 8px); }
   .grab { display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--line-2); margin: 6px auto 14px; }
   .rp-head { margin: 0 -12px 0 0; }
   .rp-name { margin-bottom: 12px; }

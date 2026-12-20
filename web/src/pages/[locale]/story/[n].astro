@@ -21,7 +21,7 @@ const c = chapters[n - 1];
 const globe = globeFor(c.view, t, locale);
 const minLeft = minutes(chapters.slice(n - 1).reduce((s, x) => s + x.secs, 0));
 ---
-<Base locale={locale} title={c.claim} description={c.lead}>
+<Base locale={locale} title={c.claim} description={c.lead} context={t('story.nOf', { n, total: chapters.length })}>
   <ChapterBar t={t} n={n} total={chapters.length} minLeft={minLeft} />
   <div class="chp" data-chapter={n} data-total={chapters.length}>
     <Chapter t={t} locale={locale} c={c} prev={chapters[n - 2]} next={chapters[n]} sources={sources} />

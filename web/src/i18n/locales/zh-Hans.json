@@ -951,7 +951,8 @@
     "acc": {
       "more": "阅读本章全文"
     },
-    "next": "下一章：{title}"
+    "next": "下一章：{title}",
+    "nOf": "{n} / {total}"
   },
   "method": {
     "model": "模型 {model}",

@@ -951,7 +951,8 @@
     "acc": {
       "more": "章の全文を読む"
     },
-    "next": "次へ：{title}"
+    "next": "次へ：{title}",
+    "nOf": "{n} / {total}"
   },
   "method": {
     "model": "モデル {model}",

@@ -951,7 +951,8 @@
     "acc": {
       "more": "이 장 전체 읽기"
     },
-    "next": "다음: {title}"
+    "next": "다음: {title}",
+    "nOf": "{n} / {total}"
   },
   "method": {
     "model": "모델 {model}",

@@ -27,6 +27,6 @@
 .ground .fact dt { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ground-sub { display: block; font-size: var(--fs-label); }
 @media (max-width: 900px) {
-  .sheet.screen { top: auto; inset-inline: 0; width: 100%; max-height: 72dvh; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line-2); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-2); animation-name: sheet-up; }
+  .sheet.screen { top: auto; inset-inline: 0; width: 100%; max-height: 72dvh; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line-2); border-radius: 0; animation-name: sheet-up; }
 }
 .scr-tier { margin: 12px 0 2px; color: var(--text-2); font-size: var(--fs-label); }

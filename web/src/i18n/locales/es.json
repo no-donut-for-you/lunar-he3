@@ -951,7 +951,8 @@
     "acc": {
       "more": "Leer el capítulo completo"
     },
-    "next": "Siguiente: {title}"
+    "next": "Siguiente: {title}",
+    "nOf": "{n} de {total}"
   },
   "method": {
     "model": "Modelo {model}",

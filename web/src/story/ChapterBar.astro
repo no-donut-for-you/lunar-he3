@@ -19,4 +19,6 @@ const { t, n, total, minLeft } = Astro.props;
   .cbar li.on { background: var(--text); }
   @media (min-width: 1800px) { .cbar-in { max-width: 2000px; padding-inline: 80px; } }
   @media (max-width: 860px) { .cbar { font-size: var(--fs-small); } .cbar-in { height: 44px; gap: var(--s-3); } .cbar-left { display: none; } }
+  /* Phones (screen 13): only the dashes; "N of 9" sits in the site bar. */
+  @media (max-width: 760px) { .cbar { border-bottom: 0; } .cbar-in { height: 30px; } .cbar p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 </style>
