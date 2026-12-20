@@ -1,4 +1,6 @@
-"""Data release: 0.25 deg Float32 GeoTIFFs, Int16 grids, docs, checksums and one zip."""
+"""Data release: 0.25 deg Float32 Cloud Optimized GeoTIFFs, the fine near-side COGs, Int16 grids, sites.csv, docs,
+checksums and one zip (the fine COGs stay outside the zip for their size)."""
+import csv
 import hashlib
 import json
 import shutil
@@ -8,18 +10,24 @@ from pathlib import Path
 from osgeo import gdal
 from . import he3_model
 from .catalog import HE3, LAYERS
-from .config import DATA, GRIDS, WORK
+from .config import COG, DATA, GRIDS, WORK
 from .sources import SOURCES
 
 gdal.UseExceptions()
 PUBLIC = ["he3", "he3_low", "he3_high", "he3_alt_a", "he3_quality", "tio2", "feo", "omat", "elevation", "slope",
-          "temp_max", "temp_min", "illumination", "psr"]
+          "temp_max", "temp_min", "illumination", "psr", "rocks", "workable10", "workable5", "slope_median",
+          "regolith", "regolith_nearest"]
+# The 400 m near-side He-3 (he3_fine.py), served as its own COGs in fine/ and kept out of the zip.
+FINE = {"he3_fine": ("Helium-3 central, near-side detail (about 400 m)", "ppb"),
+        "he3_fine_low": ("Helium-3 low end of the range, near-side detail", "ppb"),
+        "he3_fine_high": ("Helium-3 high end of the range, near-side detail", "ppb"),
+        "he3_fine_quality": ("TiO2 source code, near-side detail (0 = WAC, 1 = Lunar Prospector)", "code")}
 DOCS = Path(__file__).parent / "release_docs"
 CRS = "IAU_2015:30100"
 # Release id and date of this package. A documentation-only release keeps the model id (he3_model.VERSION),
 # the folder lha-<model> and byte-identical GeoTIFFs and grids; only README, CHANGELOG, CITATION.cff and sums change.
 RELEASE = "LHA-1.2"
-CFF_VERSION = "1.2.0"
+CFF_VERSION = "1.2.1"
 DATE = "2026-12-20"
 MODEL_DATE = he3_model.DATE
 LICENCE = {"wac": "NASA PDS, public domain", "lola": "NASA PDS, public domain",
@@ -28,21 +36,57 @@ LICENCE = {"wac": "NASA PDS, public domain", "lola": "NASA PDS, public domain",
            "diviner": "derived from NASA PDS data by the Diviner team, free use with credit",
            "mi": "JAXA SELENE data: free use incl. commercial with credit (c) JAXA/SELENE; "
                  "derived maps distributed by USGS Astrogeology",
+           "rocks": "NASA PDS, public domain", "lola128": "NASA PDS, public domain",
+           "regolith": "derived from the Rajsic et al. (2026) tables, GPL-3.0; cite the paper",
            HE3: "CC BY 4.0 (this release)"}
+COG_OPTS = ["COMPRESS=DEFLATE", "PREDICTOR=YES", "BLOCKSIZE=256", "OVERVIEWS=AUTO", "BIGTIFF=IF_SAFER"]
+
+
+def cog(src, out, name, title, units, note, licence):
+    """Float32 Cloud Optimized GeoTIFF on the Moon sphere, with title, units and licence in its tags."""
+    vrt = f"/vsimem/{name}.vrt"
+    ds = gdal.Translate(vrt, str(src), format="VRT", outputSRS=CRS, outputType=gdal.GDT_Float32)
+    band = ds.GetRasterBand(1)
+    band.SetNoDataValue(float("nan"))
+    band.SetDescription(title)
+    band.SetUnitType(units)
+    band.SetMetadata({"units": units, "layer": name, "note": note})
+    ds.SetMetadata({"TIFFTAG_SOFTWARE": f"Helunar pipeline {he3_model.VERSION}", "model": he3_model.VERSION,
+                    "licence": licence})
+    gdal.Translate(str(out), ds, format="COG", creationOptions=COG_OPTS)
+    ds = None
+    gdal.Unlink(vrt)
 
 
 def geotiff(name, out):
     meta = LAYERS[name]
-    ds = gdal.Translate(str(out), str(WORK / f"{name}_grid.tif"), outputSRS=CRS, outputType=gdal.GDT_Float32,
-                        creationOptions=["COMPRESS=DEFLATE", "PREDICTOR=3", "TILED=YES"])
-    band = ds.GetRasterBand(1)
-    band.SetNoDataValue(float("nan"))
-    band.SetDescription(meta["title"])
-    band.SetUnitType(meta["units"])
-    band.SetMetadata({"units": meta["units"], "layer": name, "note": meta.get("note") or ""})
-    ds.SetMetadata({"TIFFTAG_SOFTWARE": f"Helunar pipeline {he3_model.VERSION}",
-                    "model": he3_model.VERSION, "licence": LICENCE[meta["source"]]})
-    ds = None
+    cog(WORK / f"{name}_grid.tif", out, name, meta["title"], meta["units"], meta.get("note") or "",
+        LICENCE[meta["source"]])
+
+
+def sites_csv(manifest, out):
+    """One row per measured site: published values with sources, the map at the point and its own 0.25 deg cell,
+    the nested leave-one-out prediction and the result, counted as on the site (Chang'e-5 once, not scored)."""
+    he3 = manifest["layers"]["he3"]
+    loo = {r["site"].split(" (")[0]: r for r in he3["validationLoo"][f"{he3_model.VERSION} / 11 tests"]["rows"]}
+    slyuta = "Slyuta, Abdrakhimov and Galimov (2007) LPSC XXXVIII abstract 2175 (most representative value)"
+    cols = ["site", "lat", "lon", "role", "measured_ppb", "measured_source", "measured_2_ppb", "measured_2_source",
+            "tio2_map_wt_pct", "map_point_central_ppb", "map_point_low_ppb", "map_point_high_ppb", "map_alt_a_ppb",
+            "map_cell_he3_ppb", "loo_central_ppb", "loo_low_ppb", "loo_high_ppb", "result"]
+    with open(out, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(cols)
+        for v in he3["validation"]:
+            r = loo.get(v["name"])
+            two = v.get("measuredHigh") not in (None, v["measured"])
+            result = "not scored (two published values disagree)" if two else (
+                "inside" if r and r["inside"] else "outside") + (" (leave-one-out)" if not v["independent"] else "")
+            pick = (lambda k: r[k]) if r and not v["independent"] else (lambda k: v["modelled" if k == "central" else k])
+            w.writerow([v["name"], v["lat"], v["lon"], "independent check" if v["independent"] else "calibration",
+                        v["measured"], v.get("source") or slyuta, v["measuredHigh"] if two else "",
+                        v.get("measuredHighSource", "") if two else "", v["tio2Map"], v["modelled"], v["low"], v["high"],
+                        v["altA"], f"{cell(out.parent / 'he3.tif', v['lat'], v['lon']):.2f}",
+                        pick("central"), pick("low"), pick("high"), result])
 
 
 def fmt_fit(f):
@@ -70,6 +114,7 @@ def docs(manifest, out):
     sources.append(f"| (He-3 TiO2 input below the WAC detection limit) | {lp['title']} | {lp['credit']}; "
                    f"{lp['citation']} | {LICENCE['lp']} |")
     files = [f"| `{n}.tif` | {LAYERS[n]['title']} ({LAYERS[n]['units']}) |" for n in PUBLIC]
+    files += [f"| `fine/{n}.tif` | {title} ({units}); not in the zip |" for n, (title, units) in FINE.items()]
     inv = he3["inventory"]
     t, sens = inv["tonnesTop3m"], inv["interceptSensitivity"]
     sites = {v["name"]: v for v in he3["validation"] if v["independent"]}
@@ -123,13 +168,28 @@ def run():
     for name in PUBLIC:
         geotiff(name, out / f"{name}.tif")
         shutil.copy2(GRIDS / f"{name}.i16", out / "grids")
+    (out / "fine").mkdir()
+    for name, (title, units) in FINE.items():
+        cog(COG / f"{name}.tif", out / "fine" / f"{name}.tif", name, title, units,
+            "Same model as he3, on WAC TiO2 at about 400 m; 60 S to 60 N, 90 W to 90 E; the uncertainty is not "
+            "smaller than at 0.25 deg", LICENCE[HE3])
+    manifest = json.loads((GRIDS / "manifest.json").read_text())
     shutil.copy2(GRIDS / "manifest.json", out / "grids")
-    docs(json.loads((GRIDS / "manifest.json").read_text()), out)
+    sites_csv(manifest, out / "sites.csv")
+    docs(manifest, out)
     files = sorted(p for p in out.rglob("*") if p.is_file())
-    sums = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out)}" for p in files]
+    sums = [f"{sha256(p)}  {p.relative_to(out)}" for p in files]
     (out / "SHA256SUMS").write_text("\n".join(sums) + "\n")
     zpath = out / f"helunar-{out.name}.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(p for p in out.rglob("*") if p.is_file() and p != zpath):
+        for p in sorted(p for p in out.rglob("*") if p.is_file() and p != zpath and p.parent.name != "fine"):
             z.write(p, f"{out.name}/{p.relative_to(out)}")
-    print(f"{zpath} {hashlib.sha256(zpath.read_bytes()).hexdigest()}")
+    print(f"{zpath} {sha256(zpath)}")
+
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()

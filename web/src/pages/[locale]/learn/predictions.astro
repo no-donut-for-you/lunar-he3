@@ -5,7 +5,9 @@ import CiteBox from '@/components/learn/CiteBox.astro';
 import NumberKind from '@/components/ui/NumberKind.astro';
 import NextStep from '@/components/ui/NextStep.astro';
 import { localDate, pageCitation } from '@/components/learn/cite';
-import { independentRows, looRows, registered, rmse, type ScoreRow } from '@/components/learn/predictions';
+import { frozenSha, independentRows, looRows, registered, rmse, type ScoreRow } from '@/components/learn/predictions';
+import rules from '@/data/scoring-rules.json';
+import { formatCoord } from '@/atlas/geo';
 import { manifest } from '@/story/legends';
 import { circleValues } from '@/atlas/build/placeStats';
 import { calibrationFacts } from '@/components/learn/calibration';
@@ -32,6 +34,17 @@ const placeHref = (n: string) => { const id = siteOf(n); return id ? href(locale
 const range = (r: { low: number; high: number }) => t('inspect.range', { low: n1.format(r.low), high: n1.format(r.high) });
 const rows: Array<ScoreRow & { label: string }> = [...loo, ...ind].map((r) => ({ ...r, label: name(r.name) }));
 const date = localDate(registered.registered, locale);
+const sha = frozenSha();
+const frozen = registered.model;
+type P = (typeof registered.predictions)[number];
+// The exact condition each entry is scored on (data/scoring-rules.json, the same text in English at /scoring-rules.json).
+const verify = (p: P) => {
+  if (p.status === 'polar') return t('predict.verify.polar');
+  if (p.status !== 'estimate' || p.lat == null || p.lon == null || p.central == null || p.low == null || p.high == null) return t('predict.verify.notPublic');
+  const v = t('predict.verify.estimate', { km: p.radiusKm ?? 0, at: formatCoord({ lat: p.lat, lon: p.lon }, 2), low: n1.format(p.low), high: n1.format(p.high), c: n1.format(p.central), frozen });
+  return p.measures === 'none' ? `${v} ${t('predict.verify.noInstrument')}` : v;
+};
+const result = (r: ScoreRow) => r.inside === null ? { cls: 'ns', text: t('predict.notScored') } : r.inside ? { cls: 'in', text: t('predict.inside') } : { cls: 'out', text: t('predict.outside') };
 const cite = pageCitation(t, locale, 'learn/predictions');
 ---
 <Base locale={locale} title={t('predict.title')} description={t('predict.lead')}>
@@ -41,7 +54,7 @@ const cite = pageCitation(t, locale, 'learn/predictions');
     <section aria-labelledby="ret-h" class="block">
       <h2 id="ret-h">{t('predict.returnedTitle')}</h2>
       <p class="muted">{t('predict.returnedLead')}</p>
-      <p class="summary">{t('predict.summary', { loo: loo.filter((r) => r.inside).length, looN: loo.length, ind: ind.filter((r) => r.inside).length, indN: ind.length, rmse: n2.format(rmse(loo)) })}</p>
+      <p class="summary">{t('predict.summary', { loo: loo.filter((r) => r.inside).length, looN: loo.length, rmse: n2.format(rmse(loo)) })}</p>
       <div class="scroll" tabindex="0" role="region" aria-labelledby="ret-h">
         <table>
           <thead>
@@ -56,18 +69,19 @@ const cite = pageCitation(t, locale, 'learn/predictions');
               const h = placeHref(r.name);
               return (
                 <tr>
-                  <th scope="row">{h ? <a href={h}>{r.label}</a> : r.label}{r.source && <span class="src"> ({r.source})</span>}</th>
+                  <th scope="row">{h ? <a href={h}>{r.label}</a> : r.label}{r.source && <span class="src"> ({[r.source, r.source2].filter(Boolean).join('; ')})</span>}</th>
                   <td>{t(`predict.test.${r.test}`)}</td>
                   <td class="num">{n1.format(r.central)}</td>
                   <td class="num">{range(r)}</td>
-                  <td class="num">{nm.format(r.measured)}</td>
-                  <td class={r.inside ? 'in' : 'out'}>{t(r.inside ? 'predict.inside' : 'predict.outside')}</td>
+                  <td class="num">{[r.measured, r.measured2].filter((m) => m != null).map((m) => nm.format(m!)).join(' · ')}</td>
+                  <td class={result(r).cls}>{result(r).text}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
+      <p class="note">{t('predict.ce5Note')}</p>
       <p class="note">{t('predict.rangeNote', { model, rmse: n2.format(fitLoo) })}</p>
     </section>
 
@@ -104,7 +118,7 @@ const cite = pageCitation(t, locale, 'learn/predictions');
                 );
               })()}
               <div><dt>{t('predict.col.measures')}</dt><dd>{t(`predict.measures.${p.measures}`)}</dd></div>
-              <div><dt>{t('predict.col.score')}</dt><dd>{t(p.status === 'estimate' ? (p.measures === 'none' ? 'predict.score.later' : 'predict.score.open') : 'predict.score.none')}</dd></div>
+              <div><dt>{t('predict.col.score')}</dt><dd>{verify(p)}</dd></div>
               <div>
                 <dt>{t('predict.col.source')}</dt>
                 <dd><ul class="srcs">{p.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul></dd>
@@ -114,6 +128,16 @@ const cite = pageCitation(t, locale, 'learn/predictions');
         ))}
       </ol>
       <p class="note">{t('predict.rule')} <a href="/predictions.json" download>{t('predict.file')}</a></p>
+    </section>
+
+    <section aria-labelledby="how-h" class="block">
+      <h2 id="how-h">{t('predict.howTitle')}</h2>
+      <p class="muted">{t('predict.howLead', { date: localDate(rules.adopted, locale) })}</p>
+      <ol class="how">
+        {rules.rules.map((r) => <li>{t(`predict.how.${r.id}`, { frozen })}</li>)}
+      </ol>
+      <p class="note sha">SHA-256 predictions.json {sha}</p>
+      <p class="note"><a href="/scoring-rules.json" download>{t('predict.rulesFile')}</a></p>
     </section>
 
     <CiteBox t={t} text={cite.text} accessed={cite.accessed} />
@@ -137,6 +161,9 @@ const cite = pageCitation(t, locale, 'learn/predictions');
   .num { font-family: var(--mono); white-space: nowrap; }
   .in { color: var(--ok); }
   .out { color: var(--accent); font-weight: 600; }
+  .ns { color: var(--text-2); }
+  .how { margin: var(--s-4) 0 0; padding-inline-start: 1.4em; max-width: 72ch; display: grid; gap: var(--s-3); }
+  .sha { font-family: var(--mono); overflow-wrap: anywhere; }
   .note { color: var(--text-2); font-size: var(--fs-small); margin: var(--s-4) 0 0; max-width: 72ch; }
   .note a { color: var(--info); }
   .regs { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); }

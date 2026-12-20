@@ -7,8 +7,8 @@ export function makeFormat(locale: string) {
   const fixed1 = nf({ minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const long = nf({ notation: 'compact', compactDisplay: 'long', maximumSignificantDigits: 2 });
   const usdSmall = nf({ style: 'currency', currency: 'USD', maximumSignificantDigits: 2 });
-  /** 2 significant digits, grouped below a million, words above ("4.2 million"). */
-  const big = (n: number) => (Math.abs(n) < 1e6 ? sig.format(n) : long.format(n));
+  /** 2 significant digits, grouped below a million, words above ("4.2 million"); Japanese counts in 万 from 10,000. */
+  const big = (n: number) => (Math.abs(n) < (locale.startsWith('ja') ? 1e4 : 1e6) ? sig.format(n) : long.format(n));
   return {
     sig: (n: number) => sig.format(n),
     int: (n: number) => int.format(n),

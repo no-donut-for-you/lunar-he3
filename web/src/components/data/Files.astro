@@ -9,7 +9,7 @@ const { t, lang, files } = Astro.props;
     <li>
       <div class="name">
         {f.url ? <a href={f.url} download>{f.name}</a> : <span>{f.name}</span>}
-        {f.title && <span class="what">{f.name.endsWith('.tif') ? t(`downloads.file.${f.name.slice(0, -4)}`) : f.title}</span>}
+        {f.title && <span class="what">{t(`downloads.file.${f.name.replace(/\.(tif|csv)$/, '')}`)}</span>}
       </div>
       <dl>
         {f.bytes != null && <div><dt>{t('downloads.size')}</dt><dd>{fmtBytes(f.bytes, lang)}</dd></div>}

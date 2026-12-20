@@ -202,15 +202,14 @@ chapters:
     map: { site: shackleton, layer: illumination }
     body: >
       Notre carte est une estimation calée sur le sol de {{fitN}} lieux
-      seulement. Sur un lieu qui n’a pas servi au calage, comptez sur un écart
-      d’environ {{looB1}} ppb. Testée sur des sites qu’elle n’avait jamais
-      vus, la fourchette a contenu {{cov.cal}} sites d’alunissage sur
-      {{cov.calN}}, et {{cov.ind}} des {{cov.indN}} sols chinois laissés de
-      côté. À Chang'e-6, la carte indique environ {{s.ce6.ratio}} fois la
-      valeur mesurée, surtout parce que le titane vu depuis l’orbite y est
-      plus élevé que dans le sol. À Chang'e-5, deux études divergent (3,7 et
-      11,2 ppb), et les {{s.ce5.c}} ppb de la carte se situent entre les deux.
-      Ses points les plus riches n’ont jamais été échantillonnés. Une partie
+      seulement. Quand chacun est exclu à tour de rôle de l’ajustement, la
+      carte s’y écarte d’environ {{looB1}} ppb, et la fourchette en a contenu
+      {{cov.cal}} sur {{cov.calN}} : environ 3 chances sur 4, pas une
+      certitude. À Chang'e-6, un sol laissé de côté, la carte s’écarte de
+      {{e.ce6}} ppb, surtout parce que le titane vu depuis l’orbite y est plus
+      élevé que dans le sol. À Chang'e-5, deux études divergent (3,7 et
+      11,2 ppb) : nous ne l’évaluons donc pas encore.
+      Les points les plus riches de la carte n’ont jamais été échantillonnés. Une partie
       de l’hélium s’est peut-être échappée des échantillons pendant le trajet
       vers la Terre : les valeurs réelles pourraient être plus élevées.
       Personne ne sait combien d’hélium retiennent les pôles très froids, si
@@ -222,7 +221,7 @@ chapters:
 
 La liste `sources` de chaque chapitre couvre son chiffre clé et chaque nombre de son texte.
 
-- **M1** Modèle Helunar {{model}}. Voir « Comment la carte est faite » pour la formule, les données d’entrée, le calage sur {{fitN}} sites et la fourchette. Médianes : mer de la Tranquillité {{med.tranq}} ppb, ouest de l’océan des Tempêtes {{med.proc}} ppb, hautes terres de la face cachée {{med.far}} ppb ; total dans les 3 premiers mètres de la Lune en deçà de 70° de latitude, à 1 660 kg/m³, d’environ {{t.central}} t en valeur centrale, {{t.low}} t en bas et {{t.high}} t en haut de fourchette ; environ {{highland}} % du total central dans des cellules pauvres en titane (surtout des hautes terres), reposant sur l’ordonnée à l’origine de l’ajustement sur {{fitN}} sites (de {{t.icptLow}} à {{t.icptHigh}} t sur sa plage en validation par exclusion d’un site). Le total bas s’appuie sur un plancher de {{floor}} ppb, une hypothèse ({{floorShare}} % du total bas ; avec un plancher de {{floorAlt}} ppb, il serait de {{t.lowFloorAlt}} t). Tests leave-one-out : {{cov.cal}} sites d’alunissage sur {{cov.calN}} dans la fourchette, {{cov.ind}} sites indépendants sur {{cov.indN}} (Chang'e-5 compté une fois, comme l’intervalle entre ses deux valeurs publiées). Seuls quelques petits points dépassent 18 ppb, la valeur la plus élevée mesurée sur un sol brut. Le modèle précédent, {{prevModel}}, donnait environ {{p.t.central}} t pour toute la Lune (méthodologie, section 13).
+- **M1** Modèle Helunar {{model}}. Voir « Comment la carte est faite » pour la formule, les données d’entrée, le calage sur {{fitN}} sites et la fourchette. Médianes : mer de la Tranquillité {{med.tranq}} ppb, ouest de l’océan des Tempêtes {{med.proc}} ppb, hautes terres de la face cachée {{med.far}} ppb ; total dans les 3 premiers mètres de la Lune en deçà de 70° de latitude, à 1 660 kg/m³, d’environ {{t.central}} t en valeur centrale, {{t.low}} t en bas et {{t.high}} t en haut de fourchette ; environ {{highland}} % du total central dans des cellules pauvres en titane (surtout des hautes terres), reposant sur l’ordonnée à l’origine de l’ajustement sur {{fitN}} sites (de {{t.icptLow}} à {{t.icptHigh}} t sur sa plage en validation par exclusion d’un site). Le total bas s’appuie sur un plancher de {{floor}} ppb, une hypothèse ({{floorShare}} % du total bas ; avec un plancher de {{floorAlt}} ppb, il serait de {{t.lowFloorAlt}} t). Tests leave-one-out : {{cov.cal}} sites d’alunissage sur {{cov.calN}} dans la fourchette ; Chang'e-6 dehors ; Chang'e-5 non évalué tant que ses deux valeurs publiées divergent. Seuls quelques petits points dépassent 18 ppb, la valeur la plus élevée mesurée sur un sol brut. Le modèle précédent, {{prevModel}}, donnait environ {{p.t.central}} t pour toute la Lune (méthodologie, section 13).
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 à 167. https://doi.org/10.1177/0309133314567585. Utilisé pour : profil constant sur 2 à 3 m dans les carottes ; environ 0,10 g/m² pour les mers les plus riches (2 × 10⁸ kg sur 2 millions de km² sur 3 m) ; 500 km² par an pour 10 % de l’électricité mondiale projetée en 2040 (40 000 TWh) avec un rendement de 50 % ; rapport He/H du vent solaire d’environ 0,04 ; perte possible dans les échantillons jusqu’à 40 %.
 - **S2** Fegley, B. et Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. Dans *Resources of Near-Earth Space*, University of Arizona Press. Cité via S1. Moyenne de 4,2 ± 3,4 ppb dans les sols d’Apollo et de Luna (Ding et al. 2023 donnent une moyenne Apollo de 3,59 ppb).
 - **S3** Coplan, Ogilvie, Bochsler et Geiss. The relative abundance of ³He⁺⁺ in the solar wind. Données de la sonde ISEE-3, de 1978 à 1981 : rapport ³He/⁴He du vent solaire d’environ 4,3 × 10⁻⁴, en accord avec les mesures des feuilles d’Apollo. Rapport technique de la NASA : https://ntrs.nasa.gov/citations/19840005043. Les données d’Ulysses donnent environ 3,75 × 10⁻⁴ ; le sol de Chang'e-5 donne 4,02 × 10⁻⁴ (S32 dans la méthodologie).

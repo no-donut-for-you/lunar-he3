@@ -146,14 +146,14 @@ chapters:
       marks: [{ value: 11.2, kind: measured, label: "Zhang 2024" }]
     map: { site: shackleton, layer: illumination }
     body: >
-      我们的地图是一项估算，仅用{{fitN}}个地点的月壤进行标定。在未用于标定的地点，预计偏差约为{{looB1}} ppb。在地图从未见过的地点检验时，范围覆盖了{{cov.calN}}个着陆点中的{{cov.cal}}个，以及我们留作检验的{{cov.indN}}份中国月壤中的{{cov.ind}}份。在嫦娥六号，地图给出的数值约为实测值的{{s.ce6.ratio}}倍，主要是因为从轨道上看到的钛高于月壤中的实际含量。在嫦娥五号，两项研究结果不一致（3.7和11.2 ppb），地图的{{s.ce5.c}} ppb介于两者之间。图上最富集的地点从未被采样。部分氦可能在运回地球途中从样品中逸失，因此真实值可能更高。没有人知道极寒的极区能保留多少氦，所以地图在纬度70°以上不显示任何数值。而且至今还没有人证明开采它能够盈利。
+      我们的地图是一项估算，仅用{{fitN}}个地点的月壤进行标定。把这些地点依次排除在拟合之外，偏差约为{{looB1}} ppb，范围覆盖了{{cov.calN}}个中的{{cov.cal}}个：大约四分之三的把握，而不是确定无疑。在我们留作检验的嫦娥六号月壤上，地图的偏差为{{e.ce6}} ppb，主要是因为从轨道上看到的钛高于月壤中的实际含量。在嫦娥五号，两项研究结果不一致（3.7和11.2 ppb），所以我们暂不评分。图上最富集的地点从未被采样。部分氦可能在运回地球途中从样品中逸失，因此真实值可能更高。没有人知道极寒的极区能保留多少氦，所以地图在纬度70°以上不显示任何数值。而且至今还没有人证明开采它能够盈利。
 ---
 
 # 资料来源
 
 每章的 `sources` 列表涵盖该章的数据卡片及正文中的每个数字。
 
-- **M1** Helunar模型{{model}}。公式、输入数据、基于{{fitN}}个地点的标定以及范围，见“地图如何制作”。中位数：静海{{med.tranq}} ppb，风暴洋西部{{med.proc}} ppb，月球背面高地{{med.far}} ppb；按1,660 kg/m³计，纬度70°以下月球表层3米内总量中心约{{t.central}}吨，下限{{t.low}}吨，上限{{t.high}}吨；中心总量中约{{highland}}%位于低钛（以高地为主）网格单元，取决于基于{{fitN}}个地点的拟合截距（截距在留一法范围内变动时为{{t.icptLow}}至{{t.icptHigh}}吨）。下限总量依赖{{floor}} ppb的下限值，这是一项假设（占下限总量的{{floorShare}}%；若下限值取{{floorAlt}} ppb，则为{{t.lowFloorAlt}}吨）。留一法检验：{{cov.calN}}个着陆点中有{{cov.cal}}个落在范围内，{{cov.indN}}个独立地点中有{{cov.ind}}个（嫦娥五号计为一次，取其两个已发表数值之间的区间）。只有少数小片区域超过18 ppb，即实测的最高全样月壤值。上一个模型{{prevModel}}给出的全月总量约为{{p.t.central}}吨（方法说明，第13节）。
+- **M1** Helunar模型{{model}}。公式、输入数据、基于{{fitN}}个地点的标定以及范围，见“地图如何制作”。中位数：静海{{med.tranq}} ppb，风暴洋西部{{med.proc}} ppb，月球背面高地{{med.far}} ppb；按1,660 kg/m³计，纬度70°以下月球表层3米内总量中心约{{t.central}}吨，下限{{t.low}}吨，上限{{t.high}}吨；中心总量中约{{highland}}%位于低钛（以高地为主）网格单元，取决于基于{{fitN}}个地点的拟合截距（截距在留一法范围内变动时为{{t.icptLow}}至{{t.icptHigh}}吨）。下限总量依赖{{floor}} ppb的下限值，这是一项假设（占下限总量的{{floorShare}}%；若下限值取{{floorAlt}} ppb，则为{{t.lowFloorAlt}}吨）。留一法检验：{{cov.calN}}个着陆点中有{{cov.cal}}个落在范围内；嫦娥六号在范围外；嫦娥五号的两个已发表数值不一致，在此期间不评分。只有少数小片区域超过18 ppb，即实测的最高全样月壤值。上一个模型{{prevModel}}给出的全月总量约为{{p.t.central}}吨（方法说明，第13节）。
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 to 167. https://doi.org/10.1177/0309133314567585. 用于：钻探岩芯中2至3米深度内含量恒定的剖面；最富集月海约0.10 g/m²（按3米深度，200万平方千米上共2 × 10⁸ kg）；按50%效率计，满足2040年预测全球用电量（40,000 TWh）的10%每年需500平方千米；太阳风He/H约0.04；样品可能损失高达40%。
 - **S2** Fegley, B. and Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. In *Resources of Near-Earth Space*, University of Arizona Press. 经S1转引。阿波罗和月球号月壤平均4.2 ± 3.4 ppb（Ding et al. 2023给出的阿波罗平均值为3.59 ppb）。
 - **S3** Coplan, Ogilvie, Bochsler and Geiss. The relative abundance of ³He⁺⁺ in the solar wind。ISEE-3航天器1978年至1981年的数据：太阳风³He/⁴He约为4.3 × 10⁻⁴，与阿波罗箔片测量结果一致。NASA技术报告：<https://ntrs.nasa.gov/citations/19840005043>。Ulysses数据给出约3.75 × 10⁻⁴；嫦娥五号月壤给出4.02 × 10⁻⁴（方法说明中的S32）。

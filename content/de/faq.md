@@ -43,20 +43,19 @@ questions:
   - id: how-sure
     q: "Wie sicher ist die Karte?"
     a: >
-      Nicht sehr, und das zeigen wir auch. An einem Ort, auf den die Karte
-      nicht abgestimmt wurde, ist mit etwa {{looB1}} ppb Abweichung zu rechnen.
-      Bei Chang'e-6, einer chinesischen Probe, die wir bei der Abstimmung
-      weggelassen haben, zeigt die Karte etwa das {{s.ce6.ratio}}-Fache des
-      Messwerts, vor allem weil das aus der Umlaufbahn gesehene Titan höher ist
-      als im Boden. Für Chang'e-5 widersprechen sich zwei veröffentlichte
-      Messungen (3,7 und 11,2 ppb), und die {{s.ce5.c}} ppb der Karte liegen
-      dazwischen. Wir stimmen die Karte auf Boden von {{fitN}} Landestellen ab,
-      alle auf der Vorderseite. Fair getestet, indem jeder Ort der Reihe nach
-      aus der Anpassung herausgenommen wird: {{cov.cal}} von {{cov.calN}}
-      Landestellen innerhalb der Spanne und {{cov.ind}} von {{cov.indN}}
-      unabhängigen Orten. Das untere Ende der Spanne, {{floor}} ppb, ist eine
-      Annahme. Lesen Sie die Spanne, nicht nur die Mitte. Oberhalb von 70°
-      Breite zeigt die Karte nichts.
+      Nicht sehr, und das zeigen wir auch. Wir stimmen die Karte auf Boden von
+      {{fitN}} Landestellen ab, alle auf der Vorderseite. Wird jede der Reihe
+      nach aus der Anpassung herausgenommen, liegt die Karte dort um etwa
+      {{looB1}} ppb daneben. Bei Chang'e-6, einer chinesischen Probe, die wir
+      aus der Anpassung herausgehalten haben, liegt sie um {{e.ce6}} ppb
+      daneben (etwa das {{s.ce6.ratio}}-Fache des Messwerts), vor allem weil
+      das aus der Umlaufbahn gesehene Titan höher ist als im Boden. Für
+      Chang'e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und
+      11,2 ppb), daher bewerten wir es noch nicht. Die Spanne enthielt in
+      diesem Test {{cov.cal}} von {{cov.calN}} Landestellen und verfehlte
+      Chang'e-6: Lesen Sie sie als Wahrscheinlichkeit von etwa drei Vierteln,
+      nicht als Gewissheit. Das untere Ende der Spanne, {{floor}} ppb, ist
+      eine Annahme. Oberhalb von 70° Breite zeigt die Karte nichts.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best

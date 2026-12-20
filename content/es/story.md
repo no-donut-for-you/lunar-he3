@@ -200,26 +200,25 @@ chapters:
     map: { site: shackleton, layer: illumination }
     body: >
       Nuestro mapa es una estimación ajustada con suelo de solo {{fitN}}
-      lugares. En un lugar que no entró en el ajuste, cuenta con un error de
-      unos {{looB1}} ppb. Probado en lugares que nunca vio, el rango contuvo
-      {{cov.cal}} de {{cov.calN}} lugares de alunizaje, y {{cov.ind}} de los
-      {{cov.indN}} suelos chinos que dejamos fuera. En el Chang'e-6 el mapa
-      marca unas {{s.ce6.ratio}} veces lo medido, sobre todo porque el titanio
-      visto desde la órbita es mayor que el del suelo. En el Chang'e-5 dos
-      estudios no coinciden (3,7 y 11,2 ppb), y los {{s.ce5.c}} ppb del mapa
-      quedan entre ellos. Sus puntos más ricos nunca se han muestreado. Puede
-      que parte del helio se haya escapado de las muestras en el viaje a la
-      Tierra, así que los valores reales podrían ser más altos. Nadie sabe
-      cuánto helio retienen los polos, que son muy fríos, por lo que el mapa
-      no muestra nada por encima de 70° de latitud. Y nadie ha demostrado
-      todavía que extraerlo pueda ser rentable.
+      lugares. Dejando cada uno fuera del ajuste por turno, el mapa se desvía
+      en ellos unos {{looB1}} ppb, y el rango contuvo {{cov.cal}} de
+      {{cov.calN}}: una probabilidad de más o menos 3 de 4, no una certeza. En
+      el Chang'e-6, un suelo que dejamos fuera, el mapa se desvía {{e.ce6}}
+      ppb, sobre todo porque el titanio visto desde la órbita es mayor que el
+      del suelo. En el Chang'e-5 dos estudios no coinciden (3,7 y 11,2 ppb),
+      así que todavía no lo evaluamos. Sus puntos más ricos nunca se han
+      muestreado. Puede que parte del helio se haya escapado de las muestras
+      en el viaje a la Tierra, así que los valores reales podrían ser más
+      altos. Nadie sabe cuánto helio retienen los polos, que son muy fríos,
+      por lo que el mapa no muestra nada por encima de 70° de latitud. Y nadie
+      ha demostrado todavía que extraerlo pueda ser rentable.
 ---
 
 # Fuentes
 
 La lista `sources` de cada capítulo cubre su cifra destacada y todos los números de su texto.
 
-- **M1** Modelo {{model}} de Helunar. Consulta "Cómo se hace el mapa" para ver la fórmula, los datos de entrada, la calibración con {{fitN}} lugares y el rango. Medianas: Mare Tranquillitatis {{med.tranq}} ppb, oeste de Oceanus Procellarum {{med.proc}} ppb, tierras altas de la cara oculta {{med.far}} ppb; total en los 3 m superiores de la Luna por debajo de 70° de latitud, con 1660 kg/m³, de unas {{t.central}} t en la estimación central, {{t.low}} t en la baja y {{t.high}} t en la alta; alrededor del {{highland}} % del total central en celdas con poco titanio (sobre todo tierras altas), dependiente del intercepto del ajuste con {{fitN}} lugares (de {{t.icptLow}} a {{t.icptHigh}} t dentro de su rango de validación dejando uno fuera). El total bajo se apoya en un piso de {{floor}} ppb, que es una suposición ({{floorShare}} % del total bajo; con un piso de {{floorAlt}} ppb serían {{t.lowFloorAlt}} t). Pruebas dejando uno fuera: {{cov.cal}} de {{cov.calN}} lugares de alunizaje dentro del rango, {{cov.ind}} de {{cov.indN}} lugares independientes (el Chang'e-5 contado una vez, como el intervalo entre sus dos valores publicados). Solo unos pocos puntos pequeños superan 18 ppb, el valor más alto medido en suelo total. El modelo anterior, {{prevModel}}, daba unas {{p.t.central}} t para toda la Luna (metodología, sección 13).
+- **M1** Modelo {{model}} de Helunar. Consulta "Cómo se hace el mapa" para ver la fórmula, los datos de entrada, la calibración con {{fitN}} lugares y el rango. Medianas: Mare Tranquillitatis {{med.tranq}} ppb, oeste de Oceanus Procellarum {{med.proc}} ppb, tierras altas de la cara oculta {{med.far}} ppb; total en los 3 m superiores de la Luna por debajo de 70° de latitud, con 1660 kg/m³, de unas {{t.central}} t en la estimación central, {{t.low}} t en la baja y {{t.high}} t en la alta; alrededor del {{highland}} % del total central en celdas con poco titanio (sobre todo tierras altas), dependiente del intercepto del ajuste con {{fitN}} lugares (de {{t.icptLow}} a {{t.icptHigh}} t dentro de su rango de validación dejando uno fuera). El total bajo se apoya en un piso de {{floor}} ppb, que es una suposición ({{floorShare}} % del total bajo; con un piso de {{floorAlt}} ppb serían {{t.lowFloorAlt}} t). Pruebas dejando uno fuera: {{cov.cal}} de {{cov.calN}} lugares de alunizaje dentro del rango; el Chang'e-6 fuera; el Chang'e-5 sin evaluar mientras sus dos valores publicados no coincidan. Solo unos pocos puntos pequeños superan 18 ppb, el valor más alto medido en suelo total. El modelo anterior, {{prevModel}}, daba unas {{p.t.central}} t para toda la Luna (metodología, sección 13).
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 a 167. https://doi.org/10.1177/0309133314567585. Usado para: perfil de profundidad constante de 2 a 3 m en núcleos de perforación; unos 0,10 g/m² en los mares más ricos (2 × 10⁸ kg en 2 millones de km² a 3 m); 500 km² al año para el 10 % de la electricidad mundial proyectada para 2040 (40.000 TWh) con un 50 % de eficiencia; He/H del viento solar de unos 0,04; posible pérdida en las muestras de hasta el 40 %.
 - **S2** Fegley, B. y Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. En *Resources of Near-Earth Space*, University of Arizona Press. Citado a través de S1. Promedio de 4,2 ± 3,4 ppb en suelos de las misiones Apolo y Luna (Ding et al. 2023 dan un promedio Apolo de 3,59 ppb).
 - **S3** Coplan, Ogilvie, Bochsler y Geiss. The relative abundance of ³He⁺⁺ in the solar wind. Datos de la nave ISEE-3, de 1978 a 1981: ³He/⁴He del viento solar de unos 4,3 × 10⁻⁴, de acuerdo con las mediciones de las láminas del Apolo. Informe técnico de la NASA: https://ntrs.nasa.gov/citations/19840005043. Los datos de Ulysses dan unos 3,75 × 10⁻⁴; el suelo del Chang'e-5 da 4,02 × 10⁻⁴ (S32 en la metodología).

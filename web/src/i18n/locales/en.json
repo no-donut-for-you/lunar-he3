@@ -69,7 +69,7 @@
       "he3Range": "Range {low} to {high} t",
       "ppbValue": "{low} to {high} ppb",
       "ppbLabel": "on the richest dark plains, median of our estimate",
-      "ppbRange": "Off by about {n} ppb at untested sites",
+      "ppbRange": "Off by about {n} ppb at landing sites left out of the fit, {{e.ce6}} ppb at Chang'e-6",
       "priceLabel": "per liter of gas on Earth today, industry reports",
       "priceNote": "No official price is published"
     },
@@ -552,7 +552,7 @@
         "measured": "Measured soil",
         "central": "Map, central",
         "range": "Map range",
-        "independent": "Independent check, not used to tune"
+        "independent": "Independent check, not in the fit"
       },
       "table": "See the numbers",
       "col": {
@@ -566,7 +566,7 @@
       "no": "No, independent check",
       "two": "{a} ({sa}) and {b} ({sb})",
       "plainLabel": "In plain words:",
-      "plain": "at a place the map was not tuned on, expect it to be off by about {loo} ppb. At Chang'e-6 it reads about {ratio} times the measured value; at Chang'e-5 two studies disagree and the map sits between them."
+      "plain": "left out of the fit in turn, the landing sites are off by about {loo} ppb, and the range held {{cov.cal}} of {{cov.calN}} of them, roughly a 3 in 4 chance. At Chang'e-6, the one new site we can score, the map reads about {ratio} times the measured value. Chang'e-5 is not scored while its two studies disagree."
     },
     "next": {
       "method": {
@@ -759,7 +759,7 @@
     "contact": "Contact",
     "contactBody": "Corrections, data and research collaborations are welcome.",
     "who": "Who makes this",
-    "whoBody": "Helunar is an independent open project. It is not run by a space agency, a university or a company. The method and the data are open, so anyone can check every number.",
+    "whoBody": "Helunar is an independent project. It is not run by a space agency, a university or a company. The method and the data are public, so anyone can check every number. The code is not public yet; it will be published, with a DOI for each release.",
     "changes": "Change log",
     "changesBody": "Model {{model}} ({{modelDate}}) follows titanium alone: the version that also gave the far side more solar wind, the central map of {{prevModel}}, is kept as an alternative, because the one far-side soil measured so far does not support it. The low end of the range now stops at {{floor}} ppb, an assumption we state, and every helium-3 layer is empty above 70° latitude. {{prevModel}} ({{prevDate}}) stays downloadable unchanged.",
     "changesLink": "Full change log and downloads",
@@ -836,7 +836,7 @@
     },
     "machine": "Machine",
     "process": "Process",
-    "notValidated": "Not validated. At Chang’e-6, kept out of the fit, the map reads about {{s.ce6.ratio}} times the measured helium-3. At Chang’e-5 two published measurements disagree (3.7 and 11.2 ppb); the map ({{s.ce5.c}} ppb) falls between them.",
+    "notValidated": "Not validated. At Chang’e-6, kept out of the fit, the map reads about {{s.ce6.ratio}} times the measured helium-3. Chang’e-5 is not scored: its two published measurements disagree (3.7 and 11.2 ppb).",
     "unconstrained": "No helium-3 estimate here (above 70° latitude), so no helium-3 prospect score.",
     "inputs": "Terrain uses slope and rock cover measured from orbit. Soil depth has no weight: the modeled regolith is at least 2.5 m everywhere, so it cannot tell places apart."
   },
@@ -845,13 +845,13 @@
     "lead": "Every grid behind the atlas, free to use under CC BY 4.0, with checksums so you can check what you downloaded.",
     "meta": "Release {id} · {date}",
     "release": "Release {id}",
-    "zipLead": "One zip with every GeoTIFF, the compact grids, the manifest, the citation file and the change log.",
+    "zipLead": "One zip with every 0.25° GeoTIFF, sites.csv, the compact grids, the manifest, the citation file and the change log. The 400 m near-side files are separate downloads (below).",
     "zip": "Download everything ({size})",
     "missing": "The {id} files are being prepared. They will be listed here as soon as they are published.",
     "apiTitle": "No API yet.",
     "api": "The grids are the API: every value the atlas shows can be read from these files with a few lines of code.",
     "files": "Files",
-    "filesLead": "Each GeoTIFF covers the whole Moon at 0.25° per cell; the helium-3 files are empty above 70° latitude. Sizes are for the single file; the zip holds them all.",
+    "filesLead": "Each file is a Cloud Optimized GeoTIFF (COG) covering the whole Moon at 0.25° per cell; the helium-3 files are empty above 70° latitude. Sizes are for the single file; the zip holds them all.",
     "size": "Size",
     "units": "Units",
     "licence": "Licence",
@@ -859,7 +859,7 @@
     "credit": "Credit",
     "sums": "All checksums (SHA256SUMS)",
     "readTitle": "How to read them",
-    "grid": "Every GeoTIFF has 1440 × 720 cells of 0.25°, longitude from 180° W to 180° E (east positive), latitude from 90° N to 90° S. Values are Float32; empty cells are NaN. The coordinates are on the Moon (IAU_2015:30100, a sphere of radius 1737.4 km).",
+    "grid": "Every 0.25° GeoTIFF has 1440 × 720 cells, longitude from 180° W to 180° E (east positive), latitude from 90° N to 90° S. Values are Float32; empty cells are NaN. The coordinates are on the Moon (IAU_2015:30100, a sphere of radius 1737.4 km).",
     "python": "Python, with rasterio",
     "qgis1": "Open QGIS and drag a .tif file onto the map.",
     "qgis2": "If QGIS asks for a coordinate system, choose IAU_2015:30100 (Moon 2015) or create a custom one:",
@@ -872,7 +872,7 @@
     "changelog": "Change log",
     "changelogEnglish": "The change log is written in English.",
     "changelogMissing": "The change log will appear here with the release.",
-    "ldDescription": "Open estimate of helium-3 in the lunar soil (model {{model}}) with its low and high range, an alternative version, input quality, and the titanium, iron, maturity, elevation, slope, temperature and illumination layers it uses, as global 0.25° GeoTIFF grids with checksums. Helium-3 layers are empty above 70° latitude.",
+    "ldDescription": "Open estimate of helium-3 in the lunar soil (model {{model}}) with its low and high range, an alternative version, input quality, the titanium, iron, maturity, elevation, slope, temperature and illumination layers it uses, and ground layers (rocks, flat ground, median slope, soil thickness), as global 0.25° Cloud Optimized GeoTIFFs, plus a 400 m near-side helium-3 map and a table of measured sites, with checksums. Helium-3 layers are empty above 70° latitude.",
     "file": {
       "he3": "Helium-3, central estimate ({{model}})",
       "he3_low": "Helium-3, low end of the range",
@@ -887,11 +887,26 @@
       "temp_min": "Night low temperature",
       "illumination": "Share of time in sunlight (poles)",
       "psr": "Permanently shadowed regions (poles)",
-      "he3_alt_a": "Helium-3, alternative version with solar wind exposure (the {{prevModel}} central)"
+      "he3_alt_a": "Helium-3, alternative version with solar wind exposure (the {{prevModel}} central)",
+      "rocks": "Rock cover (rocks about 1 m and larger)",
+      "workable10": "Share of ground at 10° slope or less",
+      "workable5": "Share of ground at 5° slope or less",
+      "slope_median": "Median slope",
+      "regolith": "Soil (regolith) thickness, modelled",
+      "regolith_nearest": "Distance to the nearest soil thickness estimate",
+      "he3_fine": "Helium-3, central estimate, near-side detail",
+      "he3_fine_low": "Helium-3, low end of the range, near-side detail",
+      "he3_fine_high": "Helium-3, high end of the range, near-side detail",
+      "he3_fine_quality": "Helium-3 input quality, near-side detail (0 camera titanium, 1 Lunar Prospector titanium)",
+      "sites": "Every soil with measured helium-3, with sources, map values and test results"
     },
     "previousTitle": "Previous version",
     "previous": "{{prevModel}} ({{prevDate}}) stays here unchanged, with its own checksums, so work that cites it can still be checked.",
-    "previousZip": "Download {{prevModel}} ({size})"
+    "previousZip": "Download {{prevModel}} ({size})",
+    "fineTitle": "Near-side detail, about 400 m",
+    "fineLead": "The same model on finer titanium, from 60° S to 60° N and 90° W to 90° E, as Cloud Optimized GeoTIFFs. They are too large for the zip, so each is a separate download. The uncertainty is the same as on the 0.25° map.",
+    "sitesTitle": "Measured sites (CSV)",
+    "sitesLead": "One row per soil with measured helium-3: the published value and its source, the map at the landing point and in its 0.25° cell, the leave-one-out prediction and the result. Chang'e-5 has one row with both published values and is not scored."
   },
   "kind": {
     "measured": "Measured",
@@ -908,7 +923,8 @@
   "range": {
     "low": "low",
     "central": "central",
-    "high": "high"
+    "high": "high",
+    "meaning": "In a fair test the range held {{cov.cal}} of {{cov.calN}} measured landing sites: read it as roughly a 3 in 4 chance, not a certainty."
   },
   "nextStep": "Next step",
   "story": {
@@ -975,7 +991,7 @@
       "sites": "{n} sites",
       "sitesBody": "Apollo and Luna soils used to tune it, all on the near side",
       "error": "about {n} ppb",
-      "errorBody": "typical error at a place it was not tuned on. No claim above {lat}° latitude",
+      "errorBody": "typical error at a landing site left out of the fit ({{e.ce6}} ppb at Chang'e-6, the one new site). No claim above {lat}° latitude",
       "clue1": "1 clue"
     },
     "chart": {
@@ -1010,11 +1026,19 @@
     "count": "{n} cells pass, about {area} km².",
     "none": "No cell passes. Loosen a limit.",
     "area": "about {area} km²",
-    "ops": "{flat}% at {deg}° or less · median slope {slope}° · rocks {rocks}% · soil {reg} m",
     "small": "Some cells pass, but no group has {n} cells or more. They are lit on the map.",
     "share": "Copy link",
-    "note": "Lit cells pass every limit. A place is a named area, or touching cells named by their richest point; groups under {n} cells stay off the list. The 7.6 km cells make this a screening aid, not a landing-site check. Helium-3 is our estimate with a range.",
-    "fineDetail": "detail: about {m} m"
+    "note": "Lit cells pass every limit. A place is a named area, or the passing cells of one block of about 50 km, named by its richest point; groups under {n} cells stay off the list. The 7.6 km cells make this a screening aid, not a landing-site check. Helium-3 is our estimate with a range.",
+    "fineDetail": "detail: about {m} m",
+    "rankHint": "Ranked by the low end of each range: a place ranks high only if even our cautious estimate is high. The limit above uses the central value.",
+    "tier": "Level {n}",
+    "tierHint": "Places in one level have overlapping ranges, so the model cannot tell them apart. Read the order inside a level as a tie.",
+    "lowOf": "low end · central {c} · high {high}",
+    "ground": "{flat}% at {deg}° or less · median slope {slope}° · rocks {rocks}%",
+    "soil": "soil {reg} m",
+    "soilFar": "soil depth: no estimate within {km} km",
+    "tio2": "TiO₂ {ti} wt%",
+    "night": "night low {k} K"
   },
   "predict": {
     "title": "Prediction scoreboard",
@@ -1022,8 +1046,8 @@
     "hubLead": "Every returned soil against the map, and dated predictions for coming missions.",
     "marketLink": "Our dated prediction for this mission",
     "returnedTitle": "Returned soil: predicted and measured",
-    "returnedLead": "For the nine soils the map is tuned on, each prediction comes from a fit to the other eight (leave-one-out). Chang'e-5 and Chang'e-6 were never used to tune the map.",
-    "summary": "{loo} of {looN} landing sites inside the range (leave-one-out), {ind} of {indN} independent values. Leave-one-out error: {rmse} ppb.",
+    "returnedLead": "For the nine soils the map is tuned on, each prediction comes from a fit to the other eight (leave-one-out). Chang'e-5 and Chang'e-6 are not in the fit; they entered only the choice of the floor of the range (method, section 2).",
+    "summary": "{loo} of {looN} landing sites inside the range (leave-one-out), about {{cov.calPct}}%. Chang'e-6 outside. Chang'e-5 not scored. Leave-one-out error: {rmse} ppb.",
     "rangeNote": "Each left-out site gets the range of a fit to the other eight, with the widths refitted too: the same test that decided model {model}. Leave-one-out error of the central estimate: {rmse} ppb.",
     "registeredTitle": "Registered on {date}, model {model}",
     "registeredLead": "Our values for coming missions, fixed before they land. They will never be edited, only scored when soil from the area is measured. A new model adds new entries; it never replaces these.",
@@ -1037,13 +1061,13 @@
       "area": "Landing area",
       "value": "Our value",
       "measures": "Measures helium-3?",
-      "score": "How it will be scored",
+      "score": "How it is scored",
       "source": "Sources",
       "now": "{model} today"
     },
     "test": {
       "loo": "Left out of the fit",
-      "independent": "Never used to tune"
+      "independent": "Not in the fit"
     },
     "inside": "Inside",
     "outside": "Outside",
@@ -1057,11 +1081,6 @@
       "direct": "Yes, in the soil",
       "sample": "Brings soil back to Earth"
     },
-    "score": {
-      "open": "Inside or outside the range, once helium-3 is measured in soil from this area.",
-      "later": "This mission does not measure helium-3. The value is scored only if soil from this area is measured later.",
-      "none": "Nothing to score: we give no number here."
-    },
     "rule": "Frozen on the registration date: never edited, only scored.",
     "file": "Download the frozen file (JSON)",
     "area": {
@@ -1074,7 +1093,28 @@
       "chandrayaan4": "South pole, near Mons Mouton (site MM-4, about 84° S)",
       "lupex": "South pole, ridge between Shackleton and de Gerlache craters"
     },
-    "nowNote": "the current map, for comparison only; the frozen {frozen} value above is the one that gets scored"
+    "nowNote": "the current map, for comparison only; the frozen {frozen} value above is the one that gets scored",
+    "notScored": "Not scored",
+    "ce5Note": "Chang'e-5 is one site with two published values that disagree by about three times. We count it once and do not score it until a third measurement settles which value holds.",
+    "verify": {
+      "estimate": "Scored when a bulk-soil helium-3 value from within {km} km of {at} is published: inside if it lies from {low} to {high} ppb (the frozen {frozen} range), otherwise outside. The error is the measured value minus {c} ppb.",
+      "noInstrument": "This mission carries no helium instrument, so it cannot score the entry on its own.",
+      "polar": "Not scored: the model gives no value above 70° latitude. A measured value from here would be reported as a polar data point, not as a hit or a miss.",
+      "notPublic": "Not scored yet: the landing area is not public. When it is, and before any measurement, we add the area mean from the frozen files (rule 6 below)."
+    },
+    "howTitle": "How we will score",
+    "howLead": "Rules fixed on {date}, before any of these missions lands. They apply to every entry above.",
+    "how": {
+      "counts": "What counts: a helium-3 concentration of bulk soil (ppb by mass, or helium-4 and the helium-3 to helium-4 ratio, from which we compute it), from soil inside the registered circle, measured in a laboratory or heated in place, and published in a peer-reviewed paper or an official mission data release.",
+      "notCounts": "What does not count: estimates from cameras or spectra (they read titanium and soil age, the map's own clues) and any value taken from a map or a model.",
+      "value": "Which measured value: the mean of all published bulk analyses from the site. If two published values from the same site disagree, one inside the range and one outside, the entry is not scored until a further measurement settles it. This is the rule we use for Chang'e-5.",
+      "result": "The result: inside if the measured value lies between the frozen low and high values, ends included; otherwise outside. We also give the error, the measured value minus the frozen central value. A range that only overlaps a measured spread is not a hit.",
+      "frozen": "Only the frozen {frozen} values are scored. The current map's value is shown beside them for comparison and is never scored.",
+      "laterSite": "Entries without a public landing area: when the area is published, and before any measurement from it, we compute the {frozen} area mean over a 30 km circle from the frozen {frozen} files (checksums on the data page) and add it with the date. Only that value is scored. A value added after a measurement is never scored.",
+      "timing": "We add each score within 30 days of finding the publication, with its date and source. Misses stay on this page.",
+      "proof": "Proof of the freeze: the SHA-256 checksum of the frozen file is below. An external timestamp and a DOI will be added."
+    },
+    "rulesFile": "Download the scoring rules with every entry's condition (JSON)"
   },
   "place": {
     "listTitle": "Places with their own page",
@@ -1089,8 +1129,8 @@
     "open": "Open in the atlas",
     "measuredTitle": "Measured in returned soil",
     "twoStudies": "Two published studies of the same soil disagree.",
-    "testLoo": "Left out of the fit, the map predicts {c} ppb ({low} to {high}); measured {m} ppb: {result}.",
-    "testInd": "Never used to tune, the map reads {c} ppb ({low} to {high}); measured {m} ppb: {result}.",
+    "testLoo": "Left out of the fit, the map predicts {c} ppb at the landing point ({low} to {high}); measured {m} ppb: {result}.",
+    "testInd": "Not in the fit, the map reads {c} ppb at the landing point ({low} to {high}); measured {m} ppb: {result}.",
     "inside": "inside the range",
     "outside": "outside the range",
     "scoreLink": "All returned soils on the prediction scoreboard",
@@ -1105,6 +1145,8 @@
     "citeTitle": "Cite this value",
     "cite": "{work}, model {model} (release {version}). Helium-3 at {name}, area mean over {km} km: {c} ppb (range {low} to {high}). DOI: {doi}. {url} (accessed {date}).",
     "citeNone": "{work}, model {model} (release {version}). {name}: no helium-3 estimate above 70° latitude. DOI: {doi}. {url} (accessed {date}).",
-    "doiPending": "not assigned yet"
+    "doiPending": "not assigned yet",
+    "notScored": "not scored, because the two published values disagree",
+    "pointNote": "The test uses the map at the landing point, as every site on the scoreboard does, not the area mean shown in the first card."
   }
 }

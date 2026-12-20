@@ -40,17 +40,16 @@ questions:
   - id: how-sure
     q: "How sure are you about the map?"
     a: >
-      Not very, and we show that. At a site the model was not tuned on, expect
-      it to be off by about {{looB1}} ppb. At Chang'e-6, a Chinese sample we
-      kept out of the tuning, the map reads about {{s.ce6.ratio}} times the
-      measured value, mostly because the titanium seen from orbit is higher
-      than in the soil. At Chang'e-5 two published measurements disagree (3.7
-      and 11.2 ppb), and the map's {{s.ce5.c}} ppb lies between them. We tune
-      the map on soil from {{fitN}} landing sites, all on the near side.
-      Tested fairly, with each site left out of the fit in turn:
-      {{cov.cal}} of {{cov.calN}} landing sites inside the range, and
-      {{cov.ind}} of {{cov.indN}} independent sites. The bottom of the range,
-      {{floor}} ppb, is an assumption. Read the range, not just the middle.
+      Not very, and we show that. We tune the map on soil from {{fitN}}
+      landing sites, all on the near side. Left out of the fit in turn, those
+      sites are off by about {{looB1}} ppb. At Chang'e-6, a Chinese sample we
+      kept out of the fit, the map is off by {{e.ce6}} ppb (about
+      {{s.ce6.ratio}} times the measured value), mostly because the titanium
+      seen from orbit is higher than in the soil. At Chang'e-5 two published
+      measurements disagree (3.7 and 11.2 ppb), so we do not score it yet.
+      The range held {{cov.cal}} of {{cov.calN}} landing sites in that test
+      and missed Chang'e-6: read it as roughly a 3 in 4 chance, not a
+      certainty. The bottom of the range, {{floor}} ppb, is an assumption.
       Above 70° latitude the map shows nothing.
     sources: [M1, S23, S32, S46, S49]
 

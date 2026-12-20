@@ -42,18 +42,18 @@ questions:
   - id: how-sure
     q: "Qual é o grau de certeza do mapa?"
     a: >
-      Não muito grande, e mostramos isso. Num local que não entrou no ajuste,
-      espere um erro de cerca de {{looB1}} ppb. Na Chang'e-6, uma amostra
-      chinesa que deixamos fora do ajuste, o mapa dá cerca de {{s.ce6.ratio}}
-      vezes o valor medido, sobretudo porque o titânio visto da órbita é maior
-      que o do solo. Na Chang'e-5, duas medições publicadas discordam (3,7 e
-      11,2 ppb), e os {{s.ce5.c}} ppb do mapa ficam entre elas. Ajustamos o
-      mapa com solo de {{fitN}} locais de pouso, todos no lado visível. O
-      teste justo, deixando cada local fora do ajuste por vez: {{cov.cal}} de
-      {{cov.calN}} locais de pouso dentro da faixa, e {{cov.ind}} de
-      {{cov.indN}} locais independentes. O limite inferior da faixa,
-      {{floor}} ppb, é uma suposição. Leia a faixa, não só o meio dela. Acima
-      de 70° de latitude, o mapa não mostra nada.
+      Não muito grande, e mostramos isso. Ajustamos o mapa com solo de
+      {{fitN}} locais de pouso, todos no lado visível. Deixando cada um fora
+      do ajuste por vez, o mapa erra nesses locais em cerca de {{looB1}} ppb.
+      Na Chang'e-6, uma amostra chinesa que deixamos fora do ajuste, o mapa
+      erra em {{e.ce6}} ppb (cerca de {{s.ce6.ratio}} vezes o valor medido),
+      sobretudo porque o titânio visto da órbita é maior que o do solo. Na
+      Chang'e-5, duas medições publicadas discordam (3,7 e 11,2 ppb), então
+      ainda não a avaliamos. A faixa incluiu {{cov.cal}} de {{cov.calN}}
+      locais de pouso nesse teste e não incluiu a Chang'e-6: leia como uma
+      chance de mais ou menos 3 em 4, não como uma certeza. O limite inferior
+      da faixa, {{floor}} ppb, é uma suposição. Acima de 70° de latitude, o
+      mapa não mostra nada.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best

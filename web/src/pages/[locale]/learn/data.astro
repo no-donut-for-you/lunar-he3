@@ -57,6 +57,20 @@ const meta = date ? t('downloads.meta', { id, date: localDate(date, locale) }) :
       <h2 id="files">{t('downloads.files')}</h2>
       <p>{t('downloads.filesLead')}</p>
       <Files t={t} lang={locale.code} files={r.tiffs} />
+      {r.fine.length > 0 && (
+        <>
+          <h2 id="fine">{t('downloads.fineTitle')}</h2>
+          <p>{t('downloads.fineLead')}</p>
+          <Files t={t} lang={locale.code} files={r.fine} />
+        </>
+      )}
+      {r.sites && (
+        <>
+          <h2 id="sites">{t('downloads.sitesTitle')}</h2>
+          <p>{t('downloads.sitesLead')}</p>
+          <Files t={t} lang={locale.code} files={[r.sites]} />
+        </>
+      )}
       {r.sumsUrl && <p><a href={r.sumsUrl} download>{t('downloads.sums')}</a></p>}
       <h2 id="market-data">{t('market.export.title')}</h2>
       <MarketExport t={t} />

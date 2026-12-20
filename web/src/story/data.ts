@@ -40,6 +40,13 @@ export function roundTonnes(n: number) {
   return Math.round(n / step) * step;
 }
 
+/** Rounded tonnes in the reader's number format; Japanese counts in 万 (10,000): 449,000 is 44.9万. */
+export function formatTonnes(n: number, locale: string) {
+  const r = roundTonnes(n);
+  if (locale.startsWith('ja') && Math.abs(r) >= 1e4) return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(r / 1e4)}万`;
+  return new Intl.NumberFormat(locale).format(r);
+}
+
 const CJK = /[぀-ヿ㐀-鿿가-힯]/g;
 /** Seconds to read a chapter: words at 200 a minute (CJK characters at 450), plus 15 s for the figure and the globe. */
 export function readSeconds(c: ChapterIn, locale: string) {
@@ -68,10 +75,10 @@ export function keyFigure(c: ChapterIn, locale: string, rangeText: (low: string,
   const k = c.key;
   if (!k) return undefined;
   const num = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-  const fmt = (n: number) => (k.format ?? '{n}').replace('{n}', num.format(k.ref === 'inventory' ? roundTonnes(n) : n));
+  const fmt = (n: number) => (k.format ?? '{n}').replace('{n}', k.ref === 'inventory' ? formatTonnes(n, locale) : num.format(n));
   const r = resolveRange(k);
   const own = k.ref === 'inventory' && r;
-  const value = own ? num.format(roundTonnes(r.central)) : c.figure?.value ?? '';
+  const value = own ? formatTonnes(r.central, locale) : c.figure?.value ?? '';
   const range = r && {
     ...r, lowLabel: fmt(r.low), highLabel: fmt(r.high),
     label: `${fmt(r.central)}; ${rangeText(fmt(r.low), fmt(r.high))}${r.marks.map((m) => `; ${m.label ?? ''} ${fmt(m.value)}`).join('')}`,

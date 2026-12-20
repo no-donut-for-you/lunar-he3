@@ -198,14 +198,13 @@ chapters:
     map: { site: shackleton, layer: illumination }
     body: >
       Nosso mapa é uma estimativa ajustada com solo de apenas {{fitN}}
-      lugares. Num lugar que não entrou no ajuste, espere um erro de cerca de
-      {{looB1}} ppb. Testada em locais que nunca viu, a faixa incluiu
-      {{cov.cal}} de {{cov.calN}} locais de pouso, e {{cov.ind}} dos
-      {{cov.indN}} solos chineses que deixamos de fora. Na Chang'e-6 o mapa
-      marca cerca de {{s.ce6.ratio}} vezes o valor medido, sobretudo porque o
-      titânio visto da órbita é maior que o do solo. Na Chang'e-5 dois
-      estudos discordam (3,7 e 11,2 ppb), e os {{s.ce5.c}} ppb do mapa ficam
-      entre eles. Os pontos mais ricos do mapa nunca tiveram amostras
+      lugares. Deixando cada um fora do ajuste por vez, o mapa erra nesses
+      lugares em cerca de {{looB1}} ppb, e a faixa incluiu {{cov.cal}} de
+      {{cov.calN}}: uma chance de mais ou menos 3 em 4, não uma certeza. Na
+      Chang'e-6, um solo que deixamos de fora, o mapa erra em {{e.ce6}} ppb,
+      sobretudo porque o titânio visto da órbita é maior que o do solo. Na
+      Chang'e-5 dois estudos discordam (3,7 e 11,2 ppb), então ainda não a
+      avaliamos. Os pontos mais ricos do mapa nunca tiveram amostras
       coletadas. Parte do hélio pode ter escapado das amostras no caminho para
       a Terra, então os valores reais podem ser maiores. Ninguém sabe quanto
       hélio os polos, muito frios, retêm, por isso o mapa não mostra nada
@@ -217,7 +216,7 @@ chapters:
 
 A lista `sources` de cada capítulo cobre o número em destaque e todos os números do texto.
 
-- **M1** Modelo Helunar {{model}}. Veja "Como o mapa é feito" para a fórmula, os dados de entrada, a calibração em {{fitN}} locais e a faixa. Medianas: Mar da Tranquilidade {{med.tranq}} ppb, oeste do Oceano das Tempestades {{med.proc}} ppb, terras altas do lado oculto {{med.far}} ppb; total nos 3 m superiores da Lua abaixo de 70° de latitude, com 1.660 kg/m³, de cerca de {{t.central}} t na central, {{t.low}} t na baixa e {{t.high}} t na alta; cerca de {{highland}}% do total central em células de baixo titânio (sobretudo terras altas), dependente do intercepto do ajuste em {{fitN}} locais (de {{t.icptLow}} a {{t.icptHigh}} t dentro da sua faixa de validação deixando um de fora). O total baixo se apoia num piso de {{floor}} ppb, uma suposição ({{floorShare}}% do total baixo; com um piso de {{floorAlt}} ppb seria de {{t.lowFloorAlt}} t). Testes deixando um de fora: {{cov.cal}} de {{cov.calN}} locais de pouso dentro da faixa, {{cov.ind}} de {{cov.indN}} locais independentes (a Chang'e-5 contada uma vez, como o intervalo entre seus dois valores publicados). Só alguns pontos pequenos passam de 18 ppb, o maior valor medido em solo bruto. O modelo anterior, {{prevModel}}, dava cerca de {{p.t.central}} t para a Lua inteira (metodologia, seção 13).
+- **M1** Modelo Helunar {{model}}. Veja "Como o mapa é feito" para a fórmula, os dados de entrada, a calibração em {{fitN}} locais e a faixa. Medianas: Mar da Tranquilidade {{med.tranq}} ppb, oeste do Oceano das Tempestades {{med.proc}} ppb, terras altas do lado oculto {{med.far}} ppb; total nos 3 m superiores da Lua abaixo de 70° de latitude, com 1.660 kg/m³, de cerca de {{t.central}} t na central, {{t.low}} t na baixa e {{t.high}} t na alta; cerca de {{highland}}% do total central em células de baixo titânio (sobretudo terras altas), dependente do intercepto do ajuste em {{fitN}} locais (de {{t.icptLow}} a {{t.icptHigh}} t dentro da sua faixa de validação deixando um de fora). O total baixo se apoia num piso de {{floor}} ppb, uma suposição ({{floorShare}}% do total baixo; com um piso de {{floorAlt}} ppb seria de {{t.lowFloorAlt}} t). Testes deixando um de fora: {{cov.cal}} de {{cov.calN}} locais de pouso dentro da faixa; a Chang'e-6 fora; a Chang'e-5 não avaliada enquanto seus dois valores publicados discordam. Só alguns pontos pequenos passam de 18 ppb, o maior valor medido em solo bruto. O modelo anterior, {{prevModel}}, dava cerca de {{p.t.central}} t para a Lua inteira (metodologia, seção 13).
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 a 167. https://doi.org/10.1177/0309133314567585. Usado para: perfil constante de 2 a 3 m nos testemunhos de sondagem; cerca de 0,10 g/m² nos mares mais ricos (2 × 10⁸ kg em 2 milhões de km² a 3 m); 500 km² por ano para 10% da eletricidade mundial projetada para 2040 (40.000 TWh) com 50% de eficiência; razão He/H do vento solar de cerca de 0,04; possível perda nas amostras de até 40%.
 - **S2** Fegley, B. e Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. Em *Resources of Near-Earth Space*, University of Arizona Press. Citado via S1. Média de 4,2 ± 3,4 ppb em solos das Apollo e Luna (Ding et al. 2023 dão uma média de 3,59 ppb nas Apollo).
 - **S3** Coplan, Ogilvie, Bochsler e Geiss. The relative abundance of ³He⁺⁺ in the solar wind. Dados da sonda ISEE-3, de 1978 a 1981: razão ³He/⁴He do vento solar de cerca de 4,3 × 10⁻⁴, de acordo com as medições das folhas das Apollo. Relatório técnico da NASA: https://ntrs.nasa.gov/citations/19840005043. Os dados da Ulysses dão cerca de 3,75 × 10⁻⁴; o solo da Chang'e-5 dá 4,02 × 10⁻⁴ (S32 na metodologia).

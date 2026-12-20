@@ -1,0 +1,21 @@
+{
+  "title": "How Helunar scores its registered predictions",
+  "adopted": "2026-12-20",
+  "appliesTo": "/predictions.json (registered 2026-12-20, model LHA-1.1), never edited",
+  "rules": [
+    { "id": "counts", "text": "What counts: a helium-3 concentration of bulk soil, in ppb by mass, or helium-4 and the 3He/4He ratio from which we compute it, from soil inside the registered circle, measured in a laboratory or heated in place, and published in a peer-reviewed paper or an official mission data release." },
+    { "id": "notCounts", "text": "What does not count: estimates from cameras or spectra (they read titanium and soil maturity, the map's own inputs) and any value derived from a map or a model." },
+    { "id": "value", "text": "Which measured value: the mean of all published bulk analyses from the site. If two published values from the same site disagree and one lies inside the range and the other outside, the entry is not scored until a further measurement settles it. This is the rule used for Chang'e-5." },
+    { "id": "result", "text": "Result: inside if the measured value lies between the frozen low and high values, ends included; otherwise outside. The error is the measured value minus the frozen central value. A range that only overlaps a measured spread is not a hit." },
+    { "id": "frozen", "text": "Only the frozen values in /predictions.json are scored. The current model's value is shown beside them for comparison and is never scored." },
+    { "id": "laterSite", "text": "Entries without a public landing area: when the area is published, and before any measurement from it, we compute the LHA-1.1 area mean over a 30 km circle from the frozen LHA-1.1 files (checksums on the data page) and add it with the date. Only that value is scored. A value added after a measurement is never scored." },
+    { "id": "timing", "text": "Each score is added within 30 days of our finding the publication, with its date and source. Misses stay on the page." },
+    { "id": "proof", "text": "The SHA-256 of /predictions.json is shown on the scoreboard page. An external timestamp and a DOI will be added." }
+  ],
+  "conditions": {
+    "estimate": "Scored when a bulk-soil helium-3 value from within radiusKm of (lat, lon) is published: inside if low <= value <= high (frozen LHA-1.1 area means), otherwise outside; error = value - central.",
+    "noInstrument": "The mission itself carries no helium instrument, so it cannot score the entry on its own.",
+    "polar": "Not scored: the model gives no value above 70 degrees latitude. A measured value from here would be reported as a polar data point, not as a hit or a miss.",
+    "notPublic": "Not scored yet: the landing area is not public. Rule laterSite applies."
+  }
+}

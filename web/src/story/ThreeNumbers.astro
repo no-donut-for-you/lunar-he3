@@ -3,7 +3,7 @@ import NumberKind from '@/components/ui/NumberKind.astro';
 import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
 import { marketFor } from '@/data/market';
-import { inventory, looPpb, roundTonnes } from './data';
+import { formatTonnes, inventory, looPpb } from './data';
 interface Props { t: T; locale: Locale }
 const { t, locale } = Astro.props;
 const num = new Intl.NumberFormat(locale.code);
@@ -16,8 +16,8 @@ const plains = Object.values(inv?.medianPpb ?? {}).sort((a, b) => b - a).slice(0
 const price = marketFor(locale.code).price.current;
 const items = [
   tonnes && {
-    kind: 'modelled' as const, value: t('home.three.he3Value', { n: num.format(roundTonnes(tonnes.central)) }),
-    label: t('home.three.he3Label'), note: t('home.three.he3Range', { low: num.format(roundTonnes(tonnes.low)), high: num.format(roundTonnes(tonnes.high)) }),
+    kind: 'modelled' as const, value: t('home.three.he3Value', { n: formatTonnes(tonnes.central, locale.code) }),
+    label: t('home.three.he3Label'), note: t('home.three.he3Range', { low: formatTonnes(tonnes.low, locale.code), high: formatTonnes(tonnes.high, locale.code) }),
   },
   plains.length === 2 && {
     kind: 'modelled' as const, value: t('home.three.ppbValue', { low: num.format(Math.round(plains[1])), high: num.format(Math.round(plains[0])) }),

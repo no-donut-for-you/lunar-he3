@@ -7,13 +7,16 @@ Release $release, $date (dataset version $cff_version): model $version. What cha
 | File | What it is |
 |---|---|
 $files
+| `sites.csv` | every measured site: published values and sources, the map at the point and in its 0.25 deg cell, the leave-one-out prediction and the result |
 | `grids/*.i16` | the same layers as compact Int16 grids used by the web atlas |
 | `grids/manifest.json` | scale, offset, nodata, statistics, legends, fit statistics and per-site validation |
 | `CITATION.cff`, `CHANGELOG.md`, `SHA256SUMS` | citation, version history, checksums |
 
 ## Grid and coordinate system
 
-- All GeoTIFFs: 1440 x 720 cells of 0.25 deg, lon -180 to 180 (east positive), lat 90 to -90, pixel-is-area, Float32, nodata NaN.
+- All GeoTIFFs are Cloud Optimized GeoTIFFs (COG, DEFLATE, internal overviews), Float32, nodata NaN, pixel-is-area. Each carries its title, units and licence in its tags.
+- The 0.25 deg files: 1440 x 720 cells, lon -180 to 180 (east positive), lat 90 to -90.
+- `fine/`: 1/76 deg (about 400 m) cells, 60 S to 60 N and 90 W to 90 E, the same model on WAC TiO2 at its own pixel. Too large for the zip, so downloaded one by one; listed in SHA256SUMS.
 - CRS: IAU_2015:30100, the Moon as a sphere of radius 1737.4 km, planetocentric latitude. Some GIS tools show it as `+proj=longlat +R=1737400`.
 - Each cell is the mean of the finer source pixels inside it (`he3_quality`: majority code). Diviner temperatures are 0.5 deg data interpolated to 0.25 deg.
 - Int16 grids: little-endian, row 0 = 90N to 89.75N, col 0 = 180W to 179.75W, value = raw x scale + offset, raw -32768 = no data (see manifest.json).
@@ -54,12 +57,13 @@ QGIS: drag any `.tif` into the map. If QGIS asks for a CRS, choose IAU_2015:3010
 
 ## Validation
 
-- **Nested leave-one-out** (each calibration site predicted by a fit without it, widths refitted too): $loo_cal calibration sites inside the published range. Independent sites, never fitted: Chang'e-5 counted once as its measured span $ce5_low to $ce5_high ppb, inside; Chang'e-6 outside. In all $loo_all. Mean interval score (Gneiting and Raftery 2007, alpha 0.1): $score, against $score11 for LHA-1.1 under the same counting. The full table is in `grids/manifest.json` under `layers.he3.validationLoo`.
+- **Nested leave-one-out** (each calibration site predicted by a fit without it, widths refitted too): $loo_cal calibration sites inside the published range. This is what the range means: roughly a 3 in 4 chance, not a 90% interval. Independent sites, never fitted: Chang'e-6 outside. Chang'e-5 is one site with two published values that disagree ($ce5_low and $ce5_high ppb): it is counted once and not scored until a third measurement settles it.
+- **Publish gate** (fixed in advance, decisions log 2026-12-20, amendment R1b): mean interval score (Gneiting and Raftery 2007, alpha 0.1) on 11 tests, with Chang'e-5 as the span of its two values, $score against $score11 for LHA-1.1 under the same counting. Kept as computed; it is the only place where Chang'e-5 enters a score. The full table is in `grids/manifest.json` under `layers.he3.validationLoo` and, per site, in `sites.csv`.
 - In sample, with the fit on all nine, the nine calibration sites are $cal_in inside the range. That is expected by construction and is not an independent test. Apollo 11 is at the very top (high $a11_high ppb, measured 15.1 ppb).
 
 ## Known limits
 
-- Only nine sample sites, all on the near side, are used in the fit.
+- Only nine sample sites, all on the near side, are used in the fit. Chang'e-5 and Chang'e-6 are not in the fit; they entered only the choice of the floor (the lowest ratio of a single analysis to its site mean is from Chang'e-5; Chang'e-6 was compared).
 - **Independent checks (not fitted).** Chang'e-6 regolith measures $ce6 ppb (Zhang, X.-H. et al. 2026, doi:10.1038/s41561-026-02042-w); the map gives $ce6_map ppb (range $ce6_low to $ce6_high), about ${ce6_ratio} times too high and outside the range. At Chang'e-5 two published bulk-soil measurements disagree: $ce5_low ppb (Li, J. et al. 2023, doi:10.1038/s43247-023-00937-9) and $ce5_high ppb (Zhang, X. et al. 2024, doi:10.1016/j.epsl.2024.118725, another scoop, larger aliquots). The map's $ce5_map ppb lies between them. All values come from 4He x 3He/4He.
 - With the measured soil TiO2 in place of the map's (Chang'e-5 5.0 wt%, Chang'e-6 2.7 wt%; the map reads 6.8 and 6.1 wt%) the map would read Chang'e-5 $ce5_cf against Li 2023, and Chang'e-6 $ce6_cf. The map's TiO2 at these young mare sites is a large part of the miss; how large in general is not settled (it depends on which soil TiO2 is used at Apollo 17).
 - **The floor is an assumption.** The low bound never goes below $floor ppb (unless A is lower). The floor makes up $floor_share of the low total; without it the low total would be $low_nofloor t, with the $floor_alt ppb alternative $low_alt t.
@@ -67,8 +71,13 @@ QGIS: drag any `.tif` into the map. If QGIS asks for a CRS, choose IAU_2015:3010
 - The map's TiO2 is a remote-sensing estimate; WAC values above 15 wt% are unreliable, and WAC cannot see below 2 wt% (Lunar Prospector, about 150 km footprint, fills in).
 - Values above 18 ppb are extrapolation beyond any bulk sample.
 - No maturity, grain size, temperature or regolith-thickness terms; concentrations are for the well-mixed top few metres. Adding soil maturity (Kaguya OMAT) did not improve the leave-one-out error.
-- The 400 m near-side product (`he3_fine`, tiles in the web atlas) uses the same model on finer TiO2; its uncertainty is not smaller.
+- The 400 m near-side product (`fine/he3_fine.tif` and its range layers, also tiles in the web atlas) uses the same model on finer TiO2; its uncertainty is not smaller.
+- Rocks, flat ground and median slope are measured from orbit at 237 m and averaged to 0.25 deg cells: a screening aid, not a landing-site check. `regolith` is an interpolation of 67 point estimates; read it only where `regolith_nearest` is under about 200 km.
 - Slope is unreliable poleward of 85 deg; illumination and PSR exist only poleward of about 55 to 65 deg; `temperature` is (max + min) / 2, not a time average.
+
+## Code
+
+The pipeline code is not public yet. It will be published with the decision log, and each release will get a DOI. Until then the formulas, coefficients and site values in this README and on https://helunar.com/en/learn/method/ are enough to recompute the central map from the public input maps.
 
 ## Sources, credits and licences
 

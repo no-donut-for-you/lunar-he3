@@ -19,10 +19,10 @@ describe('prediction scoreboard', () => {
     const ev = raw.layers.he3.validationLoo[`${raw.model} / 12 tests`];
     expect(`${looRows().filter((r) => r.inside).length}/9`).toBe(ev.coverageCalibrationLoo);
   });
-  it("scores Chang'e-5 twice and Chang'e-6 once, with the map's own range", () => {
+  it("counts Chang'e-5 once and does not score it; scores Chang'e-6 with the map's own range", () => {
     const r = independentRows();
-    expect(r.map((x) => x.measured)).toEqual([3.74, 11.2, 4.42]);
-    expect(r.map((x) => x.inside)).toEqual([false, true, false]);
+    expect(r.map((x) => [x.measured, x.measured2])).toEqual([[3.74, 11.2], [4.42, undefined]]);
+    expect(r.map((x) => x.inside)).toEqual([null, false]);
   });
   it('freezes every registered number as the area mean of the grids it names', () => {
     expect(data.registered).toBe('2026-12-20');

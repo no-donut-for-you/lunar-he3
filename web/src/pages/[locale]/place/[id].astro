@@ -38,7 +38,7 @@ const atlas = `${href(locale, 'atlas')}?site=${id}`;
 const scoreHref = href(locale, 'learn/predictions');
 const title = t('place.metaTitle', { name });
 const desc = value ? t('place.metaDesc', { name, ...value }) : t('place.metaDescNone', { name });
-const result = (inside: boolean) => t(inside ? 'place.inside' : 'place.outside');
+const result = (inside: boolean | null) => t(inside === null ? 'place.notScored' : inside ? 'place.inside' : 'place.outside');
 const measured = d.sample ? [d.sample.measured, ...(d.sample.measuredHigh != null && d.sample.measuredHigh !== d.sample.measured ? [d.sample.measuredHigh] : [])] : [];
 const max = Math.max(1, he3?.high ?? 0, ...measured) * 1.08;
 ---
@@ -60,6 +60,7 @@ const max = Math.max(1, he3?.high ?? 0, ...measured) * 1.08;
             <RangeBar low={he3.low ?? he3.he3} central={he3.he3} high={he3.high ?? he3.he3} min={0} max={max}
               lowLabel={value.low} highLabel={value.high} label={t('report.rangeLabel', value)} />
             <p class="muted">{t('place.valueNote', { model: d.model })}</p>
+            <p class="muted">{t('range.meaning')}</p>
           </>
         ) : <p>{t('inspect.notEstimated')}</p>}
         <a class="btn btn-primary open" href={atlas}>{t('place.open')}</a>
@@ -72,9 +73,10 @@ const max = Math.max(1, he3?.high ?? 0, ...measured) * 1.08;
           {measured.length > 1 && <p class="muted">{t('place.twoStudies')}</p>}
           <ul class="tests">
             {d.tests.map((r) => (
-              <li>{t(r.test === 'loo' ? 'place.testLoo' : 'place.testInd', { c: n1(r.central), low: n1(r.low), high: n1(r.high), m: nm(r.measured), result: result(r.inside) })}</li>
+              <li>{t(r.test === 'loo' ? 'place.testLoo' : 'place.testInd', { c: n1(r.central), low: n1(r.low), high: n1(r.high), m: [r.measured, r.measured2].filter((m) => m != null).map((m) => nm(m!)).join(' · '), result: result(r.inside) })}</li>
             ))}
           </ul>
+          {d.tests.length > 0 && he3?.he3 != null && <p class="muted">{t('place.pointNote')}</p>}
           <p><a href={scoreHref}>{t('place.scoreLink')}</a></p>
         </section>
       )}

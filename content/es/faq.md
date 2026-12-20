@@ -44,19 +44,18 @@ questions:
   - id: how-sure
     q: "¿Qué tan seguros están del mapa?"
     a: >
-      No mucho, y lo mostramos. En un lugar que no entró en el ajuste, cuenta
-      con un error de unos {{looB1}} ppb. En el Chang'e-6, una muestra china
-      que dejamos fuera del ajuste, el mapa da unas {{s.ce6.ratio}} veces lo
-      medido, sobre todo porque el titanio visto desde la órbita es mayor que
-      el del suelo. En el Chang'e-5 dos mediciones publicadas no coinciden
-      (3,7 y 11,2 ppb), y los {{s.ce5.c}} ppb del mapa quedan entre ellas.
-      Ajustamos el mapa con suelo de {{fitN}} lugares de alunizaje, todos en
-      la cara visible. La prueba justa, dejando fuera del ajuste cada lugar
-      por turno: {{cov.cal}} de {{cov.calN}} lugares de alunizaje dentro del
-      rango, y {{cov.ind}} de {{cov.indN}} lugares independientes. El extremo
-      inferior del rango, {{floor}} ppb, es una suposición. Lee el rango, no
-      solo el valor central. Por encima de 70° de latitud el mapa no muestra
-      nada.
+      No mucho, y lo mostramos. Ajustamos el mapa con suelo de {{fitN}}
+      lugares de alunizaje, todos en la cara visible. Dejando cada uno fuera
+      del ajuste por turno, el mapa se desvía en ellos unos {{looB1}} ppb. En
+      el Chang'e-6, una muestra china que dejamos fuera del ajuste, el mapa se
+      desvía {{e.ce6}} ppb (unas {{s.ce6.ratio}} veces lo medido), sobre todo
+      porque el titanio visto desde la órbita es mayor que el del suelo. En el
+      Chang'e-5 dos mediciones publicadas no coinciden (3,7 y 11,2 ppb), así
+      que todavía no lo evaluamos. El rango contuvo {{cov.cal}} de
+      {{cov.calN}} lugares de alunizaje en esa prueba y no contuvo el
+      Chang'e-6: léelo como una probabilidad de más o menos 3 de 4, no como
+      una certeza. El extremo inferior del rango, {{floor}} ppb, es una
+      suposición. Por encima de 70° de latitud el mapa no muestra nada.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best

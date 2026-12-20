@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { loadGrid, loadManifest } from './grid';
 import { GROUND_GRIDS } from './layers';
 import type { Manifest } from './types';
@@ -17,7 +17,8 @@ export type DataLevel = 0 | 1 | 2;
  * so the globe paints without waiting for ~20 MB. The ground grids (slope share, rocks, regolith) come only
  * with `ground`: the full report, compare or site screening.
  */
-export function useAtlasData(level: DataLevel, ground = false) {
+/** `extra`: further point grids, fetched once each when first asked (site screening reads TiO2 and night temperature). */
+export function useAtlasData(level: DataLevel, ground = false, extra: string[] = []) {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [grids, setGrids] = useState<Grids>({});
   const [done, setDone] = useState<DataLevel>(0);
@@ -52,6 +53,16 @@ export function useAtlasData(level: DataLevel, ground = false) {
     fetchInto(GROUND_GRIDS, manifest, () => setGroundDone(true), () => alive);
     return () => { alive = false; };
   }, [ground, manifest]);
+
+  const asked = useRef(new Set<string>());
+  const extraKey = extra.join(',');
+  useEffect(() => {
+    if (!manifest) return;
+    const ids = extra.filter((id) => !asked.current.has(id) && !(level === 2 && POINT_LAYERS.includes(id)));
+    if (!ids.length) return;
+    ids.forEach((id) => asked.current.add(id));
+    fetchInto(ids, manifest, () => {}, () => true);
+  }, [extraKey, manifest]);
 
   return { manifest, grids, error, loading: level === 2 && done < 2, groundLoading: ground && !groundDone };
 }

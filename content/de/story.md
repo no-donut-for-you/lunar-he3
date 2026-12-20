@@ -195,16 +195,15 @@ chapters:
     map: { site: shackleton, layer: illumination }
     body: >
       Unsere Karte ist eine Schätzung, abgestimmt auf Boden von nur {{fitN}}
-      Orten. An einem Ort, auf den sie nicht abgestimmt wurde, ist mit etwa
-      {{looB1}} ppb Abweichung zu rechnen. An Orten getestet, die sie nie
-      gesehen hat, enthielt die Spanne {{cov.cal}} von {{cov.calN}}
-      Landestellen und {{cov.ind}} der {{cov.indN}} chinesischen Böden, die wir
-      herausgehalten haben. Bei Chang'e-6 zeigt die Karte etwa das
-      {{s.ce6.ratio}}-Fache des Messwerts, vor allem weil das aus der
-      Umlaufbahn gesehene Titan höher ist als im Boden. Bei Chang'e-5
-      widersprechen sich zwei Studien (3,7 und 11,2 ppb), und die {{s.ce5.c}}
-      ppb der Karte liegen dazwischen. Die reichsten Stellen der Karte wurden
-      nie beprobt. Manche Proben könnten auf dem Weg zur Erde Helium verloren
+      Orten. Wird jeder der Reihe nach aus der Anpassung herausgenommen,
+      liegt sie dort um etwa {{looB1}} ppb daneben, und die Spanne enthielt
+      {{cov.cal}} von {{cov.calN}}: eine Wahrscheinlichkeit von etwa drei
+      Vierteln, keine Gewissheit. Bei Chang'e-6, einem Boden, den wir
+      herausgehalten haben, liegt die Karte um {{e.ce6}} ppb daneben, vor
+      allem weil das aus der Umlaufbahn gesehene Titan höher ist als im
+      Boden. Bei Chang'e-5 widersprechen sich zwei Studien (3,7 und
+      11,2 ppb), daher bewerten wir es noch nicht. Die reichsten Stellen der
+      Karte wurden nie beprobt. Manche Proben könnten auf dem Weg zur Erde Helium verloren
       haben, die echten Werte könnten also höher sein. Niemand weiß, wie viel
       Helium die sehr kalten Pole halten, darum zeigt die Karte oberhalb von
       70° Breite nichts. Und noch hat niemand gezeigt, dass sich der Abbau
@@ -215,7 +214,7 @@ chapters:
 
 Die Liste `sources` jedes Kapitels deckt dessen Kennzahl und jede Zahl im Text ab.
 
-- **M1** Helunar-Modell {{model}}. Formel, Eingangsdaten, Kalibrierung an {{fitN}} Orten und Spanne siehe "So entsteht die Karte". Mediane: Mare Tranquillitatis {{med.tranq}} ppb, westlicher Oceanus Procellarum {{med.proc}} ppb, Hochland der Rückseite {{med.far}} ppb; Gesamtmenge in den obersten 3 m des Mondes unterhalb von 70° Breite, bei 1660 kg/m³, etwa {{t.central}} t (zentral), {{t.low}} t (niedrig) und {{t.high}} t (hoch); etwa {{highland}} % der zentralen Menge in titanarmen Zellen (meist Hochland), gestützt auf den Achsenabschnitt der Anpassung an {{fitN}} Orte ({{t.icptLow}} bis {{t.icptHigh}} t über dessen Leave-one-out-Spanne). Die niedrige Gesamtmenge stützt sich auf eine Untergrenze von {{floor}} ppb, eine Annahme ({{floorShare}} % der niedrigen Menge; mit einer Untergrenze von {{floorAlt}} ppb wären es {{t.lowFloorAlt}} t). Leave-one-out-Tests: {{cov.cal}} von {{cov.calN}} Landestellen innerhalb der Spanne, {{cov.ind}} von {{cov.indN}} unabhängigen Orten (Chang'e-5 einmal gezählt, als Spanne seiner beiden veröffentlichten Werte). Nur wenige kleine Stellen liegen über 18 ppb, dem höchsten gemessenen Wert für Gesamtboden. Das vorige Modell, {{prevModel}}, ergab etwa {{p.t.central}} t für den ganzen Mond (Methodik, Abschnitt 13).
+- **M1** Helunar-Modell {{model}}. Formel, Eingangsdaten, Kalibrierung an {{fitN}} Orten und Spanne siehe "So entsteht die Karte". Mediane: Mare Tranquillitatis {{med.tranq}} ppb, westlicher Oceanus Procellarum {{med.proc}} ppb, Hochland der Rückseite {{med.far}} ppb; Gesamtmenge in den obersten 3 m des Mondes unterhalb von 70° Breite, bei 1660 kg/m³, etwa {{t.central}} t (zentral), {{t.low}} t (niedrig) und {{t.high}} t (hoch); etwa {{highland}} % der zentralen Menge in titanarmen Zellen (meist Hochland), gestützt auf den Achsenabschnitt der Anpassung an {{fitN}} Orte ({{t.icptLow}} bis {{t.icptHigh}} t über dessen Leave-one-out-Spanne). Die niedrige Gesamtmenge stützt sich auf eine Untergrenze von {{floor}} ppb, eine Annahme ({{floorShare}} % der niedrigen Menge; mit einer Untergrenze von {{floorAlt}} ppb wären es {{t.lowFloorAlt}} t). Leave-one-out-Tests: {{cov.cal}} von {{cov.calN}} Landestellen innerhalb der Spanne; Chang'e-6 außerhalb; Chang'e-5 nicht bewertet, solange sich seine beiden veröffentlichten Werte widersprechen. Nur wenige kleine Stellen liegen über 18 ppb, dem höchsten gemessenen Wert für Gesamtboden. Das vorige Modell, {{prevModel}}, ergab etwa {{p.t.central}} t für den ganzen Mond (Methodik, Abschnitt 13).
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 bis 167. https://doi.org/10.1177/0309133314567585. Verwendet für: tiefenkonstantes Profil über 2 bis 3 m in Bohrkernen; etwa 0,10 g/m² für die reichsten Maria (2 × 10⁸ kg auf 2 Millionen km² bei 3 m); 500 km² pro Jahr für 10 % des für 2040 erwarteten Weltstroms (40.000 TWh) bei 50 % Wirkungsgrad; He/H im Sonnenwind etwa 0,04; möglicher Probenverlust bis zu 40 %.
 - **S2** Fegley, B. and Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. In *Resources of Near-Earth Space*, University of Arizona Press. Zitiert nach S1. Mittelwert 4,2 ± 3,4 ppb in Böden von Apollo und Luna (Ding et al. 2023 geben für Apollo einen Mittelwert von 3,59 ppb an).
 - **S3** Coplan, Ogilvie, Bochsler und Geiss. The relative abundance of ³He⁺⁺ in the solar wind. Daten der Raumsonde ISEE-3, 1978 bis 1981: ³He/⁴He im Sonnenwind etwa 4,3 × 10⁻⁴, in Übereinstimmung mit den Folienmessungen von Apollo. Technischer Bericht der NASA: https://ntrs.nasa.gov/citations/19840005043. Daten von Ulysses ergeben etwa 3,75 × 10⁻⁴; Boden von Chang'e-5 ergibt 4,02 × 10⁻⁴ (S32 in der Methodik).

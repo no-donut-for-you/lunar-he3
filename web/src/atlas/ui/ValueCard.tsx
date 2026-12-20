@@ -58,6 +58,7 @@ export function ValueCard({ t, f, sum, area, percentile, median, loading, detail
       <RangeBar low={low} central={sum.he3} high={high} min={0} marks={marks} showLegend
         lowLabel={`${t('range.low')} ${f.ppb(low)}`} centralLabel={`${t('range.central')} ${f.ppb(sum.he3)}`} highLabel={`${t('range.high')} ${f.ppb(high)}`}
         label={t('report.rangeLabel', { c: f.ppb(sum.he3), low: f.ppb(low), high: f.ppb(high) })} />
+      <p class="vc-out">{t('range.meaning')}</p>
       {out && <p class="vc-out">{t(`report.sampleOut.${out}`)}</p>}
       {detailM != null && cellKm != null && <p class="vc-detail">{t('report.fineDetail', { m: f.int(detailM), km: f.one(cellKm) })}</p>}
       <p class="vc-sure"><strong>{t('report.howSureLead')}</strong> {sureText(t, f, sum)}</p>

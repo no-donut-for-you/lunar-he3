@@ -38,6 +38,27 @@ describe('model numbers in the copy', () => {
     }
   });
 
+  it("counts Chang'e-5 one way and never claims open code", () => {
+    // The copy says "Chang'e-6 outside" in words: fail if the data stop saying so.
+    for (const k of [`${manifest.model} / 11 tests`, `${manifest.previousModel.id} / 11 tests`]) {
+      expect(manifest.layers.he3.validationLoo[k].rows.find((r: { site: string }) => r.site === "Chang'e-6").inside, k).toBe(false);
+    }
+    // Chang'e-5 is not scored anywhere: the old independent-coverage tokens and the false open-code line stay out.
+    const BANNED = [/\{\{\s*cov(12)?\.ind/, /open pipeline/i];
+    for (const dir of readdirSync(CONTENT)) {
+      for (const f of readdirSync(join(CONTENT, dir))) {
+        const text = readFileSync(join(CONTENT, dir, f), 'utf8');
+        for (const re of BANNED) expect(re.test(text), `${dir}/${f} ${re}`).toBe(false);
+      }
+    }
+    for (const f of readdirSync(LOCALES)) expect(/\{\{\s*cov(12)?\.ind/.test(readFileSync(join(LOCALES, f), 'utf8')), f).toBe(false);
+  });
+
+  it('writes Japanese totals in 万', () => {
+    expect(modelVars('ja')['t.central']).toMatch(/^[\d.]+万$/);
+    expect(modelVars('en')['t.central']).toMatch(/^\d{3},\d{3}$/);
+  });
+
   it('keeps the decimal point inside code blocks', () => {
     expect(fillModel('<pre class="x"><code>{{floor}}</code></pre> {{floor}}', 'de')).toBe('<pre class="x"><code>0.85</code></pre> 0,85');
   });

@@ -1,7 +1,7 @@
 import type { ClientT } from '@/i18n/client';
 import type { Format } from '../format';
 import { formatCoord } from '../geo';
-import { FLAT_SHARE, HE3_MAX_MIN, MIN_CELLS, ROCK_STEPS, TOP_N, type Criteria, type ScreenGroup, type ScreenResult } from '../screen';
+import { FLAT_SHARE, HE3_MAX_MIN, MIN_CELLS, REGOLITH_MAX_KM, ROCK_STEPS, TOP_N, type Criteria, type ScreenGroup, type ScreenResult } from '../screen';
 import type { Point } from '../types';
 import { Kind } from './Kind';
 
@@ -16,6 +16,12 @@ interface Props {
 export function Screen({ t, f, c, result, name, detail, onChange, onPick, onClose, onShare, onCsv }: Props) {
   const set = (patch: Partial<Criteria>) => onChange({ ...c, ...patch });
   const top = result?.groups.slice(0, TOP_N) ?? [];
+  const opsLine = (g: ScreenGroup) => [
+    t('screen.ground', { flat: f.int(g.flat), deg: c.slope, slope: g.slopeMedian != null ? f.one(g.slopeMedian) : '?', rocks: f.one(g.rocks) }),
+    g.regolith != null ? t('screen.soil', { reg: f.one(g.regolith) }) : g.regolithFar ? t('screen.soilFar', { km: REGOLITH_MAX_KM }) : null,
+    g.tio2 != null ? t('screen.tio2', { ti: f.one(g.tio2) }) : null,
+    g.tempMin != null ? t('screen.night', { k: f.int(g.tempMin) }) : null,
+  ].filter(Boolean).join(' · ');
   const fineLabel = (p: Point) => { const m = detail(p); return m != null ? t('screen.fineDetail', { m: f.int(m) }) : null; };
   return (
     <section class="sheet screen" aria-labelledby="scr-h">
@@ -57,23 +63,26 @@ export function Screen({ t, f, c, result, name, detail, onChange, onPick, onClos
       {!result ? <p class="muted" role="status">{t('atlas.loadingData')}</p> : (
         <>
           <p class="scr-count" role="status">{result.cells ? t('screen.count', { n: f.int(result.cells), area: f.big(result.areaKm2) }) : t('screen.none')}</p>
+          {top.length > 0 && <p class="scr-hint">{t('screen.rankHint')}</p>}
           {top.length > 0 && (
             <ol class="scr-list">
               {top.map((g, i) => (
                 <li key={g.key}>
+                  {(i === 0 || top[i - 1].tier !== g.tier) && <p class="scr-tier label-mono">{t('screen.tier', { n: g.tier })}</p>}
                   <button type="button" class="scr-row" onClick={() => onPick(g)}>
                     <span class="num muted">{String(i + 1).padStart(2, '0')}</span>
                     <span class="scr-main">
                       <span class="scr-name">{name(g)}</span>
                       <span class="scr-sub num">{[g.site ? formatCoord(g.point, 1) : null, t('screen.area', { area: f.big(g.areaKm2) }), fineLabel(g.point)].filter(Boolean).join(' · ')}</span>
-                      <span class="scr-ops num">{t('screen.ops', { flat: f.int(g.flat), deg: c.slope, slope: g.slopeMedian != null ? f.one(g.slopeMedian) : '?', rocks: f.one(g.rocks), reg: g.regolith != null ? f.one(g.regolith) : '?' })}</span>
+                      <span class="scr-ops num">{opsLine(g)}</span>
                     </span>
-                    <span class="scr-v num">{f.ppb(g.he3)} <small class="muted">{t('units.ppb')}</small><small class="muted scr-range">{t('inspect.range', { low: f.ppb(g.low), high: f.ppb(g.high) })}</small></span>
+                    <span class="scr-v num">{f.ppb(g.low)} <small class="muted">{t('units.ppb')}</small><small class="muted scr-range">{t('screen.lowOf', { c: f.ppb(g.he3), high: f.ppb(g.high) })}</small></span>
                   </button>
                 </li>
               ))}
             </ol>
           )}
+          {top.length > 0 && <p class="scr-hint">{t('screen.tierHint')}</p>}
           {result.cells > 0 && !top.length && <p class="muted">{t('screen.small', { n: MIN_CELLS })}</p>}
         </>
       )}

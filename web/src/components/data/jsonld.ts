@@ -4,7 +4,7 @@ import { manifest } from '@/story/legends';
 
 const SITE = 'https://helunar.com';
 const doiOf = (c = '') => c.match(/doi:\s*(\S+)/i)?.[1]?.replace(/[.,;]$/, '');
-const FORMAT: Record<string, string> = { tif: 'image/tiff; application=geotiff', zip: 'application/zip' };
+const FORMAT: Record<string, string> = { tif: 'image/tiff; application=geotiff; profile=cloud-optimized', zip: 'application/zip', csv: 'text/csv' };
 
 /** schema.org Dataset for Google Dataset Search. */
 export function datasetLd(r: Release, cff: Cff, o: { name: string; description: string; url: string; citation: string }) {
@@ -20,7 +20,7 @@ export function datasetLd(r: Release, cff: Cff, o: { name: string; description: 
     encodingFormat: FORMAT[f.name.split('.').pop() ?? ''] ?? 'application/octet-stream',
     ...(f.bytes ? { contentSize: `${f.bytes} B` } : {}),
   });
-  const files = [...(r.zip ? [r.zip] : []), ...r.tiffs].filter((f) => f.url);
+  const files = [...(r.zip ? [r.zip] : []), ...r.tiffs, ...r.fine, ...(r.sites ? [r.sites] : [])].filter((f) => f.url);
   return {
     '@context': 'https://schema.org', '@type': 'Dataset',
     name: o.name, description: o.description, url: o.url,

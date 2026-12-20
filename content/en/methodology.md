@@ -15,7 +15,9 @@ Nobody has measured helium-3 across the whole Moon. Lab values from 9 Apollo and
 
 Our model, {{model}}, reads helium-3 from one clue: titanium, mapped from orbit. Soils rich in the titanium mineral ilmenite hold helium best. The previous version, {{prevModel}}, added a second clue, how much solar wind a place receives, which gave the far side more helium than the near side. The samples never supported that, and the one far-side soil measured so far (Chang'e-6) holds helium in step with its ilmenite, so that version is now kept only as an alternative and inside the range.
 
-At a site the model was not tuned on, expect it to be off by about {{looB1}} ppb. At Chang'e-6, measured but kept out of the fit, the map reads about {{s.ce6.ratio}} times the measured value. At Chang'e-5 two published measurements disagree (3.7 and 11.2 ppb), and the map's {{s.ce5.c}} ppb lies between them. The range shown is built from the {{fitN}} calibration sites. Tested fairly, with each landing site left out of the fit in turn: {{cov.cal}} of {{cov.calN}} landing sites inside the range, and {{cov.ind}} of {{cov.indN}} independent sites (Chang'e-5 inside, counted once as the span of its two measurements; Chang'e-6 outside). The bottom of the range never goes below {{floor}} ppb, a value we assume. Above 70° latitude the map shows nothing.
+How far off can it be? At the {{fitN}} landing sites, each left out of the fit in turn, the map is off by about {{looB1}} ppb. At Chang'e-6, the one new site we can score, it is off by {{e.ce6}} ppb (about {{s.ce6.ratio}} times the measured value). At Chang'e-5 two published measurements disagree (3.7 and 11.2 ppb), so we do not score it until a third settles it.
+
+What the range means: in the same fair test, {{cov.cal}} of {{cov.calN}} landing sites fell inside their range (about {{cov.calPct}}%), and Chang'e-6 fell outside. Read the range as roughly a 3 in 4 chance, not a certainty. The bottom of the range never goes below {{floor}} ppb, a value we assume. Above 70° latitude the map shows nothing.
 
 ## Technical description
 
@@ -100,7 +102,7 @@ The analysis grid is 0.25° (1440 × 720 cells), simple cylindrical, on the IAU 
 | Temperature | Diviner bolometric maximum and minimum (Williams et al. 2017) [S45] | 0.5°, global | NASA/GSFC/UCLA |
 | Calibration values | Site ³He values (section 5) | point | see section 5 |
 
-**Near-side detail product (he3_fine).** A second helium-3 map uses the same model ({{model}}, same coefficients, not refitted) with the WAC titanium at its own pixel of about 400 m (1/76°) instead of averaged to 0.25°. It covers 60° S to 60° N and 90° W to 90° E, the near-side maria where lunar companies look; the box has no mare mask, so highlands inside it are computed too. The atlas draws it when you zoom in there. Reports and site screening still take their numbers from the 0.25° grid. Averaged back to 0.25° cells, it matches the published grid within 0.25 ppb in 99.99% of cells. It is not part of the release files. Its limits:
+**Near-side detail product (he3_fine).** A second helium-3 map uses the same model ({{model}}, same coefficients, not refitted) with the WAC titanium at its own pixel of about 400 m (1/76°) instead of averaged to 0.25°. It covers 60° S to 60° N and 90° W to 90° E, the near-side maria where lunar companies look; the box has no mare mask, so highlands inside it are computed too. The atlas draws it when you zoom in there. Reports and site screening still take their numbers from the 0.25° grid. Averaged back to 0.25° cells, it matches the published grid within 0.25 ppb in 99.99% of cells. It is downloadable on its own from the data page (he3_fine and its range layers), outside the zip because of its size. Its limits:
 
 - The uncertainty is not smaller. The range is still that of {{model}} ({{w}} ppb plus the spread of versions A, B and C, with the {{floor}} ppb floor), fitted on {{fitN}} sites. A 400 m pixel does not have a 400 m error.
 - The fit used titanium averaged over 0.25° cells. Using it on 400 m pixels assumes that helium-3 follows titanium the same way at both scales; nothing tests that yet.
@@ -170,12 +172,14 @@ Apollo 11: Slyuta's 15.1 ppb is above the mean of 11 bulk analyses of soil 10084
 | A, with fluence (alternative) | {{r2A}} | {{rmseA}} ppb | {{looA}} ppb |
 | C, Ding 2023 (not fitted here) | 0.65 | 2.26 ppb | |
 
-**Leave-one-out test of the published range.** Each landing site is predicted by a fit to the other eight, with the coefficients and the width refitted too; Chang'e-5 and Chang'e-6 are never fitted. {{cov.cal}} of {{cov.calN}} landing sites fall inside their range and {{cov.ind}} of {{cov.indN}} independent sites (Chang'e-5 counted once, as the span of its two published values, 3.7 to 11.2 ppb; counted as two separate values, {{cov12.ind}} of {{cov12.indN}}). The mean interval score (Gneiting and Raftery 2007, width plus 20 times any miss, lower is better) is {{score}} against {{p.score}} for {{prevModel}} on the same test ({{score12}} against {{p.score12}} with Chang'e-5 counted twice). Both were rules written before the run: {{model}} would only replace {{prevModel}} if it did not score worse and kept all {{fitN}} sites inside its published range.
+**Leave-one-out test of the published range.** Each landing site is predicted by a fit to the other eight, with the coefficients and the width refitted too; Chang'e-5 and Chang'e-6 are never fitted. {{cov.cal}} of {{cov.calN}} landing sites fall inside their range. Of the independent sites, Chang'e-6 falls outside and Chang'e-5 is not scored (section 12). This coverage, about {{cov.calPct}}%, is what the range means: it is not a 90% interval.
+
+**The publish gate.** The rule written before the run scored the mean interval score (Gneiting and Raftery 2007, width plus 20 times any miss, lower is better) on 11 tests, with Chang'e-5 as the span of its two values (3.7 to 11.2 ppb). That was the gate's own counting, kept here as computed: {{score}} against {{p.score}} for {{prevModel}} ({{score12}} against {{p.score12}} with the two Chang'e-5 values counted separately). {{model}} would only replace {{prevModel}} if it did not score worse and kept all {{fitN}} sites inside its published range.
 
 **What this means, plainly.**
-- At a site the model was not tuned on, the error is about {{looB1}} ppb (leave-one-out). The range is widened by {{w}} ppb, the larger error of the two fitted versions.
+- Left out of the fit, the {{fitN}} landing sites are off by about {{looB1}} ppb. Chang'e-6, the one new site we can score, is off by {{e.ce6}} ppb. The range is widened by {{w}} ppb, the larger leave-one-out error of the two fitted versions.
 - At the {{fitN}} sites themselves the map is off by about {{rmseB}} ppb on average. It is too low at Apollo 11 (the measured value lies inside the range shown, at its very top) and too high at Luna 24 (about {{s.l24.ratio}} times the measured value).
-- At Chang'e-6, an independent site, the map reads about {{s.ce6.ratio}} times the measured value. At Chang'e-5 two published measurements disagree, and the map lies between them (section 12).
+- At Chang'e-6, an independent site, the map reads about {{s.ce6.ratio}} times the measured value. Chang'e-5 is not scored: its two published measurements disagree (section 12).
 - The fit is on {{fitN}} points. Nine points cannot pin down a model with this many choices.
 - On these sites, the model with the fluence term (A) fits worse than titanium alone (B). Since {{model}} the central map is B; A stays in the range and as its own layer, because the physics of the magnetotail still says some shielding should happen.
 - All 9 sites are on the near side, at low to mid latitudes, and mostly on maria. Nothing calibrates the far side or the poles.
@@ -183,7 +187,7 @@ Apollo 11: Slyuta's 15.1 ppb is above the mean of 11 bulk analyses of soil 10084
 - Bulk-soil values hide strong grain-size effects. Most of the helium sits in grains finer than 100 µm. In one Apollo 17 soil, ³He falls from 8.8 ppb in the finest fraction to 1.0 ppb in coarse grains [S24].
 - Samples may have lost helium during collection and storage, perhaps up to 40% [S1]. That would make all values, and the calibration, too low.
 
-**Kept out of the fit.** Chang'e-5 (Oceanus Procellarum, 2020) and Chang'e-6 (far side, 2024) soils are not used to tune the map. They serve as independent checks (section 12) [S32, S46, S49]. Adding them to the fit would make a new model version.
+**Kept out of the fit.** Chang'e-5 (Oceanus Procellarum, 2020) and Chang'e-6 (far side, 2024) soils are not in the fit and serve as independent checks (section 12) [S32, S46, S49]. They did enter one choice: the floor of the range (section 2, step 5) comes from a ratio of single analyses, the lowest of which is from Chang'e-5, and Chang'e-6 was one of the ratios compared. Adding them to the fit would make a new model version.
 
 ### 6. Resolution
 
@@ -194,7 +198,8 @@ Apollo 11: Slyuta's 15.1 ppb is above the mean of 11 bulk analyses of soil 10084
 ### 7. Uncertainty
 
 - The range shown is the spread of versions A, B and C in each cell, widened by {{w}} ppb on each side, plus up to 1 ppb where titanium comes from Lunar Prospector, with a floor of {{floor}} ppb (section 2, step 5). It is a model spread, not a formal confidence interval.
-- The range is widened by the leave-one-out error of the {{fitN}} calibration sites, so the published range covering them is expected, not a test. The test: {{cov.cal}} of {{cov.calN}} landing sites inside the range (leave-one-out), {{cov.ind}} of {{cov.indN}} independent sites. At Chang'e-6 the measured value falls below the range. At Chang'e-5 the lower of the two published values falls below it and the higher one inside it (section 12).
+- **What probability it carries.** With each landing site left out of the fit in turn, {{cov.cal}} of {{cov.calN}} fell inside the range (about {{cov.calPct}}%), and Chang'e-6, the one new site we can score, fell outside. So read the range as roughly a 3 in 4 chance that the soil's value lies inside, not 90% and not a certainty. Nine sites and one new site are too few to state it more precisely.
+- The range is widened by the leave-one-out error of the {{fitN}} calibration sites, so the published range covering them in-sample is expected, not a test. At Chang'e-6 the measured value falls below the range. Chang'e-5 is not scored (section 12).
 - The low end leans on the {{floor}} ppb floor, an assumption (section 2, step 5).
 - It does not include errors in the titanium maps, the latitude assumption of B (section 2, step 3), or possible sample handling loss (0% to +40%). As a rough judgement, not a computed interval, mare values may be off by about half and highland values by a factor of two or more.
 - Published global totals span about four times, mainly because of depth and density choices: about 650,000 to 660,000 t (Fa and Jin 2007 and 2010) [S5, S6], about 1 million t (Wittenberg et al. 1986) [S4], and about 2.5 million t (Slyuta et al. 2007, with 87% of it in thick highland soil, counting 4.4 to 10.1 m of regolith at 1,900 to 2,000 kg/m³) [S23]. Our central {{t.central}} t (low {{t.low}} t, high {{t.high}} t) counts the top 3 m below 70° latitude only and is not directly comparable with whole-Moon, full-depth totals.
@@ -295,7 +300,7 @@ By-products k (kg released per kg of ³He, one Apollo 11 soil heated to 700 °C,
 
 ### 11. Reproducibility
 
-- The model code is in the open pipeline (`pipeline/he3_model.py`), and each published grid carries the model id ({{model}}) and its inputs in its manifest.
+- The model code (pipeline and calibration scripts) is not public yet. It will be published with the decision log, and each release will get a DOI. Until then, each published grid carries the model id ({{model}}) and its inputs in its manifest, and this page gives the formulas, coefficients and site values needed to recompute the central map from the public input maps.
 - Before {{model}} was computed, its rules and the test it had to pass were written down and dated; the result was recorded afterwards, whatever it was. Earlier versions stay downloadable unchanged (section 13).
 - Any change to coefficients, inputs or the calibration table gets a new model version and a dated note saying what changed and why.
 
@@ -305,11 +310,11 @@ By-products k (kg released per kg of ³He, one Apollo 11 soil heated to 700 °C,
 
 | Site | Measured ³He (ppb) | Map central (ppb) | Map range (ppb) | Inside range? |
 |---|---|---|---|---|
-| Chang'e-5 (2020, Oceanus Procellarum), Li et al. 2023 | 3.74 (2.53 to 4.56) | {{s.ce5.c}} | {{s.ce5.lo}} to {{s.ce5.hi}} | no |
-| Chang'e-5, Zhang et al. 2024 | 11.2 (about 10.1 to 12.3) | {{s.ce5.c}} | {{s.ce5.lo}} to {{s.ce5.hi}} | yes |
+| Chang'e-5 (2020, Oceanus Procellarum), Li et al. 2023 | 3.74 (2.53 to 4.56) | {{s.ce5.c}} | {{s.ce5.lo}} to {{s.ce5.hi}} | not scored |
+| Chang'e-5, Zhang et al. 2024 | 11.2 (about 10.1 to 12.3) | {{s.ce5.c}} | {{s.ce5.lo}} to {{s.ce5.hi}} | not scored |
 | Chang'e-6 (2024, far side), Zhang et al. 2026 | 4.42 (2.69 to 5.99) | {{s.ce6.c}} | {{s.ce6.lo}} to {{s.ce6.hi}} | no |
 
-At Chang'e-6 the map reads about {{s.ce6.ratio}} times the measured value, outside the range shown [S46]. At Chang'e-5 the two published measurements disagree by about three times: 3.7 ppb (Li et al. 2023) and 11.2 ppb (Zhang et al. 2024), both bulk soil measured the same way, on different scoops [S32, S49]. The map's {{s.ce5.c}} ppb lies between them, so Chang'e-5 neither confirms nor rejects the map until a third measurement settles it.
+At Chang'e-6 the map reads about {{s.ce6.ratio}} times the measured value, outside the range shown [S46]. At Chang'e-5 the two published measurements disagree by about three times: 3.7 ppb (Li et al. 2023) and 11.2 ppb (Zhang et al. 2024), both bulk soil measured the same way, on different scoops [S32, S49]. **How Chang'e-5 is counted, everywhere on this site.** One site with two published values. We count it once and do not score it, inside or outside, until a third measurement settles which value holds. The map's {{s.ce5.c}} ppb lies between the two. The only exception is the publish gate of {{model}}, fixed in advance with Chang'e-5 as a span (section 5); its score is reported as computed.
 
 **How much of the miss is titanium.** We ran the map again at each site with the TiO₂ measured in the returned soil in place of the orbital value, same fluence and range rule [S51, S52]. At Chang'e-5 (map {{s.ce5.ti}} wt%, soil 5.0 wt%) the map would read {{s.ce5.cf}} ppb: titanium explains about {{s.ce5.cfShare}}% of the miss against Li et al. 2023, and the rest is probably weaker helium retention in young, less developed soil. At Chang'e-6 (map {{s.ce6.ti}} wt%, soil 2.7 wt%, diluted by ejecta from outside the mare) it would read {{s.ce6.cf}} ppb, close to the measured 4.42: titanium explains about {{s.ce6.cfShare}}% of the miss. How much of the error is titanium in general is not settled: it depends on which soil titanium is used at Apollo 17, where the mare soils alone read 8.4 wt%.
 
@@ -346,7 +351,7 @@ Each new measurement is compared with the map as published, and any change to th
 | Low end | floor {{floor}} ppb | 0 ppb |
 | Above 70° latitude | empty in every layer | hidden on the map, values in the files |
 | Leave-one-out error of the central | {{looB}} ppb | {{looA}} ppb |
-| Range test, leave-one-out | {{cov.cal}} of {{cov.calN}} sites, {{cov.ind}} of {{cov.indN}} independent, score {{score}} | {{p.cov.cal}} of {{p.cov.calN}} sites, {{p.cov.ind}} of {{p.cov.indN}} independent, score {{p.score}} |
+| Range test, leave-one-out | {{cov.cal}} of {{cov.calN}} sites; Chang'e-6 outside; gate score {{score}} | {{p.cov.cal}} of {{p.cov.calN}} sites; Chang'e-6 outside; gate score {{p.score}} |
 | Chang'e-5 / Chang'e-6 central | {{s.ce5.c}} / {{s.ce6.c}} ppb | {{p.s.ce5.c}} / {{p.s.ce6.c}} ppb |
 | Mare Tranquillitatis median | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
 | Total, top 3 m, below 70° (low, central, high) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t70.low}}, {{p.t70.central}}, {{p.t70.high}} t |

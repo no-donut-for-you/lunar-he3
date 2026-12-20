@@ -1,11 +1,19 @@
+import { createHash } from 'node:crypto';
 import data from '@/data/predictions.json';
+import rules from '@/data/scoring-rules.json';
 import { manifest } from '@/story/legends';
 
-/** One returned soil, scored against what the map would have said without it. */
+/**
+ * One returned soil, scored against what the map would have said without it. `inside` is null when the site is not
+ * scored: one site with two published values that disagree (Chang'e-5) counts once and waits for a third measurement.
+ */
 export interface ScoreRow {
   name: string; test: 'loo' | 'independent'; central: number; low: number; high: number;
-  measured: number; source?: string; inside: boolean;
+  measured: number; measured2?: number; source?: string; source2?: string; inside: boolean | null;
 }
+
+/** The one counting rule for a scored value: inside the range, ends included. A range that only overlaps a spread is not a hit. */
+export const isInside = (r: { low: number; high: number }, v: number) => r.low <= v && v <= r.high;
 
 interface V {
   name: string; measured: number; measuredHigh?: number; tio2Map: number; fn: number; modelled: number; low: number; high: number;
@@ -34,17 +42,34 @@ export function looRows(): ScoreRow[] {
 
 const shortRef = (text = '', year?: number) => `${text.match(/^([^,\s]+),/)?.[1] ?? ''} ${text.match(/\((\d{4})\)/)?.[1] ?? year ?? ''}`.trim();
 
-/** Chang'e-5 (both published values) and Chang'e-6: never used to tune the map. */
+/** Chang'e-5 and Chang'e-6, not in the fit: one row per site. Two published values that disagree are not scored. */
 export function independentRows(): ScoreRow[] {
-  return validation().filter((s) => s.independent).flatMap((s) => {
-    const values = s.measuredHigh != null && s.measuredHigh !== s.measured
-      ? [[s.measured, shortRef(s.authors, s.year)], [s.measuredHigh, shortRef(s.measuredHighSource)]] as const
-      : [[s.measured, shortRef(s.authors, s.year)]] as const;
-    return values.map(([m, src]) => ({ name: s.name, test: 'independent' as const, central: s.modelled, low: s.low, high: s.high, measured: m, source: src, inside: s.low <= m && m <= s.high }));
+  return validation().filter((s) => s.independent).map((s) => {
+    const two = s.measuredHigh != null && s.measuredHigh !== s.measured;
+    const base = { name: s.name, test: 'independent' as const, central: s.modelled, low: s.low, high: s.high, measured: s.measured, source: shortRef(s.authors, s.year) };
+    return two ? { ...base, measured2: s.measuredHigh, source2: shortRef(s.measuredHighSource), inside: null } : { ...base, inside: isInside(s, s.measured) };
   });
 }
+
+/** Rows that carry a score (not the unscored ones). */
+export const scored = (rows: ScoreRow[]) => rows.filter((r) => r.inside !== null);
 
 export const rmse = (rows: ScoreRow[]) => Math.sqrt(rows.reduce((s, r) => s + (r.central - r.measured) ** 2, 0) / (rows.length || 1));
 
 export type Prediction = (typeof data.predictions)[number];
 export const registered = data;
+
+/** The served /predictions.json, byte for byte, and its SHA-256 (shown on the scoreboard as proof of the freeze). */
+export const frozenText = () => JSON.stringify(data, null, 2);
+export const frozenSha = () => createHash('sha256').update(frozenText()).digest('hex');
+
+/** How one registered entry gets scored: its kind of condition and, for an estimate, the circle and the frozen range. */
+export function verification(p: Prediction) {
+  const kind = p.status === 'estimate' ? 'estimate' : p.status === 'polar' ? 'polar' : 'notPublic';
+  const text = rules.conditions[kind] + (kind === 'estimate' && p.measures === 'none' ? ` ${rules.conditions.noInstrument}` : '');
+  return {
+    kind, condition: text,
+    ...(kind === 'estimate' ? { area: { lat: p.lat, lon: p.lon, radiusKm: p.radiusKm }, frozen: { model: data.model, central: p.central, low: p.low, high: p.high } } : {}),
+    selfMeasures: p.measures === 'direct' || p.measures === 'sample',
+  };
+}

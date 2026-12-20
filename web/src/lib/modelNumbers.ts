@@ -4,7 +4,7 @@ import sites from '@/data/sites.json';
 import { placeValues } from '@/atlas/build/placeStats';
 import type { Site } from '@/atlas/types';
 import { manifest } from '@/story/legends';
-import { roundTonnes } from '@/story/data';
+import { formatTonnes } from '@/story/data';
 
 /**
  * Build-time only. Every model number the copy quotes, read from the grids manifest (pipeline/build.py), so the story,
@@ -80,6 +80,7 @@ function raw(): Record<string, [Num | string, string]> {
     if (!k) continue;
     put(`s.${k}.c`, s.modelled); put(`s.${k}.lo`, s.low); put(`s.${k}.hi`, s.high); put(`s.${k}.a`, s.altA); put(`s.${k}.ti`, s.tio2Map);
     put(`s.${k}.hi2`, s.high, 'n2'); put(`s.${k}.ratio`, s.modelled / s.measured);
+    put(`e.${k}`, Math.abs(s.modelled - s.measured));
     if (s.counterfactual) { put(`s.${k}.cf`, s.counterfactual.modelled); put(`s.${k}.cfShare`, 100 * (s.counterfactual.shareOfMissFromTio2 ?? 0), 'n0'); }
   }
   const loo = he3.validationLoo;
@@ -88,6 +89,8 @@ function raw(): Record<string, [Num | string, string]> {
   const frac = (k: string, s?: string) => { const [a, b] = (s ?? '').split('/'); put(k, a ? +a : null, 'n0'); put(`${k}N`, b ? +b : null, 'n0'); };
   if (ev && ev12) {
     frac('cov.cal', ev.coverageCalibrationLoo); frac('cov.ind', ev.coverageIndependent); frac('cov.all', ev.coverage);
+    const [ci, cn] = ev.coverageCalibrationLoo.split('/').map(Number);
+    put('cov.calPct', cn ? (100 * ci) / cn : null, 'n0');
     frac('cov12.ind', ev12.coverageIndependent); frac('cov12.all', ev12.coverage);
     put('score', ev.meanIntervalScore, 'n2'); put('score12', ev12.meanIntervalScore, 'n2');
   }
@@ -129,7 +132,7 @@ function fmt(code: string, v: Num | string, f: string): string {
   }
   const nf = (o: Intl.NumberFormatOptions) => new Intl.NumberFormat(code, o).format(v);
   switch (f) {
-    case 't': return new Intl.NumberFormat(code).format(roundTonnes(v));
+    case 't': return formatTonnes(v, code);
     case 'n0': return nf({ maximumFractionDigits: 0 });
     case 'n2': return nf({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
     case 'c3': return v.toFixed(3);

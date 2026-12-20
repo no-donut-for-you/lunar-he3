@@ -15,7 +15,9 @@ Ninguém mediu o hélio-3 na Lua inteira. Valores de laboratório de 9 locais de
 
 Nosso modelo, o {{model}}, lê o hélio-3 a partir de uma só pista: o titânio, mapeado da órbita. Solos ricos em ilmenita, o mineral de titânio, são os que melhor retêm o hélio. A versão anterior, {{prevModel}}, acrescentava uma segunda pista, quanto vento solar um lugar recebe, o que dava ao lado oculto mais hélio que ao lado visível. As amostras nunca confirmaram isso, e o único solo do lado oculto medido até agora (Chang'e-6) guarda hélio na proporção da sua ilmenita, então essa versão agora é mantida só como alternativa e dentro da faixa.
 
-Num local que não foi usado no ajuste, espere um erro de cerca de {{looB1}} ppb. Na Chang'e-6, cujo solo foi medido mas ficou fora do ajuste, o mapa mostra cerca de {{s.ce6.ratio}} vezes o valor medido. Na Chang'e-5, duas medições publicadas discordam (3,7 e 11,2 ppb), e os {{s.ce5.c}} ppb do mapa ficam entre elas. A faixa mostrada é construída a partir dos {{fitN}} locais de calibração. O teste justo, deixando cada local de pouso fora do ajuste por vez: {{cov.cal}} de {{cov.calN}} locais de pouso dentro da faixa, e {{cov.ind}} de {{cov.indN}} locais independentes (a Chang'e-5 dentro, contada uma vez como o intervalo entre suas duas medições; a Chang'e-6 fora). O limite inferior da faixa nunca fica abaixo de {{floor}} ppb, um valor que supomos. Acima de 70° de latitude, o mapa não mostra nada.
+Quanto ele pode errar? Deixando cada um fora do ajuste por vez, o mapa erra em cerca de {{looB1}} ppb nos {{fitN}} locais de pouso. Na Chang'e-6, o único local novo que podemos avaliar, ele erra em {{e.ce6}} ppb (cerca de {{s.ce6.ratio}} vezes o valor medido). Na Chang'e-5, duas medições publicadas discordam (3,7 e 11,2 ppb), então não a avaliamos até que uma terceira decida.
+
+O que a faixa quer dizer: no mesmo teste justo, {{cov.cal}} de {{cov.calN}} locais de pouso ficaram dentro da sua faixa (cerca de {{cov.calPct}}%), e a Chang'e-6 ficou fora. Leia a faixa como uma chance de mais ou menos 3 em 4, não como uma certeza. O limite inferior da faixa nunca fica abaixo de {{floor}} ppb, um valor que supomos. Acima de 70° de latitude, o mapa não mostra nada.
 
 ## Descrição técnica
 
@@ -100,7 +102,7 @@ A grade de análise é de 0,25° (1.440 × 720 células), em projeção cilíndr
 | Temperatura | Máxima e mínima bolométricas do Diviner (Williams et al. 2017) [S45] | 0,5°, global | NASA/GSFC/UCLA |
 | Valores de calibração | Valores de ³He por local (seção 5) | pontual | veja a seção 5 |
 
-**Produto de detalhe do lado visível (he3_fine).** Um segundo mapa de hélio-3 usa o mesmo modelo ({{model}}, os mesmos coeficientes, sem novo ajuste) com o titânio da WAC no seu próprio pixel de cerca de 400 m (1/76°), em vez da média em 0,25°. Ele cobre de 60° S a 60° N e de 90° O a 90° L, os mares do lado visível para onde olham as empresas lunares. O recorte não tem máscara de mares, então as terras altas dentro dele também são calculadas. O atlas o desenha quando você aproxima o mapa ali. Os relatórios e a triagem de locais continuam tirando os números da grade de 0,25°. Com a média refeita em células de 0,25°, ele bate com a grade publicada com diferença de até 0,25 ppb em 99,99% das células. Ele não faz parte dos arquivos da versão publicada. Seus limites:
+**Produto de detalhe do lado visível (he3_fine).** Um segundo mapa de hélio-3 usa o mesmo modelo ({{model}}, os mesmos coeficientes, sem novo ajuste) com o titânio da WAC no seu próprio pixel de cerca de 400 m (1/76°), em vez da média em 0,25°. Ele cobre de 60° S a 60° N e de 90° O a 90° L, os mares do lado visível para onde olham as empresas lunares. O recorte não tem máscara de mares, então as terras altas dentro dele também são calculadas. O atlas o desenha quando você aproxima o mapa ali. Os relatórios e a triagem de locais continuam tirando os números da grade de 0,25°. Com a média refeita em células de 0,25°, ele bate com a grade publicada com diferença de até 0,25 ppb em 99,99% das células. Ele pode ser baixado à parte na página de dados (he3_fine e suas camadas de faixa), fora do zip por causa do tamanho. Seus limites:
 
 - A incerteza não é menor. A faixa continua sendo a do {{model}} ({{w}} ppb mais a dispersão das versões A, B e C, com o piso de {{floor}} ppb), ajustada em {{fitN}} locais. Um pixel de 400 m não tem um erro de 400 m.
 - O ajuste usou titânio médio em células de 0,25°. Aplicá-lo a pixels de 400 m supõe que o hélio-3 acompanha o titânio do mesmo jeito nas duas escalas; nada testa isso ainda.
@@ -170,12 +172,14 @@ Apollo 11: os 15,1 ppb de Slyuta ficam acima da média de 11 análises do solo b
 | A, com fluência (alternativa) | {{r2A}} | {{rmseA}} ppb | {{looA}} ppb |
 | C, Ding 2023 (não ajustada aqui) | 0,65 | 2,26 ppb | |
 
-**Teste da faixa publicada deixando um de fora.** Cada local de pouso é previsto por um ajuste aos outros oito, com os coeficientes e a largura também reajustados; a Chang'e-5 e a Chang'e-6 nunca entram no ajuste. {{cov.cal}} de {{cov.calN}} locais de pouso ficam dentro da sua faixa, e {{cov.ind}} de {{cov.indN}} locais independentes (a Chang'e-5 contada uma vez, como o intervalo entre seus dois valores publicados, de 3,7 a 11,2 ppb; contada como dois valores separados, {{cov12.ind}} de {{cov12.indN}}). A pontuação média de intervalo (Gneiting e Raftery 2007: largura mais 20 vezes qualquer erro fora da faixa; quanto menor, melhor) é {{score}}, contra {{p.score}} do {{prevModel}} no mesmo teste ({{score12}} contra {{p.score12}} com a Chang'e-5 contada duas vezes). As duas eram regras escritas antes da rodada: o {{model}} só substituiria o {{prevModel}} se não tivesse pontuação pior e mantivesse os {{fitN}} locais dentro da sua faixa publicada.
+**Teste da faixa publicada deixando um de fora.** Cada local de pouso é previsto por um ajuste aos outros oito, com os coeficientes e a largura também reajustados; a Chang'e-5 e a Chang'e-6 nunca entram no ajuste. {{cov.cal}} de {{cov.calN}} locais de pouso ficam dentro da sua faixa. Dos locais independentes, a Chang'e-6 fica fora e a Chang'e-5 não é avaliada (seção 12). Essa cobertura, cerca de {{cov.calPct}}%, é o que a faixa quer dizer: não é um intervalo de 90%.
+
+**O critério de publicação.** A regra escrita antes da rodada usava a pontuação média de intervalo (Gneiting e Raftery 2007: largura mais 20 vezes qualquer erro fora da faixa; quanto menor, melhor) em 11 testes, com a Chang'e-5 como o intervalo entre seus dois valores (3,7 a 11,2 ppb). Essa era a contagem do próprio critério, mantida aqui como foi calculada: {{score}} contra {{p.score}} do {{prevModel}} ({{score12}} contra {{p.score12}} com os dois valores da Chang'e-5 contados separadamente). O {{model}} só substituiria o {{prevModel}} se não tivesse pontuação pior e mantivesse os {{fitN}} locais dentro da sua faixa publicada.
 
 **O que isso quer dizer, em palavras simples.**
-- Num local que não foi usado no ajuste, o erro é de cerca de {{looB1}} ppb (validação deixando um de fora). A faixa é ampliada em {{w}} ppb, o maior erro das duas versões ajustadas.
+- Deixando-os fora do ajuste, o mapa erra em cerca de {{looB1}} ppb nos {{fitN}} locais de pouso. Na Chang'e-6, o único local novo que podemos avaliar, ele erra em {{e.ce6}} ppb. A faixa é ampliada em {{w}} ppb, o maior erro leave-one-out das duas versões ajustadas.
 - O mapa erra em cerca de {{rmseB}} ppb, em média, nos {{fitN}} locais. Ele fica baixo demais na Apollo 11 (o valor medido fica dentro da faixa mostrada, bem no topo dela) e alto demais na Luna 24 (cerca de {{s.l24.ratio}} vezes o valor medido).
-- Na Chang'e-6, um local independente, o mapa mostra cerca de {{s.ce6.ratio}} vezes o valor medido. Na Chang'e-5, duas medições publicadas discordam, e o mapa fica entre elas (seção 12).
+- Na Chang'e-6, um local independente, o mapa mostra cerca de {{s.ce6.ratio}} vezes o valor medido. A Chang'e-5 não é avaliada: suas duas medições publicadas discordam (seção 12).
 - O ajuste usa {{fitN}} pontos. Nove pontos não bastam para fixar um modelo com tantas escolhas.
 - Nesses locais, o modelo com o termo de fluência (A) se ajusta pior que o titânio sozinho (B). Desde o {{model}}, o mapa central é B; A continua na faixa e como camada própria, porque a física da cauda magnética ainda indica que deve haver alguma blindagem.
 - Os 9 locais estão todos no lado visível, em latitudes baixas a médias, e a maioria em mares. Nada calibra o lado oculto nem os polos.
@@ -183,7 +187,7 @@ Apollo 11: os 15,1 ppb de Slyuta ficam acima da média de 11 análises do solo b
 - Os valores em solo bruto escondem fortes efeitos do tamanho dos grãos. A maior parte do hélio está em grãos menores que 100 µm. Num solo da Apollo 17, o ³He cai de 8,8 ppb na fração mais fina para 1,0 ppb nos grãos grossos [S24].
 - As amostras podem ter perdido hélio durante a coleta e o armazenamento, talvez até 40% [S1]. Isso deixaria todos os valores, e a calibração, baixos demais.
 
-**Fora do ajuste.** Os solos da Chang'e-5 (Oceano das Tempestades, 2020) e da Chang'e-6 (lado oculto, 2024) não são usados para ajustar o mapa. Eles servem de verificação independente (seção 12) [S32, S46, S49]. Incluí-los no ajuste criaria uma nova versão do modelo.
+**Fora do ajuste.** Os solos da Chang'e-5 (Oceano das Tempestades, 2020) e da Chang'e-6 (lado oculto, 2024) não entram no ajuste e servem de verificação independente (seção 12) [S32, S46, S49]. Eles entraram em uma escolha: o piso da faixa (seção 2, passo 5) vem de uma razão entre análises individuais, a menor delas da Chang'e-5, e a Chang'e-6 foi uma das razões comparadas. Incluí-los no ajuste criaria uma nova versão do modelo.
 
 ### 6. Resolução
 
@@ -194,7 +198,8 @@ Apollo 11: os 15,1 ppb de Slyuta ficam acima da média de 11 análises do solo b
 ### 7. Incerteza
 
 - A faixa mostrada é a dispersão das versões A, B e C em cada célula, ampliada em {{w}} ppb de cada lado, mais até 1 ppb onde o titânio vem da Lunar Prospector, com piso de {{floor}} ppb (seção 2, passo 5). É uma dispersão entre modelos, não um intervalo de confiança formal.
-- A faixa é ampliada pelo erro de validação (leave-one-out) dos {{fitN}} locais de calibração, então a faixa publicada os cobre por construção, não como teste. O teste: {{cov.cal}} de {{cov.calN}} locais de pouso dentro da faixa (leave-one-out), {{cov.ind}} de {{cov.indN}} locais independentes. Na Chang'e-6, o valor medido fica abaixo da faixa. Na Chang'e-5, o menor dos dois valores publicados fica abaixo dela e o maior fica dentro (seção 12).
+- **Que probabilidade ela tem.** Deixando cada local de pouso fora do ajuste por vez, {{cov.cal}} de {{cov.calN}} ficaram dentro da faixa (cerca de {{cov.calPct}}%), e a Chang'e-6, o único local novo que podemos avaliar, ficou fora. Então leia a faixa como uma chance de mais ou menos 3 em 4 de que o valor do solo esteja dentro, não de 90% e não uma certeza. Nove locais e um local novo são poucos demais para dizer isso com mais precisão.
+- A faixa é ampliada pelo erro de validação (leave-one-out) dos {{fitN}} locais de calibração, então a faixa publicada os cobre por construção dentro da amostra, não como teste. Na Chang'e-6, o valor medido fica abaixo da faixa. A Chang'e-5 não é avaliada (seção 12).
 - O limite inferior se apoia no piso de {{floor}} ppb, uma suposição (seção 2, passo 5).
 - Ela não inclui os erros dos mapas de titânio, a suposição de latitude de B (seção 2, passo 3) nem a possível perda no manuseio das amostras (de 0% a +40%). Como avaliação grosseira, e não como intervalo calculado, os valores nos mares podem errar em cerca de metade, e os das terras altas por um fator de dois ou mais.
 - Os totais globais publicados variam em cerca de quatro vezes, principalmente por causa das escolhas de profundidade e densidade: cerca de 650.000 a 660.000 t (Fa e Jin 2007 e 2010) [S5, S6], cerca de 1 milhão de t (Wittenberg et al. 1986) [S4] e cerca de 2,5 milhões de t (Slyuta et al. 2007, com 87% disso em solo espesso das terras altas, contando de 4,4 a 10,1 m de regolito com 1.900 a 2.000 kg/m³) [S23]. Nossas {{t.central}} t centrais (baixa de {{t.low}} t, alta de {{t.high}} t) contam só os 3 m superiores abaixo de 70° de latitude e não são diretamente comparáveis com totais da Lua inteira em profundidade completa.
@@ -295,7 +300,7 @@ Subprodutos k (kg liberados por kg de ³He, num solo da Apollo 11 aquecido a 700
 
 ### 11. Reprodutibilidade
 
-- O código do modelo está no pipeline aberto (`pipeline/he3_model.py`), e cada grade publicada traz no seu manifesto o id do modelo ({{model}}) e seus dados de entrada.
+- O código do modelo (pipeline e scripts de calibração) ainda não é público. Ele será publicado com o registro de decisões, e cada versão terá um DOI. Até lá, cada grade publicada traz no seu manifesto o id do modelo ({{model}}) e seus dados de entrada, e esta página dá as fórmulas, os coeficientes e os valores dos locais necessários para recalcular o mapa central a partir dos mapas de entrada públicos.
 - Antes de o {{model}} ser calculado, suas regras e o teste que ele precisava passar foram escritos e datados; o resultado foi registrado depois, qualquer que fosse. As versões anteriores continuam disponíveis para download sem mudanças (seção 13).
 - Qualquer mudança nos coeficientes, nos dados de entrada ou na tabela de calibração gera uma nova versão do modelo e uma nota datada dizendo o que mudou e por quê.
 
@@ -305,11 +310,11 @@ Subprodutos k (kg liberados por kg de ³He, num solo da Apollo 11 aquecido a 700
 
 | Local | ³He medido (ppb) | Central do mapa (ppb) | Faixa do mapa (ppb) | Dentro da faixa? |
 |---|---|---|---|---|
-| Chang'e-5 (2020, Oceano das Tempestades), Li et al. 2023 | 3,74 (2,53 a 4,56) | {{s.ce5.c}} | {{s.ce5.lo}} a {{s.ce5.hi}} | não |
-| Chang'e-5, Zhang et al. 2024 | 11,2 (cerca de 10,1 a 12,3) | {{s.ce5.c}} | {{s.ce5.lo}} a {{s.ce5.hi}} | sim |
+| Chang'e-5 (2020, Oceano das Tempestades), Li et al. 2023 | 3,74 (2,53 a 4,56) | {{s.ce5.c}} | {{s.ce5.lo}} a {{s.ce5.hi}} | não avaliada |
+| Chang'e-5, Zhang et al. 2024 | 11,2 (cerca de 10,1 a 12,3) | {{s.ce5.c}} | {{s.ce5.lo}} a {{s.ce5.hi}} | não avaliada |
 | Chang'e-6 (2024, lado oculto), Zhang et al. 2026 | 4,42 (2,69 a 5,99) | {{s.ce6.c}} | {{s.ce6.lo}} a {{s.ce6.hi}} | não |
 
-Na Chang'e-6, o mapa mostra cerca de {{s.ce6.ratio}} vezes o valor medido, fora da faixa mostrada [S46]. Na Chang'e-5, as duas medições publicadas discordam em cerca de três vezes: 3,7 ppb (Li et al. 2023) e 11,2 ppb (Zhang et al. 2024), ambas em solo bruto medido do mesmo jeito, em porções diferentes coletadas com a pá [S32, S49]. Os {{s.ce5.c}} ppb do mapa ficam entre elas, então a Chang'e-5 nem confirma nem rejeita o mapa até que uma terceira medição decida.
+Na Chang'e-6, o mapa mostra cerca de {{s.ce6.ratio}} vezes o valor medido, fora da faixa mostrada [S46]. Na Chang'e-5, as duas medições publicadas discordam em cerca de três vezes: 3,7 ppb (Li et al. 2023) e 11,2 ppb (Zhang et al. 2024), ambas em solo bruto medido do mesmo jeito, em porções diferentes coletadas com a pá [S32, S49]. **Como a Chang'e-5 é contada em todo este site.** Um local com dois valores publicados. Nós a contamos uma vez e não a avaliamos, nem dentro nem fora, até que uma terceira medição decida qual valor vale. Os {{s.ce5.c}} ppb do mapa ficam entre os dois. A única exceção é o critério de publicação do {{model}}, fixado antes com a Chang'e-5 como intervalo (seção 5); a pontuação dele é informada como foi calculada.
 
 **Quanto do erro vem do titânio.** Rodamos o mapa de novo em cada local com o TiO₂ medido no solo trazido à Terra no lugar do valor orbital, com a mesma fluência e a mesma regra de faixa [S51, S52]. Na Chang'e-5 (mapa {{s.ce5.ti}}% em massa, solo 5,0%), o mapa daria {{s.ce5.cf}} ppb: o titânio explica cerca de {{s.ce5.cfShare}}% do erro em relação a Li et al. 2023, e o resto é provavelmente uma retenção de hélio menor em solo jovem e pouco desenvolvido. Na Chang'e-6 (mapa {{s.ce6.ti}}% em massa, solo 2,7%, diluído por material ejetado de fora do mar) daria {{s.ce6.cf}} ppb, perto dos 4,42 medidos: o titânio explica cerca de {{s.ce6.cfShare}}% do erro. Quanto do erro vem do titânio em geral não está resolvido: depende de qual titânio do solo se usa na Apollo 17, onde só os solos de mar marcam 8,4% em massa.
 
@@ -346,7 +351,7 @@ O {{model}} ({{modelDate}}) substitui o {{prevModel}} ({{prevDate}}). As regras 
 | Limite inferior | piso de {{floor}} ppb | 0 ppb |
 | Acima de 70° de latitude | vazio em todas as camadas | oculto no mapa, valores nos arquivos |
 | Erro leave-one-out da central | {{looB}} ppb | {{looA}} ppb |
-| Teste da faixa, deixando um de fora | {{cov.cal}} de {{cov.calN}} locais, {{cov.ind}} de {{cov.indN}} independentes, pontuação {{score}} | {{p.cov.cal}} de {{p.cov.calN}} locais, {{p.cov.ind}} de {{p.cov.indN}} independentes, pontuação {{p.score}} |
+| Teste da faixa, deixando um de fora | {{cov.cal}} de {{cov.calN}} locais; Chang'e-6 fora; pontuação do critério {{score}} | {{p.cov.cal}} de {{p.cov.calN}} locais; Chang'e-6 fora; pontuação do critério {{p.score}} |
 | Central na Chang'e-5 / Chang'e-6 | {{s.ce5.c}} / {{s.ce6.c}} ppb | {{p.s.ce5.c}} / {{p.s.ce6.c}} ppb |
 | Mediana do Mar da Tranquilidade | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
 | Total, 3 m superiores, abaixo de 70° (baixa, central, alta) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t70.low}}, {{p.t70.central}}, {{p.t70.high}} t |

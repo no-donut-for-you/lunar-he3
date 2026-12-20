@@ -9,7 +9,7 @@ import { percentileOf, readPoint, readRegion, HE3_MAX_LAT } from './reading';
 import { fractionAtMost } from './grid';
 import { groundOf, workableFrac } from './ground';
 import { WORKABLE_DEG } from './score';
-import { DEFAULT_CRITERIA, screenCells, screenCsv, type ScreenGroup } from './screen';
+import { DEFAULT_CRITERIA, SCREEN_EXTRA, screenCells, screenCsv, type ScreenGroup } from './screen';
 import { highlightUrl } from './highlight';
 import { Screen } from './ui/Screen';
 import { summarize } from './summary';
@@ -35,6 +35,8 @@ import { Compare } from './ui/Compare';
 import { ProSection } from './ui/ProSection';
 import type { ViewId } from './ui/Views';
 
+const NO_EXTRA: string[] = [];
+
 interface Props { dict: Dict; locale: string; sites: Site[]; missions: Mission[]; price: { low: number; high: number }; methodHref: string; facts: AtlasFacts; gridsSize: string | null; placeBase: string }
 
 const SIDES: Record<'near' | 'far', Point> = { near: { lat: 10, lon: 15 }, far: { lat: -10, lon: -165 } };
@@ -47,7 +49,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const [hovered, setHovered] = useState(false);
   const [view, setView] = useState<ViewId | null>(state.pick ? null : 'near');
   const screening = sheet === 'screen';
-  const { manifest, grids, loading, groundLoading } = useAtlasData(state.pick || sheet === 'compare' ? 2 : hovered || screening ? 1 : 0, sheet === 'report' || sheet === 'compare' || screening);
+  const { manifest, grids, loading, groundLoading } = useAtlasData(state.pick || sheet === 'compare' ? 2 : hovered || screening ? 1 : 0, sheet === 'report' || sheet === 'compare' || screening, screening ? SCREEN_EXTRA : NO_EXTRA);
   const [deepLink] = useState(() => !!state.pick);
   const pick = (p: Point, s: Site | null = siteAt(sites, p)) => { track('atlas_pick', { site: s?.id ?? 'point', layer: state.layer }); update({ pick: p, site: s?.id ?? null, radiusKm: s?.radiusKm ?? 50 }); setSheet('panel'); setView(null); };
   const globe = useGlobe(v.container, manifest, state, missions, (p) => pick(p), deepLink);

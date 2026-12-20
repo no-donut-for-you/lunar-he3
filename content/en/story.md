@@ -197,14 +197,13 @@ chapters:
       marks: [{ value: 11.2, kind: measured, label: "Zhang 2024" }]
     map: { site: shackleton, layer: illumination }
     body: >
-      Our map is an estimate tuned on soil from just {{fitN}} places. At a
-      place it was not tuned on, expect it to be off by about {{looB1}} ppb.
-      Tested on sites it never saw, the range held {{cov.cal}} of
-      {{cov.calN}} landing sites, and {{cov.ind}} of the {{cov.indN}} Chinese
-      soils we kept out. At Chang'e-6 the map reads about {{s.ce6.ratio}}
-      times the measured value, mostly because the titanium seen from orbit
-      is higher than in the soil. At Chang'e-5 two studies disagree (3.7 and
-      11.2 ppb), and the map's {{s.ce5.c}} ppb lies between them. The richest
+      Our map is an estimate tuned on soil from just {{fitN}} places. Left
+      out of the fit in turn, those places are off by about {{looB1}} ppb,
+      and the range held {{cov.cal}} of {{cov.calN}}: roughly a 3 in 4
+      chance, not a certainty. At Chang'e-6, a soil we kept out, the map is
+      off by {{e.ce6}} ppb, mostly because the titanium seen from orbit is
+      higher than in the soil. At Chang'e-5 two studies disagree (3.7 and
+      11.2 ppb), so we do not score it yet. The richest
       spots on it have never been sampled. Some helium may have leaked from
       samples on the way to Earth, so real values could be higher. Nobody
       knows how much helium the very cold poles keep, so the map shows
@@ -216,7 +215,7 @@ chapters:
 
 Each chapter's `sources` list covers its figure and every number in its body.
 
-- **M1** Helunar model {{model}}. See "How the map is made" for the formula, inputs, calibration on {{fitN}} sites and the range. Medians: Mare Tranquillitatis {{med.tranq}} ppb, western Oceanus Procellarum {{med.proc}} ppb, far-side highlands {{med.far}} ppb; total in the top 3 m of the Moon below 70° latitude, at 1,660 kg/m³, about {{t.central}} t central, {{t.low}} t low and {{t.high}} t high; about {{highland}}% of the central total in low-titanium (mostly highland) cells, resting on the {{fitN}}-site fit intercept ({{t.icptLow}} to {{t.icptHigh}} t across its leave-one-out range). The low total leans on a {{floor}} ppb floor, an assumption ({{floorShare}}% of the low total; with a {{floorAlt}} ppb floor it would be {{t.lowFloorAlt}} t). Leave-one-out tests: {{cov.cal}} of {{cov.calN}} landing sites inside the range, {{cov.ind}} of {{cov.indN}} independent sites (Chang'e-5 counted once, as the span of its two published values). Only a few small spots exceed 18 ppb, the highest bulk-soil value measured. The previous model, {{prevModel}}, gave about {{p.t.central}} t for the whole Moon (methodology, section 13).
+- **M1** Helunar model {{model}}. See "How the map is made" for the formula, inputs, calibration on {{fitN}} sites and the range. Medians: Mare Tranquillitatis {{med.tranq}} ppb, western Oceanus Procellarum {{med.proc}} ppb, far-side highlands {{med.far}} ppb; total in the top 3 m of the Moon below 70° latitude, at 1,660 kg/m³, about {{t.central}} t central, {{t.low}} t low and {{t.high}} t high; about {{highland}}% of the central total in low-titanium (mostly highland) cells, resting on the {{fitN}}-site fit intercept ({{t.icptLow}} to {{t.icptHigh}} t across its leave-one-out range). The low total leans on a {{floor}} ppb floor, an assumption ({{floorShare}}% of the low total; with a {{floorAlt}} ppb floor it would be {{t.lowFloorAlt}} t). Leave-one-out tests: {{cov.cal}} of {{cov.calN}} landing sites inside the range; Chang'e-6 outside; Chang'e-5 not scored while its two published values disagree. Only a few small spots exceed 18 ppb, the highest bulk-soil value measured. The previous model, {{prevModel}}, gave about {{p.t.central}} t for the whole Moon (methodology, section 13).
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 to 167. https://doi.org/10.1177/0309133314567585. Used for: 2 to 3 m constant-depth profile in drill cores; about 0.10 g/m² for the richest maria (2 × 10⁸ kg over 2 million km² at 3 m); 500 km² a year for 10% of projected 2040 world electricity (40,000 TWh) at 50% efficiency; solar wind He/H about 0.04; possible sample loss up to 40%.
 - **S2** Fegley, B. and Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. In *Resources of Near-Earth Space*, University of Arizona Press. Cited through S1. Average 4.2 ± 3.4 ppb in Apollo and Luna soils (Ding et al. 2023 give an Apollo average of 3.59 ppb).
 - **S3** Coplan, Ogilvie, Bochsler and Geiss. The relative abundance of ³He⁺⁺ in the solar wind. ISEE-3 spacecraft data, 1978 to 1981: solar wind ³He/⁴He about 4.3 × 10⁻⁴, in agreement with the Apollo foil measurements. NASA technical report: https://ntrs.nasa.gov/citations/19840005043. Ulysses data give about 3.75 × 10⁻⁴; Chang'e-5 soil gives 4.02 × 10⁻⁴ (S32 in the methodology).
