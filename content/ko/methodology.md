@@ -384,7 +384,7 @@ gas_i    = He3 × k_i
 | 창어 6호 중심값 (측정 {{s.ce6.m}}) | {{s.ce6.c2}} ppb, 범위 {{s.ce6.lo}}에서 {{s.ce6.hi}} | {{p.s.ce6.c}} ppb, 범위 {{p.s.ce6.lo}}에서 {{p.s.ce6.hi}} |
 | 고요의 바다 중앙값 | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
 | 전체 양, 표층 3 m, 위도 70° 아래 (하한, 중심, 상한) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
-| 파일 | [downloads/lha-1.3](/downloads/lha-1.3/) | [downloads/lha-1.2](/downloads/lha-1.2/)와 [downloads/lha-1.1](/downloads/lha-1.1/), 바꾸지 않고 보관 |
+| 파일 | [downloads/lha-1.3](/downloads/lha-1.3/SHA256SUMS) | [downloads/lha-1.2](/downloads/lha-1.2/SHA256SUMS)와 [downloads/lha-1.1](/downloads/lha-1.1/SHA256SUMS), 바꾸지 않고 보관 |
 
 예측 점수판은 등록할 때의 값으로 고정해 둡니다. 현재 지도와 이전 지도는 비교용으로만 그 옆에 보여 줍니다.
 

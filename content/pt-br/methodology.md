@@ -384,7 +384,7 @@ O {{model}} ({{modelDate}}) substitui o {{prevModel}} ({{prevDate}}). As regras 
 | Central na Chang'e-6 (medido {{s.ce6.m}}) | {{s.ce6.c2}} ppb, faixa de {{s.ce6.lo}} a {{s.ce6.hi}} | {{p.s.ce6.c}} ppb, faixa de {{p.s.ce6.lo}} a {{p.s.ce6.hi}} |
 | Mediana do Mar da Tranquilidade | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
 | Total, 3 m superiores, abaixo de 70° (baixa, central, alta) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
-| Arquivos | [downloads/lha-1.3](/downloads/lha-1.3/) | [downloads/lha-1.2](/downloads/lha-1.2/) e [downloads/lha-1.1](/downloads/lha-1.1/), mantidos sem mudança |
+| Arquivos | [downloads/lha-1.3](/downloads/lha-1.3/SHA256SUMS) | [downloads/lha-1.2](/downloads/lha-1.2/SHA256SUMS) e [downloads/lha-1.1](/downloads/lha-1.1/SHA256SUMS), mantidos sem mudança |
 
 O placar de previsões continua congelado com os valores com que foi registrado; os mapas atual e anterior aparecem ao lado só para comparação.
 

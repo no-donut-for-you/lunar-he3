@@ -383,7 +383,7 @@ gas_i    = He3 × k_i
 | 嫦娥6号の中心値（実測{{s.ce6.m}}） | {{s.ce6.c2}} ppb、幅{{s.ce6.lo}}から{{s.ce6.hi}} | {{p.s.ce6.c}} ppb、幅{{p.s.ce6.lo}}から{{p.s.ce6.hi}} |
 | 静かの海の中央値 | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
 | 総量、表層3 m、緯度70°未満（下限、中心、上限） | {{t.low}}、{{t.central}}、{{t.high}} t | {{p.t.low}}、{{p.t.central}}、{{p.t.high}} t |
-| ファイル | [downloads/lha-1.3](/downloads/lha-1.3/) | [downloads/lha-1.2](/downloads/lha-1.2/)と[downloads/lha-1.1](/downloads/lha-1.1/)、変更せずに保存 |
+| ファイル | [downloads/lha-1.3](/downloads/lha-1.3/SHA256SUMS) | [downloads/lha-1.2](/downloads/lha-1.2/SHA256SUMS)と[downloads/lha-1.1](/downloads/lha-1.1/SHA256SUMS)、変更せずに保存 |
 
 予測のスコアボードは、登録したときの値のまま固定しています。現在の地図と前の地図は、比較のためにその横に表示しているだけです。
 

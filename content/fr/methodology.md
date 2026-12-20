@@ -383,7 +383,7 @@ Chaque nouvelle mesure est comparée à la carte publiée, et toute modification
 | Valeur centrale à Chang'e-6 ({{s.ce6.m}} mesurés) | {{s.ce6.c2}} ppb, fourchette de {{s.ce6.lo}} à {{s.ce6.hi}} | {{p.s.ce6.c}} ppb, fourchette de {{p.s.ce6.lo}} à {{p.s.ce6.hi}} |
 | Médiane de la mer de la Tranquillité | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
 | Total, 3 premiers mètres, en deçà de 70° (bas, central, haut) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
-| Fichiers | [downloads/lha-1.3](/downloads/lha-1.3/) | [downloads/lha-1.2](/downloads/lha-1.2/) et [downloads/lha-1.1](/downloads/lha-1.1/), conservés sans modification |
+| Fichiers | [downloads/lha-1.3](/downloads/lha-1.3/SHA256SUMS) | [downloads/lha-1.2](/downloads/lha-1.2/SHA256SUMS) et [downloads/lha-1.1](/downloads/lha-1.1/SHA256SUMS), conservés sans modification |
 
 Le tableau des prédictions reste figé avec les valeurs sous lesquelles il a été enregistré ; les cartes actuelle et précédente ne sont affichées à côté qu’à titre de comparaison.
 

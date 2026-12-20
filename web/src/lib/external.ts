@@ -3,6 +3,8 @@ export const SITE_HOST = 'helunar.com';
 /** Id of the visually hidden "opens in a new tab" text in the base layout, named by every external link. */
 export const EXT_HINT_ID = 'ext-hint';
 const DOWNLOAD = /\.(csv|json|ics|tiff?|zip|gz)(?:[?#]|$)/i;
+/** A file shown on a GitHub page (blob/tree) is a web page, not a download. */
+const VIEWER = /^https?:\/\/github\.com\/[^/]+\/[^/]+\/(?:blob|tree)\//i;
 
 export function isExternal(href: string | null | undefined): boolean {
   const m = href ? /^https?:\/\/([^/?#]+)/i.exec(href) : null;
@@ -11,7 +13,7 @@ export function isExternal(href: string | null | undefined): boolean {
   return host !== SITE_HOST && !host.endsWith(`.${SITE_HOST}`);
 }
 
-export const isDownload = (href: string | null | undefined) => !!href && DOWNLOAD.test(href);
+export const isDownload = (href: string | null | undefined) => !!href && DOWNLOAD.test(href) && !VIEWER.test(href);
 
 /** Whether a link must open in a new tab: it leaves the site and is not a file download. */
 export const opensNewTab = (href: string | null | undefined, download = false) => !download && isExternal(href) && !isDownload(href);

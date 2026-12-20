@@ -13,6 +13,7 @@ describe('external links', () => {
     expect(opensNewTab('/en/learn/')).toBe(false);
     expect(opensNewTab('#src-S3')).toBe(false);
     expect(opensNewTab('https://example.org/grid.tif')).toBe(false);
+    expect(opensNewTab('https://github.com/o/r/blob/main/data/samples.csv')).toBe(true);
     expect(opensNewTab('https://example.org/page', true)).toBe(false);
   });
 

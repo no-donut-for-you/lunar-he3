@@ -383,7 +383,7 @@ Cada nueva medición se compara con el mapa publicado, y cualquier cambio del mo
 | Central en el Chang'e-6 (medido {{s.ce6.m}}) | {{s.ce6.c2}} ppb, rango de {{s.ce6.lo}} a {{s.ce6.hi}} | {{p.s.ce6.c}} ppb, rango de {{p.s.ce6.lo}} a {{p.s.ce6.hi}} |
 | Mediana de Mare Tranquillitatis | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
 | Total, 3 m superiores, por debajo de 70° (baja, central, alta) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
-| Archivos | [downloads/lha-1.3](/downloads/lha-1.3/) | [downloads/lha-1.2](/downloads/lha-1.2/) y [downloads/lha-1.1](/downloads/lha-1.1/), sin cambios |
+| Archivos | [downloads/lha-1.3](/downloads/lha-1.3/SHA256SUMS) | [downloads/lha-1.2](/downloads/lha-1.2/SHA256SUMS) y [downloads/lha-1.1](/downloads/lha-1.1/SHA256SUMS), sin cambios |
 
 El marcador de predicciones sigue congelado con los valores con los que se registró; los mapas actual y anterior se muestran al lado solo como comparación.
 

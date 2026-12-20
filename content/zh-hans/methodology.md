@@ -383,7 +383,7 @@ gas_i    = He3 × k_i
 | 嫦娥六号中心值（实测{{s.ce6.m}}） | {{s.ce6.c2}} ppb，范围{{s.ce6.lo}}至{{s.ce6.hi}} | {{p.s.ce6.c}} ppb，范围{{p.s.ce6.lo}}至{{p.s.ce6.hi}} |
 | 静海中位数 | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
 | 总量，表层3 m，70°以下（下限、中心、上限） | {{t.low}}、{{t.central}}、{{t.high}}吨 | {{p.t.low}}、{{p.t.central}}、{{p.t.high}}吨 |
-| 文件 | [downloads/lha-1.3](/downloads/lha-1.3/) | [downloads/lha-1.2](/downloads/lha-1.2/)和[downloads/lha-1.1](/downloads/lha-1.1/)，保持不变 |
+| 文件 | [downloads/lha-1.3](/downloads/lha-1.3/SHA256SUMS) | [downloads/lha-1.2](/downloads/lha-1.2/SHA256SUMS)和[downloads/lha-1.1](/downloads/lha-1.1/SHA256SUMS)，保持不变 |
 
 预测记分板保持冻结，沿用登记时的数值；当前地图和上一版地图仅列在旁边供比较。
 

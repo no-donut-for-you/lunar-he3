@@ -383,7 +383,7 @@ Jede neue Messung wird mit der veröffentlichten Karte verglichen, und jede Änd
 | Zentralwert Chang'e-6 (gemessen {{s.ce6.m}}) | {{s.ce6.c2}} ppb, Spanne {{s.ce6.lo}} bis {{s.ce6.hi}} | {{p.s.ce6.c}} ppb, Spanne {{p.s.ce6.lo}} bis {{p.s.ce6.hi}} |
 | Median Mare Tranquillitatis | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
 | Gesamtmenge, oberste 3 m, unterhalb von 70° (niedrig, zentral, hoch) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
-| Dateien | [downloads/lha-1.3](/downloads/lha-1.3/) | [downloads/lha-1.2](/downloads/lha-1.2/) und [downloads/lha-1.1](/downloads/lha-1.1/), unverändert erhalten |
+| Dateien | [downloads/lha-1.3](/downloads/lha-1.3/SHA256SUMS) | [downloads/lha-1.2](/downloads/lha-1.2/SHA256SUMS) und [downloads/lha-1.1](/downloads/lha-1.1/SHA256SUMS), unverändert erhalten |
 
 Die Tafel der Vorhersagen bleibt mit den Werten eingefroren, mit denen sie registriert wurde; die aktuelle und die vorige Karte stehen nur zum Vergleich daneben.
 
