@@ -13,12 +13,6 @@
     "skip": "Zum Inhalt springen",
     "newTab": "Öffnet in einem neuen Tab",
     "path": "Ihr Weg durch Helunar",
-    "verb": {
-      "story": "Verstehen",
-      "atlas": "Erkunden",
-      "market": "Verfolgen",
-      "learn": "Prüfen"
-    },
     "desc": {
       "story": "Helium-3 in 9 Kapiteln verstehen",
       "atlas": "Karte erkunden, beliebigen Ort antippen",
@@ -26,18 +20,15 @@
       "learn": "Wie sicher wir sind, Daten und Methode"
     },
     "done": "(erledigt)",
-    "here": "Sie sind hier",
     "modelHint": "Modellversion und Veröffentlichungsdatum. Daten und Downloads öffnen.",
     "menu": "Menü",
     "close": "Menü schließen",
-    "yourPath": "Ihr Weg",
-    "stepOf": "Schritt {n} von {total}.",
-    "nextIs": "Als Nächstes: {name}.",
     "links": {
       "faq": "Fragen",
       "data": "Daten und Downloads",
       "about": "Über uns und Quellen"
-    }
+    },
+    "data": "Daten {version}"
   },
   "home": {
     "kicker": "Der Helium-3-Atlas des Mondes",

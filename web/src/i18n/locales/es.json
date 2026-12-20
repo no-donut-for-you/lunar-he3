@@ -13,12 +13,6 @@
     "skip": "Ir al contenido",
     "newTab": "Se abre en una pestaña nueva",
     "path": "Tu recorrido por Helunar",
-    "verb": {
-      "story": "Entender",
-      "atlas": "Explorar",
-      "market": "Seguir",
-      "learn": "Comprobar"
-    },
     "desc": {
       "story": "Entiende el helio-3 en 9 capítulos",
       "atlas": "Explora el mapa, toca cualquier lugar",
@@ -26,18 +20,15 @@
       "learn": "Cuánta certeza tenemos, datos y método"
     },
     "done": "(hecho)",
-    "here": "Estás aquí",
     "modelHint": "Versión del modelo y fecha de publicación. Abrir datos y descargas.",
     "menu": "Menú",
     "close": "Cerrar menú",
-    "yourPath": "Tu recorrido",
-    "stepOf": "Paso {n} de {total}.",
-    "nextIs": "Siguiente: {name}.",
     "links": {
       "faq": "Preguntas",
       "data": "Datos y descargas",
       "about": "Acerca de y créditos"
-    }
+    },
+    "data": "Datos {version}"
   },
   "home": {
     "kicker": "El atlas del helio-3 de la Luna",

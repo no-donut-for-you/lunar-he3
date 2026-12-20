@@ -8,41 +8,38 @@ import Logo from './Logo.astro';
 import MenuSheet from './MenuSheet.astro';
 import { STEPS, stepOf } from './nav';
 
+/** Site bar (design v2): logo, the four sections in the middle (current underlined, visited with a green dot), data version and language. */
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = translator(locale);
 const current = stepOf(pageOf(Astro.url.pathname));
 const model = modelInfo();
-const dateShort = new Intl.DateTimeFormat(locale.code, { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${model.date}T00:00:00Z`));
-const num = (i: number) => String(i + 1).padStart(2, '0');
+const label = (id: string) => t(`nav.${id === 'story' ? 'home' : id}`);
 ---
 <header class="site-header" data-current={current ?? ''} data-done-label={t('nav.done')}>
   <a class="brand" href={href(locale, '')} aria-label={t('meta.siteName')}><Logo size={28} /><span>Helunar</span></a>
   <nav aria-label={t('nav.path')}>
-    <ol class="path">
-      {STEPS.map((s, i) => (
+    <ul class="path">
+      {STEPS.map((s) => (
         <li data-step={s.id}>
-          <a href={href(locale, s.page)} aria-current={current === s.id ? 'page' : undefined}>
-            <span class="n" aria-hidden="true"><span class="digits">{num(i)}</span><svg class="check" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-            <span class="lbl">{t(`nav.${s.id === 'story' ? 'home' : s.id}`)}</span>
-            <span class="verb">{t(`nav.verb.${s.id}`)}</span>
-            <span class="sr-only" data-done-sr></span>
-          </a>
+          <a href={href(locale, s.page)} aria-current={current === s.id ? 'page' : undefined}>{label(s.id)}<span class="seen" aria-hidden="true"></span><span class="sr-only" data-done-sr></span></a>
         </li>
       ))}
-    </ol>
+    </ul>
   </nav>
-  <a class="model-chip label-mono" href={href(locale, 'learn/data')} title={t('nav.modelHint')}><span class="dot" aria-hidden="true"></span>{model.version} · {dateShort}</a>
+  <div class="end">
+  <a class="data-link" href={href(locale, 'learn/data')} title={t('nav.modelHint')}>{t('nav.data', { version: model.version })}</a>
   <label class="lang">
     <span class="lang-face" aria-hidden="true">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3" /><path d="M1.7 8h12.6M8 1.7c2 2 2 10.6 0 12.6M8 1.7c-2 2-2 10.6 0 12.6" /></svg>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3" /><path d="M1.7 8h12.6M8 1.7c2 2 2 10.6 0 12.6M8 1.7c-2 2-2 10.6 0 12.6" /></svg>
       {locale.short}
     </span>
     <select data-lang-select aria-label={t('nav.language')}>
       {LOCALES.map((l) => <option value={l.path} lang={l.htmlLang} selected={l.path === locale.path}>{l.label}</option>)}
     </select>
   </label>
-  <MenuSheet locale={locale} current={current} model={`${model.version} · ${new Intl.DateTimeFormat(locale.code, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${model.date}T00:00:00Z`))}`} />
+  </div>
+  <MenuSheet locale={locale} current={current} model={`${t('nav.data', { version: model.version })} · ${new Intl.DateTimeFormat(locale.code, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${model.date}T00:00:00Z`))}`} />
 </header>
 <script>
   import { switchLocale } from '@/i18n/switch';
@@ -52,9 +49,9 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   });
   const header = document.querySelector<HTMLElement>('.site-header');
   const cur = header?.dataset.current;
-  // The story counts as done only at chapter 9 (the story page marks it); other steps count once opened.
+  // The story counts as done only at chapter 9 (the story page marks it); other sections count once opened.
   if (cur && cur !== 'story') markVisited(cur);
-  // The "(done)" text exists only once the step is done, so static HTML and screen readers never see a false one.
+  // The "(done)" text exists only once the section is visited, so static HTML and screen readers never see a false one.
   const done = visited();
   const doneLabel = header?.dataset.doneLabel ?? '';
   document.querySelectorAll<HTMLElement>('.path [data-step]').forEach((el) => {
@@ -65,34 +62,27 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   });
 </script>
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); display: flex; align-items: center; gap: clamp(8px, 2vw, 24px); padding: 0 clamp(12px, 3vw, 32px); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-bottom: 1px solid var(--line); }
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; font-size: 1.0625rem; flex: none; }
-  nav { flex: 1; min-width: 0; display: flex; justify-content: center; }
-  .path { display: flex; align-items: stretch; list-style: none; margin: 0; padding: 0; height: var(--header-h); }
-  .path li { display: flex; align-items: center; }
-  .path li + li::before { content: ""; width: clamp(12px, 2vw, 28px); height: 1px; background: var(--line-2); margin-inline: 4px; }
-  .path a { position: relative; display: inline-flex; align-items: baseline; gap: 7px; height: 100%; padding: 0 8px; align-items: center; text-decoration: none; color: var(--text-2); white-space: nowrap; }
+  .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); padding: 0 clamp(16px, 3.4vw, 48px); background: var(--bg); border-bottom: 1px solid var(--line); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; text-decoration: none; font-size: 1.0625rem; flex: 1 0 0; min-width: max-content; }
+  nav { flex: none; display: flex; justify-content: center; }
+  .path { display: flex; align-items: stretch; gap: clamp(8px, 1.6vw, 24px); list-style: none; margin: 0; padding: 0; height: var(--header-h); }
+  .path li { display: flex; }
+  .path a { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 8px; text-decoration: none; color: var(--text-2); font-size: var(--fs-ui); font-weight: 500; white-space: nowrap; }
   .path a:hover { color: var(--text); }
-  .n { font-family: var(--mono); font-size: 0.6875rem; color: var(--muted); display: inline-grid; place-items: center; min-width: 16px; }
-  .n > * { grid-area: 1 / 1; }
-  .n .check { display: none; color: var(--ok); }
-  .lbl { font-weight: 600; font-size: var(--fs-ui); color: var(--text); }
-  .verb { font-size: var(--fs-small); color: var(--muted); }
-  .path a[aria-current='page'] .n { color: var(--accent); }
-  .path a[aria-current='page']::after { content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: var(--accent); border-radius: 2px; }
-  .done .n .digits { display: none; }
-  .done .n .check { display: block; }
-  .model-chip { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--line); color: var(--text-2); text-decoration: none; text-transform: none; letter-spacing: 0.02em; }
-  .model-chip:hover { color: var(--text); border-color: var(--line-2); }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 15%, transparent); }
+  .path a[aria-current='page'] { color: var(--text); }
+  .path a[aria-current='page']::after { content: ""; position: absolute; inset-inline: 8px; bottom: -1px; height: 2px; background: var(--text); }
+  .seen { display: none; width: 5px; height: 5px; border-radius: 50%; background: var(--ok); }
+  .done .seen { display: block; }
+  .end { flex: 1 0 0; min-width: max-content; display: flex; align-items: center; justify-content: flex-end; gap: clamp(12px, 1.6vw, 20px); }
+  .data-link { color: var(--muted); font-size: var(--fs-small); text-decoration: none; white-space: nowrap; }
+  .data-link:hover { color: var(--text); }
   .lang { position: relative; flex: none; }
-  .lang-face { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--line); color: var(--text-2); font-size: var(--fs-small); font-weight: 600; pointer-events: none; }
-  .lang:hover .lang-face { border-color: var(--line-2); color: var(--text); }
-  .lang:focus-within .lang-face { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .lang select { position: absolute; inset: 0; opacity: 0; width: 100%; min-height: 0; cursor: pointer; }
-  /* Wide screens: the inner content lines up with the 2000px story/page container (80px gutters); the bar stays full width. */
+  .lang-face { display: inline-flex; align-items: center; gap: 6px; height: 44px; color: var(--text-2); font-size: var(--fs-small); font-weight: 500; pointer-events: none; }
+  .lang:hover .lang-face { color: var(--text); }
+  .lang:focus-within .lang-face { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .lang select { position: absolute; inset: 0; opacity: 0; width: 100%; min-height: 0; padding: 0; cursor: pointer; }
+  /* Wide screens: the inner content lines up with the 2000px page container (80px gutters); the bar stays full width. */
   @media (min-width: 1800px) { .site-header { padding-inline: max(80px, calc((100% - 2000px) / 2 + 80px)); } }
-  @media (max-width: 1180px) { .verb { display: none; } }
-  @media (max-width: 1000px) { .model-chip { display: none; } }
-  @media (max-width: 760px) { nav, .lang { display: none; } .site-header { justify-content: space-between; } }
+  @media (max-width: 900px) { .data-link { display: none; } }
+  @media (max-width: 760px) { nav, .lang { display: none; } }
 </style>

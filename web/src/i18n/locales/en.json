@@ -13,12 +13,6 @@
     "skip": "Skip to content",
     "newTab": "Opens in a new tab",
     "path": "Your path through Helunar",
-    "verb": {
-      "story": "Understand",
-      "atlas": "Explore",
-      "market": "Follow",
-      "learn": "Check"
-    },
     "desc": {
       "story": "Understand helium-3 in 9 chapters",
       "atlas": "Explore the map, tap any place",
@@ -26,18 +20,15 @@
       "learn": "How sure we are, data and method"
     },
     "done": "(done)",
-    "here": "You are here",
     "modelHint": "Model version and release date. Open the data and downloads.",
     "menu": "Menu",
     "close": "Close menu",
-    "yourPath": "Your path",
-    "stepOf": "Step {n} of {total}.",
-    "nextIs": "Next: {name}.",
     "links": {
       "faq": "Questions",
       "data": "Data and downloads",
       "about": "About and credits"
-    }
+    },
+    "data": "Data {version}"
   },
   "home": {
     "kicker": "The helium-3 atlas of the Moon",

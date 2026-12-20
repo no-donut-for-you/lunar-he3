@@ -1,7 +1,7 @@
-/** The four steps of the site, in reading order. `id` is also the key stored in localStorage helunar.visited. */
+/** The four sections of the site, Atlas first because it is the product. `id` is also the key stored in localStorage helunar.visited. */
 export const STEPS = [
-  { id: 'story', page: '' },
   { id: 'atlas', page: 'atlas' },
+  { id: 'story', page: '' },
   { id: 'market', page: 'market' },
   { id: 'learn', page: 'learn' },
 ] as const;

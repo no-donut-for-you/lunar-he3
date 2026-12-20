@@ -13,12 +13,6 @@
     "skip": "Aller au contenu",
     "newTab": "S’ouvre dans un nouvel onglet",
     "path": "Votre parcours dans Helunar",
-    "verb": {
-      "story": "Comprendre",
-      "atlas": "Explorer",
-      "market": "Suivre",
-      "learn": "Vérifier"
-    },
     "desc": {
       "story": "Comprendre l’hélium 3 en 9 chapitres",
       "atlas": "Explorez la carte, touchez un lieu",
@@ -26,18 +20,15 @@
       "learn": "Notre degré de certitude, données et méthode"
     },
     "done": "(terminé)",
-    "here": "Vous êtes ici",
     "modelHint": "Version du modèle et date de publication. Ouvrir les données et téléchargements.",
     "menu": "Menu",
     "close": "Fermer le menu",
-    "yourPath": "Votre parcours",
-    "stepOf": "Étape {n} sur {total}.",
-    "nextIs": "Ensuite : {name}.",
     "links": {
       "faq": "Questions",
       "data": "Données et téléchargements",
       "about": "À propos et crédits"
-    }
+    },
+    "data": "Données {version}"
   },
   "home": {
     "kicker": "L’atlas de l’hélium 3 sur la Lune",

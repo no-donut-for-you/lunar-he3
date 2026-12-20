@@ -2,7 +2,6 @@
 body.full { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 body.full main { --side-w: 0px; flex: 1; min-height: 0; position: relative; background: var(--space); }
 @media (min-width: 1100px) { body.full main { --side-w: 320px; } }
-body.full .site-header { background: rgba(0, 0, 0, 0.72); }
 .atlas { --gap: 16px; --report-w: 440px; position: relative; z-index: 1; height: 100%; width: 100%; overflow: hidden; }
 .map, .atlas-poster { position: absolute; top: 0; bottom: 0; inset-inline-start: var(--side-w); inset-inline-end: 0; }
 .globe { position: absolute; inset: 0; }

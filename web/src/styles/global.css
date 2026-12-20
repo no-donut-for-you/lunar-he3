@@ -54,7 +54,7 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --t-fast: 140ms; --t-med: 240ms; --t-slow: 600ms;
-  --header-h: 56px;
+  --header-h: 64px;
   color-scheme: dark;
 }
 :lang(zh-Hans) { --font: "Inter Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; }

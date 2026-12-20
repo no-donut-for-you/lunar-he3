@@ -4,37 +4,31 @@ import { LOCALES } from '@/i18n/config';
 import { translator } from '@/i18n/t';
 import { href, pageOf } from '@/i18n/paths';
 import { STEPS, type StepId } from './nav';
-/** Phone menu: the path as a vertical list (done, you are here, next), languages as chips, footer links. */
+/** Phone menu (design v2): the four sections as rows between thin lines (current underlined, visited with a green dot), languages as text, footer links. */
 interface Props { locale: Locale; current: StepId | null; model: string }
 const { locale, current, model } = Astro.props;
 const t = translator(locale);
-const idx = STEPS.findIndex((s) => s.id === current);
-const next = STEPS[idx + 1];
 const page = pageOf(Astro.url.pathname);
-const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-label={t('nav.menu')}>
-  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+  <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
 </button>
 <dialog class="menu-sheet" data-menu aria-label={t('nav.menu')} data-done-label={t('nav.done')}>
   <div class="ms-head">
     <span class="brand-sm">Helunar</span>
     <button type="button" class="ms-close" data-menu-close aria-label={t('nav.close')}><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></button>
   </div>
-  <p class="label-mono">{t('nav.yourPath')}</p>
-  {idx >= 0 && <p class="ms-where">{t('nav.stepOf', { n: idx + 1, total: STEPS.length })}{next && ` ${t('nav.nextIs', { name: t(`nav.${next.id === 'story' ? 'home' : next.id}`) })}`}</p>}
-  <ol class="ms-path">
-    {STEPS.map((s, i) => (
+  <ul class="ms-path">
+    {STEPS.map((s) => (
       <li data-step={s.id} class:list={{ here: s.id === current }}>
         <a href={href(locale, s.page)} aria-current={s.id === current ? 'page' : undefined}>
-          <span class="ms-n" aria-hidden="true"><span class="digits">{num(i)}</span><svg class="check" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-          <span class="ms-txt"><strong>{t(`nav.${s.id === 'story' ? 'home' : s.id}`)}<span class="sr-only" data-done-sr></span></strong><span>{t(`nav.desc.${s.id}`)}</span></span>
-          {s.id === current && <span class="ms-tag label-mono">{t('nav.here')}</span>}
+          <strong><span class="ms-name">{t(`nav.${s.id === 'story' ? 'home' : s.id}`)}</span><span class="seen" aria-hidden="true"></span><span class="sr-only" data-done-sr></span></strong>
+          <span>{t(`nav.desc.${s.id}`)}</span>
         </a>
       </li>
     ))}
-  </ol>
-  <p class="label-mono">{t('nav.language')}</p>
+  </ul>
+  <p class="ms-label">{t('nav.language')}</p>
   <div class="ms-langs">
     {LOCALES.map((l) => <a href={href(l, page)} lang={l.htmlLang} hreflang={l.htmlLang} data-lang={l.path} aria-current={l.path === locale.path ? 'true' : undefined} aria-label={l.label}>{l.short}</a>)}
   </div>
@@ -43,7 +37,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     <li><a href={href(locale, 'learn/data')}>{t('nav.links.data')}</a></li>
     <li><a href={href(locale, 'learn/about')}>{t('nav.links.about')}</a></li>
   </ul>
-  <p class="ms-model label-mono"><span class="dot" aria-hidden="true"></span>{model}</p>
+  <p class="ms-model">{model}</p>
 </dialog>
 <script>
   import { visited } from '@/lib/visited';
@@ -63,36 +57,29 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 </script>
 <style>
-  .menu-btn { display: none; width: 44px; height: 44px; border-radius: var(--r-pill); border: 1px solid var(--line); background: none; color: var(--text); place-items: center; cursor: pointer; }
+  .menu-btn { display: none; width: 44px; height: 44px; margin-inline-end: -10px; border: 0; background: none; color: var(--text); place-items: center; cursor: pointer; }
   @media (max-width: 760px) { .menu-btn { display: inline-grid; } }
-  .menu-sheet { margin: 0; inset: 0; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; padding: 16px 24px 32px; background: var(--bg); color: var(--text); overflow-y: auto; }
+  .menu-sheet { margin: 0; inset: 0; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; padding: 10px 22px 32px; background: var(--bg); color: var(--text); overflow-y: auto; }
   .menu-sheet::backdrop { background: rgba(0, 0, 0, 0.6); }
-  .ms-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-  .brand-sm { font-weight: 600; font-size: 1.0625rem; }
-  .ms-close { width: 44px; height: 44px; border: 0; background: none; color: var(--text); display: grid; place-items: center; cursor: pointer; }
-  .label-mono { color: var(--text-2); margin: 20px 0 10px; }
-  .ms-where { font-weight: 600; color: var(--text-2); margin: 0 0 16px; }
-  .ms-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .ms-path a { display: flex; gap: 14px; align-items: flex-start; padding: 12px; border-radius: var(--r-md); border: 1px solid transparent; text-decoration: none; color: var(--text); }
-  .here a { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--bg-2); }
-  .ms-n { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; font-family: var(--mono); font-size: 0.6875rem; color: var(--text-2); }
-  .here .ms-n { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .ms-n > * { grid-area: 1 / 1; }
-  .ms-n .check { display: none; }
-  .done .ms-n { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); background: color-mix(in srgb, var(--ok) 10%, transparent); }
-  .done .ms-n .digits { display: none; }
-  .done .ms-n .check { display: block; }
-  .ms-txt { display: grid; gap: 2px; flex: 1; }
-  .ms-txt strong { font-size: 1.125rem; font-weight: 600; }
-  .ms-txt span { color: var(--text-2); font-size: var(--fs-ui); }
-  .ms-tag { margin: 4px 0 0; color: var(--accent); text-transform: none; }
-  .ms-langs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-  .ms-langs a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: var(--r-pill); background: var(--bg-3); color: var(--text-2); text-decoration: none; font-family: var(--mono); font-size: var(--fs-small); }
-  .ms-langs a[aria-current='true'] { background: var(--accent-soft); color: var(--accent); }
+  .ms-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .brand-sm { font-family: var(--display); font-weight: 600; font-size: 1.0625rem; }
+  .ms-close { width: 44px; height: 44px; margin-inline-end: -10px; border: 0; background: none; color: var(--text); display: grid; place-items: center; cursor: pointer; }
+  .ms-path { list-style: none; margin: 0; padding: 0; }
+  .ms-path li { border-top: 1px solid var(--line); }
+  .ms-path li:last-child { border-bottom: 1px solid var(--line); }
+  .ms-path a { display: grid; gap: 2px; padding: 16px 0; text-decoration: none; color: var(--text); }
+  .ms-path strong { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
+  .here .ms-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+  .ms-path a > span { color: var(--text-2); font-size: var(--fs-ui); }
+  .seen { display: none; width: 5px; height: 5px; border-radius: 50%; background: var(--ok); }
+  .done .seen { display: block; }
+  .ms-label { color: var(--muted); font-size: var(--fs-small); margin: 24px 0 4px; }
+  .ms-langs { display: flex; flex-wrap: wrap; gap: 0 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .ms-langs a { min-height: 44px; display: inline-flex; align-items: center; color: var(--text-2); text-decoration: none; font-family: var(--mono); font-size: var(--fs-small); }
+  .ms-langs a[aria-current='true'] { color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
   .ms-links { list-style: none; margin: 12px 0 0; padding: 0; }
   .ms-links a { display: flex; align-items: center; min-height: 44px; color: var(--text-2); text-decoration: none; }
-  .ms-model { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--bg-2); text-transform: none; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  .ms-model { margin: 16px 0 0; color: var(--muted); font-size: var(--fs-small); }
   @media (prefers-reduced-motion: no-preference) { .menu-sheet[open] { animation: ms-in var(--t-med) var(--ease-out); } }
   @keyframes ms-in { from { opacity: 0; transform: translateY(8px); } }
 </style>
