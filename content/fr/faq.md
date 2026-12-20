@@ -30,31 +30,34 @@ questions:
     a: >
       Notre estimation centrale est d’environ {{t.central}} tonnes dans les 3
       premiers mètres de la Lune en deçà de 70° de latitude, dans une
-      fourchette d’environ {{t.low}} à {{t.high}} tonnes ; environ
-      {{highland}} % se trouve dans le sol des hautes terres, pauvre en titane,
-      où il repose sur un ajustement sur {{fitN}} sites. Au-delà de 70°, nous
-      ne donnons pas d’estimation. Les estimations publiées pour toute la Lune vont d’environ 650 000 à environ
-      2,5 millions de tonnes, surtout parce que les études supposent des
-      épaisseurs de sol différentes. Il est très dispersé : un mètre cube de sol
-      à la moyenne mesurée dans les échantillons, environ 4 ppb, en contient
-      environ 0,007 gramme (0,004 gramme par tonne).
+      fourchette d’environ {{t.low}} à {{t.high}} tonnes. D’autres façons
+      défendables d’ajuster les mêmes sols donnent de {{t.rangeLo}} à
+      {{t.rangeHi}} tonnes pour la valeur centrale. Environ {{highland}} % se
+      trouve dans le sol des hautes terres, pauvre en titane, où il repose sur
+      des sols de {{fitSites}} sites Apollo. Au-delà de 70°, nous ne donnons
+      pas d’estimation. Les estimations publiées pour toute la Lune vont
+      d’environ 650 000 à environ 2,5 millions de tonnes, surtout parce que
+      les études supposent des épaisseurs de sol différentes. Il est très
+      dispersé : un mètre cube de sol à la moyenne mesurée dans les
+      échantillons, environ 4 ppb, en contient environ 0,007 gramme
+      (0,004 gramme par tonne).
     sources: [M1, S1, S2, S5, S23]
 
   - id: how-sure
     q: "Quel crédit accorder à la carte ?"
     a: >
-      Un crédit limité, et nous le montrons. Nous calons la carte sur le sol
-      de {{fitN}} sites d’alunissage, tous sur la face visible. Quand chacun
-      est exclu à tour de rôle de l’ajustement, la carte s’y écarte d’environ
-      {{looB1}} ppb. À Chang'e-6, un échantillon chinois laissé hors de
-      l’ajustement, la carte s’écarte de {{e.ce6}} ppb (environ
-      {{s.ce6.ratio}} fois la valeur mesurée), surtout parce que le titane vu
-      depuis l’orbite y est plus élevé que dans le sol. À Chang'e-5, deux
-      mesures publiées divergent (3,7 et 11,2 ppb) : nous ne l’évaluons donc
-      pas encore. La fourchette a contenu {{cov.cal}} sites d’alunissage sur
-      {{cov.calN}} lors de ce test et a manqué Chang'e-6 : lisez-la comme
-      environ 3 chances sur 4, pas comme une certitude. Le bas de la
-      fourchette, {{floor}} ppb, est une hypothèse. Au-delà de 70° de
+      Moins que ne le laissent penser les scores des tests, et nous le
+      montrons. Nous testons la carte sur le sol de {{fitN}} sites
+      d’alunissage, tous sur la face visible, par rapport à la moyenne des
+      sols mesurés à chaque site. Quand chacun est exclu à tour de rôle de
+      l’ajustement, la carte s’y écarte d’environ {{looB1}} ppb. À
+      Chang'e-6, un échantillon chinois laissé hors de l’ajustement, la carte
+      s’écarte de {{e.ce6}} ppb. À Chang'e-5, deux mesures publiées divergent
+      (3,7 et 11,2 ppb) : nous ne l’évaluons donc pas encore. La fourchette a
+      contenu les {{cov.calN}} sites d’alunissage et Chang'e-6, mais les
+      cartes du titane ont été entraînées sur les mêmes sols, et neuf sites
+      ne peuvent pas montrer à quelle fréquence une fourchette tient. Lisez-la
+      comme un intervalle probable, pas comme une certitude. Au-delà de 70° de
       latitude, la carte n’affiche rien.
     sources: [M1, S23, S32, S46, S49]
 
@@ -63,9 +66,8 @@ questions:
     a: >
       Les plaines de lave sombres riches en titane, en particulier la mer de la
       Tranquillité et l’océan des Tempêtes, sur la face visible. Notre modèle y
-      situe la valeur centrale vers {{med.proc0}} à {{med.tranq0}} ppb, avec
-      quelques points au-delà de 18 ; un modèle plus ancien donne plus de
-      20 ppb. Le seul sol mesuré dans l’ouest de l’océan des Tempêtes, celui
+      situe la valeur centrale vers {{med.proc0}} à {{med.tranq0}} ppb ; un modèle
+      publié plus ancien donne plus de 20 ppb. Le seul sol mesuré dans l’ouest de l’océan des Tempêtes, celui
       de Chang'e-5, a donné 3,7 ppb dans une étude et 11,2 ppb dans une autre.
       Notre carte suit le titane seul : le seul sol de la face cachée mesuré à
       ce jour (Chang'e-6) contient de l’hélium en proportion de son ilménite,

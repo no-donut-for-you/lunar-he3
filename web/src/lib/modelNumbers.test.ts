@@ -26,10 +26,11 @@ describe('model numbers in the copy', () => {
     expect(modelVars('en').model).toBe(manifest.model);
     expect(modelVars('en')['t.central']).toBe(new Intl.NumberFormat('en').format(Math.round(inv.tonnesTop3m.central / 1000) * 1000));
     expect(modelVars('de')['floor']).toBe('0,85');
-    for (const code of Object.values(CODE)) expect(modelVars(code)['cov.cal']).toBe(manifest.layers.he3.validationLoo[`${manifest.model} / 11 tests`].coverageCalibrationLoo.split('/')[0]);
+    for (const code of Object.values(CODE)) expect(modelVars(code)['cov.cal']).toBe(manifest.layers.he3.validationLoo[`${manifest.model} / 10 tests`].coverage.split('/')[0]);
   });
   it('keeps old model values out of the copy', () => {
-    const OLD = [/423[.,  ]?000/, /423[.,  ]?327/, /1[.,  ]?323[.,  ]?902/, /66[.,  ]?632/, /LHA-1\.1(?![.\d])/];
+    const OLD = [/423[.,  ]?000/, /423[.,  ]?327/, /1[.,  ]?323[.,  ]?902/, /66[.,  ]?632/, /LHA-1\.1(?![.\d])/,
+      /449[.,  ]?000/, /44[.,]9 ?万/, /197[.,  ]?000/, /1[.,  ]?25[04][.,  ]?000/, /\b9[.,]57\b/];
     for (const dir of readdirSync(CONTENT)) {
       for (const f of readdirSync(join(CONTENT, dir))) {
         const text = readFileSync(join(CONTENT, dir, f), 'utf8');
@@ -39,10 +40,8 @@ describe('model numbers in the copy', () => {
   });
 
   it("counts Chang'e-5 one way and never claims open code", () => {
-    // The copy says "Chang'e-6 outside" in words: fail if the data stop saying so.
-    for (const k of [`${manifest.model} / 11 tests`, `${manifest.previousModel.id} / 11 tests`]) {
-      expect(manifest.layers.he3.validationLoo[k].rows.find((r: { site: string }) => r.site === "Chang'e-6").inside, k).toBe(false);
-    }
+    // The copy says "Chang'e-6 inside" in words: fail if the data stop saying so.
+    expect(manifest.layers.he3.validationLoo[`${manifest.model} / 10 tests`].ce6.inside).toBe(true);
     // Chang'e-5 is not scored anywhere: the old independent-coverage tokens and the false open-code line stay out.
     const BANNED = [/\{\{\s*cov(12)?\.ind/, /open pipeline/i];
     for (const dir of readdirSync(CONTENT)) {

@@ -30,10 +30,12 @@ questions:
     a: >
       Nuestra estimación central es de unas {{t.central}} toneladas en los 3
       metros superiores de la Luna por debajo de 70° de latitud, dentro de un
-      rango de unas {{t.low}} a {{t.high}} toneladas; alrededor del
-      {{highland}} % está en suelo de tierras altas con poco titanio, donde
-      depende de un ajuste con {{fitN}} lugares. Por encima de 70° no damos
-      ninguna estimación. Las
+      rango de unas {{t.low}} a {{t.high}} toneladas. Otras formas razonables
+      de ajustar los mismos suelos dan de {{t.rangeLo}} a {{t.rangeHi}}
+      toneladas para el valor central. Alrededor del {{highland}} % está en
+      suelo de tierras altas con poco titanio, donde depende de suelos de
+      {{fitSites}} lugares del Apolo. Por encima de 70° no damos ninguna
+      estimación. Las
       estimaciones publicadas para toda la Luna van de unas 650.000 a unos 2,5
       millones de toneladas, sobre todo porque los estudios suponen distintas
       profundidades del suelo. Está muy disperso: un metro cúbico de suelo
@@ -44,18 +46,18 @@ questions:
   - id: how-sure
     q: "¿Qué tan seguros están del mapa?"
     a: >
-      No mucho, y lo mostramos. Ajustamos el mapa con suelo de {{fitN}}
-      lugares de alunizaje, todos en la cara visible. Dejando cada uno fuera
-      del ajuste por turno, el mapa se desvía en ellos unos {{looB1}} ppb. En
-      el Chang'e-6, una muestra china que dejamos fuera del ajuste, el mapa se
-      desvía {{e.ce6}} ppb (unas {{s.ce6.ratio}} veces lo medido), sobre todo
-      porque el titanio visto desde la órbita es mayor que el del suelo. En el
-      Chang'e-5 dos mediciones publicadas no coinciden (3,7 y 11,2 ppb), así
-      que todavía no lo evaluamos. El rango contuvo {{cov.cal}} de
-      {{cov.calN}} lugares de alunizaje en esa prueba y no contuvo el
-      Chang'e-6: léelo como una probabilidad de más o menos 3 de 4, no como
-      una certeza. El extremo inferior del rango, {{floor}} ppb, es una
-      suposición. Por encima de 70° de latitud el mapa no muestra nada.
+      Menos de lo que sugieren los resultados de las pruebas, y lo mostramos.
+      Probamos el mapa con suelo de {{fitN}} lugares de alunizaje, todos en la
+      cara visible, frente al promedio de los suelos medidos en cada lugar.
+      Dejando cada uno fuera del ajuste por turno, el mapa se desvía en ellos
+      unos {{looB1}} ppb. En el Chang'e-6, una muestra china que dejamos fuera
+      del ajuste, el mapa se desvía {{e.ce6}} ppb. En el Chang'e-5 dos
+      mediciones publicadas no coinciden (3,7 y 11,2 ppb), así que todavía no
+      lo evaluamos. El rango contuvo los {{cov.calN}} lugares de alunizaje y
+      el Chang'e-6, pero los mapas de titanio se entrenaron con esos mismos
+      suelos, y nueve lugares no bastan para saber con qué frecuencia acierta
+      un rango. Léelo como un intervalo probable, no como una certeza. Por
+      encima de 70° de latitud el mapa no muestra nada.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best
@@ -63,8 +65,8 @@ questions:
     a: >
       En las llanuras oscuras de lava ricas en titanio, sobre todo Mare
       Tranquillitatis y Oceanus Procellarum, en la cara visible. Nuestro modelo
-      sitúa su valor central en unos {{med.proc0}} a {{med.tranq0}} ppb, con
-      unos pocos puntos por encima de 18; un modelo anterior da más de 20 ppb.
+      sitúa su valor central en unos {{med.proc0}} a {{med.tranq0}} ppb; un
+      modelo publicado anterior da más de 20 ppb.
       El único suelo medido en el oeste de Oceanus Procellarum, el del
       Chang'e-5, dio 3,7 ppb en un estudio y 11,2 ppb en otro. Nuestro mapa
       sigue solo al titanio: el único suelo de la cara oculta medido hasta

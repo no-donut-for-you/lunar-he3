@@ -12,7 +12,7 @@ Companies have already signed contracts to buy lunar helium-3 that nobody has co
 
 - **There was no open map you could check.** Before Helunar we found no public helium-3 map that is downloadable, versioned, and says how wrong it can be. The numbers that circulate are copied from paper to paper.
 - **A number without a range is a guess dressed as a fact.** Every value here comes with a low, central and high estimate, a label (measured, modelled or claimed), and a link to where it comes from.
-- **Being wrong in public is the point.** The model is tested against soil that was actually brought back from the Moon. Where it misses (Chang'e-6: measured 4.4 ppb, map about twice that), the site says so plainly, not in a footnote.
+- **Being wrong in public is the point.** The model is tested against soil that was actually brought back from the Moon. Every miss and every weak point is shown plainly, not in a footnote: LHA-1.2 read twice the measured value at Chang'e-6, and the LHA-1.3 release says that its margin over a refit rests on that one site.
 - **Predictions before results.** We register dated predictions for upcoming landing sites in a frozen file and score them when measurements arrive. The file is hashed and never edited.
 
 ## What is in it
@@ -26,13 +26,15 @@ Companies have already signed contracts to buy lunar helium-3 that nobody has co
 
 ## The model in one paragraph
 
-**LHA-1.2** (2026-12-20) estimates helium-3 from titanium dioxide mapped from orbit, because ilmenite, the titanium mineral, holds solar-wind helium well. It is calibrated on returned soil from 9 landing sites (Apollo 11, 12, 14, 15, 16, 17 and Luna 16, 20, 24) and checked against two sites never used in the fit (Chang'e-5 and Chang'e-6). The width of the range comes from leave-one-out error: 7 of 9 landing sites fall inside their range when each one is left out of the fit. Below 70 degrees latitude, in the top 3 m, the central estimate is about **449,000 t** (range 197,000 to 1,254,000 t). Above 70 degrees there is no estimate: no polar soil has ever been returned, so the poles are blank on purpose.
+**LHA-1.3** (2026-12-20) estimates helium-3 from titanium dioxide mapped from orbit, because ilmenite, the titanium mineral, holds solar-wind helium well. The titanium is the mean of two Kaguya Multiband Imager maps (Yang et al. 2023; Zhang et al. 2023). The relation He-3 = 1.21 + 1.00 x TiO2 (ppb, wt%) is fitted between sites on 63 bulk soils from 6 Apollo sites, and the map is scored against the mean of the published bulk-soil analyses at each of 9 landing sites (Apollo 11, 12, 14, 15, 16, 17 and Luna 16, 20, 24), not against the site values compiled in 2007 that earlier versions used. Leaving one site out at a time, the map is off by 0.99 ppb; at Chang'e-6, never fitted, it reads 4.82 ppb against 4.45 measured, inside its range of 1.72 to 7.92. Below 70 degrees latitude, in the top 3 m, the central estimate is about **448,000 t** (448,000 to 568,000 t across defensible relations; cell bounds sum to 172,000 and 1,014,000 t). Above 70 degrees there is no estimate: no polar soil has ever been returned, so the poles are blank on purpose.
 
-Every model change follows the same path: rules written in [`decisions/log.md`](decisions/log.md) before the test, an adversarial review, and publication only if the new version beats the old one. LHA-1.2's first candidate was held back by that review; the second passed.
+The weak points are part of the release: the gain over a refit of LHA-1.2 rests on Chang'e-6 alone, the Kaguya titanium maps were trained on the same Apollo and Luna soils (so the site tests are optimistic), and nine sites cannot show that a 90% range holds 90% of the time. See [`research/lha-1.3-release-notes.md`](research/lha-1.3-release-notes.md).
+
+Every model change follows the same path: rules written in [`decisions/log.md`](decisions/log.md) before the test, an adversarial review, and publication only if the new version beats the old one. LHA-1.2's first candidate and LHA-1.3's first candidate were both held back by that review; the amended runs passed.
 
 ## Where it is going
 
-- **LHA-1.3, towards the ceiling of what orbit can tell.** Calibration on 106 individual soil samples instead of 9 site means (first test: leave-one-site-out error from 2.49 to 1.32 ppb), a titanium map combining every public product with a bias correction at the landing stations, and narrower ranges near landing sites. Published only if it passes its pre-registered test.
+- **After LHA-1.3.** Deduplicate same-lab helium rows split across papers, a quality threshold for the titanium co-registration, a maturity term only if a held-out test supports it, and more bulk analyses for Apollo 12, 14, 15 and Luna 16, 24.
 - **Scored predictions.** As missions land and measurements are published, each registered prediction is scored in public, hit or miss.
 - **Polar estimates, only when evidence allows.** Most upcoming missions go to the south pole. We will not publish a polar number until there is data to calibrate it.
 - **Peer review.** An abstract for LPSC 2027, and direct review by the scientists whose work the model rests on.
@@ -63,7 +65,7 @@ pipeline/.venv/bin/python -m pipeline build
 
 ## Cite
 
-Use [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button). Please also cite the source datasets listed in each release README: NASA LRO (WAC, LOLA, Diviner), Lunar Prospector, Kaguya, and the Apollo, Luna and Chang'e sample papers. A Zenodo DOI is coming with release v1.2.1.
+Use [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button). Please also cite the source datasets listed in each release README: NASA LRO (WAC, LOLA, Diviner), Lunar Prospector, Kaguya (including the Yang et al. 2023 and Zhang et al. 2023 titanium maps), and the Apollo, Luna and Chang'e sample papers. A Zenodo DOI comes with release v1.3.0.
 
 ## Contribute
 

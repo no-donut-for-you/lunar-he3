@@ -29,9 +29,11 @@ questions:
     a: >
       Nossa estimativa central é de cerca de {{t.central}} toneladas nos 3
       metros superiores da Lua abaixo de 70° de latitude, numa faixa de cerca
-      de {{t.low}} a {{t.high}} toneladas; cerca de {{highland}}% disso está em
-      solo das terras altas pobre em titânio, onde depende de um ajuste com
-      {{fitN}} locais. Acima de 70° não damos estimativa. As estimativas
+      de {{t.low}} a {{t.high}} toneladas. Outras formas justas de ajustar os
+      mesmos solos dão de {{t.rangeLo}} a {{t.rangeHi}} toneladas para o
+      valor central. Cerca de {{highland}}% disso está em solo das terras
+      altas pobre em titânio, onde depende de solos de {{fitSites}} locais
+      das Apollo. Acima de 70° não damos estimativa. As estimativas
       publicadas para a Lua inteira vão de cerca de 650 mil a
       cerca de 2,5 milhões de toneladas, principalmente porque os estudos
       supõem profundidades de solo diferentes. Ele está muito espalhado: um
@@ -42,17 +44,17 @@ questions:
   - id: how-sure
     q: "Qual é o grau de certeza do mapa?"
     a: >
-      Não muito grande, e mostramos isso. Ajustamos o mapa com solo de
-      {{fitN}} locais de pouso, todos no lado visível. Deixando cada um fora
-      do ajuste por vez, o mapa erra nesses locais em cerca de {{looB1}} ppb.
-      Na Chang'e-6, uma amostra chinesa que deixamos fora do ajuste, o mapa
-      erra em {{e.ce6}} ppb (cerca de {{s.ce6.ratio}} vezes o valor medido),
-      sobretudo porque o titânio visto da órbita é maior que o do solo. Na
-      Chang'e-5, duas medições publicadas discordam (3,7 e 11,2 ppb), então
-      ainda não a avaliamos. A faixa incluiu {{cov.cal}} de {{cov.calN}}
-      locais de pouso nesse teste e não incluiu a Chang'e-6: leia como uma
-      chance de mais ou menos 3 em 4, não como uma certeza. O limite inferior
-      da faixa, {{floor}} ppb, é uma suposição. Acima de 70° de latitude, o
+      Menor do que as notas dos testes sugerem, e mostramos isso. Testamos o
+      mapa com solo de {{fitN}} locais de pouso, todos no lado visível,
+      comparando com a média dos solos medidos em cada local. Deixando cada
+      um fora do ajuste por vez, o mapa erra nesses locais em cerca de
+      {{looB1}} ppb. Na Chang'e-6, uma amostra chinesa que deixamos fora do
+      ajuste, o mapa erra em {{e.ce6}} ppb. Na Chang'e-5, duas medições
+      publicadas discordam (3,7 e 11,2 ppb), então ainda não a avaliamos. A
+      faixa incluiu todos os {{cov.calN}} locais de pouso e a Chang'e-6, mas
+      os mapas de titânio foram treinados com os mesmos solos, e nove locais
+      não mostram com que frequência uma faixa acerta. Leia a faixa como um
+      intervalo provável, não como uma certeza. Acima de 70° de latitude, o
       mapa não mostra nada.
     sources: [M1, S23, S32, S46, S49]
 
@@ -61,8 +63,8 @@ questions:
     a: >
       Nas planícies escuras de lava ricas em titânio, sobretudo o Mar da
       Tranquilidade e o Oceano das Tempestades, no lado visível. Nosso modelo
-      põe o meio delas em cerca de {{med.proc0}} a {{med.tranq0}} ppb, com
-      alguns pontos acima de 18; um modelo mais antigo dá mais de 20 ppb. O
+      põe o meio delas em cerca de {{med.proc0}} a {{med.tranq0}} ppb; um
+      modelo publicado mais antigo dá mais de 20 ppb. O
       único solo medido no oeste do Oceano das Tempestades, o da Chang'e-5,
       deu 3,7 ppb num estudo e 11,2 ppb em outro. Nosso mapa segue só o
       titânio: o único solo do lado oculto medido até agora (Chang'e-6) guarda

@@ -4,21 +4,6 @@ import katex from 'katex';
 export interface Row { tex: string; note?: string; numbered?: boolean }
 const BLOCKS: Array<{ starts: string; rows: Row[] }> = [
   {
-    starts: 'g(p) = 2 + sin',
-    rows: [
-      { tex: String.raw`g(p)=\begin{cases}2+\sin(p-f\pi)-\sin(p+f\pi) & p\le\pi(0.5-f)\\ 1+\sin(p-f\pi) & \pi(0.5-f)<p\le\pi(0.5+f)\\ 2 & p>\pi(0.5+f)\end{cases}` },
-      { tex: String.raw`F_n=\cos\lambda\,\frac{g(p)}{2}` },
-    ],
-  },
-  { starts: 'C = (1.287', rows: [{ tex: String.raw`C=\frac{(1.287+1.655\,T)\,F_n}{0.437}` }] },
-  {
-    starts: 'C_low',
-    rows: [
-      { tex: String.raw`C_{\mathrm{low}}=\max\bigl(0,\ \min(A,B,C)-1.70\bigr)`, note: 'ppb' },
-      { tex: String.raw`C_{\mathrm{high}}=\max(A,B,C)+1.70`, note: 'ppb' },
-    ],
-  },
-  {
     starts: 'I [g/m',
     rows: [
       { tex: String.raw`I=C\times10^{-9}\times\rho\times d`, note: 'g/m²' },
@@ -48,9 +33,24 @@ const INLINE: Array<[string, string]> = [
 
 export const mathml = (tex: string, display: boolean) => katex.renderToString(tex, { output: 'mathml', displayMode: display, throwOnError: false });
 
+/** Blocks whose numbers come from the model (filled from the manifest before this runs): the relation and the range. */
+function modelBlock(c: string): Row[] | undefined {
+  const rel = c.match(/^C = ([\d.]+) \+ ([\d.]+) · T$/);
+  if (rel) return [{ tex: String.raw`C=${rel[1]}+${rel[2]}\,T`, note: 'ppb' }];
+  const floor = c.match(/^s² = .*C_low = max\(([\d.]+), C - 1\.645·s\)/)?.[1];
+  if (floor) {
+    return [
+      { tex: String.raw`s^2=\tau^2+\operatorname{Var}(a+b\,T)+b^2\sigma_T^2+s_{\mathrm{struct}}^2` },
+      { tex: String.raw`C_{\mathrm{low}}=\max\bigl(${floor},\ C-1.645\,s\bigr)`, note: 'ppb' },
+      { tex: String.raw`C_{\mathrm{high}}=C+1.645\,s`, note: 'ppb' },
+    ];
+  }
+  return undefined;
+}
+
 export function blockFor(code: string): Row[] | undefined {
   const c = code.replace(/\s+/g, ' ').trim();
-  return BLOCKS.find((b) => c.startsWith(b.starts))?.rows;
+  return modelBlock(c) ?? BLOCKS.find((b) => c.startsWith(b.starts))?.rows;
 }
 
 export function inlineFor(code: string): string | undefined {

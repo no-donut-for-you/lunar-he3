@@ -26,13 +26,16 @@ export interface KeyFigure {
 
 interface Inventory { tonnesTop3m: { low: number; central: number; high: number }; shareHighland: number; medianPpb: Record<string, number> }
 interface Site { name: string; measured: number; modelled: number; low: number; high: number }
-const he3 = () => (manifest().layers.he3 ?? {}) as { inventory?: Inventory; validation?: Site[]; rangeWidenPpb?: number; fit?: { n: number; B?: { looRmse: number } } };
+interface Eval { losoRmse?: number }
+const he3 = () => (manifest().layers.he3 ?? {}) as { inventory?: Inventory; validation?: Site[]; validationLoo?: Record<string, Eval> };
 
 export const inventory = () => he3().inventory;
-/** Out-of-sample error of the central fit (B, leave-one-out RMSE), ppb. */
-export const looPpb = () => he3().fit?.B?.looRmse ?? 0;
-/** Number of landing sites the fit is tuned on. */
-export const fitSites = () => he3().fit?.n ?? 0;
+/** The published model's own leave-one-site-out test (validationLoo "<model> / 10 tests", the release gate). */
+export const modelEval = () => he3().validationLoo?.[`${String(manifest().model)} / 10 tests`];
+/** Out-of-sample error of the central map (leave one site out, RMSE over the landing sites), ppb. */
+export const looPpb = () => modelEval()?.losoRmse ?? 0;
+/** Number of landing sites the map is tested at (Apollo and Luna, each left out in turn). */
+export const fitSites = () => (he3().validation ?? []).filter((s) => !(s as { independent?: boolean }).independent).length;
 
 /** Round to 3 significant digits, never finer than a thousand (66,632 to 67,000; 1,323,902 to 1,320,000). */
 export function roundTonnes(n: number) {

@@ -108,7 +108,7 @@
     },
     "source": "Source",
     "sourceModel": "Notre estimation (modèle {model})",
-    "he3Inputs": "titane issu des cartes de la caméra de la sonde LRO de la NASA (Sato et al. 2017) et des données gamma de Lunar Prospector (Prettyman et al. 2006, NASA PDS), calé sur les échantillons de sol d’Apollo et de Luna (Slyuta 2007)",
+    "he3Inputs": "titane issu de deux cartes réalisées avec la sonde japonaise Kaguya (Yang et al. 2023, Zhang et al. 2023), testé sur l’hélium 3 moyen des sols d’Apollo et de Luna mesurés à chaque site d’alunissage",
     "sourceMore": "Notre méthode",
     "overflow": "Au-delà de {max} ppb, on dépasse notre échantillon de sol le plus riche : c’est une extrapolation.",
     "heading": "Atlas de l’hélium 3 de la Lune",
@@ -233,9 +233,9 @@
         "far": "Le titane se voit bien depuis l'orbite, mais aucun sol mesuré n'est proche."
       },
       "lp": {
-        "inside": "Il y a trop peu de titane pour la caméra en orbite, nous utilisons donc une carte plus grossière. Un échantillon de sol mesuré se trouve dans ce lieu.",
-        "near": "Il y a trop peu de titane pour la caméra en orbite, nous utilisons donc une carte plus grossière. Le sol mesuré le plus proche, {name}, est à {km} km.",
-        "far": "Il y a trop peu de titane pour la caméra en orbite, nous utilisons donc une carte plus grossière, et aucun sol mesuré n'est proche."
+        "inside": "Ici, les cartes principales du titane n’ont pas de données : nous utilisons donc un mélange de cartes plus grossières. Un échantillon de sol mesuré se trouve dans ce lieu.",
+        "near": "Ici, les cartes principales du titane n’ont pas de données : nous utilisons donc un mélange de cartes plus grossières. Le sol mesuré le plus proche, {name}, est à {km} km.",
+        "far": "Ici, les cartes principales du titane n’ont pas de données : nous utilisons donc un mélange de cartes plus grossières, et aucun sol mesuré n’est proche."
       }
     },
     "and": "{a} et {b}",
@@ -262,7 +262,7 @@
       "planned": "{name} prévoit de se poser ici",
       "soil": "Sol rapporté sur Terre : {v} ppb mesurés",
       "lro": "LRO commence la cartographie",
-      "lroSub": "Le titane vu depuis l'orbite, utilisé par notre carte",
+      "lroSub": "Altitude, pente et roches vues depuis l’orbite, utilisées par notre carte",
       "model": "Helunar {model}",
       "modelSub": "Central {c} ppb, fourchette de {low} à {high}"
     },
@@ -539,8 +539,8 @@
       "no": "Non, contrôle indépendant",
       "two": "{a} ({sa}) et {b} ({sb})",
       "plainLabel": "En clair :",
-      "plain": "en excluant tour à tour chaque site de l’ajustement, la carte s’écarte d’environ {loo} ppb aux sites d’alunissage, et la fourchette en a contenu {{cov.cal}} sur {{cov.calN}}, soit environ 3 chances sur 4. À Chang'e-6, le seul nouveau site que nous pouvons évaluer, la carte indique environ {ratio} fois la valeur mesurée. Chang'e-5 n’est pas évalué tant que ses deux études divergent.",
-      "short": "Chaque site d’atterrissage laissé de côté à tour de rôle, la carte s’en écarte d’environ {loo} ppb. La fourchette a contenu la valeur mesurée pour {{cov.cal}} sur {{cov.calN}} : environ 3 chances sur 4, pas une certitude."
+      "plain": "en excluant tour à tour chaque site de l’ajustement, la carte s’écarte d’environ {loo} ppb aux sites d’alunissage, et la fourchette les a tous contenus ({{cov.calN}}), même si neuf sites ne peuvent pas montrer à quelle fréquence une fourchette tient. À Chang'e-6, le seul nouveau site que nous pouvons évaluer, la carte indique environ {ratio} fois la valeur mesurée. Chang'e-5 n’est pas évalué tant que ses deux études divergent.",
+      "short": "Chaque site d’alunissage laissé de côté à tour de rôle, la carte s’en écarte d’environ {loo} ppb. La fourchette les a tous contenus ({{cov.calN}}), mais neuf sites ne peuvent pas montrer à quelle fréquence une fourchette tient."
     },
     "next": {
       "method": {
@@ -629,7 +629,7 @@
     "aristarchus": {
       "name": "Plateau d’Aristarque",
       "iau": "Aristarchus",
-      "blurb": "L’un des points les plus brillants de la Lune, un cratère récent sur un terrain volcanique. La carte y indique environ {{place.aristarchus}} ppb, mais c’est sans doute trop : une grande partie du titane se trouve dans du verre volcanique, qui retient mal l’hélium, et les éjectas clairs et récents ont eu peu de temps pour en accumuler. La carte du titane ne fait pas la différence."
+      "blurb": "L’un des points les plus brillants de la Lune, un cratère récent sur un terrain volcanique. La carte y indique environ {{place.aristarchus}} ppb, et même cela est peut-être trop : une grande partie du titane se trouve dans du verre volcanique, qui retient mal l’hélium, et les éjectas clairs et récents ont eu peu de temps pour en accumuler. La carte du titane ne fait pas la différence."
     },
     "tycho": {
       "name": "Cratère Tycho",
@@ -659,42 +659,42 @@
     "apollo12": {
       "name": "Site d’alunissage d’Apollo 12",
       "iau": "Oceanus Procellarum",
-      "blurb": "Le deuxième alunissage habité, sur une plaine sombre de lave. Son sol est l’un des neuf qui servent à caler la carte."
+      "blurb": "Le deuxième alunissage habité, sur une plaine sombre de lave. Son sol est l’un des neuf sur lesquels la carte est testée."
     },
     "apollo14": {
       "name": "Site d’alunissage d’Apollo 14",
       "iau": "hautes terres de Fra Mauro",
-      "blurb": "Terrain vallonné de débris anciens projetés par l’impact d’Imbrium. L’un des neuf sols qui servent à caler la carte."
+      "blurb": "Terrain vallonné de débris anciens projetés par l’impact d’Imbrium. L’un des neuf sols sur lesquels la carte est testée."
     },
     "apollo15": {
       "name": "Site d’alunissage d’Apollo 15",
       "iau": "Hadley Rille",
-      "blurb": "Au pied des Apennins, près d’un chenal de lave sinueux. L’un des neuf sols qui servent à caler la carte."
+      "blurb": "Au pied des Apennins, près d’un chenal de lave sinueux. L’un des neuf sols sur lesquels la carte est testée."
     },
     "apollo16": {
       "name": "Site d’alunissage d’Apollo 16",
       "iau": "hautes terres de Descartes",
-      "blurb": "Le seul alunissage Apollo dans les hautes terres claires. Des neuf sols qui servent à caler la carte, c’est celui qui contient le moins d’hélium 3."
+      "blurb": "Le seul alunissage Apollo dans les hautes terres claires. Des neuf sols sur lesquels la carte est testée, c’est celui qui contient le moins d’hélium 3."
     },
     "luna16": {
       "name": "Site d’alunissage de Luna 16",
       "iau": "Mare Fecunditatis",
-      "blurb": "Un robot a rapporté du sol de cette plaine de lave en 1970. L’un des neuf sols qui servent à caler la carte."
+      "blurb": "Un robot a rapporté du sol de cette plaine de lave en 1970. L’un des neuf sols sur lesquels la carte est testée."
     },
     "luna20": {
       "name": "Site d’alunissage de Luna 20",
       "iau": "hautes terres d’Apollonius",
-      "blurb": "Un robot a rapporté d’ici du sol des hautes terres en 1972. L’un des neuf sols qui servent à caler la carte."
+      "blurb": "Un robot a rapporté d’ici du sol des hautes terres en 1972. L’un des neuf sols sur lesquels la carte est testée."
     },
     "luna24": {
       "name": "Site d’alunissage de Luna 24",
       "iau": "Mare Crisium",
-      "blurb": "Le dernier retour d’échantillons soviétique, en 1976. L’un des neuf sols qui servent à caler la carte."
+      "blurb": "Le dernier retour d’échantillons soviétique, en 1976. L’un des neuf sols sur lesquels la carte est testée."
     },
     "change6": {
       "name": "Site d’alunissage de Chang'e-6",
       "iau": "bassin Apollo",
-      "blurb": "Le premier sol de la face cachée, prélevé en 2024. La carte n’a pas été calée sur lui et donne environ {{s.ce6.ratio}} fois l’hélium 3 mesuré."
+      "blurb": "Le premier sol de la face cachée, prélevé en 2024. La carte n’a pas été ajustée sur lui et y indique {{s.ce6.c}} ppb, pour {{s.ce6.m}} ppb mesurés."
     },
     "reinergamma": {
       "name": "Reiner Gamma (alunissage prévu d’IM-3)",
@@ -733,7 +733,7 @@
     "contactBody": "Corrections, données et collaborations de recherche sont les bienvenues.",
     "whoBody": "Helunar ne dépend ni d’une agence spatiale, ni d’une université, ni d’une entreprise. La méthode, les données et le code sont publics : chacun peut vérifier chaque chiffre.",
     "changes": "Historique des versions",
-    "changesBody": "Le modèle {{model}} ({{modelDate}}) suit le titane seul : la version qui donnait aussi plus de vent solaire à la face cachée, la carte centrale de {{prevModel}}, est conservée comme alternative, car le seul sol de la face cachée mesuré à ce jour ne la confirme pas. Le bas de la fourchette s’arrête désormais à {{floor}} ppb, une hypothèse que nous affichons, et toutes les couches d’hélium 3 sont vides au-delà de 70° de latitude. {{prevModel}} ({{prevDate}}) reste téléchargeable sans modification.",
+    "changesBody": "Le modèle {{model}} ({{modelDate}}) est testé sur la moyenne des sols mesurés à chaque site d’alunissage, et non sur des valeurs compilées en 2007, trop élevées à la plupart des sites Apollo. Son titane vient de deux cartes de la sonde Kaguya, et sa relation avec le titane est ajustée entre sites. Les valeurs des mers sont plus basses, le total reste à peu près le même ({{t.central}} tonnes, de {{t.rangeLo}} à {{t.rangeHi}} selon les relations défendables), et la fourchette à Chang'e-6 contient désormais la mesure. {{prevModel}} ({{prevDate}}) et la version précédente restent téléchargeables sans modification.",
     "changesLink": "Historique complet et téléchargements",
     "maker": {
       "title": "Réalisé par {name}",
@@ -813,7 +813,7 @@
     },
     "machine": "Machine",
     "process": "Procédé",
-    "notValidated": "Non validé. À Chang’e-6, laissé hors du calage, la carte indique environ {{s.ce6.ratio}} fois l’hélium 3 mesuré. Chang’e-5 n’est pas évalué : ses deux mesures publiées divergent (3,7 et 11,2 ppb).",
+    "notValidated": "Non validé. Aucune mesure n’a testé ce classement. À Chang’e-6, laissé hors de l’ajustement, la carte indique {{s.ce6.c}} ppb pour {{s.ce6.m}} ppb mesurés. Chang’e-5 n’est pas évalué : ses deux mesures publiées divergent (3,7 et 11,2 ppb).",
     "unconstrained": "Pas d’estimation d’hélium 3 ici (au-delà de 70° de latitude), donc pas de score de prospection hélium 3.",
     "inputs": "Le terrain utilise la pente et la couverture rocheuse mesurées depuis l’orbite. L’épaisseur du sol ne pèse pas : le régolithe modélisé fait au moins 2,5 m partout, il ne distingue donc pas les lieux."
   },
@@ -851,7 +851,7 @@
       "he3": "Hélium 3, estimation centrale ({{model}})",
       "he3_low": "Hélium 3, bas de la fourchette",
       "he3_high": "Hélium 3, haut de la fourchette",
-      "he3_quality": "Qualité de l’entrée hélium 3 (0 titane de la caméra, 1 titane de Lunar Prospector)",
+      "he3_quality": "Qualité de l’entrée hélium 3 (0 titane Kaguya, 1 mélange de titane entre 65° et 70°)",
       "tio2": "Dioxyde de titane",
       "feo": "Oxyde de fer",
       "omat": "Maturité du sol (indice de maturité optique)",
@@ -861,7 +861,7 @@
       "temp_min": "Température minimale de nuit",
       "illumination": "Part du temps au soleil (pôles)",
       "psr": "Régions d’ombre permanente (pôles)",
-      "he3_alt_a": "Hélium 3, version alternative avec l’exposition au vent solaire (la carte centrale de {{prevModel}})",
+      "he3_alt_a": "Hélium 3, alternative déclarée (relation avec le titane ajustée à l’intérieur des sites)",
       "rocks": "Couverture rocheuse (roches d’environ 1 m et plus)",
       "workable10": "Part du terrain à 10° de pente ou moins",
       "workable5": "Part du terrain à 5° de pente ou moins",
@@ -871,17 +871,19 @@
       "he3_fine": "Hélium 3, estimation centrale, détail de la face visible",
       "he3_fine_low": "Hélium 3, bas de la fourchette, détail de la face visible",
       "he3_fine_high": "Hélium 3, haut de la fourchette, détail de la face visible",
-      "he3_fine_quality": "Qualité de l’entrée hélium 3, détail de la face visible (0 titane de la caméra, 1 titane de Lunar Prospector)",
-      "sites": "Chaque sol où l’hélium 3 a été mesuré, avec sources, valeurs de la carte et résultats des tests"
+      "he3_fine_quality": "Qualité de l’entrée hélium 3, détail de la face visible (0 titane Kaguya, 1 mélange de titane)",
+      "sites": "Chaque sol où l’hélium 3 a été mesuré, avec sources, valeurs de la carte et résultats des tests",
+      "he3_sigma": "Hélium 3, incertitude à un sigma de l’estimation centrale",
+      "he3_fine_sigma": "Hélium 3, incertitude à un sigma, détail de la face visible"
     },
     "ldDescription": "Estimation ouverte de l’hélium 3 dans le sol lunaire (modèle {{model}}), avec sa fourchette basse et haute, une version alternative, la qualité de l’entrée, les couches de titane, fer, maturité, altitude, pente, température et ensoleillement qu’elle utilise, et des couches de terrain (roches, terrain plat, pente médiane, épaisseur du sol), en Cloud Optimized GeoTIFF globaux à 0,25°, ainsi qu’une carte de l’hélium 3 de la face visible à 400 m et un tableau des sites mesurés, avec sommes de contrôle. Les couches d’hélium 3 sont vides au-delà de 70° de latitude.",
-    "previousTitle": "Version précédente",
-    "previous": "{{prevModel}} ({{prevDate}}) reste disponible ici sans modification, avec ses propres sommes de contrôle, pour que les travaux qui la citent restent vérifiables.",
-    "previousZip": "Télécharger {{prevModel}} ({size})",
+    "previousTitle": "Versions précédentes",
+    "previous": "Les versions antérieures restent disponibles ici sans modification, avec leurs propres sommes de contrôle, pour que les travaux qui les citent restent vérifiables.",
+    "previousZip": "Télécharger {id} ({size})",
     "fineTitle": "Détail de la face visible, environ 400 m",
     "fineLead": "Le même modèle sur un titane plus fin, de 60° S à 60° N et de 90° O à 90° E, en Cloud Optimized GeoTIFF. Trop volumineux pour le zip, chaque fichier se télécharge à part. L’incertitude est la même que sur la carte à 0,25°.",
     "sitesTitle": "Sites mesurés (CSV)",
-    "sitesLead": "Une ligne par sol où l’hélium 3 a été mesuré : la valeur publiée et sa source, la carte au point d’alunissage et dans sa cellule de 0,25°, la prévision leave-one-out et le résultat. Chang'e-5 a une seule ligne avec ses deux valeurs publiées et n’est pas évalué.",
+    "sitesLead": "Une ligne par site où l’hélium 3 a été mesuré : la moyenne des sols bruts qui sert de référence, son incertitude et sa source, l’ancienne valeur compilée, la carte sur les stations de prélèvement et dans sa cellule de 0,25°, la prévision en excluant le site et le résultat, et l’écart de {{prevModel}}. Chang'e-5 a une seule ligne avec ses deux valeurs publiées et n’est pas évalué.",
     "everything": "Tout, version {id}",
     "zipShort": "{n} grilles GeoTIFF, sites.csv, manifeste, fichier de citation et journal des modifications · {size}",
     "zipCta": "Télécharger le zip",
@@ -905,7 +907,7 @@
     "orbit": "Mesuré depuis l’orbite"
   },
   "range": {
-    "meaning": "Lors d’un test honnête, la fourchette a contenu {{cov.cal}} des {{cov.calN}} sites d’alunissage mesurés : lisez-la comme environ 3 chances sur 4, pas comme une certitude.",
+    "meaning": "Lors d’un test honnête, la fourchette a contenu les {{cov.calN}} sites d’alunissage mesurés, mais neuf sites ne peuvent pas montrer à quelle fréquence une fourchette tient : lisez-la comme un intervalle probable, pas comme une certitude.",
     "lowV": "{v} bas",
     "highV": "{v} haut"
   },
@@ -964,15 +966,15 @@
       "technical": "Technique"
     },
     "short": {
-      "cluesBody": "Le titane vu depuis l’orbite. L’exposition au vent solaire n’est gardée que dans une version alternative",
+      "cluesBody": "Le titane vu depuis l’orbite par la sonde japonaise Kaguya",
       "sites": "{n} sites",
-      "sitesBody": "Sols d’Apollo et de Luna utilisés pour le calage, tous sur la face visible",
+      "sitesBody": "Sols d’Apollo et de Luna qui servent à la tester, tous sur la face visible",
       "error": "environ {n} ppb",
       "errorBody": "écart typique sur un site d’alunissage laissé hors de l’ajustement ({{e.ce6}} ppb à Chang'e-6, le seul nouveau site). Aucune affirmation au-delà de {lat}° de latitude",
       "clue1": "1 indice"
     },
     "chart": {
-      "fit": "R² {r2} · erreur leave-one-out {loo} ppb"
+      "fit": "Erreur en excluant un site {loo} ppb"
     },
     "toTechnical": "Lire la description technique",
     "sectionNav": "Section précédente et suivante",
@@ -1023,9 +1025,9 @@
     "hubLead": "Chaque sol rapporté face à la carte, et des prévisions datées pour les prochaines missions.",
     "marketLink": "Notre prévision datée pour cette mission",
     "returnedTitle": "Sols rapportés : prévu et mesuré",
-    "returnedLead": "Pour les neuf sols qui servent à caler la carte, chaque prévision vient d’un ajustement sur les huit autres (validation croisée en laissant un site de côté). Chang'e-5 et Chang'e-6 ne font pas partie de l’ajustement ; ils n’ont servi qu’au choix du plancher de la fourchette (méthodologie, section 2).",
-    "summary": "{loo} sur {looN} sites d’alunissage dans la fourchette (leave-one-out), soit environ {{cov.calPct}} %. Chang'e-6 dehors. Chang'e-5 non évalué. Erreur en laissant un site de côté : {rmse} ppb.",
-    "rangeNote": "Chaque site laissé de côté reçoit la fourchette d’un ajustement sur les huit autres, largeurs comprises : le même test qui a décidé du modèle {model}. Erreur leave-one-out de l’estimation centrale : {rmse} ppb.",
+    "returnedLead": "Pour les neuf sols sur lesquels la carte est testée, chaque prévision vient d’un ajustement fait sans ce site (exclusion d’un site). La valeur mesurée est la moyenne des sols bruts mesurés sur le site. Chang'e-5 et Chang'e-6 ne font pas partie de l’ajustement.",
+    "summary": "{loo} sur {looN} sites d’alunissage dans la fourchette (exclusion d’un site). Chang'e-6 dedans. Chang'e-5 non évalué. Erreur en excluant un site : {rmse} ppb.",
+    "rangeNote": "Chaque site laissé de côté reçoit la fourchette d’un ajustement fait sans lui, largeurs réajustées comprises : le même test qui a décidé du modèle {model}. Erreur de l’estimation centrale en excluant un site : {rmse} ppb.",
     "registeredTitle": "Enregistrées le {date}, modèle {model}",
     "registeredLead": "Nos valeurs pour les prochaines missions, fixées avant l’alunissage. Elles ne seront jamais modifiées, seulement évaluées quand le sol de la zone sera mesuré. Un nouveau modèle ajoute des entrées ; il ne remplace jamais celles-ci.",
     "col": {
@@ -1040,7 +1042,8 @@
       "measures": "Mesure l’hélium 3 ?",
       "score": "Mode d’évaluation",
       "source": "Sources",
-      "now": "{model} aujourd’hui"
+      "now": "{model} aujourd’hui",
+      "prev": "{model}, carte précédente"
     },
     "test": {
       "loo": "Laissé hors de l’ajustement",
@@ -1086,7 +1089,7 @@
       "notCounts": "Ce qui ne compte pas : les estimations tirées de caméras ou de spectres (elles lisent le titane et l’âge du sol, les indices mêmes de la carte) et toute valeur tirée d’une carte ou d’un modèle.",
       "value": "Quelle valeur mesurée : la moyenne de toutes les analyses publiées du sol brut du site. Si deux valeurs publiées du même site divergent, l’une dans la fourchette et l’autre dehors, l’entrée n’est pas évaluée tant qu’une nouvelle mesure n’a pas tranché. C’est la règle que nous appliquons à Chang'e-5.",
       "result": "Le résultat : dedans si la valeur mesurée se situe entre les valeurs basse et haute figées, bornes comprises ; sinon dehors. Nous donnons aussi l’erreur, soit la valeur mesurée moins la valeur centrale figée. Une fourchette qui ne fait que chevaucher une dispersion mesurée ne compte pas comme un succès.",
-      "frozen": "Seules les valeurs figées de {frozen} sont évaluées. La valeur de la carte actuelle figure à côté pour comparaison et n’est jamais évaluée.",
+      "frozen": "Seules les valeurs figées de {frozen} sont évaluées. Les valeurs des cartes actuelle et précédente figurent à côté pour comparaison et ne sont jamais évaluées.",
       "laterSite": "Entrées sans zone d’alunissage publique : dès que la zone est publiée, et avant toute mesure qui en provient, nous calculons la moyenne {frozen} sur un cercle de 30 km à partir des fichiers figés de {frozen} (sommes de contrôle sur la page des données) et l’ajoutons avec sa date. Seule cette valeur est évaluée. Une valeur ajoutée après une mesure n’est jamais évaluée.",
       "timing": "Nous ajoutons chaque évaluation dans les 30 jours qui suivent la découverte de la publication, avec sa date et sa source. Les erreurs restent sur cette page.",
       "proof": "Preuve que les valeurs sont figées : la somme de contrôle SHA-256 du fichier figé figure ci-dessous. Un horodatage externe et un DOI seront ajoutés."
@@ -1106,7 +1109,7 @@
     "open": "Ouvrir dans l’atlas",
     "measuredTitle": "Mesuré dans le sol rapporté",
     "twoStudies": "Deux études publiées du même sol ne concordent pas.",
-    "testLoo": "Laissé hors de l’ajustement, la carte prévoit {c} ppb au point d’alunissage ({low} à {high}) ; mesuré {m} ppb : {result}.",
+    "testLoo": "Laissé hors de l’ajustement, la carte prévoit {c} ppb sur les stations de prélèvement ({low} à {high}) ; mesuré {m} ppb : {result}.",
     "testInd": "Hors de l’ajustement, la carte indique {c} ppb au point d’alunissage ({low} à {high}) ; mesuré {m} ppb : {result}.",
     "inside": "dans la fourchette",
     "outside": "hors de la fourchette",
@@ -1124,7 +1127,7 @@
     "citeNone": "{work}, modèle {model} (version {version}). {name} : pas d’estimation d’hélium 3 au-delà de 70° de latitude. DOI : {doi}. {url} (consulté le {date}).",
     "doiPending": "pas encore attribué",
     "notScored": "non évalué, car les deux valeurs publiées divergent",
-    "pointNote": "Le test utilise la carte au point d’alunissage, comme pour chaque site du tableau, et non la moyenne de zone affichée dans le premier encadré.",
+    "pointNote": "Le test utilise la carte sur les stations où le sol a été prélevé (au point d’atterrissage pour Luna et Chang'e), comme pour chaque site du tableau, et non la moyenne de zone affichée dans le premier encadré.",
     "data": "Données de ce lieu",
     "scientists": "Pour les scientifiques",
     "mapCaption": "Estimation de l’hélium 3 autour de {name}"

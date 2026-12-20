@@ -108,7 +108,7 @@
     },
     "source": "Quelle",
     "sourceModel": "Unsere Schätzung (Modell {model})",
-    "he3Inputs": "Titan aus Kamerakarten der NASA-Sonde LRO (Sato et al. 2017) und Gammastrahlendaten von Lunar Prospector (Prettyman et al. 2006, NASA PDS), kalibriert an Bodenproben von Apollo und Luna (Slyuta 2007)",
+    "he3Inputs": "Titan aus zwei Karten, die mit der japanischen Sonde Kaguya erstellt wurden (Yang et al. 2023, Zhang et al. 2023), geprüft am mittleren Helium-3 der Böden von Apollo und Luna, die an jeder Landestelle gemessen wurden",
     "sourceMore": "Zur Methode",
     "overflow": "Über {max} ppb liegt jenseits unserer reichsten Bodenprobe: Extrapolation.",
     "heading": "Helium-3-Atlas des Mondes",
@@ -233,9 +233,9 @@
         "far": "Titan ist aus dem Orbit gut zu sehen, aber kein gemessener Boden liegt in der Nähe."
       },
       "lp": {
-        "inside": "Für die Orbitkamera ist hier zu wenig Titan, daher nutzen wir eine gröbere Karte. Eine gemessene Bodenprobe liegt in diesem Ort.",
-        "near": "Für die Orbitkamera ist hier zu wenig Titan, daher nutzen wir eine gröbere Karte. Der nächste gemessene Boden, {name}, ist {km} km entfernt.",
-        "far": "Für die Orbitkamera ist hier zu wenig Titan, daher nutzen wir eine gröbere Karte, und kein gemessener Boden liegt in der Nähe."
+        "inside": "Hier haben die wichtigsten Titankarten keine Daten, daher nutzen wir eine Mischung gröberer Karten. Eine gemessene Bodenprobe liegt in diesem Ort.",
+        "near": "Hier haben die wichtigsten Titankarten keine Daten, daher nutzen wir eine Mischung gröberer Karten. Der nächste gemessene Boden, {name}, ist {km} km entfernt.",
+        "far": "Hier haben die wichtigsten Titankarten keine Daten, daher nutzen wir eine Mischung gröberer Karten, und kein gemessener Boden liegt in der Nähe."
       }
     },
     "and": "{a} und {b}",
@@ -262,7 +262,7 @@
       "planned": "{name} plant, hier zu landen",
       "soil": "Boden zur Erde gebracht: {v} ppb gemessen",
       "lro": "LRO beginnt zu kartieren",
-      "lroSub": "Titan aus dem Orbit, genutzt von unserer Karte",
+      "lroSub": "Höhe, Hangneigung und Gestein aus der Umlaufbahn, genutzt von unserer Karte",
       "model": "Helunar {model}",
       "modelSub": "Zentral {c} ppb, Spanne {low} bis {high}"
     },
@@ -539,8 +539,8 @@
       "no": "Nein, unabhängige Prüfung",
       "two": "{a} ({sa}) und {b} ({sb})",
       "plainLabel": "Einfach gesagt:",
-      "plain": "Der Reihe nach aus der Anpassung herausgenommen, liegt die Karte an den Landestellen um etwa {loo} ppb daneben, und die Spanne enthielt {{cov.cal}} von {{cov.calN}}, eine Wahrscheinlichkeit von etwa drei Vierteln. Bei Chang'e-6, dem einzigen neuen Ort, den wir bewerten können, zeigt die Karte etwa das {ratio}-Fache des Messwerts. Chang'e-5 wird nicht bewertet, solange sich seine beiden Studien widersprechen.",
-      "short": "Lässt man jede Landestelle einmal aus der Anpassung weg, liegt die Karte dort um etwa {loo} ppb daneben. Der Bereich traf bei {{cov.cal}} von {{cov.calN}}: etwa 3 zu 4, keine Gewissheit."
+      "plain": "Der Reihe nach aus der Anpassung herausgenommen, liegt die Karte an den Landestellen um etwa {loo} ppb daneben, und die Spanne enthielt alle {{cov.calN}}, doch neun Stellen können nicht zeigen, wie oft eine Spanne zutrifft. Bei Chang'e-6, dem einzigen neuen Ort, den wir bewerten können, zeigt die Karte etwa das {ratio}-Fache des Messwerts. Chang'e-5 wird nicht bewertet, solange sich seine beiden Studien widersprechen.",
+      "short": "Lässt man jede Landestelle einmal aus der Anpassung weg, liegt die Karte dort um etwa {loo} ppb daneben. Die Spanne enthielt alle {{cov.calN}}, aber neun Stellen können nicht zeigen, wie oft eine Spanne zutrifft."
     },
     "next": {
       "method": {
@@ -629,7 +629,7 @@
     "aristarchus": {
       "name": "Aristarchus-Plateau",
       "iau": "Aristarchus",
-      "blurb": "Eine der hellsten Stellen des Mondes, ein frischer Krater auf vulkanischem Grund. Die Karte zeigt hier etwa {{place.aristarchus}} ppb, doch das ist wahrscheinlich zu hoch: Ein großer Teil des Titans steckt in vulkanischem Glas, das Helium schlecht hält, und der helle, frische Auswurf hatte kaum Zeit, welches zu sammeln. Die Titankarte kann das nicht unterscheiden."
+      "blurb": "Eine der hellsten Stellen des Mondes, ein frischer Krater auf vulkanischem Grund. Die Karte zeigt hier etwa {{place.aristarchus}} ppb, und selbst das könnte zu hoch sein: Ein großer Teil des Titans steckt in vulkanischem Glas, das Helium schlecht hält, und der helle, frische Auswurf hatte kaum Zeit, welches zu sammeln. Die Titankarte kann das nicht unterscheiden."
     },
     "tycho": {
       "name": "Krater Tycho",
@@ -659,42 +659,42 @@
     "apollo12": {
       "name": "Landestelle von Apollo 12",
       "iau": "Oceanus Procellarum",
-      "blurb": "Die zweite bemannte Landung, auf einer dunklen Lavaebene. Ihr Boden gehört zu den neun, auf die die Karte abgestimmt ist."
+      "blurb": "Die zweite bemannte Landung, auf einer dunklen Lavaebene. Ihr Boden gehört zu den neun, an denen die Karte geprüft wird."
     },
     "apollo14": {
       "name": "Landestelle von Apollo 14",
       "iau": "Fra-Mauro-Hochland",
-      "blurb": "Hügeliges Gelände aus altem Auswurf des Imbrium-Einschlags. Einer der neun Böden, auf die die Karte abgestimmt ist."
+      "blurb": "Hügeliges Gelände aus altem Auswurf des Imbrium-Einschlags. Einer der neun Böden, an denen die Karte geprüft wird."
     },
     "apollo15": {
       "name": "Landestelle von Apollo 15",
       "iau": "Hadley Rille",
-      "blurb": "Am Fuß der Apenninen, neben einer gewundenen Lavarinne. Einer der neun Böden, auf die die Karte abgestimmt ist."
+      "blurb": "Am Fuß der Apenninen, neben einer gewundenen Lavarinne. Einer der neun Böden, an denen die Karte geprüft wird."
     },
     "apollo16": {
       "name": "Landestelle von Apollo 16",
       "iau": "Descartes-Hochland",
-      "blurb": "Die einzige Apollo-Landung im hellen Hochland. Von den neun Böden, auf die die Karte abgestimmt ist, enthält dieser am wenigsten Helium-3."
+      "blurb": "Die einzige Apollo-Landung im hellen Hochland. Von den neun Böden, an denen die Karte geprüft wird, enthält dieser am wenigsten Helium-3."
     },
     "luna16": {
       "name": "Landestelle von Luna 16",
       "iau": "Mare Fecunditatis",
-      "blurb": "Ein Roboter brachte 1970 Boden von dieser Lavaebene zur Erde. Einer der neun Böden, auf die die Karte abgestimmt ist."
+      "blurb": "Ein Roboter brachte 1970 Boden von dieser Lavaebene zur Erde. Einer der neun Böden, an denen die Karte geprüft wird."
     },
     "luna20": {
       "name": "Landestelle von Luna 20",
       "iau": "Apollonius-Hochland",
-      "blurb": "Ein Roboter brachte 1972 Hochlandboden von hier zur Erde. Einer der neun Böden, auf die die Karte abgestimmt ist."
+      "blurb": "Ein Roboter brachte 1972 Hochlandboden von hier zur Erde. Einer der neun Böden, an denen die Karte geprüft wird."
     },
     "luna24": {
       "name": "Landestelle von Luna 24",
       "iau": "Mare Crisium",
-      "blurb": "Die letzte sowjetische Probenrückführung, 1976. Einer der neun Böden, auf die die Karte abgestimmt ist."
+      "blurb": "Die letzte sowjetische Probenrückführung, 1976. Einer der neun Böden, an denen die Karte geprüft wird."
     },
     "change6": {
       "name": "Landestelle von Chang'e-6",
       "iau": "Apollo-Becken",
-      "blurb": "Der erste Boden von der Rückseite, 2024 gesammelt. Die Karte ist nicht darauf abgestimmt und zeigt etwa das {{s.ce6.ratio}}-Fache des gemessenen Helium-3."
+      "blurb": "Der erste Boden von der Rückseite, 2024 gesammelt. Die Karte wurde nicht daran angepasst und zeigt dort {{s.ce6.c}} ppb, gegenüber {{s.ce6.m}} ppb gemessen."
     },
     "reinergamma": {
       "name": "Reiner Gamma (geplante Landung von IM-3)",
@@ -733,7 +733,7 @@
     "contactBody": "Korrekturen, Daten und Forschungskooperationen sind willkommen.",
     "whoBody": "Helunar wird weder von einer Raumfahrtagentur noch von einer Universität oder einem Unternehmen betrieben. Methode, Daten und Code sind öffentlich, sodass jede Zahl überprüfbar ist.",
     "changes": "Änderungen",
-    "changesBody": "Modell {{model}} ({{modelDate}}) folgt allein dem Titan: Die Version, die der Rückseite zusätzlich mehr Sonnenwind gab, die zentrale Karte von {{prevModel}}, bleibt als Alternative erhalten, weil der bisher einzige gemessene Boden der Rückseite sie nicht stützt. Das untere Ende der Spanne endet jetzt bei {{floor}} ppb, einer Annahme, die wir offenlegen, und jede Helium-3-Ebene ist oberhalb von 70° Breite leer. {{prevModel}} ({{prevDate}}) bleibt unverändert herunterladbar.",
+    "changesBody": "Modell {{model}} ({{modelDate}}) wird am Mittelwert der an jeder Landestelle gemessenen Böden geprüft, nicht an 2007 zusammengestellten Werten, die an den meisten Apollo-Stellen zu hoch waren. Sein Titan stammt aus zwei Karten der Sonde Kaguya, und seine Titanbeziehung ist zwischen Stellen angepasst. Die Werte der Maria sind niedriger, die Gesamtmenge bleibt etwa gleich ({{t.central}} Tonnen, {{t.rangeLo}} bis {{t.rangeHi}} über faire Beziehungen hinweg), und die Spanne bei Chang'e-6 enthält jetzt die Messung. {{prevModel}} ({{prevDate}}) und die Version davor bleiben unverändert herunterladbar.",
     "changesLink": "Alle Änderungen und Downloads",
     "maker": {
       "title": "Gemacht von {name}",
@@ -813,7 +813,7 @@
     },
     "machine": "Maschine",
     "process": "Verfahren",
-    "notValidated": "Nicht validiert. Bei Chang’e-6, das nicht in die Anpassung einging, zeigt die Karte etwa das {{s.ce6.ratio}}-Fache des gemessenen Helium-3. Chang’e-5 wird nicht bewertet: Seine beiden veröffentlichten Messungen widersprechen sich (3,7 und 11,2 ppb).",
+    "notValidated": "Nicht validiert. Keine Messung hat die Rangfolge geprüft. Bei Chang’e-6, das nicht in die Anpassung einging, zeigt die Karte {{s.ce6.c}} ppb gegenüber {{s.ce6.m}} ppb gemessen. Chang’e-5 wird nicht bewertet: Seine beiden veröffentlichten Messungen widersprechen sich (3,7 und 11,2 ppb).",
     "unconstrained": "Hier gibt es keine Helium-3-Schätzung (oberhalb von 70° Breite), daher keinen Helium-3-Prospektionswert.",
     "inputs": "Gelände nutzt Hangneigung und Gesteinsbedeckung, aus der Umlaufbahn gemessen. Die Bodentiefe hat kein Gewicht: Der modellierte Regolith ist überall mindestens 2,5 m dick und unterscheidet daher keine Orte."
   },
@@ -851,7 +851,7 @@
       "he3": "Helium-3, zentrale Schätzung ({{model}})",
       "he3_low": "Helium-3, unteres Ende der Spanne",
       "he3_high": "Helium-3, oberes Ende der Spanne",
-      "he3_quality": "Eingangsqualität Helium-3 (0 Titan aus Kamera, 1 Titan aus Lunar Prospector)",
+      "he3_quality": "Eingangsqualität Helium-3 (0 Titan von Kaguya, 1 Titanmischung zwischen 65° und 70°)",
       "tio2": "Titandioxid",
       "feo": "Eisenoxid",
       "omat": "Bodenreife (optischer Reifeindex)",
@@ -861,7 +861,7 @@
       "temp_min": "Nachttiefsttemperatur",
       "illumination": "Anteil der Zeit im Sonnenlicht (Pole)",
       "psr": "Dauerhaft beschattete Regionen (Pole)",
-      "he3_alt_a": "Helium-3, alternative Version mit Sonnenwindexposition (die zentrale Karte von {{prevModel}})",
+      "he3_alt_a": "Helium-3, erklärte Alternative (Titanbeziehung innerhalb der Stellen angepasst)",
       "rocks": "Gesteinsbedeckung (Blöcke ab etwa 1 m)",
       "workable10": "Anteil des Geländes mit höchstens 10° Hangneigung",
       "workable5": "Anteil des Geländes mit höchstens 5° Hangneigung",
@@ -871,17 +871,19 @@
       "he3_fine": "Helium-3, zentrale Schätzung, Detail der Vorderseite",
       "he3_fine_low": "Helium-3, unteres Ende der Spanne, Detail der Vorderseite",
       "he3_fine_high": "Helium-3, oberes Ende der Spanne, Detail der Vorderseite",
-      "he3_fine_quality": "Eingangsqualität Helium-3, Detail der Vorderseite (0 Titan aus Kamera, 1 Titan aus Lunar Prospector)",
-      "sites": "Jeder Boden mit gemessenem Helium-3, mit Quellen, Kartenwerten und Testergebnissen"
+      "he3_fine_quality": "Eingangsqualität Helium-3, Detail der Vorderseite (0 Titan von Kaguya, 1 Titanmischung)",
+      "sites": "Jeder Boden mit gemessenem Helium-3, mit Quellen, Kartenwerten und Testergebnissen",
+      "he3_sigma": "Helium-3, Unsicherheit der zentralen Schätzung (eine Standardabweichung)",
+      "he3_fine_sigma": "Helium-3, Unsicherheit (eine Standardabweichung), Detail der Vorderseite"
     },
     "ldDescription": "Offene Schätzung von Helium-3 im Mondboden (Modell {{model}}) mit unterer und oberer Spanne, einer alternativen Version, Eingangsqualität, den verwendeten Ebenen für Titan, Eisen, Reife, Höhe, Hangneigung, Temperatur und Sonnenlicht sowie Geländeebenen (Gestein, ebener Boden, Median der Hangneigung, Bodenmächtigkeit), als globale Cloud Optimized GeoTIFFs mit 0,25°, dazu eine Helium-3-Karte der Vorderseite mit 400 m und eine Tabelle der gemessenen Orte, mit Prüfsummen. Die Helium-3-Ebenen sind oberhalb von 70° Breite leer.",
-    "previousTitle": "Vorige Version",
-    "previous": "{{prevModel}} ({{prevDate}}) bleibt hier unverändert, mit eigenen Prüfsummen, damit Arbeiten, die sie zitieren, weiter überprüfbar sind.",
-    "previousZip": "{{prevModel}} herunterladen ({size})",
+    "previousTitle": "Frühere Versionen",
+    "previous": "Frühere Versionen bleiben hier unverändert, mit eigenen Prüfsummen, damit Arbeiten, die sie zitieren, weiter überprüfbar sind.",
+    "previousZip": "{id} herunterladen ({size})",
     "fineTitle": "Detail der Vorderseite, etwa 400 m",
     "fineLead": "Dasselbe Modell mit feinerem Titan, von 60° S bis 60° N und 90° W bis 90° O, als Cloud Optimized GeoTIFFs. Sie sind zu groß für das ZIP, daher ist jede Datei ein eigener Download. Die Unsicherheit ist dieselbe wie auf der Karte mit 0,25°.",
     "sitesTitle": "Gemessene Orte (CSV)",
-    "sitesLead": "Eine Zeile pro Boden mit gemessenem Helium-3: der veröffentlichte Wert und seine Quelle, die Karte am Landepunkt und in seiner 0,25°-Zelle, die Leave-one-out-Vorhersage und das Ergebnis. Chang'e-5 hat eine Zeile mit beiden veröffentlichten Werten und wird nicht bewertet.",
+    "sitesLead": "Eine Zeile pro Stelle mit gemessenem Helium-3: der Mittelwert der Gesamtböden, an dem wir prüfen, seine Unsicherheit und Quelle, der ältere zusammengestellte Wert, die Karte über den Probenstationen und in ihrer 0,25°-Zelle, die Leave-one-site-out-Vorhersage und das Ergebnis sowie der Fehler von {{prevModel}}. Chang'e-5 hat eine Zeile mit beiden veröffentlichten Werten und wird nicht bewertet.",
     "everything": "Alles, Release {id}",
     "zipShort": "{n} GeoTIFF-Raster, sites.csv, Manifest, Zitierdatei und Änderungsprotokoll · {size}",
     "zipCta": "ZIP herunterladen",
@@ -905,7 +907,7 @@
     "orbit": "Aus der Umlaufbahn gemessen"
   },
   "range": {
-    "meaning": "In einem fairen Test enthielt die Spanne {{cov.cal}} von {{cov.calN}} gemessenen Landestellen: Lesen Sie sie als Wahrscheinlichkeit von etwa drei Vierteln, nicht als Gewissheit.",
+    "meaning": "In einem fairen Test enthielt die Spanne alle {{cov.calN}} gemessenen Landestellen, doch neun Stellen können nicht zeigen, wie oft eine Spanne zutrifft: Lesen Sie sie als wahrscheinlichen Bereich, nicht als Gewissheit.",
     "lowV": "{v} niedrig",
     "highV": "{v} hoch"
   },
@@ -964,15 +966,15 @@
       "technical": "Technisch"
     },
     "short": {
-      "cluesBody": "Titan, aus der Umlaufbahn gemessen. Die Sonnenwindexposition steckt nur noch in einer alternativen Version",
+      "cluesBody": "Titan, aus der Umlaufbahn gesehen von der japanischen Sonde Kaguya",
       "sites": "{n} Orte",
-      "sitesBody": "Böden von Apollo und Luna, auf die das Modell abgestimmt ist, alle auf der Vorderseite",
+      "sitesBody": "Böden von Apollo und Luna, an denen das Modell geprüft wird, alle auf der Vorderseite",
       "error": "etwa {n} ppb",
       "errorBody": "typischer Fehler an einer Landestelle, die aus der Anpassung herausgenommen wurde ({{e.ce6}} ppb bei Chang'e-6, dem einzigen neuen Ort). Keine Aussage oberhalb von {lat}° Breite",
       "clue1": "1 Hinweis"
     },
     "chart": {
-      "fit": "R² {r2} · Leave-one-out-Fehler {loo} ppb"
+      "fit": "Fehler, jeweils eine Stelle weggelassen: {loo} ppb"
     },
     "toTechnical": "Zur technischen Beschreibung",
     "sectionNav": "Vorheriger und nächster Abschnitt",
@@ -1023,9 +1025,9 @@
     "hubLead": "Jeder zurückgebrachte Boden im Vergleich mit der Karte und datierte Vorhersagen für kommende Missionen.",
     "marketLink": "Unsere datierte Vorhersage für diese Mission",
     "returnedTitle": "Zurückgebrachter Boden: vorhergesagt und gemessen",
-    "returnedLead": "Für die neun Böden, auf die die Karte abgestimmt ist, stammt jede Vorhersage aus einer Anpassung an die anderen acht (Leave-one-out). Chang'e-5 und Chang'e-6 sind nicht in der Anpassung; sie gingen nur in die Wahl der Untergrenze der Spanne ein (Methodik, Abschnitt 2).",
-    "summary": "{loo} von {looN} Landestellen innerhalb der Spanne (Leave-one-out), etwa {{cov.calPct}} %. Chang'e-6 außerhalb. Chang'e-5 nicht bewertet. Leave-one-out-Fehler: {rmse} ppb.",
-    "rangeNote": "Jeder ausgelassene Ort erhält die Spanne einer Anpassung an die übrigen acht, wobei auch die Breite der Spanne neu angepasst wird: derselbe Test, der über Modell {model} entschieden hat. Leave-one-out-Fehler der zentralen Schätzung: {rmse} ppb.",
+    "returnedLead": "Für die neun Böden, an denen die Karte geprüft wird, stammt jede Vorhersage aus einer Anpassung ohne diese Stelle (Leave-one-site-out). Der Messwert ist der Mittelwert der an der Stelle gemessenen Gesamtböden. Chang'e-5 und Chang'e-6 sind nicht in der Anpassung.",
+    "summary": "{loo} von {looN} Landestellen innerhalb der Spanne (Leave-one-site-out). Chang'e-6 innerhalb. Chang'e-5 nicht bewertet. Leave-one-site-out-Fehler: {rmse} ppb.",
+    "rangeNote": "Jede ausgelassene Stelle erhält die Spanne einer Anpassung ohne sie, wobei auch die Breiten neu angepasst werden: derselbe Test, der über Modell {model} entschieden hat. Leave-one-site-out-Fehler der zentralen Schätzung: {rmse} ppb.",
     "registeredTitle": "Registriert am {date}, Modell {model}",
     "registeredLead": "Unsere Werte für kommende Missionen, vor der Landung festgelegt. Sie werden nie bearbeitet, nur bewertet, sobald Boden aus dem Gebiet gemessen ist. Ein neues Modell fügt Einträge hinzu; es ersetzt diese nie.",
     "col": {
@@ -1040,7 +1042,8 @@
       "measures": "Misst Helium-3?",
       "score": "Wie bewertet wird",
       "source": "Quellen",
-      "now": "{model} heute"
+      "now": "{model} heute",
+      "prev": "{model}, vorige Karte"
     },
     "test": {
       "loo": "Aus der Anpassung ausgelassen",
@@ -1086,7 +1089,7 @@
       "notCounts": "Was nicht zählt: Schätzungen aus Kameras oder Spektren (sie lesen Titan und Bodenalter, also dieselben Hinweise wie die Karte) und jeder Wert aus einer Karte oder einem Modell.",
       "value": "Welcher Messwert: das Mittel aller veröffentlichten Analysen des Gesamtbodens vom Ort. Widersprechen sich zwei veröffentlichte Werte vom selben Ort, einer innerhalb der Spanne und einer außerhalb, wird der Eintrag nicht bewertet, bis eine weitere Messung die Frage klärt. Diese Regel wenden wir auf Chang'e-5 an.",
       "result": "Das Ergebnis: innerhalb, wenn der Messwert zwischen dem eingefrorenen unteren und oberen Wert liegt, die Grenzen eingeschlossen; sonst außerhalb. Wir nennen auch den Fehler, also den Messwert minus den eingefrorenen Zentralwert. Eine Spanne, die sich nur mit einer gemessenen Streuung überschneidet, ist kein Treffer.",
-      "frozen": "Bewertet werden nur die eingefrorenen Werte von {frozen}. Der Wert der aktuellen Karte steht zum Vergleich daneben und wird nie bewertet.",
+      "frozen": "Bewertet werden nur die eingefrorenen Werte von {frozen}. Die Werte der aktuellen und der vorigen Karte stehen zum Vergleich daneben und werden nie bewertet.",
       "laterSite": "Einträge ohne öffentliches Landegebiet: Sobald das Gebiet veröffentlicht ist, und vor jeder Messung von dort, berechnen wir das Flächenmittel von {frozen} über einen Kreis von 30 km aus den eingefrorenen Dateien von {frozen} (Prüfsummen auf der Datenseite) und fügen es mit Datum hinzu. Nur dieser Wert wird bewertet. Ein Wert, der nach einer Messung hinzugefügt wird, wird nie bewertet.",
       "timing": "Wir tragen jede Bewertung innerhalb von 30 Tagen ein, nachdem wir die Veröffentlichung gefunden haben, mit Datum und Quelle. Fehlschläge bleiben auf dieser Seite.",
       "proof": "Nachweis des Einfrierens: Die SHA-256-Prüfsumme der eingefrorenen Datei steht unten. Ein externer Zeitstempel und ein DOI werden ergänzt."
@@ -1106,7 +1109,7 @@
     "open": "Im Atlas öffnen",
     "measuredTitle": "Gemessen in zurückgebrachtem Boden",
     "twoStudies": "Zwei veröffentlichte Studien desselben Bodens weichen voneinander ab.",
-    "testLoo": "Aus der Anpassung herausgenommen, sagt die Karte am Landepunkt {c} ppb ({low} bis {high}) voraus; gemessen {m} ppb: {result}.",
+    "testLoo": "Aus der Anpassung herausgenommen, sagt die Karte über den Probenstationen {c} ppb ({low} bis {high}) voraus; gemessen {m} ppb: {result}.",
     "testInd": "Ohne diesen Ort in der Anpassung zeigt die Karte am Landepunkt {c} ppb ({low} bis {high}); gemessen {m} ppb: {result}.",
     "inside": "innerhalb der Spanne",
     "outside": "außerhalb der Spanne",
@@ -1124,7 +1127,7 @@
     "citeNone": "{work}, Modell {model} (Version {version}). {name}: keine Helium-3-Schätzung oberhalb von 70° Breite. DOI: {doi}. {url} (abgerufen am {date}).",
     "doiPending": "noch nicht vergeben",
     "notScored": "nicht bewertet, weil sich die beiden veröffentlichten Werte widersprechen",
-    "pointNote": "Der Test nutzt die Karte am Landepunkt, wie bei jedem Ort auf der Anzeigetafel, nicht das Flächenmittel aus dem ersten Kasten.",
+    "pointNote": "Der Test nutzt die Karte über den Stationen, an denen der Boden gesammelt wurde (bei Luna und Chang'e am Lander), wie bei jedem Ort auf der Anzeigetafel, nicht das Flächenmittel aus dem ersten Kasten.",
     "data": "Daten zu diesem Ort",
     "scientists": "Für Forschende",
     "mapCaption": "Helium-3-Schätzung rund um {name}"

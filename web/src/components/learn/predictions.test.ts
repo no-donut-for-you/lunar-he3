@@ -15,14 +15,15 @@ const grid = (id: string) => { const b = readFileSync(join(FROZEN, m.layers[id].
 describe('prediction scoreboard', () => {
   it('shows the nested leave-one-out test of the published model, reproducing the central fit error', () => {
     expect(looRows()).toHaveLength(9);
-    expect(rmse(looRows())).toBeCloseTo(raw.layers.he3.fit.B.looRmse, 2);
-    const ev = raw.layers.he3.validationLoo[`${raw.model} / 12 tests`];
-    expect(`${looRows().filter((r) => r.inside).length}/9`).toBe(ev.coverageCalibrationLoo);
+    const ev = raw.layers.he3.validationLoo[`${raw.model} / 10 tests`];
+    expect(rmse(looRows())).toBeCloseTo(ev.losoRmse, 2);
+    // Scored on the published band, as every entry is: the coverage without the measurement's sigma.
+    expect(`${looRows().filter((r) => r.inside).length}/9`).toBe(ev.coverageNoSigmaTruth);
   });
   it("counts Chang'e-5 once and does not score it; scores Chang'e-6 with the map's own range", () => {
     const r = independentRows();
-    expect(r.map((x) => [x.measured, x.measured2])).toEqual([[3.74, 11.2], [4.42, undefined]]);
-    expect(r.map((x) => x.inside)).toEqual([null, false]);
+    expect(r.map((x) => [x.measured, x.measured2])).toEqual([[3.74, 11.2], [4.45, undefined]]);
+    expect(r.map((x) => x.inside)).toEqual([null, true]);
   });
   it('freezes every registered number as the area mean of the grids it names', () => {
     expect(data.registered).toBe('2026-12-20');

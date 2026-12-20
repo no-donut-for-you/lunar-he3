@@ -37,7 +37,7 @@ terms:
 
   - term: "Highlands"
     plain: "The bright, older, heavily cratered parts of the Moon."
-    science: "Feldspar-rich (anorthositic) crust, low in TiO₂; Apollo 16 highland soil has about 1.4 ppb ³He (S23)."
+    science: "Feldspar-rich (anorthositic) crust, low in TiO₂; Apollo 16 highland soils average about {{s.a16.m}} ppb ³He."
 
   - term: "Ilmenite"
     plain: "A dark mineral made of iron, titanium and oxygen that holds on to helium well."
@@ -45,7 +45,7 @@ terms:
 
   - term: "Titanium dioxide (TiO₂)"
     plain: "The amount of titanium in the soil, used on our map as a clue to where ilmenite is."
-    science: "Weight percent, blended from the LROC WAC map (Sato et al. 2017) at 2.5 wt% or more and Lunar Prospector (Prettyman et al. 2006) at 1.5 wt% or less, where WAC is near or below its 2 wt% detection limit, mixed in between (S26, S28). A proxy for ilmenite, not a direct measurement of it."
+    science: "Weight percent. The helium-3 model uses the mean of two Kaguya Multiband Imager maps (Yang et al. 2023; Zhang et al. 2023), both trained on returned soils; the titanium layer on the map is LROC WAC (Sato et al. 2017). A proxy for ilmenite, not a direct measurement of it."
 
   - term: "Maturity"
     plain: "How long a patch of soil has been exposed at the surface to the Sun."
@@ -57,11 +57,11 @@ terms:
 
   - term: "Magnetotail"
     plain: "The long tail of Earth's magnetic field, which shades the Moon from the solar wind for a few days each month."
-    science: "The Moon is inside it for about 4.5 days of each 29.5-day orbit, around full Moon, and still meets the plasma sheet for part of that time (Hapgood 2007, S44). In the alternative version A the near-side center gets 0.65 of the far-side fluence; the samples cannot confirm this, and the Chang'e-6 soil argues against the extra far-side fluence (S46), so the central map of {{model}} does not use it."
+    science: "The Moon is inside it for about 4.5 days of each 29.5-day orbit, around full Moon, and still meets the plasma sheet for part of that time (Hapgood 2007, S44). The first LHA-1 version gave the near-side center 0.65 of the far-side fluence; the samples could not confirm this, and the Chang'e-6 soil argues against the extra far-side fluence (S46), so {{model}} has no fluence term."
 
   - term: "Fluence"
     plain: "The total number of particles that have hit a surface over time."
-    science: "Time-integrated flux. Version A of LHA-1 uses a normalized fluence that falls with cos(latitude) and is lower on the near side (methodology, step 2); the central version B does not."
+    science: "Time-integrated flux. The first LHA-1 version used a normalized fluence that falls with cos(latitude) and is lower on the near side; since LHA-1.2 the model has no fluence term."
 
   - term: "ppb (parts per billion)"
     plain: "A way to count something very rare: 1 ppb means 1 gram in every 1,000 tonnes."
@@ -69,7 +69,7 @@ terms:
 
   - term: "Inventory"
     plain: "Our estimate of the total helium-3 held in the soil of a given area."
-    science: "Concentration × bulk density × depth × area. The atlas uses 1,660 kg/m³ and 3 m, so 1 ppb is about 5 mg per m² (S1, S33). {{model}}, top 3 m, Moon below 70°: about {{t.low}} t low, {{t.central}} t central, {{t.high}} t high; about {{highland}}% of the central total in low-titanium (mostly highland) cells, resting on a {{fitN}}-site fit intercept ({{t.icptLow}} to {{t.icptHigh}} t across its range); no estimate above 70°."
+    science: "Concentration × bulk density × depth × area. The atlas uses 1,660 kg/m³ and 3 m, so 1 ppb is about 5 mg per m² (S1, S33). {{model}}, top 3 m, Moon below 70°: about {{t.low}} t low, {{t.central}} t central, {{t.high}} t high; {{t.rangeLo}} to {{t.rangeHi}} t for the central across fair relations; about {{highland}}% of the central total in low-titanium (mostly highland) cells; no estimate above 70°."
 
   - term: "Bulk density"
     plain: "How much a given volume of loose soil weighs, including the air gaps."
@@ -77,11 +77,11 @@ terms:
 
   - term: "LHA-1"
     plain: "The name of our helium-3 model, so you always know which version made a map."
-    science: "Version {{model}}: C = {{fx.B0}} + {{fx.B1}}·TiO₂, fitted on {{fitN}} Apollo and Luna sites with the map's own titanium; R² {{r2B}}, RMSE {{rmseB}} ppb, leave-one-out error {{looB}} ppb. The fluence version of {{prevModel}} is kept as alternative A (methodology)."
+    science: "Version {{model}}: C = {{fx.c0}} + {{fx.c1}}·TiO₂, fitted between sites on {{fitSoils}} bulk soils from {{fitSites}} Apollo sites, with Kaguya titanium; leave-one-site-out error {{looB}} ppb at {{fitN}} landing sites, scored on bulk-soil means. The within-site fit ({{fx.r0}} + {{fx.r1}}·TiO₂) is the declared alternative (methodology)."
 
   - term: "Range"
     plain: "The low and high values we think the true number probably falls between."
-    science: "Per cell: the minimum and maximum of three model versions (B, titanium only; A, with fluence; Ding et al. 2023), widened by {{w}} ppb (the larger leave-one-out error of A and B at the sample sites), plus up to 1 ppb where titanium comes from Lunar Prospector, with a low end of at least {{floor}} ppb, an assumption. A model spread, not a formal confidence interval."
+    science: "Per cell: the central value plus and minus 1.645 times s, where s combines the spread of site means, the uncertainty of the fitted line, the titanium uncertainty and the gap to the alternative relation; the low end is at least {{floor}} ppb, the lowest station mean measured. Built as a 90% range; nine test sites cannot confirm that it holds 90% of the time."
 
   - term: "Permanently shadowed region (PSR)"
     plain: "A spot near the poles, usually a crater floor, that sunlight never reaches."
@@ -97,7 +97,7 @@ terms:
 
   - term: "Sample return"
     plain: "A mission that brings real Moon soil back to Earth so labs can measure it."
-    science: "Apollo 11 to 17, Luna 16, 20 and 24, Chang'e-5 (2020) and Chang'e-6 (2024, far side). LHA-1 is calibrated on the 9 Apollo and Luna sites; Chang'e-5 and Chang'e-6 are kept out as checks."
+    science: "Apollo 11 to 17, Luna 16, 20 and 24, Chang'e-5 (2020) and Chang'e-6 (2024, far side). LHA-1 is fitted on soils from the 6 Apollo sites and tested at the 9 Apollo and Luna sites; Chang'e-5 and Chang'e-6 are kept out as checks."
 
   - term: "Volatiles"
     plain: "Substances that turn into gas easily when heated, such as hydrogen, helium and water."

@@ -37,7 +37,7 @@ terms:
 
   - term: "Hochland"
     plain: "Die hellen, älteren, stark verkraterten Teile des Mondes."
-    science: "Feldspatreiche (anorthositische) Kruste mit wenig TiO₂; Hochlandboden von Apollo 16 enthält etwa 1,4 ppb ³He (S23)."
+    science: "Feldspatreiche (anorthositische) Kruste mit wenig TiO₂; Hochlandböden von Apollo 16 enthalten im Mittel etwa {{s.a16.m}} ppb ³He."
 
   - term: "Ilmenit"
     plain: "Ein dunkles Mineral aus Eisen, Titan und Sauerstoff, das Helium gut festhält."
@@ -45,7 +45,7 @@ terms:
 
   - term: "Titandioxid (TiO₂)"
     plain: "Der Titananteil im Boden, auf unserer Karte als Hinweis darauf genutzt, wo Ilmenit liegt."
-    science: "In Gewichtsprozent, gemischt aus der LROC-WAC-Karte (Sato et al. 2017) ab 2,5 Gew.-% und Lunar Prospector (Prettyman et al. 2006) bis 1,5 Gew.-%, wo WAC nahe oder unter seiner Nachweisgrenze von 2 Gew.-% liegt, dazwischen anteilig (S26, S28). Ein Stellvertreter für Ilmenit, keine direkte Messung davon."
+    science: "In Gewichtsprozent. Das Helium-3-Modell verwendet den Mittelwert zweier Karten des Kaguya Multiband Imager (Yang et al. 2023; Zhang et al. 2023), beide an zurückgebrachten Böden trainiert; die Titanebene auf der Karte ist LROC WAC (Sato et al. 2017). Ein Stellvertreter für Ilmenit, keine direkte Messung davon."
 
   - term: "Reife"
     plain: "Wie lange ein Stück Boden an der Oberfläche der Sonne ausgesetzt war."
@@ -57,11 +57,11 @@ terms:
 
   - term: "Magnetschweif"
     plain: "Der lange Schweif des Erdmagnetfelds, der den Mond jeden Monat einige Tage lang vom Sonnenwind abschirmt."
-    science: "Der Mond befindet sich in jedem 29,5-tägigen Umlauf rund um Vollmond etwa 4,5 Tage darin und trifft während eines Teils dieser Zeit noch auf die Plasmaschicht (Hapgood 2007, S44). In der alternativen Version A erhält die Mitte der Vorderseite das 0,65-Fache der Fluenz der Rückseite; die Proben können das nicht bestätigen, und der Boden von Chang'e-6 spricht gegen die zusätzliche Fluenz auf der Rückseite (S46), daher nutzt die zentrale Karte von {{model}} sie nicht."
+    science: "Der Mond befindet sich in jedem 29,5-tägigen Umlauf rund um Vollmond etwa 4,5 Tage darin und trifft während eines Teils dieser Zeit noch auf die Plasmaschicht (Hapgood 2007, S44). Die erste Version von LHA-1 gab der Mitte der Vorderseite das 0,65-Fache der Fluenz der Rückseite; die Proben konnten das nicht bestätigen, und der Boden von Chang'e-6 spricht gegen die zusätzliche Fluenz auf der Rückseite (S46), daher hat {{model}} keinen Fluenzterm."
 
   - term: "Fluenz"
     plain: "Die Gesamtzahl der Teilchen, die im Lauf der Zeit auf eine Fläche getroffen sind."
-    science: "Über die Zeit integrierter Fluss. Version A von LHA-1 verwendet eine normierte Fluenz, die mit cos(Breite) abnimmt und auf der Vorderseite geringer ist (Methodik, Schritt 2); die zentrale Version B nicht."
+    science: "Über die Zeit integrierter Fluss. Die erste Version von LHA-1 verwendete eine normierte Fluenz, die mit cos(Breite) abnimmt und auf der Vorderseite geringer ist; seit LHA-1.2 hat das Modell keinen Fluenzterm."
 
   - term: "ppb (parts per billion)"
     plain: "Eine Art, etwas sehr Seltenes zu zählen: 1 ppb heißt 1 Gramm in je 1000 Tonnen."
@@ -69,7 +69,7 @@ terms:
 
   - term: "Inventar"
     plain: "Unsere Schätzung des gesamten Helium-3 im Boden eines bestimmten Gebiets."
-    science: "Konzentration × Schüttdichte × Tiefe × Fläche. Der Atlas verwendet 1660 kg/m³ und 3 m, damit entspricht 1 ppb etwa 5 mg pro m² (S1, S33). {{model}}, oberste 3 m, Mond unterhalb von 70°: etwa {{t.low}} t (niedrig), {{t.central}} t (zentral), {{t.high}} t (hoch); etwa {{highland}} % der zentralen Menge in titanarmen Zellen (meist Hochland), gestützt auf den Achsenabschnitt einer Anpassung an {{fitN}} Orte ({{t.icptLow}} bis {{t.icptHigh}} t über dessen Spanne); keine Schätzung oberhalb von 70°."
+    science: "Konzentration × Schüttdichte × Tiefe × Fläche. Der Atlas verwendet 1660 kg/m³ und 3 m, damit entspricht 1 ppb etwa 5 mg pro m² (S1, S33). {{model}}, oberste 3 m, Mond unterhalb von 70°: etwa {{t.low}} t (niedrig), {{t.central}} t (zentral), {{t.high}} t (hoch); {{t.rangeLo}} bis {{t.rangeHi}} t für den zentralen Wert über faire Beziehungen hinweg; etwa {{highland}} % der zentralen Menge in titanarmen Zellen (meist Hochland); keine Schätzung oberhalb von 70°."
 
   - term: "Schüttdichte"
     plain: "Wie viel ein bestimmtes Volumen losen Bodens wiegt, einschließlich der Luftlücken."
@@ -77,11 +77,11 @@ terms:
 
   - term: "LHA-1"
     plain: "Der Name unseres Helium-3-Modells, damit Sie immer wissen, welche Version eine Karte erstellt hat."
-    science: "Version {{model}}: C = {{fx.B0}} + {{fx.B1}}·TiO₂, angepasst an {{fitN}} Orte von Apollo und Luna mit dem Titanwert der Karte selbst; R² {{r2B}}, RMSE {{rmseB}} ppb, Leave-one-out-Fehler {{looB}} ppb. Die Fluenzversion von {{prevModel}} bleibt als Alternative A erhalten (Methodik)."
+    science: "Version {{model}}: C = {{fx.c0}} + {{fx.c1}}·TiO₂, zwischen Stellen angepasst an {{fitSoils}} Gesamtböden von {{fitSites}} Apollo-Stellen, mit Titan von Kaguya; Leave-one-site-out-Fehler {{looB}} ppb an {{fitN}} Landestellen, bewertet an Mittelwerten der Gesamtböden. Die Anpassung innerhalb der Stellen ({{fx.r0}} + {{fx.r1}}·TiO₂) ist die erklärte Alternative (Methodik)."
 
   - term: "Spanne"
     plain: "Der niedrige und der hohe Wert, zwischen denen die wahre Zahl wahrscheinlich liegt."
-    science: "Pro Zelle: Minimum und Maximum dreier Modellversionen (B, nur Titan; A, mit Fluenz; Ding et al. 2023), erweitert um {{w}} ppb (der größere Leave-one-out-Fehler von A und B an den Probenorten), plus bis zu 1 ppb, wo das Titan von Lunar Prospector stammt, mit einem unteren Ende von mindestens {{floor}} ppb, einer Annahme. Eine Modellstreuung, kein formales Konfidenzintervall."
+    science: "Pro Zelle: der zentrale Wert plus und minus das 1,645-Fache von s, wobei s die Streuung der Stellenmittelwerte, die Unsicherheit der angepassten Geraden, die Unsicherheit des Titans und den Abstand zur alternativen Beziehung zusammenfasst; das untere Ende liegt bei mindestens {{floor}} ppb, dem niedrigsten gemessenen Stationsmittelwert. Als 90-%-Spanne gebaut; neun Teststellen können nicht bestätigen, dass sie in 90 % der Fälle zutrifft."
 
   - term: "Dauerhaft beschattete Region (PSR)"
     plain: "Eine Stelle in Polnähe, meist ein Kraterboden, die nie Sonnenlicht erreicht."
@@ -97,7 +97,7 @@ terms:
 
   - term: "Probenrückführung"
     plain: "Eine Mission, die echten Mondboden zur Erde bringt, damit Labore ihn messen können."
-    science: "Apollo 11 bis 17, Luna 16, 20 und 24, Chang'e-5 (2020) und Chang'e-6 (2024, Rückseite). LHA-1 ist an den 9 Orten von Apollo und Luna kalibriert; Chang'e-5 und Chang'e-6 bleiben als Prüfung außen vor."
+    science: "Apollo 11 bis 17, Luna 16, 20 und 24, Chang'e-5 (2020) und Chang'e-6 (2024, Rückseite). LHA-1 ist an Böden der 6 Apollo-Orte angepasst und an den 9 Orten von Apollo und Luna geprüft; Chang'e-5 und Chang'e-6 bleiben als Prüfung außen vor."
 
   - term: "Flüchtige Stoffe (Volatile)"
     plain: "Stoffe, die beim Erhitzen leicht zu Gas werden, etwa Wasserstoff, Helium und Wasser."

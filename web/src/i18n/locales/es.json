@@ -108,7 +108,7 @@
     },
     "source": "Fuente",
     "sourceModel": "Nuestra estimación (modelo {model})",
-    "he3Inputs": "titanio de los mapas de la cámara del LRO de la NASA (Sato et al. 2017) y de los datos de rayos gamma de Lunar Prospector (Prettyman et al. 2006, NASA PDS), calibrado con muestras de suelo de las misiones Apolo y Luna (Slyuta 2007)",
+    "he3Inputs": "titanio de dos mapas hechos con la nave japonesa Kaguya (Yang et al. 2023, Zhang et al. 2023), puesto a prueba con el helio-3 promedio de los suelos de Apolo y Luna medidos en cada lugar de alunizaje",
     "sourceMore": "Cómo lo sabemos",
     "overflow": "Por encima de {max} ppb se supera nuestra muestra de suelo más alta: es una extrapolación.",
     "heading": "Atlas del helio-3 de la Luna",
@@ -233,9 +233,9 @@
         "far": "El titanio se ve con claridad desde la órbita, pero no hay suelo medido cerca."
       },
       "lp": {
-        "inside": "Aquí hay demasiado poco titanio para la cámara en órbita, así que usamos un mapa más grueso. Una muestra de suelo medida está dentro de este lugar.",
-        "near": "Aquí hay demasiado poco titanio para la cámara en órbita, así que usamos un mapa más grueso. El suelo medido más cercano, {name}, está a {km} km.",
-        "far": "Aquí hay demasiado poco titanio para la cámara en órbita, así que usamos un mapa más grueso, y no hay suelo medido cerca."
+        "inside": "Aquí los mapas principales de titanio no tienen datos, así que usamos una mezcla de mapas más gruesos. Una muestra de suelo medida está dentro de este lugar.",
+        "near": "Aquí los mapas principales de titanio no tienen datos, así que usamos una mezcla de mapas más gruesos. El suelo medido más cercano, {name}, está a {km} km.",
+        "far": "Aquí los mapas principales de titanio no tienen datos, así que usamos una mezcla de mapas más gruesos, y no hay suelo medido cerca."
       }
     },
     "and": "{a} y {b}",
@@ -262,7 +262,7 @@
       "planned": "{name} planea alunizar aquí",
       "soil": "Suelo traído a la Tierra: {v} ppb medidos",
       "lro": "LRO empieza a cartografiar",
-      "lroSub": "Titanio desde la órbita, usado por nuestro mapa",
+      "lroSub": "Altura, pendiente y rocas desde la órbita, usadas por nuestro mapa",
       "model": "Helunar {model}",
       "modelSub": "Central {c} ppb, rango de {low} a {high}"
     },
@@ -539,8 +539,8 @@
       "no": "No, control independiente",
       "two": "{a} ({sa}) y {b} ({sb})",
       "plainLabel": "En pocas palabras:",
-      "plain": "dejando cada uno fuera del ajuste por turno, el mapa se desvía unos {loo} ppb en los lugares de alunizaje, y el rango contuvo {{cov.cal}} de {{cov.calN}}, una probabilidad de más o menos 3 de 4. En Chang'e-6, el único lugar nuevo que podemos evaluar, el mapa marca unas {ratio} veces el valor medido. Chang'e-5 no se evalúa mientras sus dos estudios no coincidan.",
-      "short": "Si se deja fuera del ajuste cada sitio de alunizaje por turno, el mapa falla allí por unos {loo} ppb. El intervalo acertó en {{cov.cal}} de {{cov.calN}}: más o menos 3 de cada 4, no una certeza."
+      "plain": "dejando cada uno fuera del ajuste por turno, el mapa se desvía unos {loo} ppb en los lugares de alunizaje, y el rango contuvo los {{cov.calN}}, aunque nueve lugares no bastan para saber con qué frecuencia acierta un rango. En Chang'e-6, el único lugar nuevo que podemos evaluar, el mapa marca unas {ratio} veces el valor medido. Chang'e-5 no se evalúa mientras sus dos estudios no coincidan.",
+      "short": "Si se deja fuera del ajuste cada lugar de alunizaje por turno, el mapa se desvía allí unos {loo} ppb. El rango contuvo los {{cov.calN}}, pero nueve lugares no bastan para saber con qué frecuencia acierta un rango."
     },
     "next": {
       "method": {
@@ -629,7 +629,7 @@
     "aristarchus": {
       "name": "Meseta de Aristarco",
       "iau": "Aristarchus",
-      "blurb": "Uno de los puntos más brillantes de la Luna, un cráter reciente sobre terreno volcánico. El mapa marca unos {{place.aristarchus}} ppb aquí, pero probablemente es demasiado: buena parte del titanio está en vidrio volcánico, que retiene mal el helio, y la eyecta clara y reciente ha tenido poco tiempo para acumularlo. El mapa de titanio no distingue estos casos."
+      "blurb": "Uno de los puntos más brillantes de la Luna, un cráter reciente sobre terreno volcánico. El mapa marca unos {{place.aristarchus}} ppb aquí, y aun eso puede ser demasiado: buena parte del titanio está en vidrio volcánico, que retiene mal el helio, y la eyecta clara y reciente ha tenido poco tiempo para acumularlo. El mapa de titanio no distingue estos casos."
     },
     "tycho": {
       "name": "Cráter Tycho",
@@ -659,42 +659,42 @@
     "apollo12": {
       "name": "Sitio de alunizaje del Apolo 12",
       "iau": "Oceanus Procellarum",
-      "blurb": "El segundo alunizaje tripulado, en una llanura oscura de lava. Su suelo es uno de los nueve con los que se calibra el mapa."
+      "blurb": "El segundo alunizaje tripulado, en una llanura oscura de lava. Su suelo es uno de los nueve con los que se pone a prueba el mapa."
     },
     "apollo14": {
       "name": "Sitio de alunizaje del Apolo 14",
       "iau": "tierras altas de Fra Mauro",
-      "blurb": "Terreno ondulado de restos antiguos lanzados por el impacto de Imbrium. Uno de los nueve suelos con los que se calibra el mapa."
+      "blurb": "Terreno ondulado de restos antiguos lanzados por el impacto de Imbrium. Uno de los nueve suelos con los que se pone a prueba el mapa."
     },
     "apollo15": {
       "name": "Sitio de alunizaje del Apolo 15",
       "iau": "Hadley Rille",
-      "blurb": "Al pie de los montes Apeninos, junto a un canal sinuoso de lava. Uno de los nueve suelos con los que se calibra el mapa."
+      "blurb": "Al pie de los montes Apeninos, junto a un canal sinuoso de lava. Uno de los nueve suelos con los que se pone a prueba el mapa."
     },
     "apollo16": {
       "name": "Sitio de alunizaje del Apolo 16",
       "iau": "tierras altas de Descartes",
-      "blurb": "El único alunizaje Apolo en las tierras altas claras. De los nueve suelos con los que se calibra el mapa, es el que tiene menos helio-3."
+      "blurb": "El único alunizaje Apolo en las tierras altas claras. De los nueve suelos con los que se pone a prueba el mapa, es el que tiene menos helio-3."
     },
     "luna16": {
       "name": "Sitio de alunizaje de la Luna 16",
       "iau": "Mare Fecunditatis",
-      "blurb": "Un robot trajo suelo de esta llanura de lava en 1970. Uno de los nueve suelos con los que se calibra el mapa."
+      "blurb": "Un robot trajo suelo de esta llanura de lava en 1970. Uno de los nueve suelos con los que se pone a prueba el mapa."
     },
     "luna20": {
       "name": "Sitio de alunizaje de la Luna 20",
       "iau": "tierras altas de Apollonius",
-      "blurb": "Un robot trajo suelo de las tierras altas de aquí en 1972. Uno de los nueve suelos con los que se calibra el mapa."
+      "blurb": "Un robot trajo suelo de las tierras altas de aquí en 1972. Uno de los nueve suelos con los que se pone a prueba el mapa."
     },
     "luna24": {
       "name": "Sitio de alunizaje de la Luna 24",
       "iau": "Mare Crisium",
-      "blurb": "El último retorno de muestras soviético, en 1976. Uno de los nueve suelos con los que se calibra el mapa."
+      "blurb": "El último retorno de muestras soviético, en 1976. Uno de los nueve suelos con los que se pone a prueba el mapa."
     },
     "change6": {
       "name": "Sitio de alunizaje de la Chang'e-6",
       "iau": "cuenca Apolo",
-      "blurb": "El primer suelo de la cara oculta, recogido en 2024. El mapa no se calibró con él y da unas {{s.ce6.ratio}} veces el helio-3 medido."
+      "blurb": "El primer suelo de la cara oculta, recogido en 2024. El mapa no se ajustó con él y marca allí {{s.ce6.c}} ppb, frente a {{s.ce6.m}} ppb medidos."
     },
     "reinergamma": {
       "name": "Reiner Gamma (alunizaje previsto del IM-3)",
@@ -733,7 +733,7 @@
     "contactBody": "Agradecemos correcciones, datos y colaboraciones de investigación.",
     "whoBody": "No lo dirige una agencia espacial, una universidad ni una empresa. El método, los datos y el código son públicos, así que cualquiera puede comprobar cada número.",
     "changes": "Registro de cambios",
-    "changesBody": "El modelo {{model}} ({{modelDate}}) sigue solo al titanio: la versión que además daba más viento solar a la cara oculta, el mapa central de {{prevModel}}, se conserva como alternativa, porque el único suelo de la cara oculta medido hasta ahora no la respalda. El extremo inferior del rango ahora se detiene en {{floor}} ppb, una suposición que declaramos, y todas las capas de helio-3 están vacías por encima de 70° de latitud. {{prevModel}} ({{prevDate}}) sigue disponible para descargar sin cambios.",
+    "changesBody": "El modelo {{model}} ({{modelDate}}) se pone a prueba frente al promedio de los suelos medidos en cada lugar de alunizaje, no frente a valores recopilados en 2007, que eran demasiado altos en la mayoría de los lugares del Apolo. Su titanio proviene de dos mapas de la nave Kaguya, y su relación con el titanio se ajusta entre lugares. Los valores de los mares bajan, el total se mantiene más o menos igual ({{t.central}} toneladas, de {{t.rangeLo}} a {{t.rangeHi}} según otras relaciones razonables) y el rango en Chang'e-6 ahora contiene la medición. {{prevModel}} ({{prevDate}}) y la versión anterior a ella siguen disponibles para descargar sin cambios.",
     "changesLink": "Registro completo y descargas",
     "maker": {
       "title": "Hecho por {name}",
@@ -813,7 +813,7 @@
     },
     "machine": "Máquina",
     "process": "Proceso",
-    "notValidated": "No validado. En Chang’e-6, que quedó fuera del ajuste, el mapa da unas {{s.ce6.ratio}} veces el helio-3 medido. Chang’e-5 no se evalúa: sus dos mediciones publicadas no coinciden (3,7 y 11,2 ppb).",
+    "notValidated": "No validado. Ninguna medición ha puesto a prueba la clasificación. En Chang’e-6, que quedó fuera del ajuste, el mapa marca {{s.ce6.c}} ppb frente a {{s.ce6.m}} ppb medidos. Chang’e-5 no se evalúa: sus dos mediciones publicadas no coinciden (3,7 y 11,2 ppb).",
     "unconstrained": "Aquí no hay estimación de helio-3 (por encima de 70° de latitud), así que no hay puntuación de prospección de helio-3.",
     "inputs": "El terreno usa la pendiente y la cobertura de rocas medidas desde órbita. La profundidad del suelo no pesa: el regolito modelado es de al menos 2,5 m en todas partes, así que no distingue lugares."
   },
@@ -851,7 +851,7 @@
       "he3": "Helio-3, estimación central ({{model}})",
       "he3_low": "Helio-3, extremo inferior del rango",
       "he3_high": "Helio-3, extremo superior del rango",
-      "he3_quality": "Calidad de la entrada del helio-3 (0 titanio de la cámara, 1 titanio de Lunar Prospector)",
+      "he3_quality": "Calidad de la entrada del helio-3 (0 titanio de Kaguya, 1 mezcla de titanio entre 65° y 70°)",
       "tio2": "Dióxido de titanio",
       "feo": "Óxido de hierro",
       "omat": "Madurez del suelo (índice de madurez óptica)",
@@ -861,7 +861,7 @@
       "temp_min": "Temperatura mínima nocturna",
       "illumination": "Fracción del tiempo al sol (polos)",
       "psr": "Regiones en sombra permanente (polos)",
-      "he3_alt_a": "Helio-3, versión alternativa con exposición al viento solar (la central de {{prevModel}})",
+      "he3_alt_a": "Helio-3, alternativa declarada (relación con el titanio ajustada dentro de cada lugar)",
       "rocks": "Cobertura de rocas (rocas de alrededor de 1 m o más)",
       "workable10": "Fracción del terreno con pendiente de 10° o menos",
       "workable5": "Fracción del terreno con pendiente de 5° o menos",
@@ -871,17 +871,19 @@
       "he3_fine": "Helio-3, estimación central, detalle de la cara visible",
       "he3_fine_low": "Helio-3, extremo inferior del rango, detalle de la cara visible",
       "he3_fine_high": "Helio-3, extremo superior del rango, detalle de la cara visible",
-      "he3_fine_quality": "Calidad de la entrada del helio-3, detalle de la cara visible (0 titanio de la cámara, 1 titanio de Lunar Prospector)",
-      "sites": "Cada suelo con helio-3 medido, con fuentes, valores del mapa y resultados de la prueba"
+      "he3_fine_quality": "Calidad de la entrada del helio-3, detalle de la cara visible (0 titanio de Kaguya, 1 mezcla de titanio)",
+      "sites": "Cada suelo con helio-3 medido, con fuentes, valores del mapa y resultados de la prueba",
+      "he3_sigma": "Helio-3, incertidumbre de una sigma de la estimación central",
+      "he3_fine_sigma": "Helio-3, incertidumbre de una sigma, detalle de la cara visible"
     },
     "ldDescription": "Estimación abierta del helio-3 en el suelo lunar (modelo {{model}}), con su rango bajo y alto, una versión alternativa, la calidad de la entrada, las capas de titanio, hierro, madurez, altura, pendiente, temperatura e iluminación que usa y capas del terreno (rocas, terreno llano, pendiente mediana, espesor del suelo), en Cloud Optimized GeoTIFF globales de 0,25°, más un mapa de helio-3 de 400 m de la cara visible y una tabla de lugares medidos, con sumas de verificación. Las capas de helio-3 están vacías por encima de 70° de latitud.",
-    "previousTitle": "Versión anterior",
-    "previous": "{{prevModel}} ({{prevDate}}) sigue aquí sin cambios, con sus propias sumas de verificación, para que los trabajos que la citan puedan comprobarse.",
-    "previousZip": "Descargar {{prevModel}} ({size})",
+    "previousTitle": "Versiones anteriores",
+    "previous": "Las versiones anteriores siguen aquí sin cambios, con sus propias sumas de verificación, para que los trabajos que las citan puedan comprobarse.",
+    "previousZip": "Descargar {id} ({size})",
     "fineTitle": "Detalle de la cara visible, unos 400 m",
     "fineLead": "El mismo modelo con un titanio más fino, de 60° S a 60° N y de 90° O a 90° E, en Cloud Optimized GeoTIFF. Son demasiado grandes para el zip, así que cada uno se descarga aparte. La incertidumbre es la misma que en el mapa de 0,25°.",
     "sitesTitle": "Lugares medidos (CSV)",
-    "sitesLead": "Una fila por suelo con helio-3 medido: el valor publicado y su fuente, el mapa en el punto de alunizaje y en su celda de 0,25°, la predicción dejando uno fuera y el resultado. Chang'e-5 tiene una fila con sus dos valores publicados y no se evalúa.",
+    "sitesLead": "Una fila por lugar con helio-3 medido: la media de suelo total con la que comparamos, su incertidumbre y su fuente, el valor recopilado anterior, el mapa sobre las estaciones de muestreo y en su celda de 0,25°, la predicción dejando un lugar fuera y su resultado, y el error de {{prevModel}}. Chang'e-5 tiene una fila con sus dos valores publicados y no se evalúa.",
     "everything": "Todo, versión {id}",
     "zipShort": "{n} cuadrículas GeoTIFF, sites.csv, manifiesto, archivo de cita y registro de cambios · {size}",
     "zipCta": "Descargar zip",
@@ -905,7 +907,7 @@
     "orbit": "Medido desde órbita"
   },
   "range": {
-    "meaning": "En una prueba justa, el rango contuvo {{cov.cal}} de {{cov.calN}} lugares de alunizaje medidos: léelo como una probabilidad de más o menos 3 de 4, no como una certeza.",
+    "meaning": "En una prueba justa, el rango contuvo los {{cov.calN}} lugares de alunizaje medidos, pero nueve lugares no bastan para saber con qué frecuencia acierta un rango: léelo como un intervalo probable, no como una certeza.",
     "lowV": "{v} bajo",
     "highV": "{v} alto"
   },
@@ -964,15 +966,15 @@
       "technical": "Técnico"
     },
     "short": {
-      "cluesBody": "El titanio visto desde la órbita. La exposición al viento solar se conserva solo en una versión alternativa",
+      "cluesBody": "El titanio visto desde la órbita por la nave japonesa Kaguya",
       "sites": "{n} lugares",
-      "sitesBody": "Suelos de Apolo y Luna usados para ajustarlo, todos en la cara visible",
+      "sitesBody": "Suelos de Apolo y Luna usados para ponerlo a prueba, todos en la cara visible",
       "error": "unos {n} ppb",
       "errorBody": "error típico en un lugar de alunizaje dejado fuera del ajuste ({{e.ce6}} ppb en Chang'e-6, el único lugar nuevo). Nada se afirma por encima de {lat}° de latitud",
       "clue1": "1 pista"
     },
     "chart": {
-      "fit": "R² {r2} · error dejando uno fuera {loo} ppb"
+      "fit": "Error dejando un lugar fuera {loo} ppb"
     },
     "toTechnical": "Leer la descripción técnica",
     "sectionNav": "Sección anterior y siguiente",
@@ -1023,9 +1025,9 @@
     "hubLead": "Cada suelo traído de la Luna frente al mapa, y predicciones con fecha para las próximas misiones.",
     "marketLink": "Nuestra predicción con fecha para esta misión",
     "returnedTitle": "Suelo traído: previsto y medido",
-    "returnedLead": "Para los nueve suelos con los que se calibra el mapa, cada predicción sale de un ajuste a los otros ocho (dejando uno fuera). Chang'e-5 y Chang'e-6 no están en el ajuste; solo intervinieron en la elección del piso del rango (método, sección 2).",
-    "summary": "{loo} de {looN} lugares de alunizaje dentro del rango (leave-one-out), cerca del {{cov.calPct}} %. Chang'e-6 fuera. Chang'e-5 sin evaluar. Error dejando uno fuera: {rmse} ppb.",
-    "rangeNote": "Cada sitio dejado fuera recibe el rango de un ajuste con los otros ocho, con los anchos también reajustados: la misma prueba que decidió el modelo {model}. Error dejando uno fuera de la estimación central: {rmse} ppb.",
+    "returnedLead": "Para los nueve suelos con los que se pone a prueba el mapa, cada predicción sale de un ajuste sin ese lugar (dejando un lugar fuera). El valor medido es el promedio de los suelos totales medidos en el lugar. Chang'e-5 y Chang'e-6 no están en el ajuste.",
+    "summary": "{loo} de {looN} lugares de alunizaje dentro del rango (dejando un lugar fuera). Chang'e-6 dentro. Chang'e-5 sin evaluar. Error dejando un lugar fuera: {rmse} ppb.",
+    "rangeNote": "Cada lugar dejado fuera recibe el rango de un ajuste sin él, con los anchos también reajustados: la misma prueba que decidió el modelo {model}. Error dejando un lugar fuera de la estimación central: {rmse} ppb.",
     "registeredTitle": "Registradas el {date}, modelo {model}",
     "registeredLead": "Nuestros valores para las próximas misiones, fijados antes del alunizaje. Nunca se editarán, solo se evaluarán cuando se mida el suelo de la zona. Un modelo nuevo añade entradas; nunca reemplaza estas.",
     "col": {
@@ -1040,7 +1042,8 @@
       "measures": "¿Mide helio-3?",
       "score": "Cómo se evalúa",
       "source": "Fuentes",
-      "now": "{model} hoy"
+      "now": "{model} hoy",
+      "prev": "{model}, mapa anterior"
     },
     "test": {
       "loo": "Dejado fuera del ajuste",
@@ -1086,7 +1089,7 @@
       "notCounts": "Qué no cuenta: estimaciones a partir de cámaras o espectros (leen el titanio y la edad del suelo, las mismas pistas que usa el mapa) y cualquier valor tomado de un mapa o de un modelo.",
       "value": "Qué valor medido: la media de todos los análisis de suelo total publicados del lugar. Si dos valores publicados del mismo lugar no coinciden, uno dentro del rango y otro fuera, la entrada no se evalúa hasta que otra medición lo resuelva. Es la regla que usamos para Chang'e-5.",
       "result": "El resultado: dentro si el valor medido queda entre los valores bajo y alto congelados, extremos incluidos; fuera en otro caso. También damos el error, el valor medido menos el valor central congelado. Un rango que solo se solapa con una dispersión medida no es un acierto.",
-      "frozen": "Solo se evalúan los valores congelados de {frozen}. El valor del mapa actual se muestra al lado para comparar y nunca se evalúa.",
+      "frozen": "Solo se evalúan los valores congelados de {frozen}. Los valores de los mapas actual y anterior se muestran al lado para comparar y nunca se evalúan.",
       "laterSite": "Entradas sin zona de alunizaje pública: cuando se publique la zona, y antes de cualquier medición en ella, calculamos la media de {frozen} en un círculo de 30 km a partir de los archivos congelados de {frozen} (sumas de verificación en la página de datos) y la añadimos con la fecha. Solo se evalúa ese valor. Un valor añadido después de una medición nunca se evalúa.",
       "timing": "Añadimos cada evaluación en un plazo de 30 días desde que encontramos la publicación, con su fecha y su fuente. Los fallos se quedan en esta página.",
       "proof": "Prueba de la congelación: abajo está la suma de verificación SHA-256 del archivo congelado. Se añadirán un sello de tiempo externo y un DOI."
@@ -1106,7 +1109,7 @@
     "open": "Abrir en el atlas",
     "measuredTitle": "Medido en suelo traído",
     "twoStudies": "Dos estudios publicados del mismo suelo no coinciden.",
-    "testLoo": "Dejado fuera del ajuste, el mapa predice {c} ppb en el punto de alunizaje ({low} a {high}); medido {m} ppb: {result}.",
+    "testLoo": "Dejado fuera del ajuste, el mapa predice {c} ppb sobre las estaciones de muestreo ({low} a {high}); medido {m} ppb: {result}.",
     "testInd": "Fuera del ajuste, el mapa da {c} ppb en el punto de alunizaje ({low} a {high}); medido {m} ppb: {result}.",
     "inside": "dentro del rango",
     "outside": "fuera del rango",
@@ -1124,7 +1127,7 @@
     "citeNone": "{work}, modelo {model} (versión {version}). {name}: sin estimación de helio-3 por encima de 70° de latitud. DOI: {doi}. {url} (consultado el {date}).",
     "doiPending": "aún sin asignar",
     "notScored": "sin evaluar, porque los dos valores publicados no coinciden",
-    "pointNote": "La prueba usa el mapa en el punto de alunizaje, como todos los lugares del marcador, no la media de la zona que muestra la primera tarjeta.",
+    "pointNote": "La prueba usa el mapa sobre las estaciones donde se recogió el suelo (en el módulo de aterrizaje para Luna y Chang'e), como todos los lugares del marcador, no la media de la zona que muestra la primera tarjeta.",
     "data": "Datos de este lugar",
     "scientists": "Para científicos",
     "mapCaption": "Estimación de helio-3 alrededor de {name}"

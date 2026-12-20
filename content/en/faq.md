@@ -28,9 +28,11 @@ questions:
     a: >
       Our central estimate is about {{t.central}} tonnes in the top 3 meters of
       the Moon below 70° latitude, within a range of about {{t.low}} to
-      {{t.high}} tonnes; about {{highland}}% of it is in low-titanium highland
-      soil, where it rests on a fit to {{fitN}} sites. Above 70° we give no
-      estimate. Published
+      {{t.high}} tonnes. Other fair ways to fit the same soils give
+      {{t.rangeLo}} to {{t.rangeHi}} tonnes for the central value. About
+      {{highland}}% of it is in low-titanium highland soil, where it rests on
+      soils from {{fitSites}} Apollo sites. Above 70° we give no estimate.
+      Published
       estimates for the whole Moon range from about 650,000 to about 2.5
       million tonnes, mainly because studies assume different soil depths. It
       is spread very thin: a cubic meter of soil at the average measured in
@@ -40,17 +42,16 @@ questions:
   - id: how-sure
     q: "How sure are you about the map?"
     a: >
-      Not very, and we show that. We tune the map on soil from {{fitN}}
-      landing sites, all on the near side. Left out of the fit in turn, those
-      sites are off by about {{looB1}} ppb. At Chang'e-6, a Chinese sample we
-      kept out of the fit, the map is off by {{e.ce6}} ppb (about
-      {{s.ce6.ratio}} times the measured value), mostly because the titanium
-      seen from orbit is higher than in the soil. At Chang'e-5 two published
-      measurements disagree (3.7 and 11.2 ppb), so we do not score it yet.
-      The range held {{cov.cal}} of {{cov.calN}} landing sites in that test
-      and missed Chang'e-6: read it as roughly a 3 in 4 chance, not a
-      certainty. The bottom of the range, {{floor}} ppb, is an assumption.
-      Above 70° latitude the map shows nothing.
+      Less sure than the test scores suggest, and we show that. We test the
+      map on soil from {{fitN}} landing sites, all on the near side, against
+      the average of the soils measured at each site. Left out of the fit in
+      turn, those sites are off by about {{looB1}} ppb. At Chang'e-6, a
+      Chinese sample we kept out of the fit, the map is off by {{e.ce6}} ppb.
+      At Chang'e-5 two published measurements disagree (3.7 and 11.2 ppb), so
+      we do not score it yet. The range held all {{cov.calN}} landing sites
+      and Chang'e-6, but the titanium maps were trained on the same soils,
+      and nine sites cannot show how often a range holds. Read it as a likely
+      span, not a certainty. Above 70° latitude the map shows nothing.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best
@@ -58,8 +59,8 @@ questions:
     a: >
       The dark lava plains rich in titanium, especially Mare Tranquillitatis
       and Oceanus Procellarum on the near side. Our model puts their middle at
-      about {{med.proc0}} to {{med.tranq0}} ppb, with a few spots above 18; an
-      older model gives more than 20 ppb. The one soil measured in western
+      about {{med.proc0}} to {{med.tranq0}} ppb; an older published model
+      gives more than 20 ppb. The one soil measured in western
       Procellarum, from Chang'e-5, gave 3.7 ppb in one study and 11.2 ppb in
       another. Our map follows titanium alone: the one far-side soil measured
       so far (Chang'e-6) holds helium in step with its ilmenite, not with the

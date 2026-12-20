@@ -68,7 +68,7 @@ chapters:
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "约{{med.proc0}}至{{med.tranq0}} ppb"
-      label: "在最富钛的平原（风暴洋西部、静海）上我们中心估算值的中位数；少数地点超过18 ppb，高于任何样品，而且每个点的范围更宽。风暴洋西部唯一实测过的月壤来自嫦娥五号，一项研究测得3.7 ppb，另一项测得11.2 ppb"
+      label: "在最富钛的平原（风暴洋西部、静海）上我们中心估算值的中位数；每个点的范围更宽。风暴洋西部唯一实测过的月壤来自嫦娥五号，一项研究测得3.7 ppb，另一项测得11.2 ppb"
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
       short: "{{med.proc0}}至{{med.tranq0}} ppb"
@@ -79,17 +79,17 @@ chapters:
       measured: "阿波罗11号月壤"
     map: { site: procellarum }
     body: >
-      顺着钛的分布看，月球正面有两片暗色平原格外突出：阿波罗11号着陆的静海，以及广阔的风暴洋。我们的地图现在只依据钛来估算氦-3。较早的一个版本还让月球背面接收更多太阳风，因为每月有几天正面会被地球磁尾遮挡。但迄今唯一实测过的背面月壤来自嫦娥六号，其中的氦随钛铁矿同步变化，所以那个版本现在只作为备选保留。月球背面富钛平原很少：那里的高地估算值约为{{med.far}} ppb。仍有两点局限。地图用来标定的月壤全部来自赤道两侧27°以内，所以更靠北或更靠南的地方没有任何检验。而在范围降到最低值的地方，{{floor}} ppb这个下限是我们的假设，并非实测。
+      顺着钛的分布看，月球正面有两片暗色平原格外突出：阿波罗11号着陆的静海，以及广阔的风暴洋。我们的地图只依据钛来估算氦-3，钛数据来自日本的Kaguya探测器。自{{model}}起，地图以每个着陆点实测月壤的平均值来检验；对大多数阿波罗着陆点来说，这个平均值低于以前使用的数值。所以这些平原的数值比早期版本低。迄今唯一实测过的背面月壤来自嫦娥六号，其中的氦随钛铁矿同步变化，地图在那里的读数也落在范围之内。月球背面富钛平原很少：那里的高地估算值约为{{med.far}} ppb。仍有一点局限：地图用来检验的月壤全部来自赤道两侧27°以内，所以更靠北或更靠南的地方没有任何检验。
 
   - id: how-much
     title: "总量有多少"
     claim: "约{{t.central}}吨，分布得非常稀薄。"
-    lead: "这是我们对月球表层3米的中心估算。即使在最富集的地方，挖1平方千米、深3米，也只有50至100千克。"
+    lead: "这是我们对月球表层3米的中心估算。即使在最富集的地方，挖1平方千米、深3米，也只有约{{kg.tranq}}至100千克。"
     keyLabel: "氦-3，纬度70°以内的整个月球"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:
-      value: "每平方千米约50至100千克"
-      label: "最富集月壤表层3米内的氦-3，按10至20 ppb计（从我们在最佳平原上的中位数，到已发表的最高估算值）"
+      value: "每平方千米约{{kg.tranq}}至100千克"
+      label: "最富集月壤表层3米内的氦-3，按{{med.tranq0}}至20 ppb计（从我们在最佳平原上的中位数，到已发表的最高估算值）"
       sources: [M1, S1, S5, S23, S25, E1]
     key:
       kind: modelled
@@ -99,7 +99,7 @@ chapters:
       marks: [{ value: 650000, kind: published, label: "Fa & Jin" }, { value: 2470000, kind: published, label: "Slyuta" }]
     map: { site: tranquillitatis }
     body: >
-      我们的中心估算是纬度70°以下月球表层3米内约{{t.central}}吨氦-3，范围约为{{t.low}}至{{t.high}}吨。其中约{{highland}}%位于低钛月壤（以高地为主），那里的估算只依赖基于{{fitN}}个地点的拟合。范围的下限依赖我们假设的一个最低值：若取更低的值，下限约为{{t.lowFloorAlt}}吨。已发表的全月估算值从约65万吨到约250万吨不等。差距如此之大，主要是因为各项研究假设的月壤深度和密度不同，对高地氦含量的假设也不同。无论如何，它都分布得极为稀薄。即使在最佳地点，一平方千米的土地挖到3米深，也只含约50至100千克氦-3。
+      我们的中心估算是纬度70°以下月球表层3米内约{{t.central}}吨氦-3，范围约为{{t.low}}至{{t.high}}吨。用其他合理的方式拟合同样的月壤，中心估算为{{t.rangeLo}}至{{t.rangeHi}}吨。其中约{{highland}}%位于低钛月壤（以高地为主），那里的估算只依赖对{{fitSites}}个阿波罗着陆点月壤的拟合。已发表的全月估算值从约65万吨到约250万吨不等。差距如此之大，主要是因为各项研究假设的月壤深度和密度不同，对高地氦含量的假设也不同。无论如何，它都分布得极为稀薄。即使在最佳地点，一平方千米的土地挖到3米深，也只含约{{kg.tranq}}至100千克氦-3。
 
   - id: getting-it-out
     title: "如何把它取出来"
@@ -155,7 +155,7 @@ chapters:
   - id: unknowns
     title: "我们仍不知道的事"
     claim: "这张地图只依据{{fitN}}个地点的月壤。"
-    lead: "依次把每个地点排除在拟合之外检验，范围在{{cov.calN}}次中命中{{cov.cal}}次。两极和最富集的地点从未采样。"
+    lead: "依次把每个地点排除在拟合之外检验，范围全部{{cov.calN}}次都命中，但九个地点无法证明它命中的频率。两极和最富集的地点从未采样。"
     keyLabel: "用来校准地图的着陆点"
     view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
     figure:
@@ -172,14 +172,14 @@ chapters:
       marks: [{ value: 11.2, kind: measured, label: "Zhang 2024" }]
     map: { site: shackleton, layer: illumination }
     body: >
-      我们的地图是一项估算，仅用{{fitN}}个地点的月壤进行标定。把这些地点依次排除在拟合之外，偏差约为{{looB1}} ppb，范围覆盖了{{cov.calN}}个中的{{cov.cal}}个：大约四分之三的把握，而不是确定无疑。在我们留作检验的嫦娥六号月壤上，地图的偏差为{{e.ce6}} ppb，主要是因为从轨道上看到的钛高于月壤中的实际含量。在嫦娥五号，两项研究结果不一致（3.7和11.2 ppb），所以我们暂不评分。图上最富集的地点从未被采样。部分氦可能在运回地球途中从样品中逸失，因此真实值可能更高。没有人知道极寒的极区能保留多少氦，所以地图在纬度70°以上不显示任何数值。而且至今还没有人证明开采它能够盈利。
+      我们的地图是一项估算，仅用{{fitN}}个地点的月壤进行检验。把这些地点依次排除在拟合之外，偏差约为{{looB1}} ppb，范围覆盖了全部{{cov.calN}}个。这听起来比实际情况要好：钛地图正是用这些月壤训练的，而且九个地点无法说明范围成立的频率。在我们留作检验的嫦娥六号月壤上，地图的偏差为{{e.ce6}} ppb。在嫦娥五号，两项研究结果不一致（3.7和11.2 ppb），所以我们暂不评分。图上最富集的地点从未被采样。部分氦可能在运回地球途中从样品中逸失，因此真实值可能更高。没有人知道极寒的极区能保留多少氦，所以地图在纬度70°以上不显示任何数值。而且至今还没有人证明开采它能够盈利。
 ---
 
 # 资料来源
 
 每章的 `sources` 列表涵盖该章的数据卡片及正文中的每个数字。
 
-- **M1** Helunar模型{{model}}。公式、输入数据、基于{{fitN}}个地点的标定以及范围，见“地图如何制作”。中位数：静海{{med.tranq}} ppb，风暴洋西部{{med.proc}} ppb，月球背面高地{{med.far}} ppb；按1,660 kg/m³计，纬度70°以下月球表层3米内总量中心约{{t.central}}吨，下限{{t.low}}吨，上限{{t.high}}吨；中心总量中约{{highland}}%位于低钛（以高地为主）网格单元，取决于基于{{fitN}}个地点的拟合截距（截距在留一法范围内变动时为{{t.icptLow}}至{{t.icptHigh}}吨）。下限总量依赖{{floor}} ppb的下限值，这是一项假设（占下限总量的{{floorShare}}%；若下限值取{{floorAlt}} ppb，则为{{t.lowFloorAlt}}吨）。留一法检验：{{cov.calN}}个着陆点中有{{cov.cal}}个落在范围内；嫦娥六号在范围外；嫦娥五号的两个已发表数值不一致，在此期间不评分。只有少数小片区域超过18 ppb，即实测的最高全样月壤值。上一个模型{{prevModel}}给出的全月总量约为{{p.t.central}}吨（方法说明，第13节）。
+- **M1** Helunar模型{{model}}。公式、输入数据、基于{{fitSites}}个阿波罗着陆点{{fitSoils}}份月壤的标定、在{{fitN}}个着陆点上的检验以及范围，见“地图如何制作”。中位数：静海{{med.tranq}} ppb，风暴洋西部{{med.proc}} ppb，月球背面高地{{med.far}} ppb；按1,660 kg/m³计，纬度70°以下月球表层3米内总量中心约{{t.central}}吨（采用各种合理的关系式为{{t.rangeLo}}至{{t.rangeHi}}吨），下限{{t.low}}吨，上限{{t.high}}吨；中心总量中约{{highland}}%位于低钛（以高地为主）网格单元。下限总量依赖{{floor}} ppb的下限值，即实测的最低测站平均值（占下限总量的{{floorShare}}%；不设下限值时为{{t.lowNoFloor}}吨）。以全样月壤平均值进行的留一着陆点检验：{{cov.calN}}个着陆点中有{{cov.cal}}个落在范围内，嫦娥六号也在范围内；误差{{looB}} ppb；嫦娥五号的两个已发表数值不一致，在此期间不评分。
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 to 167. https://doi.org/10.1177/0309133314567585. 用于：钻探岩芯中2至3米深度内含量恒定的剖面；最富集月海约0.10 g/m²（按3米深度，200万平方千米上共2 × 10⁸ kg）；按50%效率计，满足2040年预测全球用电量（40,000 TWh）的10%每年需500平方千米；太阳风He/H约0.04；样品可能损失高达40%。
 - **S2** Fegley, B. and Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. In *Resources of Near-Earth Space*, University of Arizona Press. 经S1转引。阿波罗和月球号月壤平均4.2 ± 3.4 ppb（Ding et al. 2023给出的阿波罗平均值为3.59 ppb）。
 - **S3** Coplan, Ogilvie, Bochsler and Geiss. The relative abundance of ³He⁺⁺ in the solar wind。ISEE-3航天器1978年至1981年的数据：太阳风³He/⁴He约为4.3 × 10⁻⁴，与阿波罗箔片测量结果一致。NASA技术报告：<https://ntrs.nasa.gov/citations/19840005043>。Ulysses数据给出约3.75 × 10⁻⁴；嫦娥五号月壤给出4.02 × 10⁻⁴（方法说明中的S32）。
@@ -192,7 +192,7 @@ chapters:
 - **S23** Slyuta, E. N., Abdrakhimov, A. M. and Galimov, E. M. (2007). LPSC XXXVIII, abstract 2175. https://www.lpi.usra.edu/meetings/lpsc2007/pdf/2175.pdf. 阿波罗11、12、14、15、16、17号及月球16、20、24号着陆点的氦-3数值；全球总量约247万吨。
 - **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. 嫦娥五号月壤：³He为3.74 ppb，地图在该处为{{s.ce5.c}} ppb。
 - **S49** Zhang, X., Su, F., Avice, G., Stuart, F. M. et al. (2024). *Earth and Planetary Science Letters* 637, 118725. https://doi.org/10.1016/j.epsl.2024.118725. 另一份嫦娥五号月壤，用同样方法测量、取自不同铲样：³He为11.2 ppb。
-- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 to 892. https://doi.org/10.1038/s41561-026-02042-w. 嫦娥六号月壤：³He为4.42 ppb，地图在该处为{{s.ce6.c}} ppb（约{{s.ce6.ratio}}倍）。若采用月壤实测的TiO₂，地图将读到{{s.ce6.cf}} ppb；其氦取决于钛铁矿，而非背面额外的太阳风。
+- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 to 892. https://doi.org/10.1038/s41561-026-02042-w. 嫦娥六号月壤：由已发表的⁴He和³He/⁴He换算，³He为4.42 ppb（评分时采用{{s.ce6.m}} ppb），地图在该处为{{s.ce6.c}} ppb（{{s.ce6.lo}}至{{s.ce6.hi}}）；其氦取决于钛铁矿，而非背面额外的太阳风。
 - **S48** GeekWire (2026). Interlune helium-3 Cold Capture. https://www.geekwire.com/2026/interlune-helium-3-cold-capture-moon/. 据报道，Interlune最初的氦-3发货可能来自地球上的氦。
 - **S25** Ding, C. et al. (2023). *IEEE JSTARS* 16, 2764 to 2776. https://doi.org/10.1109/JSTARS.2023.3253499. 钛铁矿保留的氦是辉石、橄榄石或斜长石的10至100倍；嫦娥三号着陆区为0.083至0.114 g/m²。
-- **E1** 我们根据工程评审所做的计算：需挖掘月壤 = 1 g ÷ (C × 10⁻⁹ × 0.69)，其中0.69为总回收率（90%的氦随细尘保留，700 °C时释放85%，捕集90%）。由此得出{{med.tranq0}} ppb时约{{dig.tranq}}吨、20 ppb时72吨，与S22一致。3米深度内每平方千米的氦-3 = C × 10⁻⁹ × 1,660 kg/m³ × 3 m × 10⁶ m²，每ppb约5千克：10 ppb时约50千克，20 ppb时约100千克。1克³He在D-³He聚变中释放约163 MWh热量（每次反应18.35 MeV）；按煤约24 MJ/kg计，约24吨煤产生同样的热量。“约三倍高温”：D-T聚变在约20 keV时效果最佳，D-³He约为60 keV（NASA，<https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf>）。
+- **E1** 我们根据工程评审所做的计算：需挖掘月壤 = 1 g ÷ (C × 10⁻⁹ × 0.69)，其中0.69为总回收率（90%的氦随细尘保留，700 °C时释放85%，捕集90%）。由此得出{{med.tranq0}} ppb时约{{dig.tranq}}吨、20 ppb时72吨，与S22一致。3米深度内每平方千米的氦-3 = C × 10⁻⁹ × 1,660 kg/m³ × 3 m × 10⁶ m²，每ppb约5千克：{{med.tranq}} ppb时约{{kg.tranq}}千克，20 ppb时约100千克。1克³He在D-³He聚变中释放约163 MWh热量（每次反应18.35 MeV）；按煤约24 MJ/kg计，约24吨煤产生同样的热量。“约三倍高温”：D-T聚变在约20 keV时效果最佳，D-³He约为60 keV（NASA，<https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf>）。

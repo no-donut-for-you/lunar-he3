@@ -1,5 +1,6 @@
 import type { T } from '@/i18n/t';
 import { manifest } from '@/story/legends';
+import { fitSites, looPpb } from '@/story/data';
 
 /** One row of the calibration chart: the map's range and central value at a site, and what the soil measured. */
 export interface CalRow {
@@ -9,10 +10,9 @@ export interface CalRow {
 
 interface Site {
   name: string; measured: number; measuredLow?: number; measuredHigh?: number; modelled: number; low: number; high: number;
-  independent?: boolean; authors?: string; year?: number; measuredHighSource?: string;
+  independent?: boolean; authors?: string; year?: number; source?: string; measuredSource?: string; measuredHighSource?: string;
 }
-interface Fit { r2?: number; looRmse?: number }
-interface He3 { validation?: Site[]; fit?: { n?: number; A?: Fit; B?: Fit }; he3UnconstrainedAboveLat?: number }
+interface He3 { validation?: Site[]; he3UnconstrainedAboveLat?: number }
 
 const he3 = () => (manifest().layers?.he3 ?? {}) as He3;
 
@@ -37,21 +37,19 @@ export function calibrationRows(t: T): CalRow[] {
     return {
       name: siteName(t, s.name), low: s.low, central: s.modelled, high: s.high, independent: !!s.independent,
       measured: two ? [s.measuredLow!, s.measuredHigh!] : [s.measured],
-      sources: two ? [shortRef(s.authors, s.year), shortRef(s.measuredHighSource)] : [],
+      sources: two ? [shortRef(s.authors ?? s.measuredSource ?? s.source, s.year), shortRef(s.measuredHighSource)] : [],
     };
   });
 }
 
-/** Fit numbers quoted around the chart: sites used, leave-one-out error, R², Chang'e-6 ratio, latitude limit. */
+/** Fit numbers quoted around the chart: sites tested, leave-one-site-out error, Chang'e-6 ratio, latitude limit. */
 export function calibrationFacts() {
   const h = he3();
   const v = h.validation ?? [];
   const ce6 = v.find((s) => /6$/.test(s.name) && s.independent);
   return {
-    n: h.fit?.n ?? v.filter((s) => !s.independent).length,
-    // The central map is B since LHA-1.2 (A, with the fluence term, is the declared alternative).
-    loo: h.fit?.B?.looRmse ?? 0,
-    r2: h.fit?.B?.r2 ?? 0,
+    n: fitSites(),
+    loo: looPpb(),
     ratio: ce6 ? ce6.modelled / ce6.measured : 0,
     maxLat: h.he3UnconstrainedAboveLat ?? 70,
   };

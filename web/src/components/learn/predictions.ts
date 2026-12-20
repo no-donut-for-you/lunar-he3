@@ -17,27 +17,30 @@ export const isInside = (r: { low: number; high: number }, v: number) => r.low <
 
 interface V {
   name: string; measured: number; measuredHigh?: number; tio2Map: number; fn: number; modelled: number; low: number; high: number;
-  independent?: boolean; authors?: string; year?: number; measuredHighSource?: string;
+  independent?: boolean; authors?: string; year?: number; source?: string; measuredSource?: string; measuredHighSource?: string;
 }
 
 const validation = () => ((manifest().layers?.he3 as { validation?: V[] } | undefined)?.validation ?? []);
 
-interface LooRow { site: string; measured: number | number[]; central: number; low: number; high: number; inside: boolean }
+/** One leave-one-site-out row of the release test: the measured bulk-soil mean (truth), the predicted central and the
+ * published band (productLow, productHigh); low/high are the scoring interval, widened by the measurement's sigma. */
+interface LooRow { site: string; truth: number; central: number; productLow: number; productHigh: number }
 const nested = () => {
-  const m = manifest() as { model?: string; layers?: { he3?: { validationLoo?: Record<string, { rows: LooRow[] }> } } };
-  return m.layers?.he3?.validationLoo?.[`${m.model} / 12 tests`]?.rows ?? [];
+  const m = manifest() as { model?: string; layers?: { he3?: { validationLoo?: Record<string, { rows?: LooRow[] }> } } };
+  return m.layers?.he3?.validationLoo?.[`${m.model} / 10 tests`]?.rows ?? [];
 };
 
 /**
- * Nested leave-one-out predictions at the nine calibration sites, as the pipeline computed them for the published model
- * (manifest he3.validationLoo, the test that decided the release): each site predicted by a fit to the other eight,
- * coefficients and range widths refitted without it.
+ * Leave-one-site-out predictions at the nine landing sites, as the pipeline computed them for the published model
+ * (manifest he3.validationLoo, the test that decided the release): each site predicted by a fit without it,
+ * coefficients and range widths refitted. Scored here, like every entry, against the published band.
  */
 export function looRows(): ScoreRow[] {
   const names = new Set(validation().filter((s) => !s.independent).map((s) => s.name));
-  return nested().filter((r) => names.has(r.site)).map((r) => ({
-    name: r.site, test: 'loo' as const, central: r.central, low: r.low, high: r.high, measured: r.measured as number, inside: r.inside,
-  }));
+  return nested().filter((r) => names.has(r.site)).map((r) => {
+    const band = { low: r.productLow, high: r.productHigh };
+    return { name: r.site, test: 'loo' as const, central: r.central, ...band, measured: r.truth, inside: isInside(band, r.truth) };
+  });
 }
 
 const shortRef = (text = '', year?: number) => `${text.match(/^([^,\s]+),/)?.[1] ?? ''} ${text.match(/\((\d{4})\)/)?.[1] ?? year ?? ''}`.trim();
@@ -46,7 +49,7 @@ const shortRef = (text = '', year?: number) => `${text.match(/^([^,\s]+),/)?.[1]
 export function independentRows(): ScoreRow[] {
   return validation().filter((s) => s.independent).map((s) => {
     const two = s.measuredHigh != null && s.measuredHigh !== s.measured;
-    const base = { name: s.name, test: 'independent' as const, central: s.modelled, low: s.low, high: s.high, measured: s.measured, source: shortRef(s.authors, s.year) };
+    const base = { name: s.name, test: 'independent' as const, central: s.modelled, low: s.low, high: s.high, measured: s.measured, source: shortRef(s.authors ?? s.measuredSource ?? s.source, s.year) };
     return two ? { ...base, measured2: s.measuredHigh, source2: shortRef(s.measuredHighSource), inside: null } : { ...base, inside: isInside(s, s.measured) };
   });
 }

@@ -37,7 +37,7 @@ terms:
 
   - term: "Hautes terres"
     plain: "Les régions claires, plus anciennes et très cratérisées de la Lune."
-    science: "Croûte riche en feldspath (anorthositique), pauvre en TiO₂ ; le sol des hautes terres d’Apollo 16 contient environ 1,4 ppb de ³He (S23)."
+    science: "Croûte riche en feldspath (anorthositique), pauvre en TiO₂ ; les sols des hautes terres d’Apollo 16 contiennent en moyenne environ {{s.a16.m}} ppb de ³He."
 
   - term: "Ilménite"
     plain: "Un minéral sombre fait de fer, de titane et d’oxygène, qui retient bien l’hélium."
@@ -45,7 +45,7 @@ terms:
 
   - term: "Dioxyde de titane (TiO₂)"
     plain: "La quantité de titane dans le sol, utilisée sur notre carte comme indice de la présence d’ilménite."
-    science: "Pourcentage en masse, issu d’un mélange de la carte LROC WAC (Sato et al. 2017) à partir de 2,5 % en masse et de Lunar Prospector (Prettyman et al. 2006) à 1,5 % en masse ou moins, là où le WAC est proche ou sous son seuil de détection de 2 % en masse, combinés entre les deux (S26, S28). Un indicateur indirect de l’ilménite, pas une mesure directe."
+    science: "Pourcentage en masse. Le modèle d’hélium 3 utilise la moyenne de deux cartes du Multiband Imager de Kaguya (Yang et al. 2023 ; Zhang et al. 2023), toutes deux entraînées sur des sols rapportés ; la couche du titane affichée sur la carte est celle de LROC WAC (Sato et al. 2017). Un indicateur indirect de l’ilménite, pas une mesure directe."
 
   - term: "Maturité"
     plain: "La durée pendant laquelle une parcelle de sol est restée exposée au Soleil en surface."
@@ -57,11 +57,11 @@ terms:
 
   - term: "Queue magnétique"
     plain: "La longue traîne du champ magnétique terrestre, qui abrite la Lune du vent solaire quelques jours par mois."
-    science: "La Lune s’y trouve environ 4,5 jours sur chaque orbite de 29,5 jours, autour de la pleine lune, et rencontre encore le feuillet de plasma une partie de ce temps (Hapgood 2007, S44). Dans la version alternative A, le centre de la face visible reçoit 0,65 de la fluence de la face cachée ; les échantillons ne permettent pas de le confirmer, et le sol de Chang'e-6 plaide contre ce surplus de fluence sur la face cachée (S46) : la carte centrale de {{model}} ne l’utilise donc pas."
+    science: "La Lune s’y trouve environ 4,5 jours sur chaque orbite de 29,5 jours, autour de la pleine lune, et rencontre encore le feuillet de plasma une partie de ce temps (Hapgood 2007, S44). La première version de LHA-1 donnait au centre de la face visible 0,65 de la fluence de la face cachée ; les échantillons ne permettaient pas de le confirmer, et le sol de Chang'e-6 plaide contre ce surplus de fluence sur la face cachée (S46) : {{model}} n’a donc pas de terme de fluence."
 
   - term: "Fluence"
     plain: "Le nombre total de particules qui ont frappé une surface au fil du temps."
-    science: "Flux intégré dans le temps. La version A de LHA-1 utilise une fluence normalisée qui décroît avec cos(latitude) et est plus faible sur la face visible (méthodologie, étape 2) ; la version centrale B ne l’utilise pas."
+    science: "Flux intégré dans le temps. La première version de LHA-1 utilisait une fluence normalisée qui décroît avec cos(latitude) et est plus faible sur la face visible ; depuis LHA-1.2, le modèle n’a plus de terme de fluence."
 
   - term: "ppb (parties par milliard)"
     plain: "Une façon de compter quelque chose de très rare : 1 ppb signifie 1 gramme pour 1 000 tonnes."
@@ -69,7 +69,7 @@ terms:
 
   - term: "Inventaire"
     plain: "Notre estimation de la quantité totale d’hélium 3 contenue dans le sol d’une zone donnée."
-    science: "Concentration × masse volumique apparente × profondeur × surface. L’atlas retient 1 660 kg/m³ et 3 m : 1 ppb correspond donc à environ 5 mg par m² (S1, S33). {{model}}, 3 premiers mètres, Lune en deçà de 70° : environ {{t.low}} t en bas, {{t.central}} t en valeur centrale, {{t.high}} t en haut de fourchette ; environ {{highland}} % du total central dans des cellules pauvres en titane (surtout des hautes terres), reposant sur l’ordonnée à l’origine d’un ajustement sur {{fitN}} sites (de {{t.icptLow}} à {{t.icptHigh}} t sur sa plage) ; pas d’estimation au-delà de 70°."
+    science: "Concentration × masse volumique apparente × profondeur × surface. L’atlas retient 1 660 kg/m³ et 3 m : 1 ppb correspond donc à environ 5 mg par m² (S1, S33). {{model}}, 3 premiers mètres, Lune en deçà de 70° : environ {{t.low}} t en bas, {{t.central}} t en valeur centrale, {{t.high}} t en haut de fourchette ; de {{t.rangeLo}} à {{t.rangeHi}} t pour la valeur centrale selon les relations défendables ; environ {{highland}} % du total central dans des cellules pauvres en titane (surtout des hautes terres) ; pas d’estimation au-delà de 70°."
 
   - term: "Masse volumique apparente"
     plain: "Le poids d’un volume donné de sol meuble, vides d’air compris."
@@ -77,11 +77,11 @@ terms:
 
   - term: "LHA-1"
     plain: "Le nom de notre modèle d’hélium 3, pour savoir toujours quelle version a produit une carte."
-    science: "Version {{model}} : C = {{fx.B0}} + {{fx.B1}}·TiO₂, ajustée sur {{fitN}} sites Apollo et Luna avec le titane de la carte elle-même ; R² {{r2B}}, RMSE {{rmseB}} ppb, erreur en validation croisée par exclusion d’un site (leave-one-out) {{looB}} ppb. La version avec fluence de {{prevModel}} est conservée comme alternative A (méthodologie)."
+    science: "Version {{model}} : C = {{fx.c0}} + {{fx.c1}}·TiO₂, ajustée entre sites sur {{fitSoils}} sols bruts de {{fitSites}} sites Apollo, avec le titane de Kaguya ; erreur en excluant un site de {{looB}} ppb aux {{fitN}} sites d’alunissage, évaluée sur des moyennes de sols bruts. L’ajustement intra-site ({{fx.r0}} + {{fx.r1}}·TiO₂) est l’alternative déclarée (méthodologie)."
 
   - term: "Fourchette"
     plain: "Les valeurs basse et haute entre lesquelles le vrai chiffre se situe probablement, selon nous."
-    science: "Par cellule : minimum et maximum de trois versions du modèle (B, titane seul ; A, avec fluence ; Ding et al. 2023), élargis de {{w}} ppb (la plus grande erreur leave-one-out de A et de B aux sites d’échantillonnage), plus jusqu’à 1 ppb là où le titane vient de Lunar Prospector, avec un bas de fourchette d’au moins {{floor}} ppb, une hypothèse. Un écart entre modèles, pas un intervalle de confiance au sens statistique."
+    science: "Par cellule : la valeur centrale plus ou moins 1,645 fois s, où s combine la dispersion des moyennes de sites, l’incertitude de la droite ajustée, l’incertitude du titane et l’écart avec la relation alternative ; le bas de la fourchette vaut au moins {{floor}} ppb, la plus basse moyenne de station mesurée. Construite comme une fourchette à 90 % ; neuf sites de test ne peuvent pas confirmer qu’elle tient 90 % du temps."
 
   - term: "Région d’ombre permanente"
     plain: "Un endroit proche des pôles, souvent le fond d’un cratère, que la lumière du Soleil n’atteint jamais."
@@ -97,7 +97,7 @@ terms:
 
   - term: "Retour d’échantillons"
     plain: "Une mission qui rapporte du vrai sol lunaire sur Terre pour que des laboratoires le mesurent."
-    science: "Apollo 11 à 17, Luna 16, 20 et 24, Chang'e-5 (2020) et Chang'e-6 (2024, face cachée). LHA-1 est calé sur les 9 sites Apollo et Luna ; Chang'e-5 et Chang'e-6 sont gardés hors du calage comme vérifications."
+    science: "Apollo 11 à 17, Luna 16, 20 et 24, Chang'e-5 (2020) et Chang'e-6 (2024, face cachée). LHA-1 est ajusté sur des sols des 6 sites Apollo et testé sur les 9 sites Apollo et Luna ; Chang'e-5 et Chang'e-6 sont gardés hors du calage comme vérifications."
 
   - term: "Substances volatiles"
     plain: "Des substances qui passent facilement à l’état gazeux quand on les chauffe, comme l’hydrogène, l’hélium et l’eau."

@@ -22,7 +22,7 @@ export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
 const r = loadRelease();
-const prev = loadRelease(PREVIOUS);
+const prevs = PREVIOUS.map((id) => loadRelease(id)).filter((p) => p.zip?.url);
 const cff = parseCff(r.citation);
 // The release is named by its model (LHA-1.2); CITATION.cff carries the dataset version (1.2.0) for citations.
 const id = modelInfo().version;
@@ -93,11 +93,15 @@ const py = 'rasterio.open("he3.tif").read(1)';
         )}
         <Accordion id="market-data" title={t('market.export.title')}><MarketExport t={t} /></Accordion>
         {r.citation && <Accordion id="cff" title="CITATION.cff"><pre class="cff">{r.citation.trim()}</pre></Accordion>}
-        {prev.zip?.url && (
-          <Accordion id="prev" title={t('downloads.previousTitle')}>
+        {prevs.length > 0 && (
+          <Accordion id="prev" title={t('downloads.previousTitle')} count={prevs.length}>
             <p>{t('downloads.previous')}</p>
-            <p><a href={prev.zip.url} download>{t('downloads.previousZip', { size: fmtBytes(prev.zip.bytes, locale.code) })}</a>{prev.sumsUrl && <> · <a href={prev.sumsUrl} download>SHA256SUMS</a></>}</p>
-            {prev.zip.sha256 && <p class="sha">SHA-256 {prev.zip.sha256}</p>}
+            {prevs.map((prev) => (
+              <>
+                <p><a href={prev.zip!.url} download>{t('downloads.previousZip', { id: prev.id.toUpperCase(), size: fmtBytes(prev.zip!.bytes, locale.code) })}</a>{prev.sumsUrl && <> · <a href={prev.sumsUrl} download>SHA256SUMS</a></>}</p>
+                {prev.zip!.sha256 && <p class="sha">SHA-256 {prev.zip!.sha256}</p>}
+              </>
+            ))}
           </Accordion>
         )}
         <Accordion id="changes" title={t('downloads.changelog')}>

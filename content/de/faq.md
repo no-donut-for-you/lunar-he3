@@ -30,9 +30,12 @@ questions:
     a: >
       Unsere zentrale Schätzung liegt bei etwa {{t.central}} Tonnen in den
       obersten 3 Metern des Mondes unterhalb von 70° Breite, innerhalb einer
-      Spanne von etwa {{t.low}} bis {{t.high}} Tonnen; etwa {{highland}} % davon
-      liegen in titanarmem Hochlandboden, wo sie auf einer Anpassung an
-      {{fitN}} Orte beruhen. Oberhalb von 70° geben wir keine Schätzung an.
+      Spanne von etwa {{t.low}} bis {{t.high}} Tonnen. Andere faire Wege, an
+      dieselben Böden anzupassen, ergeben für den zentralen Wert
+      {{t.rangeLo}} bis {{t.rangeHi}} Tonnen. Etwa {{highland}} % davon liegen
+      in titanarmem Hochlandboden, wo die Schätzung auf Böden von
+      {{fitSites}} Apollo-Stellen beruht. Oberhalb von 70° geben wir keine
+      Schätzung an.
       Veröffentlichte Schätzungen für den ganzen Mond reichen von etwa 650.000 bis
       etwa 2,5 Millionen Tonnen, vor allem weil Studien unterschiedliche
       Bodentiefen annehmen. Es ist sehr dünn verteilt: Ein Kubikmeter
@@ -43,19 +46,19 @@ questions:
   - id: how-sure
     q: "Wie sicher ist die Karte?"
     a: >
-      Nicht sehr, und das zeigen wir auch. Wir stimmen die Karte auf Boden von
-      {{fitN}} Landestellen ab, alle auf der Vorderseite. Wird jede der Reihe
-      nach aus der Anpassung herausgenommen, liegt die Karte dort um etwa
-      {{looB1}} ppb daneben. Bei Chang'e-6, einer chinesischen Probe, die wir
-      aus der Anpassung herausgehalten haben, liegt sie um {{e.ce6}} ppb
-      daneben (etwa das {{s.ce6.ratio}}-Fache des Messwerts), vor allem weil
-      das aus der Umlaufbahn gesehene Titan höher ist als im Boden. Für
-      Chang'e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und
-      11,2 ppb), daher bewerten wir es noch nicht. Die Spanne enthielt in
-      diesem Test {{cov.cal}} von {{cov.calN}} Landestellen und verfehlte
-      Chang'e-6: Lesen Sie sie als Wahrscheinlichkeit von etwa drei Vierteln,
-      nicht als Gewissheit. Das untere Ende der Spanne, {{floor}} ppb, ist
-      eine Annahme. Oberhalb von 70° Breite zeigt die Karte nichts.
+      Weniger sicher, als die Testergebnisse vermuten lassen, und das zeigen
+      wir auch. Wir testen die Karte an Boden von {{fitN}} Landestellen, alle
+      auf der Vorderseite, und zwar am Mittelwert der an jeder Stelle
+      gemessenen Böden. Wird jede Stelle der Reihe nach aus der Anpassung
+      herausgenommen, liegt die Karte dort um etwa {{looB1}} ppb daneben. Bei
+      Chang'e-6, einer chinesischen Probe, die wir aus der Anpassung
+      herausgehalten haben, liegt sie um {{e.ce6}} ppb daneben. Für Chang'e-5
+      widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb),
+      daher bewerten wir es noch nicht. Die Spanne enthielt alle
+      {{cov.calN}} Landestellen und Chang'e-6, aber die Titankarten wurden an
+      denselben Böden trainiert, und neun Stellen können nicht zeigen, wie
+      oft eine Spanne zutrifft. Lesen Sie sie als wahrscheinlichen Bereich,
+      nicht als Gewissheit. Oberhalb von 70° Breite zeigt die Karte nichts.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best
@@ -64,8 +67,8 @@ questions:
       Die dunklen, titanreichen Lavaebenen, vor allem das Meer der Ruhe (Mare
       Tranquillitatis) und der Ozean der Stürme (Oceanus Procellarum) auf der
       Vorderseite. Unser Modell setzt ihre Mitte bei etwa {{med.proc0}} bis
-      {{med.tranq0}} ppb an, mit einigen Stellen über 18; ein älteres Modell
-      ergibt mehr als 20 ppb. Der einzige gemessene Boden im westlichen
+      {{med.tranq0}} ppb an; ein älteres veröffentlichtes Modell ergibt mehr
+      als 20 ppb. Der einzige gemessene Boden im westlichen
       Procellarum, von Chang'e-5, ergab in einer Studie 3,7 ppb und in einer
       anderen 11,2 ppb. Unsere Karte folgt allein dem Titan: Der bisher einzige
       gemessene Boden der Rückseite (Chang'e-6) enthält Helium im Gleichschritt

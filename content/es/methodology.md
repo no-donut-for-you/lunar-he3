@@ -11,13 +11,15 @@ model: "{{model}}"
 
 ## La versión corta
 
-Nadie ha medido el helio-3 en toda la Luna. Para ajustar el mapa se usan valores de laboratorio de 9 lugares de alunizaje de las misiones Apolo y Luna, todos en la cara que mira hacia la Tierra. También se han medido suelos del Chang'e-5 y del Chang'e-6, pero sus valores todavía no están en nuestro ajuste. En el resto de la Luna, estimamos.
+Nadie ha medido el helio-3 en toda la Luna. Para poner a prueba el mapa se usan valores de laboratorio de {{fitN}} lugares de alunizaje de las misiones Apolo y Luna, todos en la cara que mira hacia la Tierra. También se han medido suelos del Chang'e-5 y del Chang'e-6, y quedan fuera del ajuste. En el resto de la Luna, estimamos.
 
-Nuestro modelo, {{model}}, lee el helio-3 a partir de una sola pista: el titanio, cartografiado desde la órbita. Los suelos ricos en ilmenita, el mineral de titanio, son los que mejor retienen el helio. La versión anterior, {{prevModel}}, añadía una segunda pista, cuánto viento solar recibe un lugar, lo que daba a la cara oculta más helio que a la visible. Las muestras nunca lo respaldaron, y el único suelo de la cara oculta medido hasta ahora (Chang'e-6) guarda helio en proporción a su ilmenita, así que esa versión ahora se conserva solo como alternativa y dentro del rango.
+Nuestro modelo, {{model}}, lee el helio-3 a partir de una sola pista: el titanio, cartografiado desde la órbita. Los suelos ricos en ilmenita, el mineral de titanio, son los que mejor retienen el helio. La relación entre titanio y helio-3 se ajusta con {{fitSoils}} suelos de {{fitSites}} lugares del Apolo. El titanio ahora proviene de dos mapas hechos con la nave japonesa Kaguya.
 
-¿Cuánto puede equivocarse? Dejando cada uno fuera del ajuste por turno, el mapa se desvía unos {{looB1}} ppb en los {{fitN}} lugares de alunizaje. En el Chang'e-6, el único lugar nuevo que podemos evaluar, se desvía {{e.ce6}} ppb (unas {{s.ce6.ratio}} veces el valor medido). En el Chang'e-5 dos mediciones publicadas no coinciden (3,7 y 11,2 ppb), así que no lo evaluamos hasta que una tercera lo resuelva.
+En {{model}} cambió aquello con lo que comparamos. Las versiones anteriores se evaluaban frente a valores por lugar recopilados en 2007, que en la mayoría de los lugares del Apolo son más altos que los suelos medidos allí. {{model}} usa la media de las mediciones de suelo publicadas en cada lugar. Con esos valores, el mapa anterior, {{prevModel}}, marca demasiado alto casi en todas partes.
 
-Qué significa el rango: en la misma prueba justa, {{cov.cal}} de {{cov.calN}} lugares de alunizaje quedaron dentro de su rango (cerca del {{cov.calPct}} %), y el Chang'e-6 quedó fuera. Lee el rango como una probabilidad de más o menos 3 de 4, no como una certeza. El extremo inferior del rango nunca baja de {{floor}} ppb, un valor que suponemos. Por encima de 70° de latitud el mapa no muestra nada.
+¿Cuánto puede equivocarse? En los {{fitN}} lugares de alunizaje, dejando cada uno fuera del ajuste por turno, el mapa se desvía unos {{looB1}} ppb. En el Chang'e-6, el único lugar nuevo que podemos evaluar, se desvía {{e.ce6}} ppb. En el Chang'e-5 dos mediciones publicadas no coinciden (3,7 y 11,2 ppb), así que no lo evaluamos hasta que una tercera lo resuelva.
+
+Qué significa el rango: en la misma prueba, cada uno de los {{fitN}} lugares y el Chang'e-6 quedaron dentro de su rango. Nueve lugares no bastan para saber con qué frecuencia acierta un rango de este tipo, así que léelo como un intervalo probable, no como una certeza. El extremo inferior del rango nunca baja de {{floor}} ppb, la media por estación más baja medida, en el Apolo 16. Por encima de 70° de latitud el mapa no muestra nada.
 
 ## Descripción técnica
 
@@ -27,89 +29,81 @@ Qué significa el rango: en la misma prueba justa, {{cov.cal}} de {{cov.calN}} l
 |---|---|---|
 | Concentración de ³He en el regolito superior mezclado | C | ppb en masa (ng/g) |
 | Extremo inferior y superior del rango | C_low, C_high | ppb en masa |
+| Incertidumbre de una sigma del valor central | s | ppb en masa |
 | Código de calidad (qué fuente de titanio) | Q | 0, 1 (vacío por encima de 70°) |
-| Versión alternativa A, con fluencia de viento solar | C_A | ppb en masa |
+| Relación alternativa declarada (ajuste dentro de cada lugar) | C_A | ppb en masa |
 | ³He por unidad de área hasta 3 m de profundidad | I | g/m² (1 g/m² = 1 t/km²) |
 | Inventario en una región | M = Σ I · A_cell | toneladas |
 
 ### 2. Modelo {{model}}
 
-LHA-1 partió de la estructura de Fa y Jin (2007) [S5] y de Johnson et al. (1999) [S7]: el ³He aumenta linealmente con el TiO₂ y escala con la fluencia de viento solar que recibe un lugar. Los coeficientes originales de Fa y Jin no están disponibles abiertamente, así que LHA-1 ajusta sus propios coeficientes con valores por lugar publicados y abiertos [S23], usando el TiO₂ que el propio mapa lee en cada lugar de muestreo, de modo que las estadísticas de abajo describen el mapa tal como se publica. Desde la versión 1.2, el mapa central es el ajuste sin el término de fluencia (B); la versión con fluencia (A) se conserva como alternativa declarada y como parte del rango (sección 13).
+LHA-1 partió de la estructura de Fa y Jin (2007) [S5] y de Johnson et al. (1999) [S7]: el ³He aumenta linealmente con el TiO₂. Desde la versión 1.2, el mapa central no tiene término de fluencia de viento solar. {{model}} mantiene esa forma y cambia tres cosas: los valores con los que se evalúa, el mapa de titanio y la manera de ajustar la relación (sección 13).
 
-**Paso 1. Titanio, T (% en peso).** Una mezcla del TiO₂ de LROC WAC [S26], promediado a 16 píxeles por grado, y el TiO₂ de rayos gamma de Lunar Prospector (Prettyman et al. 2006) [S28]. Por debajo del 2 % en peso el producto WAC solo da un valor de relleno (sus autores indican que las variaciones por debajo de este límite de detección no corresponden a la abundancia real), así que la mezcla usa solo WAC a partir del 2,5 % en peso, solo Lunar Prospector con 1,5 % en peso o menos y una combinación lineal entre ambos valores, con el peso de la mezcla ligeramente suavizado para que no se vea ninguna costura. Entre 68° y 70° de latitud pasa gradualmente a Lunar Prospector. Mínimo de 0,3 % en peso. Cada celda guarda un código de calidad: 0 = sobre todo WAC, 1 = sobre todo Lunar Prospector (WAC cerca o por debajo de su límite de detección). Por encima de 70° de latitud, todas las capas de helio-3, incluido el código de calidad, están vacías.
+**Paso 1. Titanio, T (% en peso).** La media de dos mapas de TiO₂ del Multiband Imager de Kaguya, usados tal como se publicaron: Yang et al. (2023), la versión de figshare sin suelos del Chang'e-5, y Zhang et al. (2023) [S55, S56]. Ambos cubren de 65° S a 65° N. Entre 65° y 70° de latitud, donde no tienen datos, se rellena con un conjunto de seis productos de TiO₂, con su propia incertidumbre. El código de calidad indica cuál se usa: 0 = media de Kaguya, 1 = relleno con el conjunto. La incertidumbre del titanio que se usa en el rango es de {{sigT}} % en peso a 0,25°. Por encima de 70° de latitud, todas las capas de helio-3, incluido el código de calidad, están vacías.
 
-**Paso 2. Fluencia normalizada del viento solar, Fn (de 0 a 1), usada solo por la alternativa A.** Sea λ la latitud y p la distancia angular en longitud desde el meridiano subterrestre (de 0 a π, en radianes). Siguiendo a Fa y Jin (2007) en la forma desarrollada por Shukla et al. (2020, ec. 4) [S5, S24], la fracción del flujo de una lunación, ponderado por el ángulo del Sol, que no se pierde dentro de la cola magnética es g(p)/2:
+Sus autores entrenaron los dos mapas de Kaguya con suelos de las misiones Apolo y Luna traídos a la Tierra, y Zhang et al. (2023) también con suelos del Chang'e-5. Así que en los {{fitN}} lugares de alunizaje el titanio no es una lectura independiente. El Chang'e-6 es el único lugar donde sí lo es (sección 5).
 
-```
-g(p) = 2 + sin(p - fπ) - sin(p + fπ)    if p <= π(0.5 - f)
-g(p) = 1 + sin(p - fπ)                  if π(0.5 - f) < p <= π(0.5 + f)
-g(p) = 2                                if p > π(0.5 + f)
-Fn   = cos(λ) · (2 - s · (2 - g(p))) / 2
-```
-
-- f = 4.5 / 29.53 = 0.152: la Luna pasa unos 4,5 días de cada lunación dentro de la cola magnética de la Tierra, alrededor de la luna llena (Hapgood 2007) [S44]. Los tiempos de cruce publicados van de unos 4 a 6 días (la NASA habla de unos seis [S8]); 4,5 días es el valor de Hapgood, y Shukla et al. (2020) prueban f de 0,14 a 0,27 [S24].
-- s = 0.77: la fracción del flujo que bloquea la cola mientras la Luna está dentro (derivación nuestra, no una cifra de Hapgood). Dentro de la cola, la Luna sigue atravesando la lámina de plasma durante unas 25 de las aproximadamente 108 horas (Hapgood 2007 da de 10 a 40 horas al mes) [S44].
-- Los días eliminados son aquellos en que el Sol está alto sobre el centro de la cara visible, así que pesan mucho en un total ponderado por el ángulo del Sol. El resultado es Fn = 0,65 en el centro de la cara visible y 1,00 en el ecuador de la cara oculta.
-
-Las muestras no permiten acotar este apantallamiento. Si se reajusta A con s desde 0 (sin apantallamiento) hasta 1 (apantallamiento total), los errores dejando uno fuera van de 2,68 a 3,67 ppb, y el mejor resultado es sin ningún apantallamiento, y B, sin término de fluencia, lo hace aún mejor ({{looB}} ppb). Por eso {{model}} usa B como mapa central. A mantiene s = 0,77, porque la física de la cola magnética exige cierto apantallamiento. El suelo del Chang'e-6 es un segundo indicio en contra de la fluencia adicional en la cara oculta: Zhang et al. (2026) encuentran en él unas 2,5 veces menos helio que en el suelo del Chang'e-5 medido en el mismo laboratorio, en línea con su ilmenita (unas 2,8 veces menos), y no con el viento solar adicional que el modelo da a la cara oculta (sección 12) [S46, S49].
-
-**Paso 3. Concentración (valor central, calibración B).**
+**Paso 2. La relación entre titanio y helio-3.** Se ajusta con {{fitSoils}} suelos totales de {{fitSites}} lugares del Apolo, con un intercepto por lugar (un modelo mixto). La pendiente sale de las diferencias entre las medias de los lugares, que es la escala a la que trabaja el mapa (una pendiente entre lugares, o de Mundlak) [S58]:
 
 ```
-C = {{fx.B0}} + {{fx.B1}} · T
+C = {{fx.c0}} + {{fx.c1}} · T
 ```
 
-B no tiene término de latitud ni de fluencia. Supone que la retención de helio-3 no disminuye con la latitud entre 26° (Apolo 15, el lugar de muestreo más alto) y 70°. Ninguna muestra lo comprueba; la alternativa A disminuye con cos(latitud), y entre 60° y 70° B marca alrededor del doble que A (sección 8).
+Dentro de un mismo lugar la pendiente es menor ({{fx.bw}}). La dispersión de las medias de los lugares alrededor de la recta es τ = {{tau}} ppb. Los lugares de Luna no entran en el ajuste, porque el conjunto de datos no tiene para ellos helio total ni química del suelo muestra por muestra; se evalúan igual que los del Apolo (sección 5).
 
-**Paso 4. Dos versiones alternativas, usadas para el rango.**
+**Paso 3. Relaciones alternativas.** Se conservan otros tres ajustes defendibles a los mismos suelos:
 
-| Versión | Fórmula | Base |
+| Relación | Fórmula | Uso |
 |---|---|---|
-| B, {{model}} (central) | {{fx.B0}} + {{fx.B1}}·T | Ajustada con {{fitN}} valores por lugar y el TiO₂ del mapa [S23] |
-| A, con fluencia (central de {{prevModel}}) | ({{fx.A0}} + {{fx.A1}}·T) · Fn / {{fx.fRef}} | Los mismos {{fitN}} lugares; {{fx.fRef}} es la Fn media de los seis lugares del Apolo. Se publica como capa propia, he3_alt_a |
-| C, Ding et al. 2023 | 1.379 + 1.072·T | Ajuste publicado con suelos de Apolo 12, 14, 15, 16 y 17, R² = 0,81 [S25] |
+| Entre lugares, {{model}} (central) | {{fx.c0}} + {{fx.c1}}·T | Mapa central |
+| Dentro de cada lugar (intercepto aleatorio, REML) | {{fx.r0}} + {{fx.r1}}·T | Alternativa declarada, capa he3_alt_a; amplía el rango y da el extremo superior del rango de totales |
+| Combinado, una sola recta para todos los suelos | {{fx.p0}} + {{fx.p1}}·T | Sensibilidad |
+| Solo medias por lugar | {{fx.o0}} + {{fx.o1}}·T | Sensibilidad |
 
-**Paso 5. Rango.** En cada celda:
+La relación central se fijó antes de la corrida y tiene el menor error en los lugares de alunizaje dejados fuera por turno ({{looB}} ppb, frente a {{alt.reml.loo}} del ajuste dentro de cada lugar). El ajuste dentro de cada lugar tiene la mejor puntuación de intervalo ({{alt.reml.score}} frente a {{score}}), y por eso fija el extremo superior del rango de totales (sección 4).
+
+**Paso 4. Rango.** En cada celda:
 
 ```
-w      = {{w}} ppb + 1 ppb × L   (L = proporción de Lunar Prospector en la mezcla de TiO₂, de 0 a 1)
-C_low  = min(A, max({{floor}}, min(A, B, C) - w))
-C_high = max(A, B, C) + w
+s²     = τ² + Var(a + b·T) + b²·σ_T² + s_struct²
+C_low  = max({{floor}}, C - 1.645·s)
+C_high = C + 1.645·s
 ```
 
-{{w}} ppb es el mayor de los dos errores cuadráticos medios dejando uno fuera en los {{fitN}} lugares (A {{looA}} ppb, B {{looB}} ppb, sección 5), para que el rango no se estreche porque cambió la versión central. El ppb adicional, completo donde solo se usa Lunar Prospector, refleja la baja resolución (unos 60 km) del titanio de Lunar Prospector. El extremo inferior siempre contiene a A.
+Var(a + b·T) es la incertidumbre de la recta ajustada en ese valor de titanio, σ_T la incertidumbre del titanio, y s_struct = |C_A - C| / 1,645 añade la diferencia con la relación alternativa donde las dos no coinciden. La s de una sigma se publica como he3_sigma.
 
-**El piso, {{floor}} ppb, es una suposición.** Sin él, el extremo inferior llegaría a 0 ppb en la mayor parte de las tierras altas, un valor que ningún suelo lunar ha mostrado. {{floor}} ppb es el menor valor por lugar del conjunto de calibración (Apolo 16, 1,4 ppb) multiplicado por la menor razón entre un análisis individual de suelo total y la media de su lugar que encontramos (Chang'e-5, 2,53 frente a 3,74 ppb, Li et al. 2023) [S23, S32]. No es una medición. El extremo inferior queda en el piso en el {{floorArea}} % del área cartografiada, y el piso aporta el {{floorShare}} % del total bajo (sección 4). Usar en cambio la media de los dos estudios del Chang'e-5 daría {{floorAlt}} ppb, y el total bajo pasaría de {{t.low}} a {{t.lowFloorAlt}} t. El Chang'e-6, uno de los lugares de prueba, también es una de las razones que comparamos.
+**El piso, {{floor}} ppb,** es la media por estación más baja medida en un lugar de alunizaje (Apolo 16, estación 11). Sin él, el extremo inferior llegaría a 0 ppb en la mayor parte de las tierras altas, un valor que ningún suelo lunar ha mostrado. El extremo inferior queda en el piso en el {{floorArea}} % del área cartografiada, y el piso aporta el {{floorShare}} % del total bajo (sección 4).
 
-**Paso 6. Madurez.** Fa y Jin (2007) y Johnson et al. (1999) incluyen la madurez del suelo. No teníamos ningún coeficiente publicado, así que {{model}} deja fuera la madurez. El mapa de madurez óptica (OMAT) se muestra como una capa aparte, solo como contexto.
+**Paso 5. Madurez.** Fa y Jin (2007) y Johnson et al. (1999) incluyen la madurez del suelo. No teníamos ningún coeficiente publicado, así que {{model}} deja fuera la madurez. El mapa de madurez óptica (OMAT) se muestra como una capa aparte, solo como contexto.
 
-**Paso 7. Indicadores.**
-- Los valores por encima de 18 ppb se marcan como extrapolación. El valor más alto en suelo total que encontramos es de 17,9 ppb (un análisis del suelo 10084 del Apolo 11) [S22]. Los valores no se recortan. Solo unos pocos puntos pequeños superan 18 ppb (alrededor del {{over.share}} % del área cartografiada). El más alto ronda los {{over.max}} ppb, cerca de {{over.lat}}, {{over.lon}}. Los valores de titanio de WAC por encima del 15 % en peso hacia los polos desde 60° se descartan como artefactos, porque los autores del mapa de titanio advierten que no hay que fiarse de las anomalías de latitudes altas.
-- Por encima de 70° de latitud todas las capas de helio-3 están vacías: en las cuadrículas, los GeoTIFF, las teselas del mapa y las descargas. Allí no hay muestras, el mapa de titanio WAC termina en 70° y nadie sabe si el suelo polar muy frío retiene helio adicional (sección 8). Los totales corresponden a la Luna por debajo de 70°.
+**Paso 6. Indicadores.**
+- Los valores por encima de 18 ppb se marcarían como extrapolación, y ningún suelo total medido lo supera [S58]. Con {{model}} ninguna celda llega a ese valor.
+- Por encima de 70° de latitud todas las capas de helio-3 están vacías: en las cuadrículas, los GeoTIFF, las teselas del mapa y las descargas. Allí no hay muestras, los mapas de titanio de Kaguya terminan en 65° y nadie sabe si el suelo polar muy frío retiene helio adicional (sección 8). Los totales corresponden a la Luna por debajo de 70°.
 
 ### 3. Datos de entrada
 
-La cuadrícula de análisis es de 0,25° (1440 × 720 celdas), en proyección cilíndrica simple, sobre la esfera lunar de la IAU de 1737,4 km de radio, con longitud positiva hacia el este de -180° a 180°. Una celda mide unos 7,6 km en el ecuador. Los mapas que se muestran usan el mismo modelo a 16 píxeles por grado (unos 1,9 km).
+La cuadrícula de análisis es de 0,25° (1440 × 720 celdas), en proyección cilíndrica simple, sobre la esfera lunar de la IAU de 1737,4 km de radio, con longitud positiva hacia el este de -180° a 180°. Una celda mide unos 7,6 km en el ecuador.
 
 | Dato | Conjunto de datos | Resolución nativa y cobertura | Crédito |
 |---|---|---|---|
-| TiO₂ % en peso (solo a partir del 2,5 % en peso, mezclado entre 1,5 y 2,5 %) | LROC WAC TiO₂ (Sato et al. 2017) [S26]. https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_TIO2/ | 400 m, de 70° S a 70° N. Los autores marcan como poco fiables los valores por encima del 15 % en peso | NASA/GSFC/Arizona State University |
-| TiO₂ % en peso (solo con 1,5 % en peso o menos, mezclado entre 1,5 y 2,5 %) | TiO₂ del espectrómetro de rayos gamma de Lunar Prospector (Prettyman et al. 2006) [S28]. https://pds-geosciences.wustl.edu/missions/lunarp/reduced_special.html | 2° (unos 60 km), global | Equipo GRS de Lunar Prospector, NASA/LANL |
+| TiO₂ % en peso (dato para el He-3) | TiO₂ del Multiband Imager de Kaguya, Yang et al. (2023), figshare 24081438 [S55] | 59 m, leído a 237 m, de 65° S a 65° N | Yang et al.; JAXA/SELENE |
+| TiO₂ % en peso (dato para el He-3) | TiO₂ del Multiband Imager de Kaguya, Zhang et al. (2023), Zenodo 7264329 [S56] | 59 m, leído a 237 m, de 65° S a 65° N | Zhang et al.; JAXA/SELENE |
+| TiO₂ % en peso (solo relleno entre 65° y 70°) | Conjunto de seis productos de TiO₂: los dos anteriores, LROC WAC (Sato et al. 2017) [S26], Lunar Prospector (Prettyman et al. 2006) [S28], Clementine y el rasgo de Christiansen de Diviner | 0,25° | ver el README de la versión |
+| TiO₂ % en peso (capa de titanio que se muestra en el mapa) | LROC WAC TiO₂ (Sato et al. 2017) [S26]. https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_TIO2/ | 400 m, de 70° S a 70° N | NASA/GSFC/Arizona State University |
 | FeO y madurez (capas de contexto) | FeO y madurez óptica del Multiband Imager de Kaguya (Lemelin et al.) [S27]. https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_MI_mineral_maps/4ppd/ | 0,25°, de 50° S a 50° N | JAXA/SELENE; alojado por USGS Astrogeology |
 | Mapa base | Mosaico global LROC WAC, 64 píxeles por grado [S30] | unos 474 m, global | NASA/GSFC/Arizona State University |
 | Altura, pendiente | Registro de datos en cuadrícula LOLA LDEM_64 [S29] | unos 474 m, global | Equipo científico LOLA, NASA/GSFC |
 | Luz solar, sombra permanente | Mapas LOLA de iluminación media y de regiones en sombra permanente (Mazarico et al. 2011) [S31]. https://imbrium.mit.edu/EXTRAS/ILLUMINATION/ | fuente de 240 m, promediada a unos 950 m, a partir de 65° hacia los polos | NASA/GSFC |
 | Temperatura | Máximas y mínimas bolométricas de Diviner (Williams et al. 2017) [S45] | 0,5°, global | NASA/GSFC/UCLA |
-| Valores de calibración | Valores de ³He por lugar (sección 5) | puntual | ver sección 5 |
+| Valores de calibración | Análisis de ³He publicados en suelo total, estación por estación (sección 5) [S58] | puntual | ver sección 5 |
 
-**Producto de detalle de la cara visible (he3_fine).** Un segundo mapa de helio-3 usa el mismo modelo ({{model}}, los mismos coeficientes, sin reajustar) con el titanio de WAC en su propio píxel de unos 400 m (1/76°) en vez de promediarlo a 0,25°. Cubre de 60° S a 60° N y de 90° O a 90° E, los mares de la cara visible donde miran las empresas lunares. El recuadro no tiene máscara de mares, así que también se calculan las tierras altas que contiene. El atlas lo dibuja cuando acercas el mapa ahí. Los informes y la selección de lugares siguen tomando sus cifras de la cuadrícula de 0,25°. Promediado de nuevo a celdas de 0,25°, coincide con la cuadrícula publicada con menos de 0,25 ppb de diferencia en el 99,99 % de las celdas. Se puede descargar aparte en la página de datos (he3_fine y sus capas de rango), fuera del zip por su tamaño. Sus límites:
+**Producto de detalle de la cara visible (he3_fine).** Un segundo mapa de helio-3 usa el mismo modelo ({{model}}, los mismos coeficientes, sin reajustar) con la media del titanio de Kaguya a unos 400 m (1/76°) en vez de 0,25°. Cubre de 60° S a 60° N y de 90° O a 90° E, los mares de la cara visible donde miran las empresas lunares. El recuadro no tiene máscara de mares, así que también se calculan las tierras altas que contiene. El atlas lo dibuja cuando acercas el mapa ahí. Los informes y la selección de lugares siguen tomando sus cifras de la cuadrícula de 0,25°. Su media es de {{fine.mean}} ppb. Promediado de nuevo a celdas de 0,25°, coincide con la cuadrícula publicada con menos de 0,5 ppb de diferencia en el {{fine.share}} % de las celdas. Se puede descargar aparte en la página de datos (he3_fine y sus capas de rango), fuera del zip por su tamaño. Sus límites:
 
-- La incertidumbre no es menor. El rango sigue siendo el de {{model}} ({{w}} ppb más la dispersión de las versiones A, B y C, con el piso de {{floor}} ppb), ajustado con {{fitN}} lugares. Un píxel de 400 m no tiene un error de 400 m.
-- El ajuste usó titanio promediado en celdas de 0,25°. Aplicarlo a píxeles de 400 m supone que el helio-3 sigue al titanio igual en las dos escalas; nada lo comprueba todavía.
-- El titanio de WAC por debajo del 2 % en peso es un valor provisional del 1 % fijado por los productores, así que donde WAC domina la mezcla esos píxeles marcan 1 %.
+- La incertidumbre no es menor. El rango sigue siendo el de {{model}}, con el piso de {{floor}} ppb; la incertidumbre del titanio es de {{sigTFine}} % en peso a esta escala. Un píxel de 400 m no tiene un error de 400 m.
+- El ajuste usó medias por estación. Aplicarlo a píxeles de 400 m supone que el helio-3 sigue al titanio igual en las dos escalas; nada lo comprueba todavía.
 - No hay término de madurez, así que los cráteres recientes, que guardan menos helio, no se penalizan. A 400 m esto pesa más que a 7,6 km.
 - Los valores por encima de 18 ppb son extrapolación, como en el mapa principal. Un píxel suelto muy brillante es más probablemente un error del mapa de titanio que un suelo rico.
-- Las comprobaciones en Chang'e-5 y Chang'e-6 siguen valiendo igual (en Chang'e-6 el mapa marca unas {{s.ce6.ratio}} veces el valor medido).
+- La comprobación del mapa de 0,25° en el Chang'e-6 sigue valiendo igual.
 
 ### 4. De la concentración al inventario
 
@@ -127,14 +121,17 @@ Esto da unos 5 mg/m² por ppb (5 kg por km² por ppb). Con la mediana de Mare Tr
 
 | Zona | Mediana de ³He (ppb) | Suelo medido en la zona (ppb) |
 |---|---|---|
-| Mare Tranquillitatis | {{med.tranq}} | Apolo 11: 15,1 [S23] |
+| Mare Tranquillitatis | {{med.tranq}} | Apolo 11: {{s.a11.m}}, media de suelos totales [S58] |
 | Oeste de Oceanus Procellarum | {{med.proc}} | Chang'e-5: 3,7 y 11,2, dos estudios [S32, S49] |
 | Tierras altas de la cara oculta | {{med.far}} | ninguno |
 
-Total hasta 3 m para la Luna por debajo de 70° de latitud, sumado en las capas baja, central y alta: unas {{t.low}} t en la baja, {{t.central}} t en la central y {{t.high}} t en la alta. La alternativa A da unas {{t.altA}} t. Como comparación, Fa y Jin (2007) dan unas 650.000 t para toda la Luna [S5]. Por encima de 70° el mapa no tiene estimación, así que no da ningún total allí.
+Total hasta 3 m para la Luna por debajo de 70° de latitud, sumado en las capas baja, central y alta: unas {{t.low}} t en la baja, {{t.central}} t en la central y {{t.high}} t en la alta. Como comparación, Fa y Jin (2007) dan unas 650.000 t para toda la Luna [S5]. Por encima de 70° el mapa no tiene estimación, así que no da ningún total allí.
 
-- Alrededor del {{highland}} % del total central está en celdas con poco titanio (calidad 1, sobre todo tierras altas). Allí el valor depende sobre todo del intercepto de un ajuste con {{fitN}} lugares. Mover el intercepto dentro de su rango de validación dejando uno fuera da de {{t.icptLow}} a {{t.icptHigh}} t.
-- El total bajo depende del piso de {{floor}} ppb (sección 2, paso 5): aporta el {{floorShare}} % de él. Sin piso, el total bajo sería de unas {{t.lowNoFloor}} t; con la alternativa de {{floorAlt}} ppb, de unas {{t.lowFloorAlt}} t.
+- **El total central depende de la relación.** Con las relaciones defendibles de la sección 2, el total central va de {{t.rangeLo}} t (entre lugares, el mapa central) a {{t.rangeHi}} t (dentro de cada lugar); las medias por lugar solas dan {{t.siteOls}} t.
+- **Dejando fuera un lugar a la vez,** el total central va de {{t.lsoLo}} a {{t.lsoHi}} t con la relación central y de {{t.lsoRemlLo}} a {{t.lsoRemlHi}} t con la de dentro de cada lugar. Seis lugares del Apolo no fijan un total global con más precisión que eso, y estas dispersiones no incluyen los errores de los mapas de titanio.
+- **La baja y la alta son sumas del extremo propio de cada celda,** así que no son el rango del total: ponen todas las celdas a la vez en su extremo del 5 % o del 95 %.
+- Alrededor del {{highland}} % del total central está en celdas con poco titanio (TiO₂ por debajo del 2 % en peso, sobre todo tierras altas). Allí el valor depende sobre todo del intercepto del ajuste.
+- El total bajo depende del piso de {{floor}} ppb (sección 2, paso 4): aporta el {{floorShare}} % de él. Sin piso, el total bajo sería de unas {{t.lowNoFloor}} t.
 
 Decisiones que cambian el total:
 - Una densidad que varía con la profundidad (perfil de Carrier) da 5440 kg por m² de columna hasta 3 m en lugar de 4980, alrededor de un 9 % más [S33].
@@ -144,73 +141,103 @@ Por eso los totales globales publicados difieren unas cuatro veces (sección 7).
 
 ### 5. Calibración y validación
 
-**Datos.** Para cada lugar de las misiones Apolo y Luna usamos el valor de ³He en suelo total "más representativo" recopilado por Slyuta et al. (2007) [S23]. Slyuta et al. los presentan como valores de ³He fuertemente ligado (implantado); son su selección de estudios de laboratorio anteriores, no mediciones nuevas. El titanio es la media que el mapa lee en las 3 × 3 celdas finas (0,0625°, unos 6 km de lado en total) alrededor de cada lugar de alunizaje, y los valores del mapa en esta tabla y en la sección 12 son el modelo en ese punto. Una celda de 0,25° del he3.tif descargable cubre un área más amplia y puede diferir hasta en 1 ppb aproximadamente (Apolo 11: {{a11.cell}} ppb en su celda, {{s.a11.c}} aquí). Las medianas por área de la sección 4 (Mare Tranquillitatis {{med.tranq}} ppb) son una tercera medida, más amplia.
+**Datos.** Para cada lugar del Apolo, el valor medido es la media de los análisis totales publicados de suelos de superficie y de zanja, estación por estación, promediada luego entre las estaciones (lo llamamos T\*v2) [S58]. Se dejan fuera los núcleos, las fracciones por tamaño, los separados minerales y las filas de promedios, y también un análisis del Apolo 11 publicado sin la corrección de discriminación. Luna 20 usa el único análisis total publicado (Eugster et al. 1975) [S57]. Luna 16 y Luna 24 conservan los valores recopilados por Slyuta et al. (2007), porque no hay otro valor total disponible [S23]. Cada lugar lleva su propia incertidumbre de medición, σ_truth. El valor del mapa en un lugar es el modelo promediado sobre las mismas estaciones, de modo que el mapa y la medición cubren el mismo terreno. Una celda de 0,25° del he3.tif descargable cubre un área más amplia y puede diferir (Apolo 11: {{a11.cell}} ppb en su celda, {{s.a11.c}} aquí).
 
-**El mapa frente a los {{fitN}} lugares ({{model}}, tal como se publica, ajustado con los {{fitN}}).**
+**Por qué cambiaron los valores medidos.** Las versiones anteriores se evaluaban frente a Slyuta et al. (2007), una selección recopilada de estudios anteriores. En seis lugares del Apolo y en Luna 20 esos valores no son medias de suelo total; en el Apolo 11, el valor de 15,1 ppb está por encima de 10 de los 11 análisis totales del suelo 10084.
+
+| Lugar | Valor anterior (Slyuta 2007) | Media de suelo total, T\*v2 (ppb) | σ_truth (ppb) |
+|---|---|---|---|
+| Apolo 11 | {{s.a11.old}} | {{s.a11.m}} | {{s.a11.sig}} |
+| Apolo 12 | {{s.a12.old}} | {{s.a12.m}} | {{s.a12.sig}} |
+| Apolo 14 | {{s.a14.old}} | {{s.a14.m}} | {{s.a14.sig}} |
+| Apolo 15 | {{s.a15.old}} | {{s.a15.m}} | {{s.a15.sig}} |
+| Apolo 16 | {{s.a16.old}} | {{s.a16.m}} | {{s.a16.sig}} |
+| Apolo 17 | {{s.a17.old}} | {{s.a17.m}} | {{s.a17.sig}} |
+| Luna 16 | {{s.l16.old}} | {{s.l16.m}} (Slyuta, sin cambios) | {{s.l16.sig}} |
+| Luna 20 | {{s.l20.old}} | {{s.l20.m}} (Eugster et al. 1975, un análisis) | {{s.l20.sig}} |
+| Luna 24 | {{s.l24.old}} | {{s.l24.m}} (Slyuta, sin cambios) | {{s.l24.sig}} |
+| Chang'e-6 (prueba, nunca ajustado) | {{s.ce6.old}} | {{s.ce6.m}} | {{s.ce6.sig}} |
+
+Apolo 12, 14 y 15 se basan en pocos suelos o en un solo laboratorio.
+
+**El mapa frente a los {{fitN}} lugares ({{model}}, tal como se publica).**
 
 | Lugar | ³He medido (ppb) | Valor central del mapa (ppb) | Rango del mapa (ppb) | TiO₂ del mapa (% en peso) | ¿Dentro del rango? |
 |---|---|---|---|---|---|
-| Apolo 11 | 15,1 | {{s.a11.c}} | {{s.a11.lo}} a {{s.a11.hi}} | {{s.a11.ti}} | sí, justo en el extremo superior |
-| Apolo 12 | 7,1 | {{s.a12.c}} | {{s.a12.lo}} a {{s.a12.hi}} | {{s.a12.ti}} | sí |
-| Apolo 14 | 5,7 | {{s.a14.c}} | {{s.a14.lo}} a {{s.a14.hi}} | {{s.a14.ti}} | sí |
-| Apolo 15 | 4,4 | {{s.a15.c}} | {{s.a15.lo}} a {{s.a15.hi}} | {{s.a15.ti}} | sí |
-| Apolo 16 | 1,4 | {{s.a16.c}} | {{s.a16.lo}} a {{s.a16.hi}} | {{s.a16.ti}} | sí |
-| Apolo 17 | 8,0 | {{s.a17.c}} | {{s.a17.lo}} a {{s.a17.hi}} | {{s.a17.ti}} | sí |
-| Luna 16 | 7,9 | {{s.l16.c}} | {{s.l16.lo}} a {{s.l16.hi}} | {{s.l16.ti}} | sí |
-| Luna 20 | 3,1 | {{s.l20.c}} | {{s.l20.lo}} a {{s.l20.hi}} | {{s.l20.ti}} | sí |
-| Luna 24 | 3,4 | {{s.l24.c}} | {{s.l24.lo}} a {{s.l24.hi}} | {{s.l24.ti}} | sí |
+| Apolo 11 | {{s.a11.m}} | {{s.a11.c}} | {{s.a11.lo}} a {{s.a11.hi}} | {{s.a11.ti}} | sí |
+| Apolo 12 | {{s.a12.m}} | {{s.a12.c}} | {{s.a12.lo}} a {{s.a12.hi}} | {{s.a12.ti}} | sí |
+| Apolo 14 | {{s.a14.m}} | {{s.a14.c}} | {{s.a14.lo}} a {{s.a14.hi}} | {{s.a14.ti}} | sí |
+| Apolo 15 | {{s.a15.m}} | {{s.a15.c}} | {{s.a15.lo}} a {{s.a15.hi}} | {{s.a15.ti}} | sí |
+| Apolo 16 | {{s.a16.m}} | {{s.a16.c}} | {{s.a16.lo}} a {{s.a16.hi}} | {{s.a16.ti}} | sí |
+| Apolo 17 | {{s.a17.m}} | {{s.a17.c}} | {{s.a17.lo}} a {{s.a17.hi}} | {{s.a17.ti}} | sí |
+| Luna 16 | {{s.l16.m}} | {{s.l16.c}} | {{s.l16.lo}} a {{s.l16.hi}} | {{s.l16.ti}} | sí |
+| Luna 20 | {{s.l20.m}} | {{s.l20.c}} | {{s.l20.lo}} a {{s.l20.hi}} | {{s.l20.ti}} | sí |
+| Luna 24 | {{s.l24.m}} | {{s.l24.c}} | {{s.l24.lo}} a {{s.l24.hi}} | {{s.l24.ti}} | sí |
 
-Dentro por construcción: el rango se construye con estos mismos lugares. La prueba justa es la de dejar uno fuera, más abajo.
+Los lugares del Apolo están en el ajuste, así que esta no es la prueba justa. La prueba justa es la de dejar un lugar fuera, más abajo.
 
-Apolo 11: los 15,1 ppb de Slyuta están por encima de la media de 11 análisis de suelo total de la muestra 10084 (11,8 ppb, de 9,2 a 17,9) [S22]. Frente a 11,8, el mapa quedaría más cerca.
+**{{prevModel}}, evaluado con los valores nuevos.** El valor del mapa es el de {{prevModel}} tal como se publicó, así que solo cambia el valor medido. {{prevModel}} se ajustó con los valores anteriores, que eran demasiado altos en los lugares de mar; frente a las medias de suelo total marca alto casi en todas partes.
 
-**Estadísticas del ajuste (9 lugares, TiO₂ del mapa).**
-
-| Versión | R² | RMSE | RMSE dejando uno fuera |
+| Lugar | Mapa {{prevModel}} (ppb) | Error frente al valor anterior | Error frente al valor nuevo |
 |---|---|---|---|
-| B, {{model}} (central) | {{r2B}} | {{rmseB}} ppb | {{looB}} ppb |
-| A, con fluencia (alternativa) | {{r2A}} | {{rmseA}} ppb | {{looA}} ppb |
-| C, Ding 2023 (no ajustada aquí) | 0,65 | 2,26 ppb | |
+| Apolo 11 | {{p.s.a11.c}} | {{p.eOld.a11}} | {{p.e.a11}} |
+| Apolo 12 | {{p.s.a12.c}} | {{p.eOld.a12}} | {{p.e.a12}} |
+| Apolo 14 | {{p.s.a14.c}} | {{p.eOld.a14}} | {{p.e.a14}} |
+| Apolo 15 | {{p.s.a15.c}} | {{p.eOld.a15}} | {{p.e.a15}} |
+| Apolo 16 | {{p.s.a16.c}} | {{p.eOld.a16}} | {{p.e.a16}} |
+| Apolo 17 | {{p.s.a17.c}} | {{p.eOld.a17}} | {{p.e.a17}} |
+| Luna 16 | {{p.s.l16.c}} | {{p.eOld.l16}} | {{p.e.l16}} |
+| Luna 20 | {{p.s.l20.c}} | {{p.eOld.l20}} | {{p.e.l20}} |
+| Luna 24 | {{p.s.l24.c}} | {{p.eOld.l24}} | {{p.e.l24}} |
+| Chang'e-6 | {{p.s.ce6.c}} | {{p.eOld.ce6}} | {{p.e.ce6}} |
 
-**Prueba dejando uno fuera del rango publicado.** Cada lugar de alunizaje se predice con un ajuste a los otros ocho, reajustando también los coeficientes y el ancho; el Chang'e-5 y el Chang'e-6 nunca se ajustan. {{cov.cal}} de {{cov.calN}} lugares de alunizaje quedan dentro de su rango. De los lugares independientes, el Chang'e-6 queda fuera y el Chang'e-5 no se evalúa (sección 12). Esta cobertura, cerca del {{cov.calPct}} %, es lo que significa el rango: no es un intervalo del 90 %.
+**Dejar un lugar fuera.** Cada uno de los {{fitN}} lugares de alunizaje se predice con un ajuste sin él, reajustando todos los anchos; el Chang'e-5 y el Chang'e-6 nunca se ajustan. La puntuación es la puntuación de intervalo media al nivel del 90 % (Gneiting y Raftery 2007: el ancho más 20 veces cualquier fallo; cuanto más baja, mejor) en los {{fitN}} lugares y el Chang'e-6, con cada rango ampliado por la σ_truth del lugar para que un valor medido con ruido no cuente como fallo. Las reglas y la prueba se registraron antes de la corrida.
 
-**El criterio de publicación.** La regla escrita antes de la corrida usaba la puntuación de intervalo media (Gneiting y Raftery 2007: el ancho más 20 veces cualquier fallo; cuanto más baja, mejor) en 11 pruebas, con el Chang'e-5 como el intervalo entre sus dos valores (3,7 a 11,2 ppb). Ese era el conteo propio del criterio, que dejamos aquí tal como se calculó: {{score}} frente a {{p.score}} de {{prevModel}} ({{score12}} frente a {{p.score12}} con los dos valores del Chang'e-5 contados por separado). {{model}} solo reemplazaría a {{prevModel}} si no puntuaba peor y mantenía los {{fitN}} lugares dentro de su rango publicado.
+| Modelo, producto de 0,25° | Error, dejando un lugar fuera | Puntuación de intervalo, 10 pruebas | Igual, sin el Chang'e-6 | Error en el Chang'e-6 |
+|---|---|---|---|---|
+| {{model}} | {{looB}} ppb | {{score}} | {{score9}} | {{ce6.err}} ppb |
+| {{prevModel}}, tal como se publicó | {{p.loo}} ppb | {{p.score}} | {{p.score9}} | {{p.ce6.err}} ppb |
+| Fórmula de {{prevModel}} reajustada con los valores nuevos | {{rf.loo}} ppb | {{rf.score}} | {{rf.score9}} | fuera de su rango |
+
+En el producto de 400 m de la cara visible, la puntuación de intervalo es {{scoreFine}} ({{score9Fine}} sin el Chang'e-6).
+
+**Qué tan seguros estamos.**
+- **La mejora frente a {{prevModel}} es clara.** Evaluado del mismo modo con los valores nuevos, {{model}} es mejor en todos los resúmenes: un error menor al dejar fuera cada lugar ({{looB}} frente a {{p.loo}} ppb), una mejor puntuación de intervalo ({{score}} frente a {{p.score}}) y un error mucho menor en el Chang'e-6 ({{ce6.err}} frente a {{p.ce6.err}} ppb).
+- **La mejora frente a un reajuste de {{prevModel}} depende del Chang'e-6.** Solo en los {{fitN}} lugares de Apolo y Luna, el reajuste puntúa mejor que {{model}} a 0,25° ({{rf.score9}} frente a {{score9}}). {{model}} queda por delante ({{score}} frente a {{rf.score}}, una diferencia de {{margin}}) solo porque el rango del reajuste en el Chang'e-6 no contiene la medición. En el producto de 400 m de la cara visible, {{model}} queda por delante con o sin el Chang'e-6 ({{score9Fine}} frente a {{rf.score9Fine}}).
+- **Los mapas de titanio aprendieron de estos lugares.** Los dos mapas de Kaguya se entrenaron con suelos de Apolo y Luna traídos a la Tierra, así que las pruebas en los {{fitN}} lugares no son independientes en cuanto al titanio, y las puntuaciones de arriba favorecen al modelo. El Chang'e-6 es la única prueba limpia, y es un solo punto.
+- **Nueve lugares no pueden mostrar que un rango del 90 % sea de verdad del 90 %.** Sin la incertidumbre de medición, el rango contiene {{cov.ns}} de {{cov.nsN}} lugares a 0,25° y {{cov.fineNs}} de {{cov.fineNsN}} en el detalle de 400 m. Nueve de nueve es lo que a menudo darían tanto un rango del 66 % como uno del 99 %. La dispersión entre lugares τ se basa en {{fitSites}} lugares.
+- **El rango del Chang'e-6 tiene dos versiones.** El mapa publica allí de {{s.ce6.lo}} a {{s.ce6.hi}} ppb. Para la evaluación lo ampliamos con la propia incertidumbre de la medición ({{ce6.sig}} ppb), lo que da de {{ce6.sLo}} a {{ce6.sHi}} ppb. El intervalo más amplio se usa solo para evaluar.
+- **Sin el vidrio naranja del Apolo 17.** Reajustar sin el suelo de vidrio volcánico naranja 74220 da la misma elección y el mismo resultado: puntuación de intervalo {{shorty.score}}, total central {{t.shorty}} t (de {{t.shorty}} a {{t.shortyHi}} t según la relación).
 
 **Qué significa esto, en palabras simples.**
-- Dejándolos fuera del ajuste, el mapa se desvía unos {{looB1}} ppb en los {{fitN}} lugares de alunizaje. En el Chang'e-6, el único lugar nuevo que podemos evaluar, se desvía {{e.ce6}} ppb. El rango se amplía en {{w}} ppb, el mayor error dejando uno fuera de las dos versiones ajustadas.
-- El mapa se desvía en promedio unos {{rmseB}} ppb en los {{fitN}} lugares. Se queda corto en el Apolo 11 (el valor medido queda dentro del rango mostrado, justo en su extremo superior) y se pasa en Luna 24 (unas {{s.l24.ratio}} veces el valor medido).
-- En el Chang'e-6, un lugar independiente, el mapa marca unas {{s.ce6.ratio}} veces el valor medido. El Chang'e-5 no se evalúa: sus dos mediciones publicadas no coinciden (sección 12).
-- El ajuste se hace con {{fitN}} puntos. Nueve puntos no bastan para fijar un modelo con tantas decisiones.
-- En estos lugares, el modelo con el término de fluencia (A) se ajusta peor que el titanio solo (B). Desde {{model}}, el mapa central es B; A sigue en el rango y como capa propia, porque la física de la cola magnética todavía indica que debería haber cierto apantallamiento.
-- Los 9 lugares están en la cara visible, en latitudes bajas a medias, y casi todos en mares. Nada calibra la cara oculta ni los polos.
-- El mapa compara un promedio sobre una celda de 7,6 km con unos pocos gramos de un solo punto.
+- Dejándolos fuera del ajuste, el mapa se desvía unos {{looB1}} ppb en los {{fitN}} lugares de alunizaje. En el Chang'e-6, el único lugar nuevo que podemos evaluar, se desvía {{e.ce6}} ppb.
+- Los {{fitN}} lugares están en la cara visible, en latitudes bajas a medias, y casi todos en mares. Nada calibra la cara oculta ni los polos.
+- El mapa compara un promedio sobre las estaciones de un lugar de alunizaje con unos pocos gramos de cada estación.
 - Los valores de suelo total ocultan fuertes efectos del tamaño de grano. La mayor parte del helio está en granos de menos de 100 µm. En un suelo del Apolo 17, el ³He baja de 8,8 ppb en la fracción más fina a 1,0 ppb en los granos gruesos [S24].
 - Las muestras pueden haber perdido helio durante la recolección y el almacenamiento, quizá hasta un 40 % [S1]. Eso haría que todos los valores, y la calibración, fueran demasiado bajos.
 
-**Fuera del ajuste.** Los suelos del Chang'e-5 (Oceanus Procellarum, 2020) y del Chang'e-6 (cara oculta, 2024) no entran en el ajuste y sirven como comprobación independiente (sección 12) [S32, S46, S49]. Sí intervinieron en una decisión: el piso del rango (sección 2, paso 5) sale de una razón entre análisis individuales, la más baja de las cuales es del Chang'e-5, y el Chang'e-6 fue una de las razones comparadas. Incluirlos en el ajuste daría una nueva versión del modelo.
+**Fuera del ajuste.** Los suelos del Chang'e-5 (Oceanus Procellarum, 2020) y del Chang'e-6 (cara oculta, 2024) no entran en el ajuste y sirven como comprobación independiente (sección 12) [S32, S46, S49]. El Chang'e-5 tampoco se evalúa, porque Zhang et al. (2023) entrenaron su mapa de titanio con él. Incluir cualquiera de los dos en el ajuste daría una nueva versión del modelo.
 
 ### 6. Resolución
 
 - Cuadrícula de análisis: 0,25° (unos 7,6 km en el ecuador).
-- Mapas que se muestran: 16 píxeles por grado (unos 1,9 km), con la misma fórmula.
-- El detalle real es más grueso que los píxeles: donde el titanio proviene de Lunar Prospector (calidad 1) es de unos 60 km, y un modelo ajustado con 9 lugares no puede resolver la variación local. Lee el mapa a la escala de una llanura de lava, no de un cráter.
+- Detalle de la cara visible: unos 400 m, con la misma fórmula (sección 3).
+- El detalle real es más grueso que los píxeles: un modelo ajustado con medias por estación en {{fitSites}} lugares no puede resolver la variación local. Lee el mapa a la escala de una llanura de lava, no de un cráter.
 
 ### 7. Incertidumbre
 
-- El rango mostrado es la dispersión de las versiones A, B y C en cada celda, ampliada en {{w}} ppb a cada lado, más hasta 1 ppb donde el titanio proviene de Lunar Prospector, con un piso de {{floor}} ppb (sección 2, paso 5). Es una dispersión entre modelos, no un intervalo de confianza formal.
-- **Qué probabilidad tiene.** Dejando fuera del ajuste cada lugar de alunizaje por turno, {{cov.cal}} de {{cov.calN}} quedaron dentro del rango (cerca del {{cov.calPct}} %), y el Chang'e-6, el único lugar nuevo que podemos evaluar, quedó fuera. Así que lee el rango como una probabilidad de más o menos 3 de 4 de que el valor del suelo esté dentro, no del 90 % ni una certeza. Nueve lugares y un lugar nuevo son muy pocos para precisarlo más.
-- El rango se amplía con el error de validación (leave-one-out) de los {{fitN}} lugares de calibración, así que el rango publicado los cubre por construcción dentro de la muestra, no como prueba. En el Chang'e-6 el valor medido queda por debajo del rango. El Chang'e-5 no se evalúa (sección 12).
-- El extremo inferior se apoya en el piso de {{floor}} ppb, una suposición (sección 2, paso 5).
-- No incluye los errores de los mapas de titanio, el supuesto de latitud de B (sección 2, paso 3) ni la posible pérdida por manipulación de las muestras (de 0 % a +40 %). Como juicio aproximado, no como intervalo calculado, los valores de los mares podrían desviarse alrededor de la mitad y los de las tierras altas en un factor de dos o más.
-- Los totales globales publicados abarcan unas cuatro veces, sobre todo por las decisiones de profundidad y densidad: unas 650.000 a 660.000 t (Fa y Jin 2007 y 2010) [S5, S6], alrededor de 1 millón de t (Wittenberg et al. 1986) [S4] y unos 2,5 millones de t (Slyuta et al. 2007, con el 87 % en el suelo grueso de las tierras altas, contando de 4,4 a 10,1 m de regolito a 1900 a 2000 kg/m³) [S23]. Nuestras {{t.central}} t centrales (baja de {{t.low}} t, alta de {{t.high}} t) cuentan solo los 3 m superiores por debajo de 70° de latitud y no son directamente comparables con los totales de toda la Luna a profundidad completa.
+- El rango mostrado es el valor central más y menos 1,645 veces s en cada celda, donde s combina la dispersión de las medias por lugar, la incertidumbre de la recta ajustada, la incertidumbre del titanio y la diferencia con la relación alternativa, con un piso de {{floor}} ppb (sección 2, paso 4).
+- **Qué probabilidad tiene.** Se construye como un rango del 90 %. Dejando fuera del ajuste cada lugar de alunizaje por turno, {{cov.cal}} de {{cov.calN}} quedaron dentro, y también el Chang'e-6. Nueve lugares y un lugar nuevo son muy pocos para saber si acierta el 90 % de las veces.
+- No incluye la posible pérdida por manipulación de las muestras (de 0 % a +40 %) ni los errores de los mapas de titanio que su entrenamiento oculta. Como juicio aproximado, no como intervalo calculado, los valores de los mares podrían desviarse alrededor de la mitad y los de las tierras altas en un factor de dos o más.
+- Los totales globales publicados abarcan unas cuatro veces, sobre todo por las decisiones de profundidad y densidad: unas 650.000 a 660.000 t (Fa y Jin 2007 y 2010) [S5, S6], alrededor de 1 millón de t (Wittenberg et al. 1986) [S4] y unos 2,5 millones de t (Slyuta et al. 2007, con el 87 % en el suelo grueso de las tierras altas, contando de 4,4 a 10,1 m de regolito a 1900 a 2000 kg/m³) [S23]. Nuestras {{t.central}} t centrales (de {{t.rangeLo}} a {{t.rangeHi}} t según la relación; baja de {{t.low}} t, alta de {{t.high}} t) cuentan solo los 3 m superiores por debajo de 70° de latitud y no son directamente comparables con los totales de toda la Luna a profundidad completa.
 
 ### 8. Limitaciones
 
 1. **Los polos son desconocidos.** Algunos autores sostienen que el suelo polar muy frío podría retener el doble de helio o más (hasta unos 44 ppb en una estimación teórica, de helio débilmente ligado y sin referencia) [S23]; Crawford (2015) afirma que esto "is not currently known" (no se sabe actualmente) [S1]. Buscamos en la literatura de 2015 a 2026 un número medido sobre el helio retenido en suelo frío o en sombra y no encontramos ninguno que pudiéramos usar como límite. Por eso todas las capas de helio-3 están vacías por encima de 70°. Una capa polar necesita una medición de helio en suelo polar o frío, de un módulo de aterrizaje que caliente el suelo o de muestras polares traídas a la Tierra.
-2. **La latitud no está comprobada.** Los {{fitN}} lugares de calibración están a menos de 27° del ecuador. La versión B supone que la retención de helio-3 no cambia con la latitud hasta 70°; la versión A supone que disminuye con el ángulo del viento solar. Entre 60° y 70° las dos difieren en unas dos veces, y ambas quedan dentro del rango.
+2. **La latitud no está comprobada.** Los {{fitN}} lugares de alunizaje están a menos de 27° del ecuador. El modelo supone que la retención de helio-3 no cambia con la latitud hasta 70°. Ninguna muestra lo comprueba.
 3. **Los mejores lugares no tienen muestras.** Los valores centrales más altos están en lugares sin muestras.
 4. **El titanio sustituye a la ilmenita.** El suelo vítreo y rico en titanio retiene mal el helio: el vidrio naranja del Apolo 17 tiene 8,6 % en peso de TiO₂, pero solo 1,1 ppb en su fracción más fina [S24]. Los estudios del Chang'e-5 encontraron helio retenido en burbujas en los bordes vítreos de los granos de ilmenita [S13].
-5. **El titanio de las tierras altas es grueso.** Por debajo del 2 % en peso, el titanio proviene de Lunar Prospector con unos 60 km de resolución, así que los valores de las tierras altas son promedios suavizados.
+5. **Los mapas de titanio se entrenaron con los mismos suelos.** Sus errores en los lugares de alunizaje son menores que en otras partes, así que las pruebas de la sección 5 son optimistas.
 6. **No hay término de madurez.** Es probable que la eyecta reciente de los cráteres contenga menos helio del que muestra el mapa.
 7. **Concentración no es reserva.** El mapa muestra lo que puede haber en el suelo, no lo que podría recuperarse o venderse. Las herramientas de escenarios (secciones 9 y 10) son escenarios bajo supuestos.
 8. **La imagen es estática.** El modelo no simula la pérdida de helio a lo largo del tiempo.
@@ -219,7 +246,7 @@ Apolo 11: los 15,1 ppb de Slyuta están por encima de la media de 11 análisis d
 
 La puntuación de prospección clasifica lugares bajo supuestos explícitos, de 0 a 100. No es una estimación de recursos; un recurso mineral clasificado requiere muestreo sobre el terreno. Todos los pesos son editables, y el enlace los codifica para que un mapa compartido pueda reproducirse.
 
-**Sin validar.** La puntuación clasifica lugares según los supuestos del modelo. Ninguna medición ha puesto a prueba esa clasificación, y en el Chang'e-6 el mapa marca unas {{s.ce6.ratio}} veces el ³He medido (sección 12). Las celdas de análisis de 0,25° (unos 7,6 km) sirven solo para reconocimiento.
+**Sin validar.** La puntuación clasifica lugares según los supuestos del modelo. Ninguna medición ha puesto a prueba esa clasificación. Las celdas de análisis de 0,25° (unos 7,6 km) sirven solo para reconocimiento.
 
 **Filtros.** Un lugar no recibe puntuación si se cumple alguna de estas condiciones (cuando la capa está disponible): menos del 20 % del círculo es trabajable (pendiente de 10° como máximo; donde esa fracción no está disponible, pendiente media superior a 15°), rocas que cubren más del 5 % de la superficie, regolito de menos de 1 m de espesor (este filtro nunca se activa: el espesor modelado es de al menos 2,5 m en todas partes). Tampoco hay puntuación donde no se estima el ³He (por encima de 70° de latitud): los demás factores no pueden sustituir a la ley.
 
@@ -227,10 +254,10 @@ La puntuación de prospección clasifica lugares bajo supuestos explícitos, de 
 
 | Factor | Dato | Puntuación 0 en | Puntuación 1 en | Peso por defecto | Por qué |
 |---|---|---|---|---|---|
-| Ley | ³He central de {{model}} (ppb) | 3 ppb | 18 ppb | 35 | La producción aumenta en proporción a la ley; 18 ppb es el mayor valor medido en suelo en bruto, y por encima es extrapolación |
+| Ley | ³He central de {{model}} (ppb) | 3 ppb | 18 ppb | 35 | La producción aumenta en proporción a la ley; 18 ppb está por encima de todos los suelos totales medidos, y los valores por encima son extrapolación |
 | Profundidad explotable | mín(espesor del regolito, 3 m), capa modelada de regolito (Rajšić et al. 2026) [S39] | 1 m | 3 m | 0 | Los diseños excavan hasta 3 m [S22, S34]. El espesor modelado es de al menos 2,5 m en todas partes, así que el factor daría entre 0,75 y 1 en cualquier lugar y no distingue lugares: peso 0 |
 | Terreno | la menor entre la puntuación de terreno trabajable (fracción del círculo con pendiente de 10° como máximo, a partir de píxeles de 237 m de LOLA: 30 % da 0, 90 % da 1) y la de rocas (cobertura de rocas de Diviner: 0,5 % o menos da 1, 2 % o más da 0) [S29, S54] | | | 30 | Un lugar rico pero accidentado no es un prospecto; tomar la menor evita que un lugar plano pero rocoso puntúe bien. Una media de celda por encima del 2 % de rocas indica material eyectado reciente en algún punto de la celda |
-| Muestra medida cerca | calidad del dato de ³He (titanio de la cámara 1, Lunar Prospector 0,5) × distancia al lugar más cercano con ³He medido (1 hasta 100 km, bajando a 0,3 a 1500 km o más) | | | 10 | Se penalizan los lugares lejos de cualquier suelo medido o con titanio poco detallado; el factor no sube con la ley |
+| Muestra medida cerca | calidad del dato de ³He (titanio de Kaguya 1, relleno con el conjunto 0,5) × distancia al lugar más cercano con ³He medido (1 hasta 100 km, bajando a 0,3 a 1500 km o más) | | | 10 | Se penalizan los lugares lejos de cualquier suelo medido o con el relleno más grueso; el factor no sube con la ley |
 | Contacto con la Tierra | longitud desde el punto subterrestre: hasta 80° da 1, de 80° a 100° da 0,5, más allá da 0 | | | 10 | El contacto de radio directo con la Tierra evita un satélite de retransmisión |
 | Luz solar | luz solar media, usada solo por encima de 60° de latitud | 40 % | 90 % | 5 | Cerca del ecuador la luz solar ronda el 50 % en todas partes, así que no distingue lugares |
 
@@ -259,7 +286,7 @@ La calculadora responde a "¿qué produciría aquí una máquina con estos supue
 
 | Dato | Por defecto | Fuente |
 |---|---|---|
-| Ley C | valor central de LHA-1 en el lugar | sección 2 |
+| Ley C | valor central de {{model}} en el lugar | sección 2 |
 | Profundidad de excavación d | 3 m | excavadoras Mark II y III de Wisconsin [S34, S35] |
 | Densidad aparente ρ | 1,66 t/m³ | [S33]; coincide con la zanja de la Mark II (1258 t/h ÷ (11 m × 3 m × 23 m/h)) [S34] |
 | Ritmo de excavación R | 100 t/h | objetivo de diseño de la excavadora de Interlune, no demostrado [S40] |
@@ -300,8 +327,8 @@ Subproductos k (kg liberados por kg de ³He, un suelo del Apolo 11 calentado a 7
 
 ### 11. Reproducibilidad
 
-- El código del modelo (el flujo de procesamiento y los scripts de calibración) todavía no es público. Se publicará con el registro de decisiones, y cada versión tendrá un DOI. Mientras tanto, cada cuadrícula publicada lleva en su manifiesto el id del modelo ({{model}}) y sus datos de entrada, y esta página da las fórmulas, los coeficientes y los valores de los lugares necesarios para recalcular el mapa central a partir de los mapas de entrada públicos.
-- Antes de calcular {{model}}, sus reglas y la prueba que debía superar se pusieron por escrito y con fecha; el resultado se registró después, fuera cual fuera. Las versiones anteriores siguen disponibles para descargar sin cambios (sección 13).
+- El código (el flujo de procesamiento, el conjunto de datos de calibración y los scripts) y el registro de decisiones son públicos en https://github.com/no-donut-for-you/lunar-he3 . Cada cuadrícula publicada lleva en su manifiesto el id del modelo ({{model}}) y sus datos de entrada, y esta página da las fórmulas, los coeficientes y los valores de los lugares necesarios para recalcular el mapa central a partir de los mapas de entrada públicos.
+- Antes de calcular {{model}}, sus reglas y la prueba que debía superar se pusieron por escrito y se registraron; el resultado se anotó después, fuera cual fuera. Las versiones anteriores siguen disponibles para descargar sin cambios (sección 13).
 - Cualquier cambio en los coeficientes, los datos de entrada o la tabla de calibración genera una nueva versión del modelo y una nota fechada que explica qué cambió y por qué.
 
 ### 12. Qué cambiaría este mapa
@@ -312,20 +339,19 @@ Subproductos k (kg liberados por kg de ³He, un suelo del Apolo 11 calentado a 7
 |---|---|---|---|---|
 | Chang'e-5 (2020, Oceanus Procellarum), Li et al. 2023 | 3,74 (2,53 a 4,56) | {{s.ce5.c}} | {{s.ce5.lo}} a {{s.ce5.hi}} | sin evaluar |
 | Chang'e-5, Zhang et al. 2024 | 11,2 (unos 10,1 a 12,3) | {{s.ce5.c}} | {{s.ce5.lo}} a {{s.ce5.hi}} | sin evaluar |
-| Chang'e-6 (2024, cara oculta), Zhang et al. 2026 | 4,42 (2,69 a 5,99) | {{s.ce6.c}} | {{s.ce6.lo}} a {{s.ce6.hi}} | no |
+| Chang'e-6 (2024, cara oculta), Zhang et al. 2026 | {{s.ce6.m}} (σ_truth {{ce6.sig}}) | {{s.ce6.c}} | {{s.ce6.lo}} a {{s.ce6.hi}} | sí |
 
-En el Chang'e-6 el mapa marca unas {{s.ce6.ratio}} veces el valor medido, fuera del rango mostrado [S46]. En el Chang'e-5 las dos mediciones publicadas difieren en unas tres veces: 3,7 ppb (Li et al. 2023) y 11,2 ppb (Zhang et al. 2024), ambas en suelo en bruto medido del mismo modo, en porciones distintas recogidas con la pala [S32, S49]. **Cómo se cuenta el Chang'e-5 en todo este sitio.** Un lugar con dos valores publicados. Lo contamos una vez y no lo evaluamos, ni dentro ni fuera, hasta que una tercera medición resuelva qué valor se sostiene. Los {{s.ce5.c}} ppb del mapa quedan entre los dos. La única excepción es el criterio de publicación de {{model}}, fijado de antemano con el Chang'e-5 como intervalo (sección 5); su puntuación se informa tal como se calculó.
+En el Chang'e-6 el mapa marca {{s.ce6.c}} ppb frente a {{s.ce6.m}} medidos, dentro del rango mostrado [S46]; {{prevModel}} marcaba allí {{p.s.ce6.c}} ppb. En el Chang'e-5 las dos mediciones publicadas difieren en unas tres veces: 3,7 ppb (Li et al. 2023) y 11,2 ppb (Zhang et al. 2024), ambas en suelo total medido del mismo modo, en porciones distintas recogidas con la pala [S32, S49]. **Cómo se cuenta el Chang'e-5 en todo este sitio.** Un lugar con dos valores publicados. Lo contamos una vez y no lo evaluamos, ni dentro ni fuera, hasta que una tercera medición resuelva qué valor se sostiene. Tampoco es una prueba limpia de {{model}}, porque Zhang et al. (2023) entrenaron su mapa de titanio con suelos del Chang'e-5. Los {{s.ce5.c}} ppb del mapa quedan entre los dos valores.
 
-**Cuánto del error se debe al titanio.** Volvimos a calcular el mapa en cada lugar con el TiO₂ medido en el suelo traído a la Tierra en lugar del valor orbital, con la misma fluencia y la misma regla de rango [S51, S52]. En el Chang'e-5 (mapa {{s.ce5.ti}} % en peso, suelo 5,0 %) el mapa marcaría {{s.ce5.cf}} ppb: el titanio explica alrededor del {{s.ce5.cfShare}} % del error frente a Li et al. 2023, y el resto es probablemente una menor retención de helio en un suelo joven y poco desarrollado. En el Chang'e-6 (mapa {{s.ce6.ti}} % en peso, suelo 2,7 %, diluido por material eyectado desde fuera del mar) marcaría {{s.ce6.cf}} ppb, cerca de los 4,42 medidos: el titanio explica alrededor del {{s.ce6.cfShare}} % del error. Cuánto del error se debe al titanio en general no está resuelto: depende de qué titanio del suelo se use en el Apolo 17, donde los suelos de mar solos marcan 8,4 % en peso.
+**Viento solar en la cara oculta.** Zhang et al. (2026) encuentran en el Chang'e-6 unas 2,5 veces menos helio que en el suelo del Chang'e-5 medido en el mismo laboratorio, con unas 2,8 veces menos ilmenita, y concluyen que el helio sigue a la ilmenita [S46, S49]. Por eso el mapa no tiene término de viento solar para la cara oculta desde {{prevModel}}.
 
-**Viento solar en la cara oculta.** Zhang et al. (2026) encuentran en el Chang'e-6 unas 2,5 veces menos helio que en el suelo del Chang'e-5 medido en el mismo laboratorio, con unas 2,8 veces menos ilmenita, y concluyen que el helio sigue a la ilmenita. Nuestro término de fluencia da al lugar del Chang'e-6 unas 1,3 veces el viento solar del Chang'e-5, lo que aleja la razón prevista de la medida. Un solo par de lugares no lo resuelve, pero es un indicio en contra de la fluencia adicional en la cara oculta de la versión A (y a favor de la versión B, que no la tiene) [S46, S49]. Junto con el mejor error de validación de B, es la razón por la que {{model}} usa B como mapa central. Hay una regla fijada de antemano para volver atrás: si tres o más suelos nuevos, nunca ajustados, le dan a A un error al menos 0,5 ppb menor que el de B, A vuelve a ser la central.
-
-Añadir la madurez del suelo (OMAT de Kaguya) como segunda pista no ayudó: probada sobre la versión A en {{prevModel}}, como término lineal subió el error de validación de 3,34 a 4,30 ppb. Lee los valores altos en llanuras de lava jóvenes teniendo esto en cuenta.
+Añadir la madurez del suelo (OMAT de Kaguya) como segunda pista no ayudó cuando se probó sobre una versión anterior: como término lineal subió el error dejando uno fuera. Lee los valores altos en llanuras de lava jóvenes teniendo esto en cuenta.
 
 **Qué podría cambiarlo a continuación.**
 
 - Instrumentos en módulos de aterrizaje que calientan el suelo y miden el gas que libera. El espectrómetro de masas MSOLO de la NASA, reservado por Magna Petra en un módulo de ispace (ahora en la Misión 4 o posterior, prevista para 2029), y la carga útil de extracción de Interlune, financiada por la NASA, prevista en un módulo de aterrizaje comercial en 2028 [S47, S53]. Los datos de suelo calentado también pondrían a prueba la curva de liberación y el factor de captura (sección 10).
 - Valores de helio-3 medidos en laboratorio en muestras traídas a la Tierra: más suelo del Chang'e-5 y del Chang'e-6, y futuras misiones de retorno de muestras. Chang'e-7 y Chang'e-8 no traen suelo de vuelta.
+- Más análisis totales en el Apolo 12, 14 y 15, y en Luna 16 y 24, donde el valor medido se basa en pocos suelos.
 
 Lo que no lo pondrá a prueba: Griffin-1 (no antes de enero de 2027) aluniza cerca del polo sur, dentro de la zona por encima de 70° donde el mapa no da ninguna estimación de helio-3. Y las cámaras, en órbita o en un róver como el de Interlune en Griffin-1, leen titanio y madurez del suelo, las mismas pistas del modelo, así que sus estimaciones no pueden comprobar un mapa construido con esas mismas pistas [S47].
 
@@ -333,32 +359,33 @@ Cada nueva medición se compara con el mapa publicado, y cualquier cambio del mo
 
 ### 13. Qué cambió en {{model}}
 
-{{model}} ({{modelDate}}) reemplaza a {{prevModel}} ({{prevDate}}). Las reglas se pusieron por escrito y con fecha antes de la corrida, y también la prueba que debía superar (sección 5). Qué cambió, y por qué:
+{{model}} ({{modelDate}}) reemplaza a {{prevModel}} ({{prevDate}}). Las reglas se pusieron por escrito y se registraron antes de la corrida, y también la prueba que debía superar frente a {{prevModel}} y frente a un reajuste de {{prevModel}} con los valores nuevos (sección 5). Qué cambió, y por qué:
 
-- **Versión central B, solo titanio.** B tenía el menor error dejando uno fuera ({{looB}} frente a {{looA}} ppb), y el suelo del Chang'e-6 guarda helio en proporción a su ilmenita, no al viento solar adicional de A en la cara oculta (sección 12). A se conserva como capa alternativa (he3_alt_a) y dentro del rango.
-- **Regla del ancho.** El rango se amplía con el mayor de los errores dejando uno fuera de A y B ({{w}} ppb), no con el de la versión central, así que el cambio a B no estrechó el rango.
-- **Piso.** El extremo inferior se detiene en {{floor}} ppb en lugar de 0, una suposición explicada en la sección 2, paso 5. La alternativa, {{floorAlt}} ppb, daría un total bajo de {{t.lowFloorAlt}} t en lugar de {{t.low}} t.
-- **Nada por encima de 70°.** Todas las capas de helio-3 están ahora vacías por encima de 70° de latitud también en las cuadrículas y las descargas, no solo en las teselas del mapa, y los totales corresponden a la Luna por debajo de 70°. No encontramos ninguna medición que respalde una estimación polar.
-- **Mapa fino de la cara visible.** El mapa de 400 m de la cara visible se recalcula con la misma regla.
-- **Sin cambios.** Los datos de entrada, los {{fitN}} lugares de calibración y los coeficientes ajustados son los mismos que en {{prevModel}}.
+- **Los valores medidos con los que comparamos.** Medias de suelo total por lugar (T\*v2) en lugar de los valores recopilados por Slyuta et al. (2007), que en seis lugares del Apolo y en Luna 20 no son medias de suelo total. Luna 16 y Luna 24 conservan los valores de Slyuta. Cada lugar lleva ahora su propia incertidumbre de medición, y los errores de {{prevModel}} se recalculan con los valores nuevos (sección 5).
+- **Una relación ajustada entre lugares.** He-3 = {{fx.c0}} + {{fx.c1}} × TiO₂, ajustada con {{fitSoils}} suelos totales de {{fitSites}} lugares del Apolo para que la pendiente salga de las diferencias entre lugares. El ajuste dentro de cada lugar ({{fx.r0}} + {{fx.r1}} × TiO₂) es la alternativa declarada y amplía el rango donde los dos no coinciden.
+- **Un nuevo mapa de titanio.** La media de dos mapas del Multiband Imager de Kaguya (Yang et al. 2023; Zhang et al. 2023), en lugar de la mezcla de LROC WAC y Lunar Prospector. Los dos se entrenaron con suelos de Apolo y Luna, así que las pruebas en los lugares son optimistas (sección 5).
+- **Mares más bajos, tierras altas más o menos igual.** En el Chang'e-6 el valor central baja de {{p.s.ce6.c}} a {{s.ce6.c2}} ppb ({{s.ce6.m}} medidos), y el rango allí, de {{s.ce6.lo}} a {{s.ce6.hi}} ppb, ahora contiene la medición. En general, los rangos son más estrechos.
+- **El total se mantiene más o menos igual.** {{t.central}} t centrales frente a {{p.t.central}} t de {{prevModel}}, publicado con su rango según la relación, de {{t.rangeLo}} a {{t.rangeHi}} t. El total alto baja de {{p.t.high}} a {{t.high}} t.
+- **El piso** es ahora la media por estación más baja medida en un lugar de alunizaje ({{floor}} ppb, Apolo 16, estación 11), no una suposición.
+- **Sin cambios.** Nada por encima de 70° de latitud, ningún término de madurez, ningún término de viento solar, y el mapa de 400 m de la cara visible se recalcula con la misma regla.
 
 **Versiones.**
 
 | | {{model}} ({{modelDate}}) | {{prevModel}} ({{prevDate}}) |
 |---|---|---|
-| Versión central | B, solo titanio | A, titanio y viento solar |
-| Ancho del rango | {{w}} ppb + hasta 1 ppb | {{p.w}} ppb + hasta 1 ppb |
-| Extremo inferior | piso de {{floor}} ppb | 0 ppb |
-| Por encima de 70° de latitud | vacío en todas las capas | oculto en el mapa, valores en los archivos |
-| Error dejando uno fuera de la central | {{looB}} ppb | {{looA}} ppb |
-| Prueba del rango, dejando uno fuera | {{cov.cal}} de {{cov.calN}} lugares; Chang'e-6 fuera; puntuación del criterio {{score}} | {{p.cov.cal}} de {{p.cov.calN}} lugares; Chang'e-6 fuera; puntuación del criterio {{p.score}} |
-| Central en Chang'e-5 / Chang'e-6 | {{s.ce5.c}} / {{s.ce6.c}} ppb | {{p.s.ce5.c}} / {{p.s.ce6.c}} ppb |
+| Valores medidos con los que se compara | medias de suelo total por lugar (T\*v2) | Slyuta et al. (2007) |
+| Relación central | entre lugares, {{fx.c0}} + {{fx.c1}} × TiO₂ | solo titanio, ajustada con 9 valores por lugar |
+| Dato de titanio | media del Multiband Imager de Kaguya | mezcla de LROC WAC y Lunar Prospector |
+| Rango | central ± 1,645 s, piso de {{floor}} ppb | dispersión de tres versiones ampliada en un ancho fijo, piso de {{p.floor}} ppb |
+| Por encima de 70° de latitud | vacío en todas las capas | vacío en todas las capas |
+| Error dejando un lugar fuera, valores nuevos | {{looB}} ppb | {{p.loo}} ppb |
+| Puntuación de intervalo, 10 pruebas, valores nuevos | {{score}} | {{p.score}} |
+| Central en el Chang'e-6 (medido {{s.ce6.m}}) | {{s.ce6.c2}} ppb, rango de {{s.ce6.lo}} a {{s.ce6.hi}} | {{p.s.ce6.c}} ppb, rango de {{p.s.ce6.lo}} a {{p.s.ce6.hi}} |
 | Mediana de Mare Tranquillitatis | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
-| Total, 3 m superiores, por debajo de 70° (baja, central, alta) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t70.low}}, {{p.t70.central}}, {{p.t70.high}} t |
-| Total, 3 m superiores, toda la Luna | sin estimación por encima de 70° | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
-| Archivos | [downloads/lha-1.2](/downloads/lha-1.2/) | [downloads/lha-1.1](/downloads/lha-1.1/), sin cambios |
+| Total, 3 m superiores, por debajo de 70° (baja, central, alta) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
+| Archivos | [downloads/lha-1.3](/downloads/lha-1.3/) | [downloads/lha-1.2](/downloads/lha-1.2/) y [downloads/lha-1.1](/downloads/lha-1.1/), sin cambios |
 
-El marcador de predicciones sigue congelado con los valores de {{prevModel}} con los que se registró; el mapa actual se muestra al lado solo como comparación.
+El marcador de predicciones sigue congelado con los valores con los que se registró; los mapas actual y anterior se muestran al lado solo como comparación.
 
 ## Fuentes
 
@@ -400,4 +427,8 @@ El marcador de predicciones sigue congelado con los valores de {{prevModel}} con
 - **S51** Li, C. et al. (2022). *National Science Review* 9, nwab188. https://doi.org/10.1093/nsr/nwab188. TiO₂ del suelo en bruto del Chang'e-5 de unos 5,0 % en peso (XRF, tabla 1).
 - **S52** Li, C. et al. (2024). *National Science Review* 11, nwae328. https://doi.org/10.1093/nsr/nwae328. Suelos recogidos con la pala del Chang'e-6 con 2,7 % en peso de TiO₂ (tabla 2); basalto local con 5,08 % en peso.
 - **S53** Conferencia de resultados del primer trimestre del año fiscal 2026 de ispace (2026-08-12): la carga útil de Magna Petra pasó de la Misión 3 (ahora en 2028) a la Misión 4 o posterior (2029). https://stockanalysis.com/quote/tyo/9348/transcripts/669940-q1-26-27/
-- **S54** Bandfield, J. L. et al. (2011). Lunar surface rock abundance and regolith fines temperatures derived from LRO Diviner Radiometer data. *Journal of Geophysical Research* 116, E00H02. https://doi.org/10.1029/2011JE003866. Data: Diviner rock abundance, DGDR_RA_AVG_CYL_128, PDS Geosciences Node, with the local-slope correction of Bandfield et al. (2016).
+- **S54** Bandfield, J. L. et al. (2011). Lunar surface rock abundance and regolith fines temperatures derived from LRO Diviner Radiometer data. *Journal of Geophysical Research* 116, E00H02. https://doi.org/10.1029/2011JE003866. Datos: abundancia de rocas de Diviner, DGDR_RA_AVG_CYL_128, PDS Geosciences Node, con la corrección por pendiente local de Bandfield et al. (2016).
+- **S55** Yang, C. et al. (2023). *Nature Communications* 14, 7554. Mapas de elementos del Multiband Imager de Kaguya obtenidos con aprendizaje profundo. https://doi.org/10.1038/s41467-023-43358-0. Mapa de TiO₂ usado: la versión sin suelos del Chang'e-5, figshare https://doi.org/10.6084/m9.figshare.24081438
+- **S56** Zhang, L. et al. (2023). *Icarus* 397, 115505. https://doi.org/10.1016/j.icarus.2023.115505. Mapa de TiO₂ del Multiband Imager de Kaguya, calibrado con suelos de Apolo, Luna y Chang'e-5. Datos: https://doi.org/10.5281/zenodo.7264329
+- **S57** Eugster, O. et al. (1975). Proceedings of the 6th Lunar Science Conference, 1989 a 2007. Suelo total de Luna 20, una alícuota: 2,33 ppb de ³He.
+- **S58** Conjunto de datos de calibración por muestra de Helunar (2026): 685 análisis de helio publicados de 106 muestras, tomados de 32 artículos, con estaciones, transcripción y correcciones, en data/calibration/ de https://github.com/no-donut-for-you/lunar-he3 . Química del suelo del Handbook of Lunar Soils (Morris et al. 1983, JSC 19069), https://www.lpi.usra.edu/lunar/samples/LunarSoils.pdf

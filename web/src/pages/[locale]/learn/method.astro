@@ -30,7 +30,7 @@ const model = String(manifest().model ?? doc?.data.model ?? '');
 const cite = pageCitation(t, locale, 'learn/method');
 const f = calibrationFacts();
 const n2 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 2 });
-const chart = { t, locale, title: t('learn.chart.title'), chip: t('method.chart.fit', { r2: n2.format(f.r2), loo: n2.format(f.loo) }) };
+const chart = { t, locale, title: t('learn.chart.title'), chip: t('method.chart.fit', { loo: n2.format(f.loo) }) };
 const split = (body: string) => { const at = body.indexOf('</table>'); return at < 0 ? [body, ''] : [body.slice(0, at + 8), body.slice(at + 8)]; };
 ---
 <Base locale={locale} title={title} description={t('learn.methodLead')}>

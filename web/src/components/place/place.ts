@@ -10,11 +10,22 @@ import { manifest } from '@/story/legends';
 export const SITES = sites as Site[];
 const MISSIONS = landings as Mission[];
 
-interface V { name: string; measured: number; measuredHigh?: number; doi?: string; measuredDois?: string[]; authors?: string; year?: number }
+interface V { name: string; measured: number; measuredHigh?: number; doi?: string; measuredDois?: string[]; authors?: string; year?: number; source?: string; measuredSource?: string; measuredHighSource?: string }
 const validation = () => ((manifest().layers?.he3 as { validation?: V[] } | undefined)?.validation ?? []);
 
-/** Slyuta et al. (2007) is the source of the nine calibration values (methodology S23). */
+/** Sources of a site's measured value: Slyuta et al. (2007) for Luna 16 and 24 (methodology S23), the per-sample
+ * dataset for the bulk-soil means (S58), and the DOIs printed in the source text (Chang'e). */
 const SLYUTA = { label: 'Slyuta, Abdrakhimov and Galimov (2007), LPSC XXXVIII, abstract 2175', url: 'https://www.lpi.usra.edu/meetings/lpsc2007/pdf/2175.pdf' };
+const DATASET = { label: 'Helunar per-sample calibration dataset (data/calibration/samples.csv)', url: 'https://github.com/no-donut-for-you/lunar-he3/blob/main/data/calibration/samples.csv' };
+function sourcesOf(v: V) {
+  const text = [v.measuredSource ?? v.source, v.measuredHighSource].filter(Boolean).join(' ');
+  const dois = v.measuredDois?.length ? v.measuredDois : v.doi ? [v.doi] : [...new Set([...text.matchAll(/doi:(10\.\d{4,9}\/[^\s,;:]+[^\s,;:.)])/g)].map((m) => m[1]))];
+  const out = dois.map((d) => ({ label: `doi:${d}`, url: `https://doi.org/${d}` }));
+  if (/^Slyuta/.test(v.measuredSource ?? '')) out.push(SLYUTA);
+  else if (/^Eugster/.test(v.measuredSource ?? '')) out.push({ label: (v.measuredSource ?? '').split(',').slice(0, 2).join(','), url: DATASET.url });
+  else if (!out.length) out.push(DATASET);
+  return out;
+}
 
 export const placeStaticPaths = (locales: ReadonlyArray<{ path: string }>) => locales.flatMap((l) => SITES.map((s) => ({ params: { locale: l.path, id: s.id } })));
 
@@ -25,10 +36,7 @@ export function placeData(id: string) {
   const polar = Math.abs(site.lat) > HE3_MAX_LAT;
   const v = site.sample ? validation().find((x) => x.name === site.sample) : undefined;
   const tests: ScoreRow[] = site.sample ? [...looRows(), ...independentRows()].filter((r) => r.name === site.sample) : [];
-  const sampleSources = v
-    ? (v.measuredDois?.length ? v.measuredDois : v.doi ? [v.doi] : []).map((d) => ({ label: `doi:${d}`, url: `https://doi.org/${d}` }))
-    : [];
-  if (v && !sampleSources.length) sampleSources.push(SLYUTA);
+  const sampleSources = v ? sourcesOf(v) : [];
   const samples = SITES.filter((s) => s.sample && s.id !== id)
     .map((s) => ({ site: s, km: distanceKm(site, s), v: validation().find((x) => x.name === s.sample) }))
     .sort((a, b) => a.km - b.km).slice(0, 3);

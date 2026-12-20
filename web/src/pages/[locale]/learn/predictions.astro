@@ -27,8 +27,11 @@ const loo = looRows();
 const ind = independentRows();
 const fitLoo = calibrationFacts().loo || rmse(loo);
 // The current model's area mean for each registered area, shown beside the frozen value and never written into it.
-const now = (p: { status: string; lat: number | null; lon: number | null; radiusKm: number | null }) =>
-  p.status === 'estimate' && p.lat != null && p.lon != null && p.radiusKm != null ? circleValues({ lat: p.lat, lon: p.lon }, p.radiusKm) : null;
+const now = (p: { status: string; lat: number | null; lon: number | null; radiusKm: number | null }, release?: string) =>
+  p.status === 'estimate' && p.lat != null && p.lon != null && p.radiusKm != null ? circleValues({ lat: p.lat, lon: p.lon }, p.radiusKm, release) : null;
+// The previous live model, read from its own frozen release grids (the column it showed while it was live).
+const prevModel = String((manifest() as { previousModel?: { id?: string } }).previousModel?.id ?? '');
+const prevRelease = prevModel ? prevModel.toLowerCase() : undefined;
 const siteOf = (name: string) => (sites as Array<{ id: string; sample?: string }>).find((s) => s.sample === name)?.id;
 const name = (n: string) => { const id = siteOf(n); return id ? t(`sites.${id}.name`) : n; };
 const placeHref = (n: string) => { const id = siteOf(n); return id ? href(locale, `place/${id}`) : null; };
@@ -107,6 +110,17 @@ const cite = pageCitation(t, locale, 'learn/predictions');
                   ) : <strong>{t(p.status === 'polar' ? 'predict.noEstimate' : 'predict.notPublic')}</strong>}
                 </dd>
               </div>
+              {prevRelease && prevModel !== frozen && (() => {
+                const v = now(p, prevRelease);
+                return (
+                  <div class="now">
+                    <dt>{t('predict.col.prev', { model: prevModel })}</dt>
+                    <dd>{v && v.central != null && v.low != null && v.high != null
+                      ? <><span class="num">{t('predict.valueRange', { c: n1.format(v.central), low: n1.format(v.low), high: n1.format(v.high) })}</span> <span class="muted sub">{t('predict.nowNote', { frozen: registered.model })}</span></>
+                      : <span class="muted">{t(p.status === 'polar' ? 'predict.noEstimate' : 'predict.notPublic')}</span>}</dd>
+                  </div>
+                );
+              })()}
               {(() => {
                 const v = now(p);
                 return (

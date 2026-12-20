@@ -21,7 +21,7 @@ export interface Sure { level: SureLevel; ti: 'cam' | 'lp'; where: SampleWhere; 
 /**
  * How sure the map is at a place, in words. It reads the same ground-truth factor as the prospect score
  * (input quality and distance to the nearest measured soil) and never says "high": the model's own
- * leave-one-out error is about 3.3 ppb even next to a sample.
+ * leave-one-site-out error is about 1 ppb at the landing sites, and those are optimistic.
  */
 export function sureOf(p: Point, radiusKm: number, quality: number | null, samples: Sample[]): Sure {
   const n = nearestSample(p, samples);

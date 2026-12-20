@@ -82,7 +82,7 @@ chapters:
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
       value: "etwa {{med.proc0}} bis {{med.tranq0}} ppb"
-      label: "Median unserer zentralen Schätzung auf den titanreichsten Ebenen (westlicher Oceanus Procellarum, Mare Tranquillitatis); einige Stellen liegen über 18 ppb, jenseits jeder Probe, und die Spanne an jedem Punkt ist breiter. Der einzige gemessene Boden im westlichen Procellarum, von Chang'e-5, ergab in einer Studie 3,7 ppb und in einer anderen 11,2 ppb"
+      label: "Median unserer zentralen Schätzung auf den titanreichsten Ebenen (westlicher Oceanus Procellarum, Mare Tranquillitatis); die Spanne an jedem Punkt ist breiter. Der einzige gemessene Boden im westlichen Procellarum, von Chang'e-5, ergab in einer Studie 3,7 ppb und in einer anderen 11,2 ppb"
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
       short: "{{med.proc0}} bis {{med.tranq0}} ppb"
@@ -96,27 +96,28 @@ chapters:
       Folgt man dem Titan, stechen auf der Vorderseite zwei dunkle Ebenen
       hervor: das Meer der Ruhe (Mare Tranquillitatis), wo Apollo 11 landete,
       und der riesige Ozean der Stürme (Oceanus Procellarum). Unsere Karte
-      liest Helium-3 jetzt allein aus dem Titan. Eine frühere Version gab der
-      Rückseite zusätzlich mehr Sonnenwind, weil der Magnetschweif der Erde
-      die Vorderseite jeden Monat einige Tage lang abschirmt. Der bisher
-      einzige gemessene Boden der Rückseite, von Chang'e-6, enthält Helium
-      aber im Gleichschritt mit seinem Ilmenit, deshalb bleibt diese Version
-      nur als Alternative erhalten. Die Rückseite hat nur wenige titanreiche
-      Ebenen: Ihr Hochland kommt auf etwa {{med.far}} ppb. Zwei Grenzen
-      bleiben. Alle Böden, auf die die Karte abgestimmt ist, stammen aus
-      höchstens 27° Entfernung vom Äquator, weiter nördlich oder südlich prüft
-      sie also nichts. Und wo die Spanne ihre niedrigsten Werte erreicht, ist
-      das untere Ende von {{floor}} ppb unsere Annahme, keine Messung.
+      liest Helium-3 allein aus dem Titan, so wie es die japanische Sonde
+      Kaguya gesehen hat. Seit {{model}} wird sie am Mittelwert der an jeder
+      Landestelle gemessenen Böden geprüft, und der liegt für die meisten
+      Apollo-Stellen niedriger als die bisher verwendeten Werte. Deshalb
+      fallen die Ebenen jetzt niedriger aus als in früheren Versionen. Der
+      bisher einzige gemessene Boden der Rückseite, von Chang'e-6, enthält
+      Helium im Gleichschritt mit seinem Ilmenit, und die Karte trifft ihn
+      innerhalb ihrer Spanne. Die Rückseite hat nur wenige titanreiche
+      Ebenen: Ihr Hochland kommt auf etwa {{med.far}} ppb. Eine Grenze
+      bleibt: Alle Böden, an denen die Karte geprüft wird, stammen aus
+      höchstens 27° Entfernung vom Äquator, weiter nördlich oder südlich
+      prüft sie also nichts.
 
   - id: how-much
     title: "Wie viel es gibt"
     claim: "Etwa {{t.central}} Tonnen, sehr dünn verteilt."
-    lead: "Das ist unsere zentrale Schätzung für die oberen 3 Meter des Mondes. Selbst an den reichsten Stellen enthält ein Quadratkilometer, 3 Meter tief abgetragen, nur 50 bis 100 Kilogramm."
+    lead: "Das ist unsere zentrale Schätzung für die oberen 3 Meter des Mondes. Selbst an den reichsten Stellen enthält ein Quadratkilometer, 3 Meter tief abgetragen, nur etwa {{kg.tranq}} bis 100 Kilogramm."
     keyLabel: "Helium-3, ganzer Mond unter 70°"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:
-      value: "etwa 50 bis 100 kg pro km²"
-      label: "Helium-3 in den obersten 3 m des reichsten Bodens, bei 10 bis 20 ppb (von unserem Median auf den besten Ebenen bis zu den höchsten veröffentlichten Schätzungen)"
+      value: "etwa {{kg.tranq}} bis 100 kg pro km²"
+      label: "Helium-3 in den obersten 3 m des reichsten Bodens, bei {{med.tranq0}} bis 20 ppb (von unserem Median auf den besten Ebenen bis zu den höchsten veröffentlichten Schätzungen)"
       sources: [M1, S1, S5, S23, S25, E1]
     key:
       kind: modelled
@@ -128,16 +129,17 @@ chapters:
     body: >
       Unsere zentrale Schätzung liegt bei etwa {{t.central}} Tonnen Helium-3 in
       den obersten 3 Metern des Mondes unterhalb von 70° Breite, innerhalb
-      einer Spanne von etwa {{t.low}} bis {{t.high}} Tonnen. Etwa {{highland}} %
+      einer Spanne von etwa {{t.low}} bis {{t.high}} Tonnen. Mit anderen
+      fairen Wegen, an dieselben Böden anzupassen, reicht die zentrale
+      Schätzung von {{t.rangeLo}} bis {{t.rangeHi}} Tonnen. Etwa {{highland}} %
       davon liegen in titanarmem Boden, meist im Hochland, wo die Schätzung
-      auf einer Anpassung an nur {{fitN}} Orte beruht. Das untere Ende stützt
-      sich auf einen Mindestwert, den wir annehmen: Mit einem niedrigeren läge
-      es bei etwa {{t.lowFloorAlt}} Tonnen. Veröffentlichte Schätzungen für den
+      auf einer Anpassung an Böden von nur {{fitSites}} Apollo-Stellen
+      beruht. Veröffentlichte Schätzungen für den
       ganzen Mond reichen von etwa 650.000 bis etwa 2,5 Millionen Tonnen. Die große Streuung kommt vor allem daher, dass
       Studien unterschiedliche Bodentiefen und Dichten annehmen und
       unterschiedliche Heliummengen im Hochland. So oder so ist es sehr dünn
       verteilt. Selbst an den besten Orten enthält ein Quadratkilometer Land, 3
-      Meter tief abgetragen, nur etwa 50 bis 100 Kilogramm Helium-3.
+      Meter tief abgetragen, nur etwa {{kg.tranq}} bis 100 Kilogramm Helium-3.
 
   - id: getting-it-out
     title: "Wie man es gewinnen würde"
@@ -203,7 +205,7 @@ chapters:
   - id: unknowns
     title: "Was wir noch nicht wissen"
     claim: "Die Karte beruht auf Boden von nur {{fitN}} Orten."
-    lead: "Wurde jeder Ort der Reihe nach aus der Anpassung genommen, traf die Spanne {{cov.cal}} von {{cov.calN}} Mal. Die Pole und die reichsten Stellen wurden nie beprobt."
+    lead: "Wurde jeder Ort der Reihe nach aus der Anpassung genommen, enthielt die Spanne alle {{cov.calN}}, aber neun Orte können nicht beweisen, wie oft sie zutrifft. Die Pole und die reichsten Stellen wurden nie beprobt."
     keyLabel: "Landestellen, auf die die Karte abgestimmt ist"
     view: { layer: illumination, lat: -89.9, lon: 0, zoom: 2 }
     figure:
@@ -220,14 +222,13 @@ chapters:
       marks: [{ value: 11.2, kind: measured, label: "Zhang 2024" }]
     map: { site: shackleton, layer: illumination }
     body: >
-      Unsere Karte ist eine Schätzung, abgestimmt auf Boden von nur {{fitN}}
+      Unsere Karte ist eine Schätzung, geprüft an Boden von nur {{fitN}}
       Orten. Wird jeder der Reihe nach aus der Anpassung herausgenommen,
       liegt sie dort um etwa {{looB1}} ppb daneben, und die Spanne enthielt
-      {{cov.cal}} von {{cov.calN}}: eine Wahrscheinlichkeit von etwa drei
-      Vierteln, keine Gewissheit. Bei Chang'e-6, einem Boden, den wir
-      herausgehalten haben, liegt die Karte um {{e.ce6}} ppb daneben, vor
-      allem weil das aus der Umlaufbahn gesehene Titan höher ist als im
-      Boden. Bei Chang'e-5 widersprechen sich zwei Studien (3,7 und
+      alle {{cov.calN}}. Das klingt besser, als es ist: Die Titankarten
+      wurden an denselben Böden trainiert, und neun Orte können nicht
+      zeigen, wie oft die Spanne zutrifft. Bei Chang'e-6, einem Boden, den
+      wir herausgehalten haben, liegt die Karte um {{e.ce6}} ppb daneben. Bei Chang'e-5 widersprechen sich zwei Studien (3,7 und
       11,2 ppb), daher bewerten wir es noch nicht. Die reichsten Stellen der
       Karte wurden nie beprobt. Manche Proben könnten auf dem Weg zur Erde Helium verloren
       haben, die echten Werte könnten also höher sein. Niemand weiß, wie viel
@@ -240,7 +241,7 @@ chapters:
 
 Die Liste `sources` jedes Kapitels deckt dessen Kennzahl und jede Zahl im Text ab.
 
-- **M1** Helunar-Modell {{model}}. Formel, Eingangsdaten, Kalibrierung an {{fitN}} Orten und Spanne siehe "So entsteht die Karte". Mediane: Mare Tranquillitatis {{med.tranq}} ppb, westlicher Oceanus Procellarum {{med.proc}} ppb, Hochland der Rückseite {{med.far}} ppb; Gesamtmenge in den obersten 3 m des Mondes unterhalb von 70° Breite, bei 1660 kg/m³, etwa {{t.central}} t (zentral), {{t.low}} t (niedrig) und {{t.high}} t (hoch); etwa {{highland}} % der zentralen Menge in titanarmen Zellen (meist Hochland), gestützt auf den Achsenabschnitt der Anpassung an {{fitN}} Orte ({{t.icptLow}} bis {{t.icptHigh}} t über dessen Leave-one-out-Spanne). Die niedrige Gesamtmenge stützt sich auf eine Untergrenze von {{floor}} ppb, eine Annahme ({{floorShare}} % der niedrigen Menge; mit einer Untergrenze von {{floorAlt}} ppb wären es {{t.lowFloorAlt}} t). Leave-one-out-Tests: {{cov.cal}} von {{cov.calN}} Landestellen innerhalb der Spanne; Chang'e-6 außerhalb; Chang'e-5 nicht bewertet, solange sich seine beiden veröffentlichten Werte widersprechen. Nur wenige kleine Stellen liegen über 18 ppb, dem höchsten gemessenen Wert für Gesamtboden. Das vorige Modell, {{prevModel}}, ergab etwa {{p.t.central}} t für den ganzen Mond (Methodik, Abschnitt 13).
+- **M1** Helunar-Modell {{model}}. Formel, Eingangsdaten, Kalibrierung an {{fitSoils}} Böden von {{fitSites}} Apollo-Stellen, die Tests an {{fitN}} Landestellen und die Spanne siehe "So entsteht die Karte". Mediane: Mare Tranquillitatis {{med.tranq}} ppb, westlicher Oceanus Procellarum {{med.proc}} ppb, Hochland der Rückseite {{med.far}} ppb; Gesamtmenge in den obersten 3 m des Mondes unterhalb von 70° Breite, bei 1660 kg/m³, etwa {{t.central}} t (zentral; {{t.rangeLo}} bis {{t.rangeHi}} t über faire Beziehungen hinweg), {{t.low}} t (niedrig) und {{t.high}} t (hoch); etwa {{highland}} % der zentralen Menge in titanarmen Zellen (meist Hochland). Die niedrige Gesamtmenge stützt sich auf eine Untergrenze von {{floor}} ppb, den niedrigsten gemessenen Stationsmittelwert ({{floorShare}} % der niedrigen Menge; {{t.lowNoFloor}} t ohne sie). Leave-one-site-out-Tests an Mittelwerten der Gesamtböden: {{cov.cal}} von {{cov.calN}} Landestellen innerhalb der Spanne, und Chang'e-6 innerhalb; Fehler {{looB}} ppb; Chang'e-5 nicht bewertet, solange sich seine beiden veröffentlichten Werte widersprechen.
 - **S1** Crawford, I. A. (2015). Lunar resources: a review. *Progress in Physical Geography* 39(2), 137 bis 167. https://doi.org/10.1177/0309133314567585. Verwendet für: tiefenkonstantes Profil über 2 bis 3 m in Bohrkernen; etwa 0,10 g/m² für die reichsten Maria (2 × 10⁸ kg auf 2 Millionen km² bei 3 m); 500 km² pro Jahr für 10 % des für 2040 erwarteten Weltstroms (40.000 TWh) bei 50 % Wirkungsgrad; He/H im Sonnenwind etwa 0,04; möglicher Probenverlust bis zu 40 %.
 - **S2** Fegley, B. and Swindle, T. D. (1993). Lunar volatiles: implications for lunar resource utilization. In *Resources of Near-Earth Space*, University of Arizona Press. Zitiert nach S1. Mittelwert 4,2 ± 3,4 ppb in Böden von Apollo und Luna (Ding et al. 2023 geben für Apollo einen Mittelwert von 3,59 ppb an).
 - **S3** Coplan, Ogilvie, Bochsler und Geiss. The relative abundance of ³He⁺⁺ in the solar wind. Daten der Raumsonde ISEE-3, 1978 bis 1981: ³He/⁴He im Sonnenwind etwa 4,3 × 10⁻⁴, in Übereinstimmung mit den Folienmessungen von Apollo. Technischer Bericht der NASA: https://ntrs.nasa.gov/citations/19840005043. Daten von Ulysses ergeben etwa 3,75 × 10⁻⁴; Boden von Chang'e-5 ergibt 4,02 × 10⁻⁴ (S32 in der Methodik).
@@ -253,7 +254,7 @@ Die Liste `sources` jedes Kapitels deckt dessen Kennzahl und jede Zahl im Text a
 - **S23** Slyuta, E. N., Abdrakhimov, A. M. and Galimov, E. M. (2007). LPSC XXXVIII, abstract 2175. https://www.lpi.usra.edu/meetings/lpsc2007/pdf/2175.pdf. Helium-3-Werte für die Landestellen von Apollo 11, 12, 14, 15, 16, 17 und Luna 16, 20, 24; globale Gesamtmenge etwa 2,47 Millionen t.
 - **S32** Li, J., Li, Z., Huang, Z. et al. (2023). *Communications Earth & Environment* 4, 278. https://doi.org/10.1038/s43247-023-00937-9. Boden von Chang'e-5: 3,74 ppb ³He, wo die Karte {{s.ce5.c}} ppb zeigt.
 - **S49** Zhang, X., Su, F., Avice, G., Stuart, F. M. et al. (2024). *Earth and Planetary Science Letters* 637, 118725. https://doi.org/10.1016/j.epsl.2024.118725. Ein zweiter Boden von Chang'e-5, auf dieselbe Weise an einer anderen Schaufelprobe gemessen: 11,2 ppb ³He.
-- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 bis 892. https://doi.org/10.1038/s41561-026-02042-w. Boden von Chang'e-6: 4,42 ppb ³He, wo die Karte {{s.ce6.c}} ppb zeigt (etwa das {{s.ce6.ratio}}-Fache). Mit dem im Boden gemessenen TiO₂ läge die Karte bei {{s.ce6.cf}} ppb; sein Helium folgt dem Ilmenit, nicht einem zusätzlichen Sonnenwind auf der Rückseite.
+- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). *Nature Geoscience* 19, 887 bis 892. https://doi.org/10.1038/s41561-026-02042-w. Boden von Chang'e-6: 4,42 ppb ³He aus dem veröffentlichten ⁴He und ³He/⁴He ({{s.ce6.m}} ppb in der Bewertung), wo die Karte {{s.ce6.c}} ppb zeigt ({{s.ce6.lo}} bis {{s.ce6.hi}}); sein Helium folgt dem Ilmenit, nicht einem zusätzlichen Sonnenwind auf der Rückseite.
 - **S48** GeekWire (2026). Interlune helium-3 Cold Capture. https://www.geekwire.com/2026/interlune-helium-3-cold-capture-moon/. Bericht: Die ersten Helium-3-Lieferungen von Interlune stammen wahrscheinlich aus Helium von der Erde.
 - **S25** Ding, C. et al. (2023). *IEEE JSTARS* 16, 2764 bis 2776. https://doi.org/10.1109/JSTARS.2023.3253499. Ilmenit hält 10- bis 100-mal mehr Helium als Pyroxen, Olivin oder Plagioklas; 0,083 bis 0,114 g/m² an der Landestelle von Chang'e-3.
-- **E1** Unsere eigene Rechnung, aus der technischen Prüfung: abzubauender Boden = 1 g ÷ (C × 10⁻⁹ × 0,69), mit 0,69 als Gesamtausbeute (90 % des Heliums bleiben beim Feinstaub, 85 % werden bei 700 °C freigesetzt, 90 % aufgefangen). Das ergibt etwa {{dig.tranq}} t bei {{med.tranq0}} ppb und 72 t bei 20 ppb, im Einklang mit S22. Helium-3 pro km² bis 3 m = C × 10⁻⁹ × 1660 kg/m³ × 3 m × 10⁶ m², etwa 5 kg pro ppb: etwa 50 kg bei 10 ppb, 100 kg bei 20 ppb. Ein Gramm ³He setzt bei der D-³He-Fusion etwa 163 MWh Wärme frei (18,35 MeV pro Reaktion); Kohle mit etwa 24 MJ/kg liefert dieselbe Wärme aus etwa 24 t. "Etwa dreimal heißer": D-T-Fusion läuft am besten nahe 20 keV, D-³He nahe 60 keV (NASA, https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf).
+- **E1** Unsere eigene Rechnung, aus der technischen Prüfung: abzubauender Boden = 1 g ÷ (C × 10⁻⁹ × 0,69), mit 0,69 als Gesamtausbeute (90 % des Heliums bleiben beim Feinstaub, 85 % werden bei 700 °C freigesetzt, 90 % aufgefangen). Das ergibt etwa {{dig.tranq}} t bei {{med.tranq0}} ppb und 72 t bei 20 ppb, im Einklang mit S22. Helium-3 pro km² bis 3 m = C × 10⁻⁹ × 1660 kg/m³ × 3 m × 10⁶ m², etwa 5 kg pro ppb: etwa {{kg.tranq}} kg bei {{med.tranq}} ppb, 100 kg bei 20 ppb. Ein Gramm ³He setzt bei der D-³He-Fusion etwa 163 MWh Wärme frei (18,35 MeV pro Reaktion); Kohle mit etwa 24 MJ/kg liefert dieselbe Wärme aus etwa 24 t. "Etwa dreimal heißer": D-T-Fusion läuft am besten nahe 20 keV, D-³He nahe 60 keV (NASA, https://ntrs.nasa.gov/api/citations/19930004797/downloads/19930004797.pdf).

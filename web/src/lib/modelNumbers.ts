@@ -12,26 +12,30 @@ import { formatTonnes } from '@/story/data';
  * number in, in the reader's number format. Unknown names stay as written, so a typo shows on the page and in tests.
  */
 type Num = number | null | undefined;
-interface Site11 { name: string; measured: number; modelled: number; low: number; high: number; altA?: number; tio2Map?: number; counterfactual?: { modelled: number; shareOfMissFromTio2: number | null } }
-interface LooEval { coverage: string; coverageCalibrationLoo: string; coverageIndependent: string; meanIntervalScore: number }
-interface Fit { coef: number[]; r2: number; rmse: number; looRmse: number }
+interface Lha12 { modelled: number; low: number; high: number; residualOldTruth?: number; residualNewTruth?: number }
+interface Site13 {
+  name: string; measured: number; measuredOld?: number; sigmaTruth?: number; modelled: number; low: number; high: number;
+  altA?: number; tio2Map?: number; lha12?: Lha12;
+}
+interface Ce6 { central: number; low: number; high: number; productLow: number; productHigh: number; err: number; is: number }
+interface Eval13 { losoRmse: number; coverage: string; coverageNoSigmaTruth: string; meanIS10: number; meanIS9Sites: number; ce6: Ce6; ce5: { central: number } }
+interface Beta { beta: [number, number]; bWithin?: number; tau2?: number }
 interface He3Entry {
-  validation?: Site11[]; validationLoo?: Record<string, LooEval>; rangeWidenPpb?: number;
-  fit?: { A: Fit; B: Fit; n: number };
+  validation?: Site13[]; validationLoo?: Record<string, unknown>;
+  fit?: { between: Beta; reml: Beta; pooled: Beta; siteOls: Beta; nFitSamples: number };
   inventory?: {
     tonnesTop3m: { low: number; central: number; high: number }; altATonnesTop3m: number; shareHighland: number;
-    floor: { floorPpb: number; lowAreaAtFloorShare: number; lowWithoutFloorTonnes: number; floorShareOfLow: number; alternative: { floorPpb: number; lowTonnesTop3m: number } };
-    interceptSensitivity: { tonnesTop3m: [number, number] }; medianPpb: Record<string, number>;
-    overflow: { shareOfArea: number; maxPpb: number; maxAt: [number, number] };
+    centralRangeOverRelations: [number, number]; byRelation: Record<string, { he3: number }>;
+    leaveOneSiteOutCentralRange: { between: [number, number]; reml: [number, number] };
+    floor: { floorPpb: number; lowAreaAtFloorShare: number; lowWithoutFloorTonnes: number; floorShareOfLow: number };
+    noShortyGlass: { central: number; centralRangeOverRelations: [number, number] };
+    medianPpb: Record<string, number>; overflow: { shareOfArea: number; aboveCentralPpb: number };
+    previous: { he3_low: number; he3: number; he3_high: number };
   };
 }
-interface Previous {
-  id: string; date: string; rangeWidenPpb: number; looRmseCentral: number;
-  tonnesTop3m: { low: number; central: number; high: number }; tonnesTop3mBelow70: { low: number; central: number; high: number };
-  medianPpb: Record<string, number>; shareHighland: number; interceptSensitivity: [number, number]; sites: Record<string, number>;
-  intervalScore: Record<string, number>; coverage: Record<string, string>;
-}
-interface Model { model?: string; modelDate?: string; previousModel?: Previous; he3Model?: { fRef?: number; floorPpb?: number; floorAlternativePpb?: number } }
+interface Previous { id: string; date: string; medianPpb: Record<string, number>; shareHighland: number; sites: Record<string, number> }
+interface Fine { meanPpb?: Record<string, number>; consistency?: { candidate?: Record<string, number> } }
+interface Model { model?: string; modelDate?: string; previousModel?: Previous; he3_fine?: Fine; he3Model?: { tio2?: string } }
 
 const SITE_KEYS: Record<string, string> = {
   'Apollo 11': 'a11', 'Apollo 12': 'a12', 'Apollo 14': 'a14', 'Apollo 15': 'a15', 'Apollo 16': 'a16', 'Apollo 17': 'a17',
@@ -53,57 +57,85 @@ function raw(): Record<string, [Num | string, string]> {
   if (inv) {
     const t = inv.tonnesTop3m;
     put('t.central', t.central, 't'); put('t.low', t.low, 't'); put('t.high', t.high, 't'); put('t.altA', inv.altATonnesTop3m, 't');
-    put('t.lowFloorAlt', inv.floor.alternative.lowTonnesTop3m, 't'); put('t.lowNoFloor', inv.floor.lowWithoutFloorTonnes, 't');
-    put('t.icptLow', inv.interceptSensitivity.tonnesTop3m[0], 't'); put('t.icptHigh', inv.interceptSensitivity.tonnesTop3m[1], 't');
-    put('floor', inv.floor.floorPpb, 'n2'); put('floorAlt', inv.floor.alternative.floorPpb, 'n2');
+    put('t.lowNoFloor', inv.floor.lowWithoutFloorTonnes, 't');
+    put('t.rangeLo', inv.centralRangeOverRelations[0], 't'); put('t.rangeHi', inv.centralRangeOverRelations[1], 't');
+    put('t.pooled', inv.byRelation.pooled?.he3, 't'); put('t.siteOls', inv.byRelation.siteOls?.he3, 't');
+    const lso = inv.leaveOneSiteOutCentralRange;
+    put('t.lsoLo', lso.between[0], 't'); put('t.lsoHi', lso.between[1], 't'); put('t.lsoRemlLo', lso.reml[0], 't'); put('t.lsoRemlHi', lso.reml[1], 't');
+    put('t.shorty', inv.noShortyGlass.central, 't'); put('t.shortyHi', inv.noShortyGlass.centralRangeOverRelations[1], 't');
+    put('floor', inv.floor.floorPpb, 'n2');
     put('floorShare', 100 * inv.floor.floorShareOfLow, 'n0'); put('floorArea', 100 * inv.floor.lowAreaAtFloorShare, 'n0');
     put('highland', 100 * inv.shareHighland, 'n0');
     for (const [name, v] of Object.entries(inv.medianPpb)) { const k = REGION_KEYS[name]; if (k) { put(`med.${k}`, v); put(`med.${k}0`, v, 'n0'); } }
     const tranq = inv.medianPpb['Mare Tranquillitatis'];
     if (tranq) put('kg.tranq', tranq * 1e-9 * 1660 * 3 * 1e6, 'n0');
     if (tranq) put('dig.tranq', Math.round(1 / (tranq * 1e-9 * RECOVERY) / 1e6 / 10) * 10, 'n0');
-    put('over.share', 100 * inv.overflow.shareOfArea, 'sig1'); put('over.max', inv.overflow.maxPpb, 'n0');
-    put('over.lat', inv.overflow.maxAt[0], 'lat'); put('over.lon', inv.overflow.maxAt[1], 'lon');
+    put('over.share', 100 * inv.overflow.shareOfArea, 'sig1');
+    put('p.t.central', inv.previous.he3, 't'); put('p.t.low', inv.previous.he3_low, 't'); put('p.t.high', inv.previous.he3_high, 't');
   }
   if (he3.fit) {
-    const { A, B } = he3.fit;
-    put('w', he3.rangeWidenPpb, 'n2'); put('w1', he3.rangeWidenPpb);
-    put('looB', B.looRmse, 'n2'); put('looB1', B.looRmse); put('looA', A.looRmse, 'n2'); put('looA1', A.looRmse);
-    put('r2B', B.r2, 'n2'); put('rmseB', B.rmse, 'n2'); put('r2A', A.r2, 'n2'); put('rmseA', A.rmse, 'n2');
-    put('fitN', he3.fit.n, 'n0');
+    const { between, reml, pooled, siteOls } = he3.fit;
     // Formula coefficients stay in the code-block notation (point decimals) in every language.
-    put('fx.B0', B.coef[0], 'c3'); put('fx.B1', B.coef[1], 'c3'); put('fx.A0', A.coef[0], 'c3'); put('fx.A1', A.coef[1], 'c3');
-    put('fx.fRef', m.he3Model?.fRef ?? null, 'c3');
+    put('fx.c0', between.beta[0], 'c3'); put('fx.c1', between.beta[1], 'c3');
+    put('fx.r0', reml.beta[0], 'c3'); put('fx.r1', reml.beta[1], 'c3');
+    put('fx.p0', pooled.beta[0], 'c3'); put('fx.p1', pooled.beta[1], 'c3');
+    put('fx.o0', siteOls.beta[0], 'c3'); put('fx.o1', siteOls.beta[1], 'c3');
+    put('fx.bw', between.bWithin, 'n2'); put('tau', Math.sqrt(between.tau2 ?? 0), 'n2');
+    put('fitSoils', he3.fit.nFitSamples, 'n0');
   }
+  const cal = (he3.validation ?? []).filter((s) => !(s as { independent?: boolean }).independent);
+  put('fitN', cal.length, 'n0');
+  put('fitSites', cal.filter((s) => s.name.startsWith('Apollo')).length, 'n0');
   for (const s of he3.validation ?? []) {
     const k = SITE_KEYS[s.name];
     if (!k) continue;
     put(`s.${k}.c`, s.modelled); put(`s.${k}.lo`, s.low); put(`s.${k}.hi`, s.high); put(`s.${k}.a`, s.altA); put(`s.${k}.ti`, s.tio2Map);
-    put(`s.${k}.hi2`, s.high, 'n2'); put(`s.${k}.ratio`, s.modelled / s.measured);
-    put(`e.${k}`, Math.abs(s.modelled - s.measured));
-    if (s.counterfactual) { put(`s.${k}.cf`, s.counterfactual.modelled); put(`s.${k}.cfShare`, 100 * (s.counterfactual.shareOfMissFromTio2 ?? 0), 'n0'); }
+    put(`s.${k}.c2`, s.modelled, 'n2'); put(`s.${k}.ratio`, s.modelled / s.measured);
+    put(`s.${k}.m`, s.measured, 'n2'); put(`s.${k}.old`, s.measuredOld, 'n1'); put(`s.${k}.sig`, s.sigmaTruth, 'n1');
+    put(`e.${k}`, Math.abs(s.modelled - s.measured), 'n2');
+    if (s.lha12) {
+      put(`p.s.${k}.c`, s.lha12.modelled, 'n2'); put(`p.s.${k}.lo`, s.lha12.low); put(`p.s.${k}.hi`, s.lha12.high);
+      put(`p.e.${k}`, s.lha12.residualNewTruth, 'sgn'); put(`p.eOld.${k}`, s.lha12.residualOldTruth, 'sgn');
+    }
   }
-  const loo = he3.validationLoo;
-  const ev = loo?.[`${m.model} / 11 tests`], ev12 = loo?.[`${m.model} / 12 tests`];
-  const prev11 = p && loo?.[`${p.id} / 11 tests`], prev12 = p && loo?.[`${p.id} / 12 tests`];
+  const loo = he3.validationLoo ?? {};
+  const ev = loo[`${m.model} / 10 tests`] as Eval13 | undefined;
+  const evFine = loo[`${m.model} fine / 10 tests`] as Eval13 | undefined;
+  const ev12 = p && (loo[`${p.id} / 10 tests on T*v2`] as Eval13 | undefined);
+  const evRf = p && (loo[`${p.id} form refit / 10 tests on T*v2`] as Eval13 | undefined);
   const frac = (k: string, s?: string) => { const [a, b] = (s ?? '').split('/'); put(k, a ? +a : null, 'n0'); put(`${k}N`, b ? +b : null, 'n0'); };
-  if (ev && ev12) {
-    frac('cov.cal', ev.coverageCalibrationLoo); frac('cov.ind', ev.coverageIndependent); frac('cov.all', ev.coverage);
-    const [ci, cn] = ev.coverageCalibrationLoo.split('/').map(Number);
+  if (ev) {
+    frac('cov.cal', ev.coverage); frac('cov.ns', ev.coverageNoSigmaTruth);
+    const [ci, cn] = ev.coverage.split('/').map(Number);
     put('cov.calPct', cn ? (100 * ci) / cn : null, 'n0');
-    frac('cov12.ind', ev12.coverageIndependent); frac('cov12.all', ev12.coverage);
-    put('score', ev.meanIntervalScore, 'n2'); put('score12', ev12.meanIntervalScore, 'n2');
+    put('looB', ev.losoRmse, 'n2'); put('looB1', ev.losoRmse);
+    put('score', ev.meanIS10, 'n2'); put('score9', ev.meanIS9Sites, 'n2');
+    put('ce6.sLo', ev.ce6.low); put('ce6.sHi', ev.ce6.high); put('ce6.err', ev.ce6.err, 'sgn');
   }
-  if (prev11 && prev12) { put('p.score', prev11.meanIntervalScore, 'n2'); put('p.score12', prev12.meanIntervalScore, 'n2'); }
+  if (evFine) { put('scoreFine', evFine.meanIS10, 'n2'); put('score9Fine', evFine.meanIS9Sites, 'n2'); frac('cov.fineNs', evFine.coverageNoSigmaTruth); }
+  if (ev12) { put('p.score', ev12.meanIS10, 'n2'); put('p.score9', ev12.meanIS9Sites, 'n2'); put('p.loo', ev12.losoRmse, 'n2'); put('p.ce6.err', ev12.ce6.err, 'sgn'); }
+  if (evRf) { put('rf.score', evRf.meanIS10, 'n2'); put('rf.score9', evRf.meanIS9Sites, 'n2'); put('rf.loo', evRf.losoRmse, 'n2'); put('rf.score9Fine', evRf.meanIS9Sites, 'n2'); }
+  if (ev && evRf) put('margin', evRf.meanIS10 - ev.meanIS10, 'n2');
+  const shorty = (loo.noShortyGlass as Record<string, { meanIS10: number }> | undefined)?.[m.model ?? ''] ?? (loo.noShortyGlass as Record<string, { meanIS10: number }> | undefined)?.['C-MI'];
+  if (shorty) put('shorty.score', shorty.meanIS10, 'n2');
+  for (const [k, v] of Object.entries((loo.alternatives ?? {}) as Record<string, { losoRmse: number; meanIS10: number }>)) {
+    const [, rel, prod] = k.match(/, (\w+) \/ (\w+)$/) ?? [];
+    if (rel && prod === 'g4') { put(`alt.${rel}.score`, v.meanIS10, 'n2'); put(`alt.${rel}.loo`, v.losoRmse, 'n2'); }
+    if (rel && prod === 'fine') put(`alt.${rel}.scoreFine`, v.meanIS10, 'n2');
+  }
+  const sig = (he3.validation ?? []).find((s) => s.name === "Chang'e-6")?.sigmaTruth;
+  put('ce6.sig', sig, 'n2');
   if (p) {
-    put('p.t.central', p.tonnesTop3m.central, 't'); put('p.t.low', p.tonnesTop3m.low, 't'); put('p.t.high', p.tonnesTop3m.high, 't');
-    put('p.t70.central', p.tonnesTop3mBelow70.central, 't'); put('p.t70.low', p.tonnesTop3mBelow70.low, 't'); put('p.t70.high', p.tonnesTop3mBelow70.high, 't');
-    put('p.w', p.rangeWidenPpb, 'n2'); put('p.loo1', p.looRmseCentral); put('p.highland', 100 * p.shareHighland, 'n0');
-    put('p.t.icptLow', p.interceptSensitivity[0], 't'); put('p.t.icptHigh', p.interceptSensitivity[1], 't');
+    put('p.highland', 100 * p.shareHighland, 'n0');
     for (const [name, v] of Object.entries(p.medianPpb)) { const k = REGION_KEYS[name]; if (k) put(`p.med.${k}`, v); }
-    for (const [name, v] of Object.entries(p.sites)) { const k = SITE_KEYS[name]; if (k) put(`p.s.${k}.c`, v); }
-    frac('p.cov.cal', p.coverage.calibrationLoo); frac('p.cov.ind', p.coverage.independent11);
   }
+  const tio2 = m.he3Model?.tio2 ?? '';
+  put('sigT', +(tio2.match(/sigma_T ([\d.]+) wt% \(0\.25/)?.[1] ?? NaN), 'n2');
+  put('sigTFine', +(tio2.match(/, ([\d.]+) wt% \(400 m/)?.[1] ?? NaN), 'n2');
+  put('p.floor', (p as { floorPpb?: number } | undefined)?.floorPpb, 'n2');
+  const fine = m.he3_fine;
+  put('fine.mean', fine?.meanPpb?.he3_fine, 'n2');
+  put('fine.share', fine?.consistency?.candidate?.['share|d|<0.5'] != null ? 100 * fine.consistency.candidate['share|d|<0.5'] : null, 'n1');
   for (const v of placeValues(sites as Site[])) if (v.he3 != null) put(`place.${v.id}`, v.he3);
   put('a11.cell', gridCell('he3', 0.674, 23.473));
   return out;
@@ -136,6 +168,7 @@ function fmt(code: string, v: Num | string, f: string): string {
     case 'n0': return nf({ maximumFractionDigits: 0 });
     case 'n2': return nf({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
     case 'c3': return v.toFixed(3);
+    case 'sgn': return `${v > 0 ? '+' : v < 0 ? '-' : ''}${new Intl.NumberFormat(code, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(v))}`;
     case 'sig1': return nf({ maximumSignificantDigits: 1 });
     case 'lat': return `${Math.round(Math.abs(v))}° ${v < 0 ? 'S' : 'N'}`;
     case 'lon': return `${Math.round(Math.abs(v))}° ${v < 0 ? 'W' : 'E'}`;

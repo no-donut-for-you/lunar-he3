@@ -3,9 +3,9 @@ import { basename, join } from 'node:path';
 import { createHash } from 'node:crypto';
 
 /** Build-time reader for a data release in data/release/<id>/, served at /downloads/<id>/. Every part may be missing. */
-export const RELEASE = 'lha-1.2';
-/** The release this one replaces, kept byte-identical and downloadable. */
-export const PREVIOUS = 'lha-1.1';
+export const RELEASE = 'lha-1.3';
+/** Earlier releases, newest first, kept byte-identical and downloadable. */
+export const PREVIOUS = ['lha-1.2', 'lha-1.1'];
 const ROOT = join(process.cwd(), '..', 'data', 'release');
 
 interface Layer { title?: string; units?: string; credit?: string; cog?: string; source?: { credit?: string; licence?: string } }
@@ -13,7 +13,7 @@ export interface ReleaseFile { name: string; url?: string; bytes?: number; sha25
 export interface Release { id: string; ready: boolean; date?: string; zip?: ReleaseFile; tiffs: ReleaseFile[]; fine: ReleaseFile[]; sites?: ReleaseFile; sumsUrl?: string; citation?: string; changelog?: string }
 
 /** Units of the near-side detail COGs in fine/ (not in the grids manifest). */
-const FINE_UNITS: Record<string, string> = { he3_fine: 'ppb', he3_fine_low: 'ppb', he3_fine_high: 'ppb', he3_fine_quality: 'code' };
+const FINE_UNITS: Record<string, string> = { he3_fine: 'ppb', he3_fine_low: 'ppb', he3_fine_high: 'ppb', he3_fine_sigma: 'ppb', he3_fine_quality: 'code' };
 
 const read = (p: string) => { try { return readFileSync(p, 'utf8'); } catch { return undefined; } };
 const hash = (p: string) => { try { return createHash('sha256').update(readFileSync(p)).digest('hex'); } catch { return undefined; } };
