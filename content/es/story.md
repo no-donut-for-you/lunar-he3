@@ -137,7 +137,7 @@ chapters:
       label: "Suelo que hay que excavar por 1 gramo de helio-3 con {{med.tranq0}} ppb, nuestra mediana en las mejores llanuras, con una recuperación realista (unas 72 toneladas con 20 ppb)"
       sources: [M1, S22, S34, E1]
     key:
-      short: "{{dig.tranq}} t por gramo"
+      short: "{{dig.tranq}} t de suelo"
       kind: modelled
     map: { site: tranquillitatis }
     body: >

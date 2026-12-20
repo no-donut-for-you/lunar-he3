@@ -135,7 +135,7 @@ chapters:
       label: "Solo a escavar para 1 grama de hélio-3 com {{med.tranq0}} ppb, nossa mediana nas melhores planícies, com recuperação realista (cerca de 72 toneladas com 20 ppb)"
       sources: [M1, S22, S34, E1]
     key:
-      short: "{{dig.tranq}} t por grama"
+      short: "{{dig.tranq}} t de solo"
       kind: modelled
     map: { site: tranquillitatis }
     body: >

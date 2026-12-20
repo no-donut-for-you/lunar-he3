@@ -131,7 +131,7 @@ chapters:
       label: "Soil to dig for 1 gram of helium-3 at {{med.tranq0}} ppb, our median on the best plains, with realistic recovery (about 72 tonnes at 20 ppb)"
       sources: [M1, S22, S34, E1]
     key:
-      short: "{{dig.tranq}} t per gram"
+      short: "{{dig.tranq}} t of soil"
       kind: modelled
     map: { site: tranquillitatis }
     body: >

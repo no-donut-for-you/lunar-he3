@@ -95,7 +95,7 @@ chapters:
       label: "按{{med.tranq0}} ppb（我们在最佳平原上的中位数）和实际回收率计算，获得1克氦-3需挖掘的月壤（按20 ppb计约72吨）"
       sources: [M1, S22, S34, E1]
     key:
-      short: "每克{{dig.tranq}}吨"
+      short: "{{dig.tranq}}吨土壤"
       kind: modelled
     map: { site: tranquillitatis }
     body: >

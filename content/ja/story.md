@@ -121,7 +121,7 @@ chapters:
       label: "現実的な回収率のもとで、最良の平原での中央値である{{med.tranq0}} ppbの土からヘリウム3を1グラム得るために掘る土の量（20 ppbなら約72トン）"
       sources: [M1, S22, S34, E1]
     key:
-      short: "1グラムに{{dig.tranq}}トン"
+      short: "土{{dig.tranq}}トン"
       kind: modelled
     map: { site: tranquillitatis }
     body: >

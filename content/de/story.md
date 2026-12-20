@@ -133,7 +133,7 @@ chapters:
       label: "Boden, der für 1 Gramm Helium-3 bei {{med.tranq0}} ppb (unser Median auf den besten Ebenen) und realistischer Ausbeute abgebaut werden muss (etwa 72 Tonnen bei 20 ppb)"
       sources: [M1, S22, S34, E1]
     key:
-      short: "{{dig.tranq}} t pro Gramm"
+      short: "{{dig.tranq}} t Boden"
       kind: modelled
     map: { site: tranquillitatis }
     body: >

@@ -125,7 +125,7 @@ chapters:
       label: "가장 좋은 평원의 Helunar 중앙값인 {{med.tranq0}} ppb에서 현실적인 회수율로 헬륨-3 1그램을 얻는 데 파야 하는 흙 (20 ppb에서는 약 72톤)"
       sources: [M1, S22, S34, E1]
     key:
-      short: "1그램에 {{dig.tranq}}톤"
+      short: "흙 {{dig.tranq}}톤"
       kind: modelled
     map: { site: tranquillitatis }
     body: >

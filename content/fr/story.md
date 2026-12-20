@@ -138,7 +138,7 @@ chapters:
       label: "Sol à excaver pour 1 gramme d’hélium 3 à {{med.tranq0}} ppb, notre médiane sur les meilleures plaines, avec un rendement réaliste (environ 72 tonnes à 20 ppb)"
       sources: [M1, S22, S34, E1]
     key:
-      short: "{{dig.tranq}} t par gramme"
+      short: "{{dig.tranq}} t de sol"
       kind: modelled
     map: { site: tranquillitatis }
     body: >
