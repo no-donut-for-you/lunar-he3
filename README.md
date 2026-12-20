@@ -32,7 +32,7 @@ Companies have already signed contracts to buy lunar helium-3 that nobody has co
 
 The weak points are part of the release: the gain over a refit of LHA-1.2 rests on Chang'e-6 alone, the Kaguya titanium maps were trained on the same Apollo and Luna soils (so the site tests are optimistic), and nine sites cannot show that a 90% range holds 90% of the time. See [`research/lha-1.3-release-notes.md`](research/lha-1.3-release-notes.md).
 
-Every model change follows the same path: rules written in [`decisions/log.md`](decisions/log.md) before the test, an adversarial review, and publication only if the new version beats the old one. LHA-1.2's first candidate and LHA-1.3's first candidate were both held back by that review; the amended runs passed.
+Every model change follows the same path: rules written down before the test, an adversarial review, and publication only if the new version beats the old one. LHA-1.2's first candidate and LHA-1.3's first candidate were both held back by that review; the amended runs passed.
 
 ## Where it is going
 
@@ -50,8 +50,6 @@ Every model change follows the same path: rules written in [`decisions/log.md`](
 | [`web/`](web/) | The site: Astro, Preact islands, CesiumJS for the globe. Static, no backend. |
 | [`content/`](content/) | Story, methodology and FAQ text, one folder per language, same numbers in all. |
 | [`data/`](data/) | Point-query grids and the manifest the site reads. Large products (GeoTIFFs, tiles, release packages) are served from the site. |
-| [`decisions/`](decisions/) | Pre-registered rules and every model decision, dated. |
-| [`research/`](research/) | Expert reviews, independent checks, plans for the next model. |
 
 ### Run it
 
