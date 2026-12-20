@@ -5,13 +5,13 @@ import { HE3_MAX_LAT } from '../reading';
 import type { GridLayer, LayerId } from '../types';
 import { Kind } from './Kind';
 
-interface Props { t: ClientT; f: Format; id: LayerId; layer: GridLayer | null; basemapCredit?: string; methodHref: string; median: number | null; model: string }
+interface Props { t: ClientT; f: Format; id: LayerId; layer: GridLayer | null; basemapCredit?: string; methodHref: string; median: number | null; model: string; fineM?: number | null }
 
 const shownUnit = (u: string) => (u === 'K' ? '°C' : u === 'deg' ? '°' : u === '% of area' ? '%' : u);
 const shownValue = (u: string, v: number) => (u === 'K' ? v - 273.15 : v);
 
 /** Colour ramp of the active layer; for He-3 also where typical soil sits, the 18+ and pole notes, and the sources line. */
-export function Legend({ t, f, id, layer, basemapCredit, methodHref, median, model }: Props) {
+export function Legend({ t, f, id, layer, basemapCredit, methodHref, median, model, fineM }: Props) {
   const credit = layer?.credit ?? basemapCredit;
   const u = layer?.units ?? '';
   const he3 = id === 'he3';
@@ -36,6 +36,7 @@ export function Legend({ t, f, id, layer, basemapCredit, methodHref, median, mod
       )}
       {he3 && layer?.lowBand && <LowBand t={t} f={f} layer={layer} />}
       {isGround(id) && <p class="legend-note">{t(`atlas.layerNote.${id}`)}</p>}
+      {he3 && fineM != null && <p class="legend-note">{t('atlas.fineNote', { m: f.int(fineM) })}</p>}
       {he3 && <p class="legend-note">{t('atlas.overflow', { max: f.sig(layer?.max ?? 18) })} {t('atlas.poleNote', { lat: HE3_MAX_LAT })}</p>}
       {credit && (
         <p class="legend-source">

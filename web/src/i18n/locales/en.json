@@ -196,7 +196,8 @@
       "rocks": "Measured from orbit by the Diviner instrument. Rocks smaller than about 1 m are not counted. No data above 80° latitude.",
       "regolith": "Modeled: Rajšić et al. (2026) spread 67 point estimates (radar, seismic, craters) over the whole Moon. At least 2.5 m everywhere, so it cannot tell places apart and has no weight in the prospect score."
     },
-    "groundHeading": "Ground for landing and digging"
+    "groundHeading": "Ground for landing and digging",
+    "fineNote": "Finer detail (about {m} m) on the near side when you zoom in; same model, same uncertainty."
   },
   "inspect": {
     "here": "Selected point",
@@ -303,7 +304,8 @@
       "below": "The measured value is below this range. The range is the map's estimate here; a sample is one spot of soil, and the map can be wrong."
     },
     "ground": "Ground",
-    "placePage": "Page for this place"
+    "placePage": "Page for this place",
+    "fineDetail": "Map detail here: about {m} m. The numbers come from the {km} km grid."
   },
   "compare": {
     "title": "Compare places",
@@ -1007,7 +1009,8 @@
     "ops": "{flat}% at {deg}° or less · median slope {slope}° · rocks {rocks}% · soil {reg} m",
     "small": "Some cells pass, but no group has {n} cells or more. They are lit on the map.",
     "share": "Copy link",
-    "note": "Lit cells pass every limit. A place is a named area, or touching cells named by their richest point; groups under {n} cells stay off the list. The 7.6 km cells make this a screening aid, not a landing-site check. Helium-3 is our estimate with a range."
+    "note": "Lit cells pass every limit. A place is a named area, or touching cells named by their richest point; groups under {n} cells stay off the list. The 7.6 km cells make this a screening aid, not a landing-site check. Helium-3 is our estimate with a range.",
+    "fineDetail": "detail: about {m} m"
   },
   "predict": {
     "title": "Prediction scoreboard",
@@ -1016,7 +1019,7 @@
     "marketLink": "Our dated prediction for this mission",
     "returnedTitle": "Returned soil: predicted and measured",
     "returnedLead": "For the nine soils the map is tuned on, each prediction comes from a fit to the other eight (leave-one-out). Chang'e-5 and Chang'e-6 were never used to tune the map.",
-    "summary": "Inside the predicted range: {loo} of {looN} left-out sites and {ind} of {indN} independent values. Leave-one-out error: {rmse} ppb.",
+    "summary": "{loo} of {looN} landing sites inside the range (leave-one-out), {ind} of {indN} independent values. Leave-one-out error: {rmse} ppb.",
     "rangeNote": "The range for a left-out site is the map's own range there, moved with the leave-one-out central. The values are recomputed from the validation table of model {model} and reproduce its leave-one-out error of {rmse} ppb.",
     "registeredTitle": "Registered on {date}, model {model}",
     "registeredLead": "Our values for coming missions, fixed before they land. They will never be edited, only scored when soil from the area is measured. A new model adds new entries; it never replaces these.",

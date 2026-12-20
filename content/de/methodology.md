@@ -3,7 +3,7 @@ id: methodology
 title: "So entsteht die Karte"
 lang: de
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 model: "LHA-1.1"
 ---
 
@@ -15,7 +15,7 @@ Niemand hat Helium-3 auf dem ganzen Mond gemessen. Laborwerte von 9 Landestellen
 
 Unser Modell LHA-1.1 nutzt zwei Hinweise. Der erste ist Titan, aus der Umlaufbahn kartiert: Böden, die reich am Titanmineral Ilmenit sind, halten Helium am besten. Der zweite ist, wie viel Sonnenwind ein Ort abbekommt. In unserem Modell erhält die Mitte der Vorderseite etwa 65 % dessen, was die Rückseite bekommt, weil der Magnetschweif der Erde sie jeden Monat einige Tage lang abschirmt. Die Proben können das nicht bestätigen, und der bisher einzige gemessene Boden der Rückseite (Chang'e-6) deutet darauf hin, dass Helium dem Ilmenit folgt, nicht dem zusätzlichen Sonnenwind.
 
-An einem Ort, auf den das Modell nicht abgestimmt wurde, ist mit einem Fehler von etwa 3,3 ppb zu rechnen. Bei Chang'e-6, dessen Boden gemessen, aber nicht in die Anpassung aufgenommen wurde, zeigt die Karte etwa das 2,2-Fache des Messwerts. Für Chang'e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb), und die 8,3 ppb der Karte liegen dazwischen. Die gezeigte Spanne ist so gebaut, dass sie die 9 Kalibrierorte abdeckt; dass sie es tut, ist daher kein Test. Oberhalb von 70° Breite treffen wir keine Aussage.
+An einem Ort, auf den das Modell nicht abgestimmt wurde, ist mit einem Fehler von etwa 3,3 ppb zu rechnen. Bei Chang'e-6, dessen Boden gemessen, aber nicht in die Anpassung aufgenommen wurde, zeigt die Karte etwa das 2,2-Fache des Messwerts. Für Chang'e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb), und die 8,3 ppb der Karte liegen dazwischen. Die gezeigte Spanne ist aus den 9 Kalibrierorten gebaut. Der faire Test: 7 von 9 Landestellen innerhalb der Spanne (Leave-one-out), 1 von 3 unabhängigen Werten. Oberhalb von 70° Breite treffen wir keine Aussage.
 
 ## Technische Beschreibung
 
@@ -96,6 +96,15 @@ Das Analyseraster hat 0,25° (1440 × 720 Zellen), einfach zylindrisch, auf der 
 | Sonnenlicht, Dauerschatten | Karten der mittleren Beleuchtung und der dauerhaft beschatteten Regionen aus LOLA (Mazarico et al. 2011) [S31]. https://imbrium.mit.edu/EXTRAS/ILLUMINATION/ | Quelle 240 m, gemittelt auf etwa 950 m, polwärts von 65° | NASA/GSFC |
 | Temperatur | Bolometrisches Maximum und Minimum von Diviner (Williams et al. 2017) [S45] | 0,5°, global | NASA/GSFC/UCLA |
 | Kalibrierwerte | ³He-Werte der Landestellen (Abschnitt 5) | Punkt | siehe Abschnitt 5 |
+
+**Detailprodukt für die Vorderseite (he3_fine).** Eine zweite Helium-3-Karte nutzt dasselbe Modell (LHA-1.1, dieselben Koeffizienten, nicht neu angepasst), aber das WAC-Titan in seiner eigenen Pixelgröße von etwa 400 m (1/76°) statt gemittelt auf 0,25°. Sie deckt 60° S bis 60° N und 90° W bis 90° O ab, die Maria der Vorderseite, auf die Mondfirmen schauen. Der Ausschnitt hat keine Mare-Maske, daher wird auch das Hochland darin berechnet. Der Atlas zeichnet sie, wenn Sie dort hineinzoomen. Berichte und Standortsuche nehmen ihre Zahlen weiter aus dem 0,25°-Raster. Zurück auf 0,25°-Zellen gemittelt, stimmt sie in 99,99 % der Zellen auf 0,25 ppb mit dem veröffentlichten Raster überein. Sie gehört nicht zu den Release-Dateien. Ihre Grenzen:
+
+- Die Unsicherheit ist nicht kleiner. Die Spanne ist weiter die von LHA-1.1 (Leave-one-out-Fehler 3,34 ppb plus die Streuung der Versionen A, B und C), angepasst an 9 Stellen. Ein 400-m-Pixel hat keinen 400-m-Fehler.
+- Die Anpassung nutzte Titan, gemittelt über 0,25°-Zellen. Sie auf 400-m-Pixel anzuwenden setzt voraus, dass Helium-3 dem Titan auf beiden Skalen gleich folgt; das prüft bisher nichts.
+- WAC-Titan unter 2 Gew.-% ist ein Platzhalter der Hersteller mit 1 Gew.-%. Wo WAC die Mischung bestimmt, zeigen solche Pixel 1 Gew.-%.
+- Es gibt keinen Reifeterm. Frische Krater, die weniger Helium enthalten, werden also nicht abgewertet. Bei 400 m wiegt das schwerer als bei 7,6 km.
+- Werte über 18 ppb sind Extrapolation, wie auf der Hauptkarte. Ein einzelnes helles Pixel ist eher ein Fehler der Titankarte als reicher Boden.
+- Die Prüfungen an Chang'e-5 und Chang'e-6 gelten unverändert (an Chang'e-6 zeigt die Karte etwa das 2,2-Fache des Messwerts).
 
 ### 4. Von der Konzentration zum Inventar
 
@@ -178,7 +187,7 @@ Apollo 11: Slyutas 15,1 ppb liegen über dem Mittel von 11 Analysen des Gesamtbo
 ### 7. Unsicherheit
 
 - Die gezeigte Spanne ist die Streuung der Versionen A, B und C in jeder Zelle, auf jeder Seite um 3,34 ppb erweitert, plus bis zu 1 ppb, wo das Titan von Lunar Prospector stammt (Abschnitt 2, Schritt 5). Sie ist eine Modellstreuung, kein formales Konfidenzintervall.
-- Die Spanne ist so gebaut, dass sie die 9 Kalibrierorte abdeckt: Sie wird um deren eigenen Leave-one-out-Fehler erweitert. Dass alle 9 darin liegen, Apollo 11 ganz am oberen Rand, ist daher zu erwarten und kein Test. Am unabhängigen Ort Chang'e-6 liegt der Messwert unterhalb der Spanne. Bei Chang'e-5 liegt der niedrigere der beiden veröffentlichten Werte darunter und der höhere darin (Abschnitt 12).
+- Die Spanne wird um den Leave-one-out-Fehler der 9 Kalibrierorte erweitert; dass die veröffentlichte Spanne sie abdeckt, ist daher zu erwarten und kein Test. Der Test: 7 von 9 Landestellen innerhalb der Spanne (Leave-one-out), 1 von 3 unabhängigen Werten. Am unabhängigen Ort Chang'e-6 liegt der Messwert unterhalb der Spanne. Bei Chang'e-5 liegt der niedrigere der beiden veröffentlichten Werte darunter und der höhere darin (Abschnitt 12).
 - Nicht enthalten sind Fehler in den Titankarten, die Abschirmung durch den Magnetschweif (Abschnitt 2, Schritt 2) und ein möglicher Verlust bei der Probenhandhabung (0 % bis +40 %). Als grobe Einschätzung, nicht als berechnetes Intervall, könnten Werte in den Maria um etwa die Hälfte und Werte im Hochland um den Faktor zwei oder mehr danebenliegen.
 - Veröffentlichte globale Gesamtmengen reichen etwa über das Vierfache, vor allem wegen unterschiedlicher Annahmen zu Tiefe und Dichte: etwa 650.000 bis 660.000 t (Fa und Jin 2007 und 2010) [S5, S6], etwa 1 Million t (Wittenberg et al. 1986) [S4] und etwa 2,5 Millionen t (Slyuta et al. 2007, davon 87 % in mächtigem Hochlandboden, gerechnet mit 4,4 bis 10,1 m Regolith bei 1900 bis 2000 kg/m³) [S23]. Unsere zentralen 423.000 t (niedrig 67.000 t, hoch 1.320.000 t) zählen nur die obersten 3 m und sind nicht direkt mit Gesamtmengen über die volle Tiefe vergleichbar.
 

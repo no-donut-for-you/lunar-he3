@@ -196,7 +196,8 @@
       "rocks": "Mesurée depuis l’orbite par l’instrument Diviner. Les roches de moins d’environ 1 m ne sont pas comptées. Pas de données au-delà de 80° de latitude.",
       "regolith": "Modélisée : Rajšić et al. (2026) ont étendu 67 estimations ponctuelles (radar, sismique, cratères) à toute la Lune. Au moins 2,5 m partout : elle ne distingue donc pas les lieux et ne pèse pas dans le score de prospection."
     },
-    "groundHeading": "Sol pour se poser et creuser"
+    "groundHeading": "Sol pour se poser et creuser",
+    "fineNote": "Détail plus fin (environ {m} m) sur la face visible quand vous zoomez. Même modèle, même incertitude."
   },
   "inspect": {
     "here": "Point sélectionné",
@@ -303,7 +304,8 @@
       "below": "La valeur mesurée est en dessous de cette plage. La plage est l’estimation de la carte ici ; un échantillon n’est qu’un point de sol, et la carte peut se tromper."
     },
     "ground": "Sol",
-    "placePage": "Page de ce lieu"
+    "placePage": "Page de ce lieu",
+    "fineDetail": "Détail de la carte ici : environ {m} m. Les chiffres viennent de la grille de {km} km."
   },
   "compare": {
     "title": "Comparer des lieux",
@@ -1007,7 +1009,8 @@
     "ops": "{flat} % à {deg}° ou moins · pente médiane {slope}° · roches {rocks} % · sol {reg} m",
     "small": "Des cellules passent, mais aucun groupe n’en compte {n} ou plus. Elles sont éclairées sur la carte.",
     "share": "Copier le lien",
-    "note": "Les cellules éclairées respectent toutes les limites. Un lieu est une zone nommée, ou des cellules voisines nommées d’après leur point le plus riche ; les groupes de moins de {n} cellules restent hors de la liste. Avec des cellules de 7,6 km, c’est une aide au tri, pas la validation d’un site d’alunissage. L’hélium 3 est notre estimation, avec une fourchette."
+    "note": "Les cellules éclairées respectent toutes les limites. Un lieu est une zone nommée, ou des cellules voisines nommées d’après leur point le plus riche ; les groupes de moins de {n} cellules restent hors de la liste. Avec des cellules de 7,6 km, c’est une aide au tri, pas la validation d’un site d’alunissage. L’hélium 3 est notre estimation, avec une fourchette.",
+    "fineDetail": "détail : environ {m} m"
   },
   "predict": {
     "title": "Tableau des prévisions",
@@ -1016,7 +1019,7 @@
     "marketLink": "Notre prévision datée pour cette mission",
     "returnedTitle": "Sols rapportés : prévu et mesuré",
     "returnedLead": "Pour les neuf sols qui servent à caler la carte, chaque prévision vient d’un ajustement sur les huit autres (validation croisée en laissant un site de côté). Chang'e-5 et Chang'e-6 n’ont jamais servi à caler la carte.",
-    "summary": "Dans la fourchette prévue : {loo} sur {looN} sites laissés de côté et {ind} sur {indN} valeurs indépendantes. Erreur en laissant un site de côté : {rmse} ppb.",
+    "summary": "{loo} sur {looN} sites d’alunissage dans la fourchette (leave-one-out), {ind} sur {indN} valeurs indépendantes. Erreur en laissant un site de côté : {rmse} ppb.",
     "rangeNote": "La fourchette d’un site laissé de côté est la fourchette de la carte à cet endroit, décalée avec la valeur centrale prévue sans lui. Les valeurs sont recalculées à partir de la table de validation du modèle {model} et retrouvent son erreur de {rmse} ppb.",
     "registeredTitle": "Enregistrées le {date}, modèle {model}",
     "registeredLead": "Nos valeurs pour les prochaines missions, fixées avant l’alunissage. Elles ne seront jamais modifiées, seulement évaluées quand le sol de la zone sera mesuré. Un nouveau modèle ajoute des entrées ; il ne remplace jamais celles-ci.",

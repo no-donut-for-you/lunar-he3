@@ -3,7 +3,7 @@ id: methodology
 title: "How the map is made"
 lang: en
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 model: "LHA-1.1"
 ---
 
@@ -15,7 +15,7 @@ Nobody has measured helium-3 across the whole Moon. Lab values from 9 Apollo and
 
 Our model, LHA-1.1, uses two clues. The first is titanium, mapped from orbit: soils rich in the titanium mineral ilmenite hold helium best. The second is how much solar wind a place receives. In our model the center of the near side gets about 65% of what the far side gets, because Earth's magnetic tail shades it for a few days each month. The samples cannot confirm this, and the one far-side soil measured so far (Chang'e-6) suggests that helium follows ilmenite, not the extra solar wind.
 
-At a site the model was not tuned on, expect it to be off by about 3.3 ppb. At Chang'e-6, measured but kept out of the fit, the map reads about 2.2 times the measured value. At Chang'e-5 two published measurements disagree (3.7 and 11.2 ppb), and the map's 8.3 ppb lies between them. The range shown is built to cover the 9 calibration sites, so the fact that it does is not a test. Above 70° latitude we make no claim.
+At a site the model was not tuned on, expect it to be off by about 3.3 ppb. At Chang'e-6, measured but kept out of the fit, the map reads about 2.2 times the measured value. At Chang'e-5 two published measurements disagree (3.7 and 11.2 ppb), and the map's 8.3 ppb lies between them. The range shown is built from the 9 calibration sites. Tested fairly: 7 of 9 landing sites inside the range (leave-one-out), 1 of 3 independent values. Above 70° latitude we make no claim.
 
 ## Technical description
 
@@ -96,6 +96,15 @@ The analysis grid is 0.25° (1440 × 720 cells), simple cylindrical, on the IAU 
 | Sunlight, permanent shadow | LOLA average illumination and permanently shadowed region maps (Mazarico et al. 2011) [S31]. https://imbrium.mit.edu/EXTRAS/ILLUMINATION/ | 240 m source, averaged to about 950 m, poleward of 65° | NASA/GSFC |
 | Temperature | Diviner bolometric maximum and minimum (Williams et al. 2017) [S45] | 0.5°, global | NASA/GSFC/UCLA |
 | Calibration values | Site ³He values (section 5) | point | see section 5 |
+
+**Near-side detail product (he3_fine).** A second helium-3 map uses the same model (LHA-1.1, same coefficients, not refitted) with the WAC titanium at its own pixel of about 400 m (1/76°) instead of averaged to 0.25°. It covers 60° S to 60° N and 90° W to 90° E, the near-side maria where lunar companies look; the box has no mare mask, so highlands inside it are computed too. The atlas draws it when you zoom in there. Reports and site screening still take their numbers from the 0.25° grid. Averaged back to 0.25° cells, it matches the published grid within 0.25 ppb in 99.99% of cells. It is not part of the release files. Its limits:
+
+- The uncertainty is not smaller. The range is still that of LHA-1.1 (leave-one-out error 3.34 ppb plus the spread of versions A, B and C), fitted on 9 sites. A 400 m pixel does not have a 400 m error.
+- The fit used titanium averaged over 0.25° cells. Using it on 400 m pixels assumes that helium-3 follows titanium the same way at both scales; nothing tests that yet.
+- WAC titanium below 2 wt% is a 1 wt% placeholder from the producers, so where WAC dominates the blend such pixels read 1 wt%.
+- There is no maturity term, so fresh craters, which hold less helium, are not marked down. At 400 m this matters more than at 7.6 km.
+- Values above 18 ppb are extrapolation, as on the main map. A single bright pixel is more likely an error in the titanium map than rich soil.
+- The Chang'e-5 and Chang'e-6 checks apply unchanged (at Chang'e-6 the map reads about 2.2 times the measured value).
 
 ### 4. From concentration to inventory
 
@@ -178,7 +187,7 @@ Apollo 11: Slyuta's 15.1 ppb is above the mean of 11 bulk analyses of soil 10084
 ### 7. Uncertainty
 
 - The range shown is the spread of versions A, B and C in each cell, widened by 3.34 ppb on each side, plus up to 1 ppb where titanium comes from Lunar Prospector (section 2, step 5). It is a model spread, not a formal confidence interval.
-- The range is built to cover the 9 calibration sites: it is widened by their own leave-one-out error. That all 9 fall inside it, Apollo 11 at its very top, is therefore expected, not a test. At Chang'e-6, an independent site, the measured value falls below the range. At Chang'e-5 the lower of the two published values falls below it and the higher one inside it (section 12).
+- The range is widened by the leave-one-out error of the 9 calibration sites, so the published range covering them is expected, not a test. The test: 7 of 9 landing sites inside the range (leave-one-out), 1 of 3 independent values. At Chang'e-6, an independent site, the measured value falls below the range. At Chang'e-5 the lower of the two published values falls below it and the higher one inside it (section 12).
 - It does not include errors in the titanium maps, the magnetotail shielding (section 2, step 2), or possible sample handling loss (0% to +40%). As a rough judgement, not a computed interval, mare values may be off by about half and highland values by a factor of two or more.
 - Published global totals span about four times, mainly because of depth and density choices: about 650,000 to 660,000 t (Fa and Jin 2007 and 2010) [S5, S6], about 1 million t (Wittenberg et al. 1986) [S4], and about 2.5 million t (Slyuta et al. 2007, with 87% of it in thick highland soil, counting 4.4 to 10.1 m of regolith at 1,900 to 2,000 kg/m³) [S23]. Our central 423,000 t (low 67,000 t, high 1,320,000 t) counts the top 3 m only and is not directly comparable with full-depth totals.
 

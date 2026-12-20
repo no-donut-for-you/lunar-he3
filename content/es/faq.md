@@ -3,7 +3,7 @@ id: faq
 title: "Preguntas frecuentes"
 lang: es
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 # Source ids match story.md and methodology.md; extra sources for this page are listed below.
 questions:
   - id: what-is-it
@@ -42,7 +42,7 @@ questions:
   - id: how-sure
     q: "¿Qué tan seguros están del mapa?"
     a: >
-      No mucho, y lo mostramos. En un lugar que no entró en el ajuste, cuenta con un error de unos 3,3 ppb. En el Chang'e-6, una muestra china que dejamos fuera del ajuste, el mapa da unas 2,2 veces lo medido, sobre todo porque el titanio visto desde la órbita es mayor que el del suelo. En el Chang'e-5 dos mediciones publicadas no coinciden (3,7 y 11,2 ppb), y los 8,3 ppb del mapa quedan entre ellas. Ajustamos el mapa con suelo de 9 lugares de alunizaje, todos en la cara visible, y el rango que mostramos está construido para cubrir esos 9 lugares. Lee el rango, no solo el valor central. Por encima de 70° de latitud no afirmamos nada.
+      No mucho, y lo mostramos. En un lugar que no entró en el ajuste, cuenta con un error de unos 3,3 ppb. En el Chang'e-6, una muestra china que dejamos fuera del ajuste, el mapa da unas 2,2 veces lo medido, sobre todo porque el titanio visto desde la órbita es mayor que el del suelo. En el Chang'e-5 dos mediciones publicadas no coinciden (3,7 y 11,2 ppb), y los 8,3 ppb del mapa quedan entre ellas. Ajustamos el mapa con suelo de 9 lugares de alunizaje, todos en la cara visible. La prueba justa: 7 de 9 lugares de alunizaje dentro del rango (leave-one-out), 1 de 3 valores independientes. Lee el rango, no solo el valor central. Por encima de 70° de latitud no afirmamos nada.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best

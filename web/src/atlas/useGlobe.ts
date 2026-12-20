@@ -25,7 +25,10 @@ function whenWanted(el: HTMLElement, signal: AbortSignal): Promise<void> {
   });
 }
 
-interface View { p: Point; km: number }
+interface View { p: Point; km: number; lift?: number }
+
+/** On phones the report opens as a bottom sheet up to 64% of the screen (atlas-report.css): a picked place is framed above it. */
+const sheetLift = () => (matchMedia('(max-width: 900px)').matches ? Math.round(0.32 * innerHeight) : 0);
 
 /**
  * Creates the Cesium globe lazily and keeps it in sync with state. Until it has painted, the server-rendered
@@ -64,9 +67,11 @@ export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manife
       globe.current = g;
       const el = ref.current;
       const tall = framingOf(el.clientWidth, el.clientHeight) === 'tall';
-      const deep = eager && state.pick ? { p: state.pick, km: tall ? 3200 : 2500 } : null;
+      // A deep link opens on the place; on phones closer in (as a picked place), so it is not lost on the limb above the sheet.
+      const lift = sheetLift();
+      const deep = eager && state.pick ? { p: state.pick, km: lift ? 1200 : tall ? 3200 : 2500, lift } : null;
       const v = opening.current ?? deep ?? { p: START, km: START_KM[tall ? 'tall' : 'wide'] };
-      g.setView(v.p, v.km);
+      g.setView(v.p, v.km, v.lift);
       setReady(true);
       g.whenPainted().then(() => alive && setPainted(true));
     }).catch(() => setFailed(true));
@@ -100,14 +105,19 @@ export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manife
     if (p) pickRef.current(p);
   };
 
-  const flyTo = (p: Point, km = 1500) => {
-    if (globe.current) globe.current.flyTo(p, km);
-    else { opening.current = { p, km }; setWanted(true); }
+  /** `framed`: the place is being picked, so on phones it is shown above the report sheet. */
+  const flyTo = (p: Point, km = 1500, framed = false) => {
+    const lift = framed ? sheetLift() : 0;
+    if (globe.current) globe.current.flyTo(p, km, lift);
+    else { opening.current = { p, km, lift }; setWanted(true); }
   };
   const tall = () => !!ref.current && framingOf(ref.current.clientWidth, ref.current.clientHeight) === 'tall';
 
   return {
-    ready, painted, failed, onKey, onClick, flyTo,
+    ready, painted, failed, onKey, onClick,
+    flyTo: (p: Point, km?: number) => flyTo(p, km),
+    /** Flies to a place that is being picked (framed above the phone sheet). */
+    flyToPick: (p: Point, km?: number) => flyTo(p, km, true),
     /** The surface point under the pointer: Cesium once painted, the poster geometry before. */
     pointAt: (x: number, y: number): Point | null => (painted ? globe.current?.pointAt(x, y) ?? null : ref.current ? pointerPoint(ref.current, x, y) : null),
     /** Back to the opening whole-Moon view, or the same height over another side. */

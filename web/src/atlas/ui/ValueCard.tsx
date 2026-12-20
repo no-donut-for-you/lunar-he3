@@ -7,7 +7,10 @@ import type { PlaceSummary } from '../summary';
 import { sampleMarks, sampleValue } from '../sure';
 import { Kind } from './Kind';
 
-interface Props { t: ClientT; f: Format; sum: PlaceSummary; area: boolean; percentile: number | null; median: number | null; loading: boolean }
+interface Props {
+  t: ClientT; f: Format; sum: PlaceSummary; area: boolean; percentile: number | null; median: number | null; loading: boolean;
+  detailM?: number | null; cellKm?: number | null;
+}
 
 /** "How sure: medium. Titanium seen clearly from orbit, and a measured sample sits inside this place." */
 export function sureText(t: ClientT, f: Format, sum: PlaceSummary): string {
@@ -37,7 +40,7 @@ export function sampleOutside(sum: PlaceSummary, low: number, high: number): 'ab
 }
 
 /** Big He-3 value with its kind, percentile, range bar (nearest measured soil and median soil marked) and how sure. */
-export function ValueCard({ t, f, sum, area, percentile, median, loading }: Props) {
+export function ValueCard({ t, f, sum, area, percentile, median, loading, detailM, cellKm }: Props) {
   if (Math.abs(sum.point.lat) > HE3_MAX_LAT) return <div class="value-card"><p class="muted">{t('inspect.notEstimated')}</p><p class="note">{t('inspect.polarNote')}</p></div>;
   if (sum.he3 == null) return <div class="value-card"><p class="muted">{loading ? t('atlas.loadingData') : t('inspect.noData')}</p></div>;
   const marks: Mark[] = [...sampleMarks(sum.sure.sample, sampleContext(t, f, sum))];
@@ -56,6 +59,7 @@ export function ValueCard({ t, f, sum, area, percentile, median, loading }: Prop
         lowLabel={`${t('range.low')} ${f.ppb(low)}`} centralLabel={`${t('range.central')} ${f.ppb(sum.he3)}`} highLabel={`${t('range.high')} ${f.ppb(high)}`}
         label={t('report.rangeLabel', { c: f.ppb(sum.he3), low: f.ppb(low), high: f.ppb(high) })} />
       {out && <p class="vc-out">{t(`report.sampleOut.${out}`)}</p>}
+      {detailM != null && cellKm != null && <p class="vc-detail">{t('report.fineDetail', { m: f.int(detailM), km: f.one(cellKm) })}</p>}
       <p class="vc-sure"><strong>{t('report.howSureLead')}</strong> {sureText(t, f, sum)}</p>
     </div>
   );

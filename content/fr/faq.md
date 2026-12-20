@@ -3,7 +3,7 @@ id: faq
 title: "Les questions que l’on se pose"
 lang: fr
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 # Source ids match story.md and methodology.md; extra sources for this page are listed below.
 questions:
   - id: what-is-it
@@ -41,7 +41,7 @@ questions:
   - id: how-sure
     q: "Quel crédit accorder à la carte ?"
     a: >
-      Un crédit limité, et nous le montrons. Sur un site qui n’a pas servi au calage, comptez sur un écart d’environ 3,3 ppb. À Chang'e-6, un échantillon chinois laissé hors du calage, la carte indique environ 2,2 fois la valeur mesurée, surtout parce que le titane vu depuis l’orbite y est plus élevé que dans le sol. À Chang'e-5, deux mesures publiées divergent (3,7 et 11,2 ppb), et les 8,3 ppb de la carte se situent entre les deux. Nous calons la carte sur le sol de 9 sites d’alunissage, tous sur la face visible, et la fourchette affichée est construite pour couvrir ces 9 sites. Lisez la fourchette, pas seulement sa valeur centrale. Au-delà de 70° de latitude, nous n’avançons rien.
+      Un crédit limité, et nous le montrons. Sur un site qui n’a pas servi au calage, comptez sur un écart d’environ 3,3 ppb. À Chang'e-6, un échantillon chinois laissé hors du calage, la carte indique environ 2,2 fois la valeur mesurée, surtout parce que le titane vu depuis l’orbite y est plus élevé que dans le sol. À Chang'e-5, deux mesures publiées divergent (3,7 et 11,2 ppb), et les 8,3 ppb de la carte se situent entre les deux. Nous calons la carte sur le sol de 9 sites d’alunissage, tous sur la face visible. Le test honnête : 7 sites d’alunissage sur 9 dans la fourchette (leave-one-out), 1 valeur indépendante sur 3. Lisez la fourchette, pas seulement sa valeur centrale. Au-delà de 70° de latitude, nous n’avançons rien.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best

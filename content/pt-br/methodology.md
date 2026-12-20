@@ -3,7 +3,7 @@ id: methodology
 title: "Como o mapa é feito"
 lang: pt-BR
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 model: "LHA-1.1"
 ---
 
@@ -15,7 +15,7 @@ Ninguém mediu o hélio-3 na Lua inteira. Valores de laboratório de 9 locais de
 
 Nosso modelo, o LHA-1.1, usa duas pistas. A primeira é o titânio, mapeado da órbita: solos ricos em ilmenita, o mineral de titânio, são os que melhor retêm o hélio. A segunda é quanto vento solar um lugar recebe. No nosso modelo, o centro do lado visível recebe cerca de 65% do que o lado oculto recebe, porque a cauda magnética da Terra o encobre por alguns dias a cada mês. As amostras não conseguem confirmar isso, e o único solo do lado oculto medido até agora (Chang'e-6) sugere que o hélio acompanha a ilmenita, e não o vento solar a mais.
 
-Num local que não foi usado no ajuste, espere um erro de cerca de 3,3 ppb. Na Chang'e-6, cujo solo foi medido mas ficou fora do ajuste, o mapa mostra cerca de 2,2 vezes o valor medido. Na Chang'e-5, duas medições publicadas discordam (3,7 e 11,2 ppb), e os 8,3 ppb do mapa ficam entre elas. A faixa mostrada é construída para cobrir os 9 locais de calibração, então o fato de cobri-los não é um teste. Acima de 70° de latitude, não afirmamos nada.
+Num local que não foi usado no ajuste, espere um erro de cerca de 3,3 ppb. Na Chang'e-6, cujo solo foi medido mas ficou fora do ajuste, o mapa mostra cerca de 2,2 vezes o valor medido. Na Chang'e-5, duas medições publicadas discordam (3,7 e 11,2 ppb), e os 8,3 ppb do mapa ficam entre elas. A faixa mostrada é construída a partir dos 9 locais de calibração. O teste justo: 7 de 9 locais de pouso dentro da faixa (leave-one-out), 1 de 3 valores independentes. Acima de 70° de latitude, não afirmamos nada.
 
 ## Descrição técnica
 
@@ -96,6 +96,15 @@ A grade de análise é de 0,25° (1.440 × 720 células), em projeção cilíndr
 | Luz solar, sombra permanente | Mapas de iluminação média e de regiões permanentemente sombreadas do LOLA (Mazarico et al. 2011) [S31]. https://imbrium.mit.edu/EXTRAS/ILLUMINATION/ | fonte de 240 m, com média para cerca de 950 m, acima de 65° de latitude | NASA/GSFC |
 | Temperatura | Máxima e mínima bolométricas do Diviner (Williams et al. 2017) [S45] | 0,5°, global | NASA/GSFC/UCLA |
 | Valores de calibração | Valores de ³He por local (seção 5) | pontual | veja a seção 5 |
+
+**Produto de detalhe do lado visível (he3_fine).** Um segundo mapa de hélio-3 usa o mesmo modelo (LHA-1.1, os mesmos coeficientes, sem novo ajuste) com o titânio da WAC no seu próprio pixel de cerca de 400 m (1/76°), em vez da média em 0,25°. Ele cobre de 60° S a 60° N e de 90° O a 90° L, os mares do lado visível para onde olham as empresas lunares. O recorte não tem máscara de mares, então as terras altas dentro dele também são calculadas. O atlas o desenha quando você aproxima o mapa ali. Os relatórios e a triagem de locais continuam tirando os números da grade de 0,25°. Com a média refeita em células de 0,25°, ele bate com a grade publicada com diferença de até 0,25 ppb em 99,99% das células. Ele não faz parte dos arquivos da versão publicada. Seus limites:
+
+- A incerteza não é menor. A faixa continua sendo a do LHA-1.1 (erro leave-one-out de 3,34 ppb mais a dispersão das versões A, B e C), ajustada em 9 locais. Um pixel de 400 m não tem um erro de 400 m.
+- O ajuste usou titânio médio em células de 0,25°. Aplicá-lo a pixels de 400 m supõe que o hélio-3 acompanha o titânio do mesmo jeito nas duas escalas; nada testa isso ainda.
+- Titânio da WAC abaixo de 2% em massa é um valor provisório de 1% definido pelos produtores, então onde a WAC domina a mistura esses pixels marcam 1%.
+- Não há termo de maturidade, então crateras recentes, que guardam menos hélio, não são penalizadas. Em 400 m isso pesa mais do que em 7,6 km.
+- Valores acima de 18 ppb são extrapolação, como no mapa principal. Um pixel isolado muito claro é mais provavelmente um erro do mapa de titânio do que um solo rico.
+- As verificações em Chang'e-5 e Chang'e-6 valem sem mudança (em Chang'e-6 o mapa marca cerca de 2,2 vezes o valor medido).
 
 ### 4. Da concentração ao inventário
 
@@ -178,7 +187,7 @@ Apollo 11: os 15,1 ppb de Slyuta ficam acima da média de 11 análises do solo b
 ### 7. Incerteza
 
 - A faixa mostrada é a dispersão das versões A, B e C em cada célula, ampliada em 3,34 ppb de cada lado, mais até 1 ppb onde o titânio vem da Lunar Prospector (seção 2, passo 5). É uma dispersão entre modelos, não um intervalo de confiança formal.
-- A faixa é construída para cobrir os 9 locais de calibração: ela é ampliada pelo próprio erro de validação desses locais. Que os 9 fiquem dentro dela, o da Apollo 11 bem no topo, é portanto esperado, não um teste. Na Chang'e-6, um local independente, o valor medido fica abaixo da faixa. Na Chang'e-5, o menor dos dois valores publicados fica abaixo dela e o maior fica dentro (seção 12).
+- A faixa é ampliada pelo erro de validação (leave-one-out) dos 9 locais de calibração, então a faixa publicada os cobre por construção, não como teste. O teste: 7 de 9 locais de pouso dentro da faixa (leave-one-out), 1 de 3 valores independentes. Na Chang'e-6, um local independente, o valor medido fica abaixo da faixa. Na Chang'e-5, o menor dos dois valores publicados fica abaixo dela e o maior fica dentro (seção 12).
 - Ela não inclui os erros dos mapas de titânio, a blindagem da cauda magnética (seção 2, passo 2) nem a possível perda no manuseio das amostras (de 0% a +40%). Como avaliação grosseira, e não como intervalo calculado, os valores nos mares podem errar em cerca de metade, e os das terras altas por um fator de dois ou mais.
 - Os totais globais publicados variam em cerca de quatro vezes, principalmente por causa das escolhas de profundidade e densidade: cerca de 650.000 a 660.000 t (Fa e Jin 2007 e 2010) [S5, S6], cerca de 1 milhão de t (Wittenberg et al. 1986) [S4] e cerca de 2,5 milhões de t (Slyuta et al. 2007, com 87% disso em solo espesso das terras altas, contando de 4,4 a 10,1 m de regolito com 1.900 a 2.000 kg/m³) [S23]. Nossas 423.000 t centrais (baixa de 67.000 t, alta de 1.320.000 t) contam só os 3 m superiores e não são diretamente comparáveis com totais de profundidade completa.
 

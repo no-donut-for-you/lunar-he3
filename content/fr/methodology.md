@@ -3,7 +3,7 @@ id: methodology
 title: "Comment la carte est faite"
 lang: fr
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 model: "LHA-1.1"
 ---
 
@@ -15,7 +15,7 @@ Personne n’a mesuré l’hélium 3 sur toute la Lune. Les valeurs de laboratoi
 
 Notre modèle, LHA-1.1, s’appuie sur deux indices. Le premier est le titane, cartographié depuis l’orbite : les sols riches en ilménite, le minéral titanifère, retiennent le mieux l’hélium. Le second est la quantité de vent solaire que reçoit un lieu. Dans notre modèle, le centre de la face visible reçoit environ 65 % de ce que reçoit la face cachée, car la queue magnétique de la Terre l’abrite quelques jours par mois. Les échantillons ne permettent pas de le confirmer, et le seul sol de la face cachée mesuré à ce jour (Chang'e-6) suggère que l’hélium suit l’ilménite, et non ce surplus de vent solaire.
 
-Sur un site qui n’a pas servi au calage, comptez sur une erreur d’environ 3,3 ppb. À Chang'e-6, dont le sol a été mesuré mais laissé hors de l’ajustement, la carte indique environ 2,2 fois la valeur mesurée. À Chang'e-5, deux mesures publiées divergent (3,7 et 11,2 ppb), et les 8,3 ppb de la carte se situent entre les deux. La fourchette affichée est construite pour couvrir les 9 sites de calage ; qu’elle les couvre n’est donc pas un test. Au-delà de 70° de latitude, nous n’avançons rien.
+Sur un site qui n’a pas servi au calage, comptez sur une erreur d’environ 3,3 ppb. À Chang'e-6, dont le sol a été mesuré mais laissé hors de l’ajustement, la carte indique environ 2,2 fois la valeur mesurée. À Chang'e-5, deux mesures publiées divergent (3,7 et 11,2 ppb), et les 8,3 ppb de la carte se situent entre les deux. La fourchette affichée est construite à partir des 9 sites de calage. Le test honnête : 7 sites d’alunissage sur 9 dans la fourchette (leave-one-out), 1 valeur indépendante sur 3. Au-delà de 70° de latitude, nous n’avançons rien.
 
 ## Description technique
 
@@ -96,6 +96,15 @@ La grille d’analyse est au pas de 0,25° (1 440 × 720 cellules), en project
 | Ensoleillement, ombre permanente | Cartes LOLA de l’éclairement moyen et des régions d’ombre permanente (Mazarico et al. 2011) [S31]. https://imbrium.mit.edu/EXTRAS/ILLUMINATION/ | source à 240 m, moyennée à environ 950 m, au-delà de 65° de latitude | NASA/GSFC |
 | Température | Maximum et minimum bolométriques de Diviner (Williams et al. 2017) [S45] | 0,5°, globale | NASA/GSFC/UCLA |
 | Valeurs de calage | Valeurs de ³He des sites (section 5) | ponctuelle | voir la section 5 |
+
+**Produit détaillé de la face visible (he3_fine).** Une seconde carte de l’hélium-3 utilise le même modèle (LHA-1.1, mêmes coefficients, sans nouvel ajustement) avec le titane WAC à son propre pixel d’environ 400 m (1/76°), au lieu de le moyenner à 0,25°. Elle couvre de 60° S à 60° N et de 90° O à 90° E, les mers de la face visible où regardent les entreprises lunaires. Le cadre n’a pas de masque des mers, donc les terres hautes qu’il contient sont aussi calculées. L’atlas l’affiche quand vous zoomez dans cette zone. Les rapports et la sélection de sites prennent toujours leurs chiffres dans la grille à 0,25°. Remoyennée sur des cellules de 0,25°, elle concorde avec la grille publiée à 0,25 ppb près dans 99,99 % des cellules. Elle ne fait pas partie des fichiers de la version publiée. Ses limites :
+
+- L’incertitude n’est pas plus petite. La fourchette reste celle de LHA-1.1 (erreur leave-one-out de 3,34 ppb plus l’écart entre les versions A, B et C), ajustée sur 9 sites. Un pixel de 400 m n’a pas une erreur de 400 m.
+- L’ajustement a utilisé le titane moyenné sur des cellules de 0,25°. L’appliquer à des pixels de 400 m suppose que l’hélium-3 suit le titane de la même façon aux deux échelles ; rien ne le vérifie encore.
+- Sous 2 % en masse, le titane WAC est une valeur provisoire de 1 % fixée par les producteurs. Là où WAC domine le mélange, ces pixels valent donc 1 %.
+- Il n’y a pas de terme de maturité, donc les cratères frais, qui retiennent moins d’hélium, ne sont pas pénalisés. À 400 m, cela compte plus qu’à 7,6 km.
+- Les valeurs au-dessus de 18 ppb sont une extrapolation, comme sur la carte principale. Un pixel isolé très clair est plus probablement une erreur de la carte du titane qu’un sol riche.
+- Les vérifications à Chang'e-5 et Chang'e-6 restent valables telles quelles (à Chang'e-6, la carte indique environ 2,2 fois la valeur mesurée).
 
 ### 4. De la concentration à l’inventaire
 
@@ -178,7 +187,7 @@ Apollo 11 : les 15,1 ppb de Slyuta dépassent la moyenne de 11 analyses du sol
 ### 7. Incertitude
 
 - La fourchette affichée est l’écart entre les versions A, B et C dans chaque cellule, élargi de 3,34 ppb de chaque côté, plus jusqu’à 1 ppb là où le titane vient de Lunar Prospector (section 2, étape 5). C’est un écart entre modèles, pas un intervalle de confiance au sens statistique.
-- La fourchette est construite pour couvrir les 9 sites de calage : elle est élargie par l’erreur de validation de ces mêmes sites. Que les 9 y tombent, Apollo 11 tout en haut, est donc attendu et ne constitue pas un test. À Chang'e-6, site indépendant, la valeur mesurée est sous la fourchette. À Chang'e-5, la plus basse des deux valeurs publiées est sous la fourchette et la plus haute à l’intérieur (section 12).
+- La fourchette est élargie par l’erreur de validation (leave-one-out) des 9 sites de calage ; que la fourchette publiée les couvre est donc attendu et ne constitue pas un test. Le test : 7 sites d’alunissage sur 9 dans la fourchette (leave-one-out), 1 valeur indépendante sur 3. À Chang'e-6, site indépendant, la valeur mesurée est sous la fourchette. À Chang'e-5, la plus basse des deux valeurs publiées est sous la fourchette et la plus haute à l’intérieur (section 12).
 - Elle n’inclut pas les erreurs des cartes du titane, la protection par la queue magnétique (section 2, étape 2), ni les pertes possibles lors de la manipulation des échantillons (de 0 % à +40 %). À titre d’appréciation grossière, et non d’intervalle calculé, les valeurs des mers peuvent être fausses de moitié environ, et celles des hautes terres d’un facteur deux ou plus.
 - Les totaux mondiaux publiés varient d’un facteur quatre environ, surtout en raison des choix de profondeur et de densité : environ 650 000 à 660 000 t (Fa et Jin 2007 et 2010) [S5, S6], environ 1 million de t (Wittenberg et al. 1986) [S4], et environ 2,5 millions de t (Slyuta et al. 2007, dont 87 % dans l’épais sol des hautes terres, avec un régolithe de 4,4 à 10,1 m à 1 900 à 2 000 kg/m³) [S23]. Nos 423 000 t en valeur centrale (67 000 t en bas, 1 320 000 t en haut de fourchette) ne comptent que les 3 premiers mètres et ne sont pas directement comparables aux totaux sur toute l’épaisseur.
 

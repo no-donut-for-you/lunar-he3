@@ -12,6 +12,10 @@ for (const l of Object.values(m.layers ?? {})) {
   if (l.title) row.layers.push(l.title);
   seen.set(s.title, row);
 }
+// The near-side fine He-3 product (top-level he3_fine, not a layer) is built from the WAC titanium at its native 400 m.
+const fine = (m as { he3_fine?: { title?: string } }).he3_fine;
+const wac = m.layers?.tio2?.source?.title;
+if (fine?.title && wac) seen.get(wac)?.layers.push(fine.title);
 const rows = [...seen.values()];
 const doi = (c = '') => c.match(/doi:\s*(\S+)/i)?.[1]?.replace(/[.,;]$/, '');
 ---

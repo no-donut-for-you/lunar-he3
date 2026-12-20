@@ -196,7 +196,8 @@
       "rocks": "Aus der Umlaufbahn mit dem Instrument Diviner gemessen. Gestein unter etwa 1 m zählt nicht. Keine Daten oberhalb von 80° Breite.",
       "regolith": "Modelliert: Rajšić et al. (2026) haben 67 Punktschätzungen (Radar, Seismik, Krater) auf den ganzen Mond übertragen. Überall mindestens 2,5 m, daher unterscheidet sie keine Orte und hat im Prospektionswert kein Gewicht."
     },
-    "groundHeading": "Boden für Landung und Abbau"
+    "groundHeading": "Boden für Landung und Abbau",
+    "fineNote": "Feinere Details (etwa {m} m) auf der Vorderseite, wenn Sie hineinzoomen; gleiches Modell, gleiche Unsicherheit."
   },
   "inspect": {
     "here": "Gewählter Punkt",
@@ -303,7 +304,8 @@
       "below": "Der Messwert liegt unter diesem Bereich. Der Bereich ist die Schätzung der Karte hier; eine Probe ist nur eine Stelle Boden, und die Karte kann sich irren."
     },
     "ground": "Boden",
-    "placePage": "Seite zu diesem Ort"
+    "placePage": "Seite zu diesem Ort",
+    "fineDetail": "Kartendetail hier: etwa {m} m. Die Zahlen stammen aus dem {km}-km-Raster."
   },
   "compare": {
     "title": "Orte vergleichen",
@@ -1007,7 +1009,8 @@
     "ops": "{flat} % mit höchstens {deg}° · Median der Neigung {slope}° · Gestein {rocks} % · Boden {reg} m",
     "small": "Einige Zellen bestehen, aber keine Gruppe hat {n} Zellen oder mehr. Sie sind auf der Karte hervorgehoben.",
     "share": "Link kopieren",
-    "note": "Hervorgehobene Zellen erfüllen alle Grenzen. Ein Ort ist ein benanntes Gebiet oder eine Gruppe benachbarter Zellen, benannt nach ihrem reichsten Punkt; Gruppen unter {n} Zellen stehen nicht in der Liste. Bei Zellen von 7,6 km ist das eine Hilfe zur Vorauswahl, keine Prüfung eines Landeplatzes. Helium-3 ist unsere Schätzung mit Spanne."
+    "note": "Hervorgehobene Zellen erfüllen alle Grenzen. Ein Ort ist ein benanntes Gebiet oder eine Gruppe benachbarter Zellen, benannt nach ihrem reichsten Punkt; Gruppen unter {n} Zellen stehen nicht in der Liste. Bei Zellen von 7,6 km ist das eine Hilfe zur Vorauswahl, keine Prüfung eines Landeplatzes. Helium-3 ist unsere Schätzung mit Spanne.",
+    "fineDetail": "Detail: etwa {m} m"
   },
   "predict": {
     "title": "Anzeigetafel der Vorhersagen",
@@ -1016,7 +1019,7 @@
     "marketLink": "Unsere datierte Vorhersage für diese Mission",
     "returnedTitle": "Zurückgebrachter Boden: vorhergesagt und gemessen",
     "returnedLead": "Für die neun Böden, auf die die Karte abgestimmt ist, stammt jede Vorhersage aus einer Anpassung an die anderen acht (Leave-one-out). Chang'e-5 und Chang'e-6 wurden nie zur Abstimmung genutzt.",
-    "summary": "Innerhalb der vorhergesagten Spanne: {loo} von {looN} ausgelassenen Orten und {ind} von {indN} unabhängigen Werten. Leave-one-out-Fehler: {rmse} ppb.",
+    "summary": "{loo} von {looN} Landestellen innerhalb der Spanne (Leave-one-out), {ind} von {indN} unabhängigen Werten. Leave-one-out-Fehler: {rmse} ppb.",
     "rangeNote": "Die Spanne eines ausgelassenen Ortes ist die Spanne der Karte dort, verschoben mit dem Leave-one-out-Zentralwert. Die Werte sind aus der Validierungstabelle des Modells {model} neu berechnet und ergeben wieder seinen Leave-one-out-Fehler von {rmse} ppb.",
     "registeredTitle": "Registriert am {date}, Modell {model}",
     "registeredLead": "Unsere Werte für kommende Missionen, vor der Landung festgelegt. Sie werden nie bearbeitet, nur bewertet, sobald Boden aus dem Gebiet gemessen ist. Ein neues Modell fügt Einträge hinzu; es ersetzt diese nie.",

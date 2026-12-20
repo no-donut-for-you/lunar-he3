@@ -16,6 +16,7 @@ import market from '@/data/market.json';
 import type { AtlasFacts, Mission, Site } from '@/atlas/types';
 import { POSTER_SIZES, diameterFraction } from '@/atlas/poster';
 import { modelDate, placeValues, soilMedian } from '@/atlas/build/placeStats';
+import { fineTiles } from '@/atlas/build/fineTiles';
 import { fmtBytes, loadRelease } from '@/components/data/release';
 
 export const getStaticPaths = localeStaticPaths;
@@ -30,7 +31,7 @@ const wideSizes = `(min-width: 1100px) calc(${(wide * 100).toFixed(2)}vw - ${Mat
 const zip = loadRelease().zip;
 const facts: AtlasFacts = {
   places: placeValues(sites as Site[]), median: soilMedian(), generated: modelDate(),
-  gridsHref: zip?.url ?? `${href(locale, 'learn/data')}#files`, gridsBytes: zip?.bytes ?? null,
+  gridsHref: zip?.url ?? `${href(locale, 'learn/data')}#files`, gridsBytes: zip?.bytes ?? null, fineTiles: fineTiles(),
 };
 const gridsSize = facts.gridsBytes != null ? fmtBytes(facts.gridsBytes, locale.code) : null;
 ---

@@ -26,6 +26,7 @@
 .vc-unit { font-family: var(--display); font-size: 1.25rem; color: var(--text-2); }
 .vc-top { font-family: var(--mono); font-size: var(--fs-small); color: var(--accent); text-align: end; }
 .vc-out { font-size: var(--fs-small); color: var(--text-2); margin: 10px 0 0; line-height: 1.5; }
+.vc-detail { font-family: var(--mono); font-size: var(--fs-label); color: var(--text-2); margin: 10px 0 0; line-height: 1.5; }
 .vc-sure { font-size: var(--fs-small); color: var(--text-2); margin: 14px 0 0; line-height: 1.5; }
 .vc-sure strong { color: var(--text); font-weight: 600; }
 .mini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }

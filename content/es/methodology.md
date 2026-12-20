@@ -3,7 +3,7 @@ id: methodology
 title: "Cómo se hace el mapa"
 lang: es
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 model: "LHA-1.1"
 ---
 
@@ -15,7 +15,7 @@ Nadie ha medido el helio-3 en toda la Luna. Para ajustar el mapa se usan valores
 
 Nuestro modelo, LHA-1.1, usa dos pistas. La primera es el titanio, cartografiado desde la órbita: los suelos ricos en ilmenita, el mineral de titanio, son los que mejor retienen el helio. La segunda es cuánto viento solar recibe un lugar. En nuestro modelo, el centro de la cara visible recibe alrededor del 65 % de lo que recibe la cara oculta, porque la cola magnética de la Tierra le hace sombra durante unos días cada mes. Las muestras no pueden confirmarlo, y el único suelo de la cara oculta medido hasta ahora (Chang'e-6) sugiere que el helio sigue a la ilmenita, no al viento solar adicional.
 
-En un lugar con el que no se ajustó el modelo, cuenta con un error de unos 3,3 ppb. En el Chang'e-6, cuyo suelo se midió pero quedó fuera del ajuste, el mapa marca unas 2,2 veces el valor medido. En el Chang'e-5 dos mediciones publicadas no coinciden (3,7 y 11,2 ppb), y los 8,3 ppb del mapa quedan entre ellas. El rango mostrado está construido para cubrir los 9 lugares de calibración, así que el hecho de que los cubra no es una prueba. Por encima de 70° de latitud no afirmamos nada.
+En un lugar con el que no se ajustó el modelo, cuenta con un error de unos 3,3 ppb. En el Chang'e-6, cuyo suelo se midió pero quedó fuera del ajuste, el mapa marca unas 2,2 veces el valor medido. En el Chang'e-5 dos mediciones publicadas no coinciden (3,7 y 11,2 ppb), y los 8,3 ppb del mapa quedan entre ellas. El rango mostrado se construye a partir de los 9 lugares de calibración. La prueba justa: 7 de 9 lugares de alunizaje dentro del rango (leave-one-out), 1 de 3 valores independientes. Por encima de 70° de latitud no afirmamos nada.
 
 ## Descripción técnica
 
@@ -96,6 +96,15 @@ La cuadrícula de análisis es de 0,25° (1440 × 720 celdas), en proyección ci
 | Luz solar, sombra permanente | Mapas LOLA de iluminación media y de regiones en sombra permanente (Mazarico et al. 2011) [S31]. https://imbrium.mit.edu/EXTRAS/ILLUMINATION/ | fuente de 240 m, promediada a unos 950 m, a partir de 65° hacia los polos | NASA/GSFC |
 | Temperatura | Máximas y mínimas bolométricas de Diviner (Williams et al. 2017) [S45] | 0,5°, global | NASA/GSFC/UCLA |
 | Valores de calibración | Valores de ³He por lugar (sección 5) | puntual | ver sección 5 |
+
+**Producto de detalle de la cara visible (he3_fine).** Un segundo mapa de helio-3 usa el mismo modelo (LHA-1.1, los mismos coeficientes, sin reajustar) con el titanio de WAC en su propio píxel de unos 400 m (1/76°) en vez de promediarlo a 0,25°. Cubre de 60° S a 60° N y de 90° O a 90° E, los mares de la cara visible donde miran las empresas lunares. El recuadro no tiene máscara de mares, así que también se calculan las tierras altas que contiene. El atlas lo dibuja cuando acercas el mapa ahí. Los informes y la selección de lugares siguen tomando sus cifras de la cuadrícula de 0,25°. Promediado de nuevo a celdas de 0,25°, coincide con la cuadrícula publicada con menos de 0,25 ppb de diferencia en el 99,99 % de las celdas. No forma parte de los archivos de la versión publicada. Sus límites:
+
+- La incertidumbre no es menor. El rango sigue siendo el de LHA-1.1 (error leave-one-out de 3,34 ppb más la dispersión de las versiones A, B y C), ajustado con 9 lugares. Un píxel de 400 m no tiene un error de 400 m.
+- El ajuste usó titanio promediado en celdas de 0,25°. Aplicarlo a píxeles de 400 m supone que el helio-3 sigue al titanio igual en las dos escalas; nada lo comprueba todavía.
+- El titanio de WAC por debajo del 2 % en peso es un valor provisional del 1 % fijado por los productores, así que donde WAC domina la mezcla esos píxeles marcan 1 %.
+- No hay término de madurez, así que los cráteres recientes, que guardan menos helio, no se penalizan. A 400 m esto pesa más que a 7,6 km.
+- Los valores por encima de 18 ppb son extrapolación, como en el mapa principal. Un píxel suelto muy brillante es más probablemente un error del mapa de titanio que un suelo rico.
+- Las comprobaciones en Chang'e-5 y Chang'e-6 siguen valiendo igual (en Chang'e-6 el mapa marca unas 2,2 veces el valor medido).
 
 ### 4. De la concentración al inventario
 
@@ -178,7 +187,7 @@ Apolo 11: los 15,1 ppb de Slyuta están por encima de la media de 11 análisis d
 ### 7. Incertidumbre
 
 - El rango mostrado es la dispersión de las versiones A, B y C en cada celda, ampliada en 3,34 ppb a cada lado, más hasta 1 ppb donde el titanio proviene de Lunar Prospector (sección 2, paso 5). Es una dispersión entre modelos, no un intervalo de confianza formal.
-- El rango está construido para cubrir los 9 lugares de calibración: se amplía con el propio error de validación de esos lugares. Que los 9 queden dentro, el del Apolo 11 justo en el extremo superior, es por tanto lo esperable, no una prueba. En el Chang'e-6, un lugar independiente, el valor medido queda por debajo del rango. En el Chang'e-5 el menor de los dos valores publicados queda por debajo y el mayor queda dentro (sección 12).
+- El rango se amplía con el error de validación (leave-one-out) de los 9 lugares de calibración, así que el rango publicado los cubre por construcción, no como prueba. La prueba: 7 de 9 lugares de alunizaje dentro del rango (leave-one-out), 1 de 3 valores independientes. En el Chang'e-6, un lugar independiente, el valor medido queda por debajo del rango. En el Chang'e-5 el menor de los dos valores publicados queda por debajo y el mayor queda dentro (sección 12).
 - No incluye los errores de los mapas de titanio, el apantallamiento de la cola magnética (sección 2, paso 2) ni la posible pérdida por manipulación de las muestras (de 0 % a +40 %). Como juicio aproximado, no como intervalo calculado, los valores de los mares podrían desviarse alrededor de la mitad y los de las tierras altas en un factor de dos o más.
 - Los totales globales publicados abarcan unas cuatro veces, sobre todo por las decisiones de profundidad y densidad: unas 650.000 a 660.000 t (Fa y Jin 2007 y 2010) [S5, S6], alrededor de 1 millón de t (Wittenberg et al. 1986) [S4] y unos 2,5 millones de t (Slyuta et al. 2007, con el 87 % en el suelo grueso de las tierras altas, contando de 4,4 a 10,1 m de regolito a 1900 a 2000 kg/m³) [S23]. Nuestras 423.000 t centrales (baja de 67.000 t, alta de 1.320.000 t) cuentan solo los 3 m superiores y no son directamente comparables con los totales a profundidad completa.
 

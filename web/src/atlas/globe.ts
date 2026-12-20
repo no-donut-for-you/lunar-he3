@@ -5,7 +5,7 @@ import {
 } from 'cesium';
 // Cesium's widget CSS is fetched with the globe, so it never blocks the atlas page's first paint.
 import widgetsCss from 'cesium/Build/Cesium/Widgets/widgets.css?url';
-import type { Mission, Point } from './types';
+import type { Mission, Point, Rect } from './types';
 import { MOON_RADIUS_KM } from './geo';
 import { OVERLAY_ALPHA, type LowTint } from './layers';
 
@@ -26,18 +26,49 @@ export function loadWidgetsCss(): Promise<void> {
   });
 }
 
-export interface TileSource { url: string; maxZoom: number; credit?: string; tint?: LowTint | null }
+/** Finer tiles drawn instead of the overlay inside `rect`, from zoom `minZoom` on; `has` says which tiles were written. */
+export interface FineSource { url: string; minZoom: number; maxZoom: number; rect: Rect; has: (z: number, x: number, y: number) => boolean }
 
-function layerFrom(src: TileSource, alpha = 1): ImageryLayer {
+export interface TileSource { url: string; maxZoom: number; credit?: string; tint?: LowTint | null; fine?: FineSource | null }
+
+type LayerOpts = ConstructorParameters<typeof ImageryLayer>[1];
+
+/** A transparent tile for the ones the pipeline left out (fully clear), so they are never requested. */
+let clearTile: HTMLCanvasElement | null = null;
+const clear = () => (clearTile ??= Object.assign(document.createElement('canvas'), { width: 1, height: 1 }));
+
+function layerFrom(src: TileSource, alpha = 1, opts: LayerOpts = {}, fine: FineSource | null = null): ImageryLayer {
   const provider = new UrlTemplateImageryProvider({
-    url: src.url,
+    url: fine?.url ?? src.url,
     tilingScheme: new GeographicTilingScheme({ ellipsoid: MOON }),
-    maximumLevel: src.maxZoom,
-    rectangle: Rectangle.MAX_VALUE,
+    minimumLevel: fine?.minZoom,
+    maximumLevel: fine?.maxZoom ?? src.maxZoom,
+    rectangle: fine ? rectOf(fine.rect) : Rectangle.MAX_VALUE,
     credit: src.credit,
   });
+  if (fine) {
+    const get = provider.requestImage.bind(provider);
+    provider.requestImage = (x, y, level, request) => (fine.has(level, x, y) ? get(x, y, level, request) : Promise.resolve(clear()));
+  }
   provider.errorEvent.addEventListener(() => { /* missing tiles at the poles or edges are expected */ });
-  return new ImageryLayer(provider, { alpha });
+  return new ImageryLayer(provider, { alpha, ...opts });
+}
+
+const rectOf = (r: Rect) => Rectangle.fromDegrees(r.west, r.south, r.east, r.north);
+
+/**
+ * The overlay, and inside the fine rectangle the fine tiles from their first zoom on. Per globe tile exactly one of them
+ * draws there: the coarse layer is cut out of the rectangle, refilled by a copy shown only below that zoom.
+ */
+function overlayLayers(src: TileSource, alpha: number): ImageryLayer[] {
+  const f = src.fine;
+  if (!f) return [layerFrom(src, alpha)];
+  const r = rectOf(f.rect);
+  return [
+    layerFrom(src, alpha, { cutoutRectangle: r }),
+    layerFrom(src, alpha, { rectangle: r, maximumTerrainLevel: f.minZoom - 1 }),
+    layerFrom(src, alpha, { minimumTerrainLevel: f.minZoom }, f),
+  ];
 }
 
 /** A one-colour layer between the latitudes the model covers (the wash under the He-3 overlay). */
@@ -54,7 +85,7 @@ function tintLayer(t: LowTint): ImageryLayer {
 
 export class Globe {
   readonly viewer: Viewer;
-  private overlay: ImageryLayer | null = null;
+  private overlay: ImageryLayer[] = [];
   private tint: ImageryLayer | null = null;
   private highlight: ImageryLayer | null = null;
   private pickEntity: Entity | null = null;
@@ -97,11 +128,12 @@ export class Globe {
 
   setOverlay(src: TileSource | null, alpha = OVERLAY_ALPHA) {
     const layers = this.viewer.imageryLayers;
-    if (this.overlay) layers.remove(this.overlay, true);
+    this.overlay.forEach((l) => layers.remove(l, true));
     if (this.tint) layers.remove(this.tint, true);
-    this.overlay = this.tint = null;
+    this.overlay = [];
+    this.tint = null;
     if (src?.tint) { this.tint = tintLayer(src.tint); layers.add(this.tint); }
-    if (src) { this.overlay = layerFrom(src, alpha); layers.add(this.overlay); }
+    if (src) { this.overlay = overlayLayers(src, alpha); this.overlay.forEach((l) => layers.add(l)); }
     if (this.highlight) layers.raiseToTop(this.highlight);
     this.viewer.scene.requestRender();
   }
@@ -119,7 +151,6 @@ export class Globe {
     this.viewer.scene.requestRender();
   }
 
-  /** Flies to a point; heightKm is the camera height above the surface. */
   /** Resolves once the first view's tiles are on screen (or after 5 s), so the poster can hand over without a grey flash. */
   whenPainted(): Promise<void> {
     const g = this.viewer.scene.globe;
@@ -131,12 +162,27 @@ export class Globe {
     });
   }
 
-  flyTo(p: Point, heightKm = 1500, duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1.6) {
-    this.viewer.camera.flyTo({ destination: Cartesian3.fromDegrees(p.lon, p.lat, heightKm * 1000, MOON), duration });
+  /** Flies to a point; heightKm is the camera height above the surface. */
+  flyTo(p: Point, heightKm = 1500, liftPx = 0, duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1.6) {
+    this.viewer.camera.flyTo({ destination: this.above(p, heightKm, liftPx), duration });
   }
 
-  setView(p: Point, heightKm = 6000) {
-    this.viewer.camera.setView({ destination: Cartesian3.fromDegrees(p.lon, p.lat, heightKm * 1000, MOON) });
+  setView(p: Point, heightKm = 6000, liftPx = 0) {
+    this.viewer.camera.setView({ destination: this.above(p, heightKm, liftPx) });
+  }
+
+  /**
+   * Camera position looking straight down so that p shows `liftPx` above the screen centre (on phones, the middle of the
+   * globe left above the report sheet). The camera moves south by the central angle that puts p at that view angle.
+   */
+  private above(p: Point, heightKm: number, liftPx: number): Cartesian3 {
+    const canvas = this.viewer.scene.canvas;
+    const fovy = (this.viewer.camera.frustum as { fovy?: number }).fovy;
+    if (!liftPx || !fovy || !canvas.clientHeight) return Cartesian3.fromDegrees(p.lon, p.lat, heightKm * 1000, MOON);
+    const R = MOON_RADIUS_KM, D = R + heightKm;
+    const alpha = Math.atan((liftPx / (canvas.clientHeight / 2)) * Math.tan(fovy / 2));
+    const theta = Math.asin(Math.min(1, (D * Math.sin(alpha)) / R)) - alpha;
+    return Cartesian3.fromDegrees(p.lon, Math.max(-89.9, p.lat - CMath.toDegrees(theta)), heightKm * 1000, MOON);
   }
 
   zoom(factor: number) {

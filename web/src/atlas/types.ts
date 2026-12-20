@@ -31,10 +31,16 @@ export interface GridLayer {
   lowBand?: { below: number; alpha: number };
 }
 
+export interface Rect { west: number; south: number; east: number; north: number }
+
+/** The near-side He-3 product (manifest he3_fine): LHA-1.1 with titanium at its native ~400 m, tiles only (no grid yet). */
+export interface FineProduct { url: string; minZoom: number; maxZoom: number; rect: Rect; meters: number }
+
 export interface Manifest {
   version: string;
   generated?: string;
   layers: Record<string, GridLayer>;
+  fine?: FineProduct;
 }
 
 export interface Point { lat: number; lon: number }
@@ -64,4 +70,11 @@ export interface PlaceValue { id: string; he3: number | null; low: number | null
 export interface Sample extends Point { name: string; measured: number; measuredLow?: number; measuredHigh?: number }
 
 /** Build-time facts for the atlas: place values, the soil median of the map and the model date. */
-export interface AtlasFacts { places: PlaceValue[]; median: number | null; generated: string | null; gridsHref: string; gridsBytes: number | null }
+export interface AtlasFacts {
+  places: PlaceValue[]; median: number | null; generated: string | null; gridsHref: string; gridsBytes: number | null;
+  /** Which he3_fine tiles exist (atlas/build/fineTiles.ts): all-clear highland tiles were not written, so the globe never asks for them. */
+  fineTiles?: FineTiles;
+}
+
+/** Per zoom, a base64 bitmap over the tiles the fine rectangle touches (row-major, x fastest). */
+export type FineTiles = Record<string, string>;

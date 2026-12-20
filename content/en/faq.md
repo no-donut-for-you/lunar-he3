@@ -3,7 +3,7 @@ id: faq
 title: "Questions people ask"
 lang: en
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 # Source ids match story.md and methodology.md; extra sources for this page are listed below.
 questions:
   - id: what-is-it
@@ -44,8 +44,7 @@ questions:
       mostly because the titanium seen from orbit is higher than in the soil.
       At Chang'e-5 two published measurements disagree (3.7 and 11.2 ppb), and
       the map's 8.3 ppb lies between them.
-      We tune the map on soil from 9 landing sites, all on the near side, and
-      the range we show is built to cover those 9 sites. Read the range, not
+      We tune the map on soil from 9 landing sites, all on the near side. Tested fairly: 7 of 9 landing sites inside the range (leave-one-out), 1 of 3 independent values. Read the range, not
       just the middle. Above 70° latitude we make no claim.
     sources: [M1, S23, S32, S46, S49]
 

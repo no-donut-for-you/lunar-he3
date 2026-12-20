@@ -3,7 +3,7 @@ id: faq
 title: "Perguntas que as pessoas fazem"
 lang: pt-BR
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 # Source ids match story.md and methodology.md; extra sources for this page are listed below.
 questions:
   - id: what-is-it
@@ -40,7 +40,7 @@ questions:
   - id: how-sure
     q: "Qual é o grau de certeza do mapa?"
     a: >
-      Não muito grande, e mostramos isso. Num local que não entrou no ajuste, espere um erro de cerca de 3,3 ppb. Na Chang'e-6, uma amostra chinesa que deixamos fora do ajuste, o mapa dá cerca de 2,2 vezes o valor medido, sobretudo porque o titânio visto da órbita é maior que o do solo. Na Chang'e-5, duas medições publicadas discordam (3,7 e 11,2 ppb), e os 8,3 ppb do mapa ficam entre elas. Ajustamos o mapa com solo de 9 locais de pouso, todos no lado visível, e a faixa que mostramos é construída para cobrir esses 9 locais. Leia a faixa, não só o meio dela. Acima de 70° de latitude, não afirmamos nada.
+      Não muito grande, e mostramos isso. Num local que não entrou no ajuste, espere um erro de cerca de 3,3 ppb. Na Chang'e-6, uma amostra chinesa que deixamos fora do ajuste, o mapa dá cerca de 2,2 vezes o valor medido, sobretudo porque o titânio visto da órbita é maior que o do solo. Na Chang'e-5, duas medições publicadas discordam (3,7 e 11,2 ppb), e os 8,3 ppb do mapa ficam entre elas. Ajustamos o mapa com solo de 9 locais de pouso, todos no lado visível. O teste justo: 7 de 9 locais de pouso dentro da faixa (leave-one-out), 1 de 3 valores independentes. Leia a faixa, não só o meio dela. Acima de 70° de latitude, não afirmamos nada.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best

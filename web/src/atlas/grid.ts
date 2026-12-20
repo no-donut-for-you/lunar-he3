@@ -1,5 +1,6 @@
 import type { GridLayer, Manifest, Point, Sample, Stats } from './types';
 import { distanceKm, MOON_RADIUS_KM } from './geo';
+import { fineOf, type RawFine } from './fine';
 
 const BASE = '/grids/';
 let manifestPromise: Promise<Manifest> | null = null;
@@ -33,7 +34,7 @@ export function normalizeManifest(raw: RawManifest): Manifest {
       kind: l.kind === 'measured from orbit' ? 'orbit' : l.kind === 'modelled' ? 'modelled' : undefined,
     };
   }
-  return { version: String(raw.model ?? (layers.he3?.placeholder ? 'placeholder' : 'dev')), generated: raw.generated, layers };
+  return { version: String(raw.model ?? (layers.he3?.placeholder ? 'placeholder' : 'dev')), generated: raw.generated, layers, fine: fineOf(raw.he3_fine as RawFine | undefined) };
 }
 
 export function loadManifest(): Promise<Manifest> {

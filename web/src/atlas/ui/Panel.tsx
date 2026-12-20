@@ -10,7 +10,9 @@ import { ValueCard } from './ValueCard';
 
 export interface PanelProps {
   t: ClientT; f: Format; locale: string; sum: PlaceSummary; title: string | null; kindLabel: string | null; iau: string | null;
-  percentile: number | null; median: number | null; loading: boolean; expanded: boolean; events: PlaceEvent[]; model: string;
+  percentile: number | null; median: number | null; loading: boolean; expanded: boolean;
+  /** Map detail here in metres (near-side fine product), and the grid cell the numbers come from. */
+  detailM: number | null; cellKm: number | null; events: PlaceEvent[]; model: string;
   compareN: number; inCompare: boolean; onCompare: () => void; onShare: () => void; onDownload: () => void;
   onClose: () => void; onExpand: () => void; onCollapse: () => void; children?: ComponentChildren;
 }
@@ -54,7 +56,7 @@ export function Panel(p: PanelProps) {
         <button type="button" class="icon-btn lg" onClick={p.onShare} aria-label={t('report.copyLink')} title={t('report.copyLink')}><Ico d={LINK} /></button>
         <button type="button" class="icon-btn lg rp-dl" onClick={p.onDownload} aria-label={t('report.download')} title={t('report.download')}><Ico d={DOWN} /></button>
       </div>
-      <ValueCard t={t} f={f} sum={sum} area={!!sum.site} percentile={p.percentile} median={p.median} loading={p.loading} />
+      <ValueCard t={t} f={f} sum={sum} area={!!sum.site} percentile={p.percentile} median={p.median} loading={p.loading} detailM={p.detailM} cellKm={p.cellKm} />
       <MiniNums t={t} f={f} sum={sum} />
       <div class="rp-full">
         <Timeline t={t} f={f} events={p.events} model={p.model} he3={sum.he3} low={sum.low} high={sum.high} locale={p.locale} />

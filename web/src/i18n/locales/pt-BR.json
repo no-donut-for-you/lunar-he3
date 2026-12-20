@@ -196,7 +196,8 @@
       "rocks": "Medido da órbita pelo instrumento Diviner. Rochas menores que cerca de 1 m não entram. Sem dados acima de 80° de latitude.",
       "regolith": "Modelado: Rajšić et al. (2026) estenderam 67 estimativas pontuais (radar, sismologia, crateras) para a Lua inteira. Tem pelo menos 2,5 m em toda parte, então não distingue lugares e não pesa na pontuação de prospecção."
     },
-    "groundHeading": "Chão para pousar e escavar"
+    "groundHeading": "Chão para pousar e escavar",
+    "fineNote": "Mais detalhe (cerca de {m} m) no lado visível quando você aproxima o mapa. Mesmo modelo, mesma incerteza."
   },
   "inspect": {
     "here": "Ponto escolhido",
@@ -303,7 +304,8 @@
       "below": "O valor medido fica abaixo desta faixa. A faixa é a estimativa do mapa aqui; uma amostra é um único ponto de solo, e o mapa pode errar."
     },
     "ground": "Chão",
-    "placePage": "Página deste lugar"
+    "placePage": "Página deste lugar",
+    "fineDetail": "Detalhe do mapa aqui: cerca de {m} m. Os números vêm da grade de {km} km."
   },
   "compare": {
     "title": "Comparar lugares",
@@ -1007,7 +1009,8 @@
     "ops": "{flat}% com até {deg}° · declive mediano {slope}° · rochas {rocks}% · solo {reg} m",
     "small": "Algumas células passam, mas nenhum grupo tem {n} células ou mais. Elas aparecem acesas no mapa.",
     "share": "Copiar link",
-    "note": "As células acesas passam em todos os limites. Um lugar é uma área com nome, ou células vizinhas nomeadas pelo ponto mais rico; grupos com menos de {n} células ficam fora da lista. Células de 7,6 km servem para triagem, não para aprovar um local de pouso. O hélio-3 é nossa estimativa, com faixa."
+    "note": "As células acesas passam em todos os limites. Um lugar é uma área com nome, ou células vizinhas nomeadas pelo ponto mais rico; grupos com menos de {n} células ficam fora da lista. Células de 7,6 km servem para triagem, não para aprovar um local de pouso. O hélio-3 é nossa estimativa, com faixa.",
+    "fineDetail": "detalhe: cerca de {m} m"
   },
   "predict": {
     "title": "Placar de previsões",
@@ -1016,7 +1019,7 @@
     "marketLink": "Nossa previsão com data para esta missão",
     "returnedTitle": "Solo trazido: previsto e medido",
     "returnedLead": "Para os nove solos usados para calibrar o mapa, cada previsão vem de um ajuste aos outros oito (deixando um de fora). Chang'e-5 e Chang'e-6 nunca foram usados para calibrar o mapa.",
-    "summary": "Dentro da faixa prevista: {loo} de {looN} locais deixados de fora e {ind} de {indN} valores independentes. Erro deixando um de fora: {rmse} ppb.",
+    "summary": "{loo} de {looN} locais de pouso dentro da faixa (leave-one-out), {ind} de {indN} valores independentes. Erro deixando um de fora: {rmse} ppb.",
     "rangeNote": "A faixa de um local deixado de fora é a própria faixa do mapa ali, deslocada junto com o valor central previsto sem ele. Os valores são recalculados a partir da tabela de validação do modelo {model} e reproduzem seu erro deixando um de fora, de {rmse} ppb.",
     "registeredTitle": "Registradas em {date}, modelo {model}",
     "registeredLead": "Nossos valores para as próximas missões, fixados antes do pouso. Nunca serão editados, só avaliados quando o solo da área for medido. Um modelo novo acrescenta entradas; nunca substitui estas.",

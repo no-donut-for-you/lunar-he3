@@ -3,7 +3,7 @@ id: faq
 title: "Häufige Fragen"
 lang: de
 status: draft
-updated: 2026-12-19
+updated: 2026-12-20
 # Source ids match story.md and methodology.md; extra sources for this page are listed below.
 questions:
   - id: what-is-it
@@ -42,7 +42,7 @@ questions:
   - id: how-sure
     q: "Wie sicher ist die Karte?"
     a: >
-      Nicht sehr, und das zeigen wir auch. An einem Ort, auf den die Karte nicht abgestimmt wurde, ist mit etwa 3,3 ppb Abweichung zu rechnen. Bei Chang'e-6, einer chinesischen Probe, die wir bei der Abstimmung weggelassen haben, zeigt die Karte etwa das 2,2-Fache des Messwerts, vor allem weil das aus der Umlaufbahn gesehene Titan höher ist als im Boden. Für Chang'e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb), und die 8,3 ppb der Karte liegen dazwischen. Wir stimmen die Karte auf Boden von 9 Landestellen ab, alle auf der Vorderseite, und die gezeigte Spanne ist so gebaut, dass sie diese 9 Orte abdeckt. Lesen Sie die Spanne, nicht nur die Mitte. Oberhalb von 70° Breite treffen wir keine Aussage.
+      Nicht sehr, und das zeigen wir auch. An einem Ort, auf den die Karte nicht abgestimmt wurde, ist mit etwa 3,3 ppb Abweichung zu rechnen. Bei Chang'e-6, einer chinesischen Probe, die wir bei der Abstimmung weggelassen haben, zeigt die Karte etwa das 2,2-Fache des Messwerts, vor allem weil das aus der Umlaufbahn gesehene Titan höher ist als im Boden. Für Chang'e-5 widersprechen sich zwei veröffentlichte Messungen (3,7 und 11,2 ppb), und die 8,3 ppb der Karte liegen dazwischen. Wir stimmen die Karte auf Boden von 9 Landestellen ab, alle auf der Vorderseite. Der faire Test: 7 von 9 Landestellen innerhalb der Spanne (Leave-one-out), 1 von 3 unabhängigen Werten. Lesen Sie die Spanne, nicht nur die Mitte. Oberhalb von 70° Breite treffen wir keine Aussage.
     sources: [M1, S23, S32, S46, S49]
 
   - id: where-best

@@ -196,7 +196,8 @@
       "rocks": "Medido desde órbita por el instrumento Diviner. No cuenta rocas de menos de 1 m aproximadamente. Sin datos por encima de 80° de latitud.",
       "regolith": "Modelado: Rajšić et al. (2026) extendieron 67 estimaciones puntuales (radar, sismología, cráteres) a toda la Luna. Es de al menos 2,5 m en todas partes, así que no distingue lugares y no pesa en la puntuación de prospección."
     },
-    "groundHeading": "Terreno para alunizar y excavar"
+    "groundHeading": "Terreno para alunizar y excavar",
+    "fineNote": "Más detalle (unos {m} m) en la cara visible cuando acercas el mapa. Mismo modelo, misma incertidumbre."
   },
   "inspect": {
     "here": "Punto seleccionado",
@@ -303,7 +304,8 @@
       "below": "El valor medido está por debajo de este rango. El rango es la estimación del mapa aquí; una muestra es un solo punto de suelo, y el mapa puede equivocarse."
     },
     "ground": "Terreno",
-    "placePage": "Página de este lugar"
+    "placePage": "Página de este lugar",
+    "fineDetail": "Detalle del mapa aquí: unos {m} m. Las cifras salen de la cuadrícula de {km} km."
   },
   "compare": {
     "title": "Comparar lugares",
@@ -1007,7 +1009,8 @@
     "ops": "{flat} % con {deg}° o menos · pendiente mediana {slope}° · rocas {rocks} % · suelo {reg} m",
     "small": "Algunas celdas pasan, pero ningún grupo tiene {n} celdas o más. Aparecen iluminadas en el mapa.",
     "share": "Copiar enlace",
-    "note": "Las celdas iluminadas cumplen todos los límites. Un lugar es un área con nombre, o celdas vecinas nombradas por su punto más rico; los grupos de menos de {n} celdas quedan fuera de la lista. Con celdas de 7,6 km esto sirve para filtrar, no para aprobar un sitio de alunizaje. El helio-3 es nuestra estimación, con rango."
+    "note": "Las celdas iluminadas cumplen todos los límites. Un lugar es un área con nombre, o celdas vecinas nombradas por su punto más rico; los grupos de menos de {n} celdas quedan fuera de la lista. Con celdas de 7,6 km esto sirve para filtrar, no para aprobar un sitio de alunizaje. El helio-3 es nuestra estimación, con rango.",
+    "fineDetail": "detalle: unos {m} m"
   },
   "predict": {
     "title": "Marcador de predicciones",
@@ -1016,7 +1019,7 @@
     "marketLink": "Nuestra predicción con fecha para esta misión",
     "returnedTitle": "Suelo traído: previsto y medido",
     "returnedLead": "Para los nueve suelos con los que se calibra el mapa, cada predicción sale de un ajuste a los otros ocho (dejando uno fuera). Chang'e-5 y Chang'e-6 nunca se usaron para calibrar el mapa.",
-    "summary": "Dentro del rango previsto: {loo} de {looN} sitios dejados fuera y {ind} de {indN} valores independientes. Error dejando uno fuera: {rmse} ppb.",
+    "summary": "{loo} de {looN} lugares de alunizaje dentro del rango (leave-one-out), {ind} de {indN} valores independientes. Error dejando uno fuera: {rmse} ppb.",
     "rangeNote": "El rango de un sitio dejado fuera es el propio rango del mapa allí, desplazado con el valor central previsto sin él. Los valores se recalculan con la tabla de validación del modelo {model} y reproducen su error dejando uno fuera, de {rmse} ppb.",
     "registeredTitle": "Registradas el {date}, modelo {model}",
     "registeredLead": "Nuestros valores para las próximas misiones, fijados antes del alunizaje. Nunca se editarán, solo se evaluarán cuando se mida el suelo de la zona. Un modelo nuevo añade entradas; nunca reemplaza estas.",
