@@ -7,3 +7,6 @@ data/tio2/
 
 # Hosting and deploy config, kept private (not in the public repo)
 infra/
+# Private notes and design files (not in the public repo)
+design/
+OWNER-TODO.md
