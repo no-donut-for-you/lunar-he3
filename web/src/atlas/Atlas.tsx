@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { makeT, type Dict } from '@/i18n/client';
 import { makeFormat } from './format';
 import { distanceKm, formatCoord } from './geo';
-import { available, gridFor, lowTint, tileUrl } from './layers';
+import { available, gridFor, lowTint, tileUrl, versioned } from './layers';
 import { fineAt, hasTile } from './fine';
 import { nextRichest, richest, siteAt } from './places';
 import { percentileOf, readPoint, readRegion, HE3_MAX_LAT } from './reading';
@@ -52,7 +52,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const { manifest, grids, loading, groundLoading } = useAtlasData(state.pick || sheet === 'compare' ? 2 : hovered || screening ? 1 : 0, sheet === 'report' || sheet === 'compare' || screening, screening ? SCREEN_EXTRA : NO_EXTRA);
   const [deepLink] = useState(() => !!state.pick);
   const pick = (p: Point, s: Site | null = siteAt(sites, p)) => { track('atlas_pick', { site: s?.id ?? 'point', layer: state.layer }); update({ pick: p, site: s?.id ?? null, radiusKm: s?.radiusKm ?? 50 }); setSheet('panel'); setView(null); };
-  const globe = useGlobe(v.container, manifest, state, missions, (p) => pick(p), deepLink);
+  const globe = useGlobe(v.container, manifest, state, missions, (p) => pick(p), deepLink, facts.tileVersions);
   const hover = useHover(globe.pointAt, (p) => readPoint(manifest, grids, p), () => setHovered(true));
 
   const layers = available(manifest);
@@ -60,8 +60,8 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   useEffect(() => {
     if (!globe.ready) return;
     const fp = state.layer === 'he3' ? manifest?.fine : undefined;
-    const fine = fp ? { ...fp, has: (z: number, x: number, y: number) => hasTile(facts.fineTiles, fp.rect, z, x, y) } : null;
-    globe.setOverlay(state.layer === 'basemap' || !activeGrid?.tiles ? null : { url: tileUrl(activeGrid), maxZoom: activeGrid.maxZoom ?? 6, tint: lowTint(activeGrid), fine, fade: state.layer === 'he3' });
+    const fine = fp ? { ...fp, url: versioned(fp.url, facts.tileVersions), has: (z: number, x: number, y: number) => hasTile(facts.fineTiles, fp.rect, z, x, y) } : null;
+    globe.setOverlay(state.layer === 'basemap' || !activeGrid?.tiles ? null : { url: tileUrl(activeGrid, facts.tileVersions), maxZoom: activeGrid.maxZoom ?? 6, tint: lowTint(activeGrid), fine, fade: state.layer === 'he3' });
   }, [globe.ready, state.layer, activeGrid]);
   // Map detail of the near-side product at a point (tiles only: the numbers still come from the 0.25 degree grid).
   const detail = (p: Point) => fineAt(manifest?.fine, p);

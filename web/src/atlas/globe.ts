@@ -1,31 +1,19 @@
 import {
-  Cartesian2, Cartesian3, Cartographic, Color, ConstantProperty, Ellipsoid, Entity, GeographicTilingScheme,
+  Cartesian2, Cartesian3, Cartographic, CesiumWidget, Color, ConstantProperty, Ellipsoid, Entity, GeographicTilingScheme,
   HorizontalOrigin, ImageryLayer, LabelStyle, Math as CMath, NearFarScalar, Rectangle, ScreenSpaceEventHandler,
-  ScreenSpaceEventType, SingleTileImageryProvider, TextureMagnificationFilter, UrlTemplateImageryProvider, VerticalOrigin, Viewer,
+  ScreenSpaceEventType, SingleTileImageryProvider, TextureMagnificationFilter, UrlTemplateImageryProvider, VerticalOrigin,
 } from 'cesium';
-// Cesium's widget CSS is fetched with the globe, so it never blocks the atlas page's first paint.
-import widgetsCss from 'cesium/Build/Cesium/Widgets/widgets.css?url';
 import type { Mission, Point, Rect } from './types';
 import { MOON_RADIUS_KM } from './geo';
 import { BASE_BRIGHTNESS, OVERLAY_ALPHA, type LowTint } from './layers';
 import { FADE_COLOR, FADE_CUT } from './fade';
+import { stitched } from './overlayTiles';
 
 Ellipsoid.default = Ellipsoid.MOON;
 const MOON = Ellipsoid.MOON;
 const PICK = Color.WHITE;
 const INFO = Color.fromCssColorString('#8DB8F2') // --info;
 const INK = Color.fromCssColorString('#0B0C0F') // --bg;
-
-/** Adds Cesium's stylesheet once; resolves when it has loaded (or failed: the globe still works without it). */
-export function loadWidgetsCss(): Promise<void> {
-  if (document.querySelector('link[data-cesium]')) return Promise.resolve();
-  return new Promise((resolve) => {
-    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: widgetsCss });
-    link.dataset.cesium = '';
-    link.onload = link.onerror = () => resolve();
-    document.head.append(link);
-  });
-}
 
 /** Finer tiles drawn instead of the overlay inside `rect`, from zoom `minZoom` on; `has` says which tiles were written. */
 export interface FineSource { url: string; minZoom: number; maxZoom: number; rect: Rect; has: (z: number, x: number, y: number) => boolean }
@@ -35,45 +23,25 @@ export interface TileSource { url: string; maxZoom: number; credit?: string; tin
 
 type LayerOpts = ConstructorParameters<typeof ImageryLayer>[1];
 
-/** A transparent tile for the ones the pipeline left out (fully clear), so they are never requested. */
-let clearTile: HTMLCanvasElement | null = null;
-const clear = () => (clearTile ??= Object.assign(document.createElement('canvas'), { width: 1, height: 1 }));
+const scheme = () => new GeographicTilingScheme({ ellipsoid: MOON });
 
-function layerFrom(src: TileSource, alpha = 1, opts: LayerOpts = {}, fine: FineSource | null = null): ImageryLayer {
+/** One imagery layer per source: the overlay and, inside the fine rectangle, its finer tiles come from one provider (overlayTiles.ts). */
+function layerFrom(src: TileSource, alpha = 1, opts: LayerOpts = {}): ImageryLayer {
+  const f = src.fine;
   const provider = new UrlTemplateImageryProvider({
-    url: fine?.url ?? src.url,
-    tilingScheme: new GeographicTilingScheme({ ellipsoid: MOON }),
-    minimumLevel: fine?.minZoom,
-    maximumLevel: fine?.maxZoom ?? src.maxZoom,
-    rectangle: fine ? rectOf(fine.rect) : Rectangle.MAX_VALUE,
-    credit: src.credit,
+    url: src.url, tilingScheme: scheme(), maximumLevel: Math.max(src.maxZoom, f?.maxZoom ?? 0), rectangle: Rectangle.MAX_VALUE, credit: src.credit,
   });
-  if (fine) {
-    const get = provider.requestImage.bind(provider);
-    provider.requestImage = (x, y, level, request) => (fine.has(level, x, y) ? get(x, y, level, request) : Promise.resolve(clear()));
+  if (f) {
+    const fine = new UrlTemplateImageryProvider({ url: f.url, tilingScheme: scheme(), minimumLevel: f.minZoom, maximumLevel: f.maxZoom, rectangle: rectOf(f.rect) });
+    provider.requestImage = stitched(provider, fine, src.maxZoom, f) as typeof provider.requestImage;
   }
-  provider.errorEvent.addEventListener(() => { /* missing tiles at the poles or edges are expected */ });
+  provider.errorEvent.addEventListener(() => { /* missing tiles at the poles or edges, and zooms a source does not draw, are expected */ });
   // Helium-3: the faint, dark end of the opaque Helio tiles is cut on the GPU, so low highland soil shows the grey Moon (fade.ts).
   const fade = src.fade ? { colorToAlpha: Color.fromCssColorString(FADE_COLOR), colorToAlphaThreshold: FADE_CUT } : {};
   return new ImageryLayer(provider, { alpha, ...fade, ...opts });
 }
 
 const rectOf = (r: Rect) => Rectangle.fromDegrees(r.west, r.south, r.east, r.north);
-
-/**
- * The overlay, and inside the fine rectangle the fine tiles from their first zoom on. Per globe tile exactly one of them
- * draws there: the coarse layer is cut out of the rectangle, refilled by a copy shown only below that zoom.
- */
-function overlayLayers(src: TileSource, alpha: number): ImageryLayer[] {
-  const f = src.fine;
-  if (!f) return [layerFrom(src, alpha)];
-  const r = rectOf(f.rect);
-  return [
-    layerFrom(src, alpha, { cutoutRectangle: r }),
-    layerFrom(src, alpha, { rectangle: r, maximumTerrainLevel: f.minZoom - 1 }),
-    layerFrom(src, alpha, { minimumTerrainLevel: f.minZoom }, f),
-  ];
-}
 
 /** A one-colour layer between the latitudes the model covers (the wash under the He-3 overlay). */
 function tintLayer(t: LowTint): ImageryLayer {
@@ -88,8 +56,8 @@ function tintLayer(t: LowTint): ImageryLayer {
 }
 
 export class Globe {
-  readonly viewer: Viewer;
-  private overlay: ImageryLayer[] = [];
+  readonly viewer: CesiumWidget;
+  private overlay: ImageryLayer | null = null;
   private tint: ImageryLayer | null = null;
   private highlight: ImageryLayer | null = null;
   private pickEntity: Entity | null = null;
@@ -97,14 +65,17 @@ export class Globe {
   private handler: ScreenSpaceEventHandler;
 
   constructor(container: HTMLElement, base: TileSource, onPick: (p: Point) => void) {
-    this.viewer = new Viewer(container, {
+    // CesiumWidget, not Viewer: no widget UI or its stylesheet (atlas.css styles the canvas), about 70 kB less to download.
+    this.viewer = new CesiumWidget(container, {
       ellipsoid: MOON,
       baseLayer: layerFrom(base, 1, { brightness: BASE_BRIGHTNESS }),
-      baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false, navigationHelpButton: false,
-      animation: false, timeline: false, fullscreenButton: false, infoBox: false, selectionIndicator: false,
-      skyAtmosphere: false, requestRenderMode: true, maximumRenderTimeChange: Infinity,
+      skyAtmosphere: false, skyBox: false, requestRenderMode: true, maximumRenderTimeChange: Infinity,
     });
     const { scene } = this.viewer;
+    // Up to 400 tiles stay in memory (a whole turn of the globe and a zoom), so coming back to a side never waits on the
+    // network again. Ancestors stay loaded (Cesium default), so a coarser tile fills a gap while its child arrives.
+    // Siblings are not preloaded: on a slow phone network they doubled the bytes of a zoom and delayed the visible tiles.
+    scene.globe.tileCacheSize = 400;
     scene.globe.showGroundAtmosphere = false;
     scene.globe.enableLighting = false;
     scene.globe.baseColor = Color.fromCssColorString('#2a2a2e');
@@ -113,7 +84,6 @@ export class Globe {
     scene.fog.enabled = false;
     scene.screenSpaceCameraController.minimumZoomDistance = 20_000;
     scene.screenSpaceCameraController.maximumZoomDistance = 20_000_000;
-    (this.viewer.cesiumWidget.creditContainer as HTMLElement).style.display = 'none';
 
     if (import.meta.env.DEV) (window as unknown as { __helunar: Globe }).__helunar = this;
     this.handler = new ScreenSpaceEventHandler(scene.canvas);
@@ -132,12 +102,12 @@ export class Globe {
 
   setOverlay(src: TileSource | null, alpha = OVERLAY_ALPHA) {
     const layers = this.viewer.imageryLayers;
-    this.overlay.forEach((l) => layers.remove(l, true));
+    if (this.overlay) layers.remove(this.overlay, true);
     if (this.tint) layers.remove(this.tint, true);
-    this.overlay = [];
+    this.overlay = null;
     this.tint = null;
     if (src?.tint) { this.tint = tintLayer(src.tint); layers.add(this.tint); }
-    if (src) { this.overlay = overlayLayers(src, alpha); this.overlay.forEach((l) => layers.add(l)); }
+    if (src) { this.overlay = layerFrom(src, alpha); layers.add(this.overlay); }
     if (this.highlight) layers.raiseToTop(this.highlight);
     this.viewer.scene.requestRender();
   }

@@ -33,8 +33,22 @@ export function gridFor(manifest: Manifest | null, id: string): GridLayer | null
   return manifest?.layers[id] ?? null;
 }
 
-export function tileUrl(layer: GridLayer): string {
-  return `/${(layer.tiles ?? `tiles/${layer.id}`).replace(/^\//, '')}/{z}/{x}/{y}.webp`;
+/** Content version of each tile set, keyed by its folder under /tiles (atlas/build/tileVersions.ts). */
+export type TileVersions = Record<string, string>;
+
+/**
+ * Tile URL template. Tiles are cached for a year as immutable (infra/deploy.sh); `?v=` changes with their content, so a
+ * new model release is fetched fresh while unchanged tiles stay in the phone's cache.
+ */
+export function tileUrl(layer: Pick<GridLayer, 'id' | 'tiles'>, versions?: TileVersions): string {
+  const dir = (layer.tiles ?? `tiles/${layer.id}`).replace(/^\//, '');
+  return versioned(`/${dir}/{z}/{x}/{y}.webp`, versions);
+}
+
+/** Adds the content version to a /tiles/<set>/... URL template, when known. */
+export function versioned(url: string, versions?: TileVersions): string {
+  const v = versions?.[url.match(/\/tiles\/([^/]+)\//)?.[1] ?? ''];
+  return v ? `${url}?v=${v}` : url;
 }
 
 export function legendGradient(layer: GridLayer): string {

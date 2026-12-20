@@ -4,8 +4,9 @@ import type { Globe, TileSource } from './globe';
 import type { ViewState } from './state';
 import type { Manifest, Mission, Point } from './types';
 import { START, START_KM, framingOf, pointerPoint } from './poster';
+import { tileUrl, type TileVersions } from './layers';
+import { prefetchGlobe } from './prefetch';
 
-const BASE: TileSource = { url: '/tiles/basemap/{z}/{x}/{y}.webp', maxZoom: 6 };
 /** Without any input, Cesium (about 1 MB gzip and a second of main-thread work on a phone) starts this long after the page is idle. */
 const IDLE_START_MS = 2500;
 const WAKE = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
@@ -35,7 +36,7 @@ const sheetLift = () => (matchMedia('(max-width: 900px)').matches ? Math.round(0
  * poster shows the same opening view, and a tap or Enter on it already picks the point under it.
  * A deep link (`eager`, a pick in the URL) starts Cesium at once and opens on that point.
  */
-export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manifest | null, state: ViewState, missions: Mission[], onPick: (p: Point) => void, eager: boolean) {
+export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manifest | null, state: ViewState, missions: Mission[], onPick: (p: Point) => void, eager: boolean, versions?: TileVersions) {
   const globe = useRef<Globe | null>(null);
   const pickRef = useRef(onPick);
   pickRef.current = onPick;
@@ -50,6 +51,7 @@ export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manife
 
   useEffect(() => {
     if (wanted || !ref.current) return;
+    prefetchGlobe();
     const ctl = new AbortController();
     whenWanted(ref.current, ctl.signal).then(() => setWanted(true));
     return () => ctl.abort();
@@ -59,10 +61,10 @@ export function useGlobe(ref: RefObject<HTMLDivElement | null>, manifest: Manife
     if (!ref.current || !manifest || !wanted) return;
     if (!webglOk()) { setFailed(true); return; }
     let alive = true;
-    import('./globe').then(async ({ Globe, loadWidgetsCss }) => {
-      await loadWidgetsCss();
+    import('./globe').then(({ Globe }) => {
       if (!alive || !ref.current) return;
-      const base = manifest.layers.basemap?.tiles ? { url: `/${manifest.layers.basemap.tiles}/{z}/{x}/{y}.webp`, maxZoom: manifest.layers.basemap.maxZoom ?? 6 } : BASE;
+      const b = manifest.layers.basemap;
+      const base: TileSource = { url: tileUrl(b ?? { id: 'basemap' }, versions), maxZoom: b?.maxZoom ?? 6 };
       const g = new Globe(ref.current, base, (p) => { if (paintedRef.current) pickRef.current(p); });
       globe.current = g;
       const el = ref.current;

@@ -74,6 +74,8 @@ export interface AtlasFacts {
   places: PlaceValue[]; median: number | null; generated: string | null; gridsHref: string; gridsBytes: number | null;
   /** Which he3_fine tiles exist (atlas/build/fineTiles.ts): all-clear highland tiles were not written, so the globe never asks for them. */
   fineTiles?: FineTiles;
+  /** Content version per tile set (atlas/build/tileVersions.ts), added to tile URLs as `?v=`. */
+  tileVersions?: Record<string, string>;
 }
 
 /** Per zoom, a base64 bitmap over the tiles the fine rectangle touches (row-major, x fastest). */

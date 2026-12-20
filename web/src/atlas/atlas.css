@@ -9,10 +9,13 @@ body.full main { flex: 1; min-height: 0; position: relative; background: #0E0F13
 .atlas-poster { container-type: size; pointer-events: none; }
 .atlas-poster img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(100cqw * var(--poster-wide)); height: auto; max-width: none; }
 @container (aspect-ratio <= 1) { .atlas-poster img { width: calc(100cqh * var(--poster-tall)); } }
-.globe .cesium-viewer { opacity: 0; transition: opacity 500ms var(--ease-out); }
-.atlas.live .globe .cesium-viewer { opacity: 1; }
+.globe .cesium-widget { opacity: 0; transition: opacity 500ms var(--ease-out); }
+.atlas.live .globe .cesium-widget { opacity: 1; }
 .globe:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.globe .cesium-viewer, .globe .cesium-widget, .globe canvas { width: 100%; height: 100%; }
+/* What Cesium's own widget stylesheet did for the canvas (it is no longer fetched); credits are listed in the legend. */
+.globe .cesium-widget { position: relative; display: block; overflow: hidden; }
+.globe .cesium-widget, .globe canvas { width: 100%; height: 100%; touch-action: none; }
+.globe .cesium-widget-credits { display: none; }
 .globe-msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-2); padding: 24px; text-align: center; pointer-events: none; }
 .map-fade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(var(--bg), transparent 150px), linear-gradient(to top, var(--bg), transparent 150px); }
