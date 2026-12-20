@@ -43,7 +43,7 @@ const cards = [
   .end { max-width: 1440px; margin: var(--s-9) auto 0; padding-inline: clamp(16px, 4vw, 48px); display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); scroll-margin-top: calc(var(--header-h) + var(--s-5)); }
   .end p { margin: 0; }
   .end-done { color: var(--ok); display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-5) !important; }
-  .end-done::before { content: "✓"; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(127, 209, 168, 0.14); }
+  .end-done::before { content: "✓"; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--ok) 14%, transparent); }
   .end-know-t { color: var(--text-2); font-weight: 500; margin: 0 0 var(--s-3); }
   .end-know ul { list-style: none; margin: 0; padding: 0; }
   .end-know li { padding: var(--s-3) 0 var(--s-3) 24px; border-bottom: 1px solid var(--line); position: relative; color: var(--text-2); font-size: var(--fs-small); }
@@ -56,7 +56,7 @@ const cards = [
   .end-lead { color: var(--text-2); max-width: 60ch; font-size: 1.0625rem; }
   .end-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
   .end-card { padding: var(--s-5); display: grid; gap: var(--s-3); align-content: start; }
-  .end-card.main { border-color: rgba(242, 181, 68, 0.5); background: linear-gradient(160deg, rgba(242, 181, 68, 0.08), transparent 60%), var(--bg-2); }
+  .end-card.main { border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%), var(--bg-2); }
   .end-card .label-mono { color: var(--text-2); }
   .end-card.main .label-mono { color: var(--accent); }
   .end-card h3 { font-size: var(--fs-h2); margin: 0; }

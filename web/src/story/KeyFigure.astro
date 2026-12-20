@@ -51,7 +51,7 @@ const has = (k: string) => r?.marks.some((m) => m.kind === k);
   .kf-legend li { display: inline-flex; align-items: center; gap: 6px; }
   .kf-legend li::before { content: ""; display: inline-block; }
   .kf-legend .c::before { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); }
-  .kf-legend .b::before { width: 18px; height: 6px; border-radius: 3px; background: rgba(242, 181, 68, 0.45); }
+  .kf-legend .b::before { width: 18px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 45%, transparent); }
   .kf-legend .p::before { width: 2px; height: 12px; background: var(--info); }
   .kf-legend .m::before { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
   .kf-extra { border-top: 1px solid var(--line); padding-top: var(--s-4); margin-top: var(--s-2); }

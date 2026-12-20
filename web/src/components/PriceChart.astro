@@ -78,7 +78,7 @@ const props = { rows, current, fmt, describe, label: L.title, today: yearOf(toda
   .stage :global(.span .bar) { fill-opacity: 0.3; stroke-width: 1.5; }
   .stage :global(.official.span .bar) { stroke: var(--ok); }
   .stage :global(.reported.span .bar) { stroke: var(--info); }
-  .stage :global(.estimate .bar) { fill: rgba(242, 181, 68, 0.18); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .stage :global(.estimate .bar) { fill: color-mix(in srgb, var(--accent) 18%, transparent); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
   .stage :global(.mark) { outline: none; cursor: default; }
   .stage :global(.mark:is(:hover, :focus-visible) .bar) { stroke: var(--text); stroke-width: 2; }
   .tip { position: absolute; transform: translate(-50%, calc(-100% - 10px)); max-width: 240px; padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); background: var(--panel-solid); border: 1px solid var(--line-2); box-shadow: var(--shadow-1); font-size: var(--fs-small); color: var(--text); pointer-events: none; z-index: 2; }

@@ -65,7 +65,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   });
 </script>
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); display: flex; align-items: center; gap: clamp(8px, 2vw, 24px); padding: 0 clamp(12px, 3vw, 32px); background: rgba(6, 7, 10, 0.82); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-bottom: 1px solid var(--line); }
+  .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); display: flex; align-items: center; gap: clamp(8px, 2vw, 24px); padding: 0 clamp(12px, 3vw, 32px); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-bottom: 1px solid var(--line); }
   .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; font-size: 1.0625rem; flex: none; }
   nav { flex: 1; min-width: 0; display: flex; justify-content: center; }
   .path { display: flex; align-items: stretch; list-style: none; margin: 0; padding: 0; height: var(--header-h); }
@@ -84,7 +84,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .done .n .check { display: block; }
   .model-chip { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--line); color: var(--text-2); text-decoration: none; text-transform: none; letter-spacing: 0.02em; }
   .model-chip:hover { color: var(--text); border-color: var(--line-2); }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(127, 209, 168, 0.15); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 15%, transparent); }
   .lang { position: relative; flex: none; }
   .lang-face { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--line); color: var(--text-2); font-size: var(--fs-small); font-weight: 600; pointer-events: none; }
   .lang:hover .lang-face { border-color: var(--line-2); color: var(--text); }

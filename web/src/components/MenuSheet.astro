@@ -74,12 +74,12 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .ms-where { font-weight: 600; color: var(--text-2); margin: 0 0 16px; }
   .ms-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .ms-path a { display: flex; gap: 14px; align-items: flex-start; padding: 12px; border-radius: var(--r-md); border: 1px solid transparent; text-decoration: none; color: var(--text); }
-  .here a { border-color: rgba(242, 181, 68, 0.55); background: var(--bg-2); }
+  .here a { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--bg-2); }
   .ms-n { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; font-family: var(--mono); font-size: 0.6875rem; color: var(--text-2); }
   .here .ms-n { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .ms-n > * { grid-area: 1 / 1; }
   .ms-n .check { display: none; }
-  .done .ms-n { color: var(--ok); border-color: rgba(127, 209, 168, 0.4); background: rgba(127, 209, 168, 0.1); }
+  .done .ms-n { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); background: color-mix(in srgb, var(--ok) 10%, transparent); }
   .done .ms-n .digits { display: none; }
   .done .ms-n .check { display: block; }
   .ms-txt { display: grid; gap: 2px; flex: 1; }

@@ -24,7 +24,7 @@ const { label, items } = Astro.props;
   for (const id of byId.keys()) { const el = document.getElementById(id); if (el) io.observe(el); }
 </script>
 <style>
-  .m-tabs { position: sticky; top: var(--header-h); z-index: 20; margin-block: 0 var(--s-5); padding-block: var(--s-2); background: rgba(6, 7, 10, 0.88); box-shadow: 0 0 0 100vmax rgba(6, 7, 10, 0.88); clip-path: inset(0 -100vmax); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+  .m-tabs { position: sticky; top: var(--header-h); z-index: 20; margin-block: 0 var(--s-5); padding-block: var(--s-2); background: color-mix(in srgb, var(--bg) 88%, transparent); box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--bg) 88%, transparent); clip-path: inset(0 -100vmax); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
   ul { list-style: none; margin: 0; padding: 4px; display: inline-flex; gap: 2px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--bg-2); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   ul::-webkit-scrollbar { display: none; }
   a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-pill); white-space: nowrap; color: var(--text-2); text-decoration: none; font-size: var(--fs-ui); }
@@ -33,6 +33,6 @@ const { label, items } = Astro.props;
   @media (max-width: 700px) {
     ul { display: flex; border: 0; background: none; padding: 0; gap: var(--s-2); }
     a { font-family: var(--mono); font-size: var(--fs-small); background: var(--bg-3); }
-    a.on { background: rgba(242, 181, 68, 0.16); color: var(--accent-2); box-shadow: inset 0 0 0 1px rgba(242, 181, 68, 0.5); }
+    a.on { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
   }
 </style>

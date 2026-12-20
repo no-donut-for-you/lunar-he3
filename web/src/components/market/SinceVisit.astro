@@ -38,7 +38,7 @@ const { t, items, date } = Astro.props;
   })();
 </script>
 <style>
-  .since { padding: var(--s-4) var(--s-5); border-radius: var(--r-md); border: 1px solid rgba(242, 181, 68, 0.45); background: linear-gradient(160deg, rgba(242, 181, 68, 0.08), transparent 70%), var(--bg-2); }
+  .since { padding: var(--s-4) var(--s-5); border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%), var(--bg-2); }
   .since-top { display: flex; justify-content: space-between; gap: var(--s-3); align-items: baseline; margin-bottom: var(--s-2); }
   .since-top p { margin: 0; color: var(--accent); }
   .since-when { color: var(--text-2); text-transform: none; }

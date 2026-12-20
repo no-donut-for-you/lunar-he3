@@ -47,7 +47,7 @@ const tpl = t('method.minLeft');
   .mode { display: none; gap: var(--s-2); }
   :global(html[data-method-mode]) .mode { display: flex; }
   .mode button { min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-pill); border: 1px solid var(--line-2); background: transparent; color: var(--text-2); font: inherit; font-family: var(--mono); font-size: var(--fs-small); cursor: pointer; }
-  .mode button[aria-pressed='true'] { background: var(--accent-soft); border-color: rgba(242, 181, 68, 0.5); color: var(--accent-2); }
+  .mode button[aria-pressed='true'] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--accent-2); }
   .toc { border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 var(--s-4); }
   .toc summary { min-height: 48px; font-weight: 600; color: var(--text); }
   ol { list-style: none; margin: 0 0 var(--s-3); padding: 0; }

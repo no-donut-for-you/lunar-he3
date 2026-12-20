@@ -97,9 +97,9 @@ const meta = date ? t('downloads.meta', { id, date: localDate(date, locale) }) :
   .data :global(h2) { font-size: var(--fs-h2); }
   .end { max-width: 76ch; margin: var(--s-8) 0 var(--s-9); }
   .data :global(h2) { scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
-  .release { padding: var(--s-5) var(--s-6); border-color: rgba(242, 181, 68, 0.45); background: linear-gradient(180deg, rgba(242, 181, 68, 0.06), transparent 70%), var(--bg-2); }
+  .release { padding: var(--s-5) var(--s-6); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%), var(--bg-2); }
   .release h2 { margin-top: 0; font-size: var(--fs-h2); }
-  .release .btn-primary { color: var(--accent-ink); text-decoration: none; }
+  .release .btn-primary { color: var(--bg); text-decoration: none; }
   .sha { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; margin-top: var(--s-3); }
   .prev { margin-top: var(--s-6); }
   .prev h2 { font-size: var(--fs-h3, 1.25rem); }

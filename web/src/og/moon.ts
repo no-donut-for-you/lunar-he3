@@ -5,7 +5,7 @@ import { join } from 'node:path';
 interface Img { d: Buffer; w: number; h: number; c: number }
 const RAD = Math.PI / 180;
 const L = (() => { const v = [-0.75, 0.35, 0.56]; const n = Math.hypot(...v); return v.map((x) => x / n); })();
-const GOLD = [242, 181, 68];
+const GOLD = [255, 107, 61]; // --accent
 
 async function read(file: string): Promise<Img> {
   const { data, info } = await sharp(join(process.cwd(), 'public/images', file)).raw().toBuffer({ resolveWithObject: true });

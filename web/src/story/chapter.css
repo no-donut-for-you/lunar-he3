@@ -1,5 +1,5 @@
 /* Chapters, the rail, the reading bar and the phone buttons. Inactive chapters dim with colour, never opacity,
-   so every line keeps 4.5:1 (muted #8a8983 is 5.7:1 on --bg). */
+   so every line keeps 4.5:1 (muted #82848C is 5.2:1 on --bg). */
 .story .chapter:not(.hero) { min-height: calc(100dvh - var(--header-h)); padding-block: var(--s-8); display: grid; align-content: center; gap: var(--s-5); scroll-margin-top: calc(var(--header-h) + 8px); max-width: 640px; }
 .story .chapter p { margin: 0; }
 .ch-kicker { color: var(--text-2); }
@@ -40,16 +40,16 @@
 .rail ol { list-style: none; margin: 0; padding: 0; }
 .rail li { position: relative; }
 .rail li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 22px; top: 40px; bottom: -4px; width: 1px; background: var(--line-2); }
-.rail li[data-state='done']::after { background: rgba(127, 209, 168, 0.5); }
+.rail li[data-state='done']::after { background: color-mix(in srgb, var(--ok) 50%, transparent); }
 .rail a { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--s-3); padding: var(--s-2) var(--s-3); border-radius: var(--r-md); border: 1px solid transparent; text-decoration: none; min-height: 48px; }
 .rail a:hover .rail-t { color: var(--text); }
 .rail-dot { grid-row: span 2; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--line-2); margin-top: 1px; }
 .rail-t { font-size: var(--fs-small); color: var(--muted); line-height: 1.4; }
 .rail-f { font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); }
-.rail li[data-state='done'] .rail-dot { font-size: 0; background: rgba(127, 209, 168, 0.14); border-color: transparent; }
+.rail li[data-state='done'] .rail-dot { font-size: 0; background: color-mix(in srgb, var(--ok) 14%, transparent); border-color: transparent; }
 .rail li[data-state='done'] .rail-dot::before { content: ""; width: 8px; height: 4px; border: solid var(--ok); border-width: 0 0 1.5px 1.5px; transform: translateY(-1px) rotate(-45deg); }
 .rail li[data-state='done'] :is(.rail-t, .rail-f) { color: var(--text-2); }
-.rail li[data-state='current'] a { border-color: rgba(242, 181, 68, 0.45); background: rgba(242, 181, 68, 0.08); }
+.rail li[data-state='current'] a { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .rail li[data-state='current'] .rail-dot { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
 .rail li[data-state='current'] .rail-t { color: var(--text); font-weight: 600; }
 .rail li[data-state='current'] .rail-f { color: var(--accent); }
@@ -69,12 +69,12 @@
   body:has(.story[data-active='0']) .sb-chip { visibility: hidden; }
   .ch-body { font-size: 1.0625rem; }
   .sb-line { display: none; }
-  .sb-phone { display: flex; align-items: center; gap: var(--s-3); padding: 8px clamp(16px, 4vw, 48px); background: rgba(6, 7, 10, 0.92); border-bottom: 1px solid var(--line); }
+  .sb-phone { display: flex; align-items: center; gap: var(--s-3); padding: 8px clamp(16px, 4vw, 48px); background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--line); }
   .sb-segs { flex: 1; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; list-style: none; margin: 0; padding: 0; }
   .sb-segs li { height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
   .sb-segs li[data-state='done'] { background: var(--ok); }
   .sb-segs li[data-state='current'] { background: var(--accent); }
-  .sb-chip { color: var(--accent); background: rgba(242, 181, 68, 0.12); border-radius: var(--r-pill); padding: 4px 10px; text-transform: none; letter-spacing: 0.02em; }
+  .sb-chip { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: var(--r-pill); padding: 4px 10px; text-transform: none; letter-spacing: 0.02em; }
   .story-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 45; display: flex; gap: var(--s-3); padding: var(--s-3) 16px calc(var(--s-3) + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 40%); transform: translateY(110%); transition: transform var(--t-med) var(--ease-out); }
   body:has(.story.js:not([data-active='0'], .at-end)) .story-nav { transform: none; }
   .sn-prev { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--bg-2); display: grid; place-items: center; text-decoration: none; font-size: 1.5rem; color: var(--text); }

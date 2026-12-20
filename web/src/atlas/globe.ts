@@ -12,8 +12,8 @@ import { OVERLAY_ALPHA, type LowTint } from './layers';
 Ellipsoid.default = Ellipsoid.MOON;
 const MOON = Ellipsoid.MOON;
 const PICK = Color.WHITE;
-const INFO = Color.fromCssColorString('#8fb8ff');
-const INK = Color.fromCssColorString('#06070a');
+const INFO = Color.fromCssColorString('#8DB8F2') // --info;
+const INK = Color.fromCssColorString('#0B0C0F') // --bg;
 
 /** Adds Cesium's stylesheet once; resolves when it has loaded (or failed: the globe still works without it). */
 export function loadWidgetsCss(): Promise<void> {

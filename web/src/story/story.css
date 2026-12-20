@@ -55,6 +55,7 @@ body:has(.story) { overflow-x: clip; }
 }
 @media (max-width: 860px) {
   .story { grid-template-columns: minmax(0, 1fr); }
+  .hero-foot > * { min-width: 0; } /* the chapter row scrolls inside its track instead of widening the page */
   .story .hero { grid-column: 1; grid-row: 1; min-height: 0; padding-block: var(--s-6) var(--s-4); }
   .story .globe-col { grid-column: 1; grid-row: 2; position: static; height: auto; justify-items: center; padding-block: var(--s-2) var(--s-4); }
   .story .hero-foot { grid-row: 3; padding-bottom: var(--s-6); }
@@ -93,7 +94,7 @@ body:has(.story) { overflow-x: clip; }
   .story .chapters { grid-column: 1; grid-row: 3; margin-inline-start: 260px; }
   .sg { justify-items: end; }
   .sg-stage { width: min(calc(100dvh - var(--header-h) - 160px), 100%, 1100px); }
-  .hero-title { font-size: clamp(2.75rem, 1.4rem + 3.6vw, 6.5rem); }
+  .hero-title { font-size: clamp(2.75rem, 1.4rem + 3.6vw, 5.75rem); } /* Inter Tight is wider than the old serif: keep four lines */
   .story .hero .lead { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem); max-width: 640px; }
   .hero-places, .hero-facts { max-width: 640px; }
 }

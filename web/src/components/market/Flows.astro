@@ -49,6 +49,6 @@ const tag = (b: Bar) => t(`market.bar.${b.kind}`, { year: b.spec.year ?? '', fro
   .track { height: 8px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.06); margin-top: 6px; }
   .track span { display: block; height: 100%; border-radius: inherit; background: var(--ok); }
   .demand .track span { background: var(--info); }
-  .hatched .track span { background: repeating-linear-gradient(135deg, var(--accent) 0 4px, rgba(242, 181, 68, 0.15) 4px 8px); }
+  .hatched .track span { background: repeating-linear-gradient(135deg, var(--accent) 0 4px, color-mix(in srgb, var(--accent) 15%, transparent) 4px 8px); }
   .foot { margin: var(--s-5) 0 0; font-size: var(--fs-small); color: var(--text-2); max-width: 70ch; }
 </style>

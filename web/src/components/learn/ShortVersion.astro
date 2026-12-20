@@ -20,8 +20,8 @@ const items = [
   </ul>
 </div>
 <style>
-  .short { position: relative; margin: var(--s-4) 0 var(--s-6); padding: var(--s-5) var(--s-6); border-color: rgba(242, 181, 68, 0.45); background: linear-gradient(180deg, rgba(242, 181, 68, 0.06), transparent 70%), var(--bg-2); }
-  .done { position: absolute; top: var(--s-4); inset-inline-end: var(--s-4); padding: 4px 10px; border-radius: var(--r-pill); color: var(--ok); background: rgba(127, 209, 168, 0.12); text-transform: none; letter-spacing: 0.02em; visibility: hidden; }
+  .short { position: relative; margin: var(--s-4) 0 var(--s-6); padding: var(--s-5) var(--s-6); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%), var(--bg-2); }
+  .done { position: absolute; top: var(--s-4); inset-inline-end: var(--s-4); padding: 4px 10px; border-radius: var(--r-pill); color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); text-transform: none; letter-spacing: 0.02em; visibility: hidden; }
   .short[data-short-done='true'] .done { visibility: visible; }
   ul { padding-inline-end: 4.5rem !important; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   li { display: grid; gap: var(--s-2); align-content: start; margin: 0; padding-inline: var(--s-5); }

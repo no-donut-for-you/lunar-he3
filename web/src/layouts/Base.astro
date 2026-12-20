@@ -2,10 +2,8 @@
 import { EXT_HINT_ID } from '@/lib/external';
 import '@fontsource-variable/inter/opsz.css';
 import Analytics from '@/components/Analytics.astro';
-import '@fontsource/instrument-serif/latin-400.css';
-import serifUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
-import serifItalicUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
-import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/inter-tight/wght.css';
+import displayUrl from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@/styles/global.css';
@@ -39,7 +37,7 @@ const siteLd = {
 <!doctype html>
 <html lang={locale.htmlLang} dir={locale.dir}>
   <head>
-    {!['ja', 'ko', 'zh-Hans'].includes(locale.code) && <><link rel="preload" as="font" type="font/woff2" href={serifUrl} crossorigin /><link rel="preload" as="font" type="font/woff2" href={serifItalicUrl} crossorigin /></>}
+    {!['ja', 'ko', 'zh-Hans'].includes(locale.code) && <link rel="preload" as="font" type="font/woff2" href={displayUrl} crossorigin />}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
@@ -63,7 +61,7 @@ const siteLd = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogAlt ?? `${t('meta.siteName')} · ${t('meta.tagline')}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#07080b" />
+    <meta name="theme-color" content="#0B0C0F" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
