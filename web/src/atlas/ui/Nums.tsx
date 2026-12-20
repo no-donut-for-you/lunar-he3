@@ -7,7 +7,7 @@ import type { PlaceSummary } from '../summary';
 export const slopeWord = (deg: number) => (deg < 5 ? 'flat' : deg < 15 ? 'gentle' : 'steep');
 
 /** The few numbers people ask next: He-3 per km2, soil per gram, slope, side. Each row is formatted once here (DRY with compare). */
-export function miniRows(t: ClientT, f: Format, sum: PlaceSummary): Array<{ id: string; value: string; label: string }> {
+export function miniRows(t: ClientT, f: Format, sum: Pick<PlaceSummary, 'he3' | 'slope' | 'point'>): Array<{ id: string; value: string; label: string }> {
   const rows: Array<{ id: string; value: string; label: string }> = [];
   if (sum.he3 != null && sum.he3 > 0) {
     rows.push({ id: 'km2', value: f.mass(kgPerKm2(sum.he3)), label: t('report.mini.km2') });
@@ -19,10 +19,11 @@ export function miniRows(t: ClientT, f: Format, sum: PlaceSummary): Array<{ id: 
   return rows;
 }
 
-export function MiniNums({ t, f, sum }: { t: ClientT; f: Format; sum: PlaceSummary }) {
+/** Numbers in a row between thin lines (panel: the first three, place page: all four). */
+export function Nums({ t, f, sum, n }: { t: ClientT; f: Format; sum: Pick<PlaceSummary, 'he3' | 'slope' | 'point'>; n: number }) {
   return (
-    <dl class="mini">
-      {miniRows(t, f, sum).map((r) => <div key={r.id} class={`mini-${r.id}`}><dt class="mini-l">{r.label}</dt><dd class="mini-v num">{r.value}</dd></div>)}
+    <dl class="nums">
+      {miniRows(t, f, sum).slice(0, n).map((r) => <div key={r.id}><dt class="nums-l">{r.label}</dt><dd class="nums-v">{r.value}</dd></div>)}
     </dl>
   );
 }

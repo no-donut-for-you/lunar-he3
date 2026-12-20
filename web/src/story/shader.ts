@@ -11,6 +11,7 @@ out vec4 o;
 uniform sampler2D base;
 uniform sampler2D over;
 uniform float mixA;
+uniform vec2 fadeLo; // fade.ts FADE (lo, hi) on 0..1 luminance for helium-3, (0, 0) for the others
 uniform float lat0;
 uniform float lon0;
 uniform float zoom;
@@ -53,7 +54,8 @@ void main() {
   vec3 col = c * shade;
   if (mixA > 0.0) {
     vec4 ov = sampleEq(over, u, w);
-    col = mix(col, ov.rgb * (0.72 + 0.34 * lam), ov.a * mixA);
+    float fa = fadeLo.y > 0.0 ? ov.a * smoothstep(fadeLo.x, fadeLo.y, dot(ov.rgb, LUMA)) : ov.a;
+    col = mix(col, ov.rgb * (0.72 + 0.34 * lam), fa * mixA);
   }
   // Zoomed views: a soft circular porthole instead of a square crop.
   float port = mix(1.0, 1.0 - smoothstep(0.78, 0.99, length(v)), clamp((zoom - 1.0) * 4.0, 0.0, 1.0));

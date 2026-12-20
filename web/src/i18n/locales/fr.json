@@ -140,28 +140,11 @@
     },
     "searchPh": "Chercher un lieu, une mission ou des coordonnées",
     "goTo": "Aller à ces coordonnées",
-    "guide": {
-      "kicker": "Pour commencer",
-      "count": "{n} sur {total} faits",
-      "title": "Trouvez l'hélium 3 le plus riche en trois étapes",
-      "layer": "Choisissez ce que vous voyez",
-      "layerOn": "{layer} est affiché. Essayez Titane pour voir pourquoi.",
-      "place": "Touchez un lieu sur la Lune",
-      "placeSub": "Ou choisissez une des suggestions ci-dessous",
-      "compare": "Comparez jusqu'à 3 lieux",
-      "compareSub": "Côte à côte, avec les fourchettes",
-      "skip": "Passer le guide",
-      "how": "Comment lire la carte",
-      "ticked": "fait"
-    },
-    "startPlace": "Commencez par un lieu",
     "hover": "Sous votre curseur",
     "hoverPolar": "Pas d'estimation au-delà de 70° de latitude",
     "clickReport": "cliquez pour le rapport",
     "medianSoil": "{v} médiane de la carte, Lune en deçà de 70°",
     "poleNote": "Au-delà de {lat}° de latitude : pas d'estimation.",
-    "whole": "Toute la Lune",
-    "nextRichest": "Le plus riche suivant : {name}",
     "nogl": {
       "title": "La carte 3D est désactivée dans ce navigateur.",
       "body": "WebGL est désactivé. Vous avez quand même une carte fixe, chaque rapport de lieu et les données.",
@@ -173,7 +156,7 @@
       "download": "Télécharger les grilles",
       "downloadSize": "Télécharger les grilles ({size})"
     },
-    "lowBand": "Sous {v} ppb : un léger voile rouge sombre. Très faible, pas une donnée manquante.",
+    "lowBand": "Sous {v} ppb : gris uni, un peu plus sombre que la Lune. Très faible, pas une donnée manquante.",
     "hoverLow": "Sous {v} ppb : très faible, pas une donnée manquante.",
     "layerNote": {
       "workable10": "Mesurée depuis l’orbite sur une base de 474 m, qui masque les blocs et les petits cratères : le terrain réel est plus accidenté. Une aide au tri, pas la validation d’un site d’alunissage.",
@@ -183,7 +166,21 @@
       "regolith": "Modélisée : Rajšić et al. (2026) ont étendu 67 estimations ponctuelles (radar, sismique, cratères) à toute la Lune. Au moins 2,5 m partout : elle ne distingue donc pas les lieux et ne pèse pas dans le score de prospection."
     },
     "groundHeading": "Sol pour se poser et creuser",
-    "fineNote": "Détail plus fin (environ {m} m) sur la face visible quand vous zoomez. Même modèle, même incertitude."
+    "fineNote": "Détail plus fin (environ {m} m) sur la face visible quand vous zoomez. Même modèle, même incertitude.",
+    "first": {
+      "lead": "pour voir combien d’hélium 3 nous y estimons, et avec quelle certitude. Ou commencez par les lieux les plus riches :"
+    },
+    "span": "{min} à {max} {unit}",
+    "p": {
+      "tickIn": "Trait blanc : sol de {name}, {v} ppb mesurés ici.",
+      "tickNear": "Trait blanc : sol de {name}, {v} ppb mesurés à {km} km.",
+      "top": "Parmi les {p} % les plus riches de la Lune.",
+      "richer": "Plus riche que {p} % de la Lune.",
+      "compare": "Comparer",
+      "nextLead": "Suivant par richesse :",
+      "next": "{name}, {v} ppb",
+      "back": "Retour au résumé"
+    }
   },
   "inspect": {
     "here": "Point sélectionné",
@@ -194,13 +191,10 @@
     "terrain": "Terrain",
     "mare": "Plaine sombre (mer)",
     "highlands": "Hautes terres claires",
-    "compare": "Comparer",
-    "inCompare": "Ajouté",
     "noData": "Pas de données ici",
     "range": "de {low} à {high}",
     "polarNote": "Près des pôles, notre modèle n’a aucun échantillon de référence. Certains scientifiques pensent que le froid y retient davantage d’hélium 3 ; personne ne l’a mesuré.",
     "landingSite": "Site d’alunissage",
-    "percentile": "Plus riche que {p} % de la Lune",
     "dayNight": "Jour / nuit",
     "dayNightValue": "{day} / {night}",
     "slope": "Pente",
@@ -223,9 +217,6 @@
     "price": "Prix actuel sur Terre",
     "priceValue": "de {low} à {high} USD le litre (de {lowKg} à {highKg} millions d’USD le kg)",
     "perKm2": "Par km², en creusant tout le cercle sur 3 m",
-    "avgPlace": "Hélium 3, moyenne de ce lieu",
-    "atPoint": "Hélium 3 en ce point",
-    "top": "{p} % les plus riches de la Lune",
     "rangeLabel": "Central {c} ppb, fourchette de {low} à {high} ppb",
     "howSure": "Fiabilité",
     "howSureLead": "Fiabilité :",
@@ -249,9 +240,7 @@
     },
     "and": "{a} et {b}",
     "copyLink": "Copier le lien",
-    "ofMax": "{n}/{max}",
     "more": "Rapport complet",
-    "swipe": "Ouvrir le rapport complet et la chronologie",
     "amounts": "Quantités sur une zone",
     "mini": {
       "km2": "par km², 3 premiers mètres",
@@ -290,8 +279,7 @@
       "below": "La valeur mesurée est en dessous de cette plage. La plage est l’estimation de la carte ici ; un échantillon n’est qu’un point de sol, et la carte peut se tromper."
     },
     "ground": "Sol",
-    "placePage": "Page de ce lieu",
-    "fineDetail": "Détail de la carte ici : environ {m} m. Les chiffres viennent de la grille de {km} km."
+    "placePage": "Page de ce lieu"
   },
   "compare": {
     "title": "Comparer des lieux",
@@ -907,10 +895,9 @@
     "orbit": "Mesuré depuis l’orbite"
   },
   "range": {
-    "low": "bas",
-    "central": "central",
-    "high": "haut",
-    "meaning": "Lors d’un test honnête, la fourchette a contenu {{cov.cal}} des {{cov.calN}} sites d’alunissage mesurés : lisez-la comme environ 3 chances sur 4, pas comme une certitude."
+    "meaning": "Lors d’un test honnête, la fourchette a contenu {{cov.cal}} des {{cov.calN}} sites d’alunissage mesurés : lisez-la comme environ 3 chances sur 4, pas comme une certitude.",
+    "lowV": "{v} bas",
+    "highV": "{v} haut"
   },
   "nextStep": "Étape suivante",
   "story": {
@@ -1127,6 +1114,9 @@
     "citeNone": "{work}, modèle {model} (version {version}). {name} : pas d’estimation d’hélium 3 au-delà de 70° de latitude. DOI : {doi}. {url} (consulté le {date}).",
     "doiPending": "pas encore attribué",
     "notScored": "non évalué, car les deux valeurs publiées divergent",
-    "pointNote": "Le test utilise la carte au point d’alunissage, comme pour chaque site du tableau, et non la moyenne de zone affichée dans le premier encadré."
+    "pointNote": "Le test utilise la carte au point d’alunissage, comme pour chaque site du tableau, et non la moyenne de zone affichée dans le premier encadré.",
+    "data": "Données de ce lieu",
+    "scientists": "Pour les scientifiques",
+    "mapCaption": "Estimation de l’hélium 3 autour de {name}"
   }
 }

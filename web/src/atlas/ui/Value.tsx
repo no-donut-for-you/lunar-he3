@@ -7,11 +7,6 @@ import type { PlaceSummary } from '../summary';
 import { sampleMarks, sampleValue } from '../sure';
 import { Kind } from './Kind';
 
-interface Props {
-  t: ClientT; f: Format; sum: PlaceSummary; area: boolean; percentile: number | null; median: number | null; loading: boolean;
-  detailM?: number | null; cellKm?: number | null;
-}
-
 /** "How sure: medium. Titanium seen clearly from orbit, and a measured sample sits inside this place." */
 export function sureText(t: ClientT, f: Format, sum: PlaceSummary): string {
   const s = sum.sure;
@@ -39,29 +34,32 @@ export function sampleOutside(sum: PlaceSummary, low: number, high: number): 'ab
   return lo > high ? 'above' : hi < low ? 'below' : null;
 }
 
-/** Big He-3 value with its kind, percentile, range bar (nearest measured soil and median soil marked) and how sure. */
-export function ValueCard({ t, f, sum, area, percentile, median, loading, detailM, cellKm }: Props) {
-  if (Math.abs(sum.point.lat) > HE3_MAX_LAT) return <div class="value-card"><p class="muted">{t('inspect.notEstimated')}</p><p class="note">{t('inspect.polarNote')}</p></div>;
-  if (sum.he3 == null) return <div class="value-card"><p class="muted">{loading ? t('atlas.loadingData') : t('inspect.noData')}</p></div>;
-  const marks: Mark[] = [...sampleMarks(sum.sure.sample, sampleContext(t, f, sum))];
-  if (median != null) marks.push({ value: median, kind: 'mean', label: t('atlas.medianSoil', { v: f.ppb(median) }) });
-  const top = percentile == null ? null : percentile >= 50 ? t('report.top', { p: Math.max(1, Math.round(100 - percentile)) }) : t('inspect.percentile', { p: Math.round(percentile) });
+/** "White tick: Apollo 11 soil, 15.1 ppb measured here. In the richest 3% of the Moon." (empty parts left out). */
+export function oneLine(t: ClientT, f: Format, sum: PlaceSummary, percentile: number | null): string {
+  const s = sum.sure.sample;
+  const v = s ? sampleValue(s, f.one, (a, b) => t('report.and', { a, b })) : '';
+  const tick = s ? (sum.sure.where === 'inside' ? t('atlas.p.tickIn', { name: s.name, v }) : t('atlas.p.tickNear', { name: s.name, v, km: f.int(sum.sure.km ?? 0) })) : '';
+  const rank = percentile == null ? '' : percentile >= 50 ? t('atlas.p.top', { p: Math.max(1, Math.round(100 - percentile)) }) : t('atlas.p.richer', { p: Math.round(percentile) });
+  return [tick, rank].filter(Boolean).join(' ');
+}
+
+interface Props { t: ClientT; f: Format; sum: PlaceSummary; loading: boolean; kind?: boolean }
+
+/** The big He-3 value and its range bar with the measured soil as a white tick; for the poles and missing data, why there is none. */
+export function Value({ t, f, sum, loading, kind = true }: Props) {
+  if (Math.abs(sum.point.lat) > HE3_MAX_LAT) return <div class="pv"><p class="muted">{t('inspect.notEstimated')}</p></div>;
+  if (sum.he3 == null) return <div class="pv"><p class="muted">{loading ? t('atlas.loadingData') : t('inspect.noData')}</p></div>;
+  const marks: Mark[] = sampleMarks(sum.sure.sample, sampleContext(t, f, sum));
   const low = sum.low ?? sum.he3, high = sum.high ?? sum.he3;
-  const out = sampleOutside(sum, low, high);
   return (
-    <div class="value-card">
-      <div class="vc-head"><span class="vc-label">{t(area ? 'report.avgPlace' : 'report.atPoint')}</span><Kind t={t} kind="modelled" /></div>
-      <div class="vc-row">
-        <p class="vc-num"><span class="num-big">{f.ppb(sum.he3)}</span> <span class="vc-unit">{t('units.ppb')}</span></p>
-        {top && <span class="vc-top num">{top}</span>}
+    <div class="pv">
+      <div class="pv-row">
+        <p class="pv-num"><span class="num-big">{f.ppb(sum.he3)}</span> <span class="pv-unit">{t('units.ppb')}</span></p>
+        {kind && <Kind t={t} kind="modelled" />}
       </div>
-      <RangeBar low={low} central={sum.he3} high={high} min={0} marks={marks} showLegend
-        lowLabel={`${t('range.low')} ${f.ppb(low)}`} centralLabel={`${t('range.central')} ${f.ppb(sum.he3)}`} highLabel={`${t('range.high')} ${f.ppb(high)}`}
+      <RangeBar low={low} central={sum.he3} high={high} min={0} marks={marks}
+        lowLabel={t('range.lowV', { v: f.ppb(low) })} highLabel={t('range.highV', { v: f.ppb(high) })}
         label={t('report.rangeLabel', { c: f.ppb(sum.he3), low: f.ppb(low), high: f.ppb(high) })} />
-      <p class="vc-out">{t('range.meaning')}</p>
-      {out && <p class="vc-out">{t(`report.sampleOut.${out}`)}</p>}
-      {detailM != null && cellKm != null && <p class="vc-detail">{t('report.fineDetail', { m: f.int(detailM), km: f.one(cellKm) })}</p>}
-      <p class="vc-sure"><strong>{t('report.howSureLead')}</strong> {sureText(t, f, sum)}</p>
     </div>
   );
 }

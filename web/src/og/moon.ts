@@ -1,5 +1,6 @@
 import sharp from 'sharp';
 import { join } from 'node:path';
+import { fadeOf } from '@/atlas/fade';
 
 /** Build-time Moon for the OG image: orthographic, bilinear, lit from the left, Helio overlay, gold rim on the sunward limb. */
 interface Img { d: Buffer; w: number; h: number; c: number }
@@ -41,7 +42,7 @@ export async function moonPng(W: number, H: number, cx: number, cy: number, R: n
     let c = [a[0] * shade, a[1] * shade, a[2] * shade];
     if (he3) {
       sample(he3, u, v, b);
-      const al = (b[3] / 255) * 0.8, k = 0.5 + 0.55 * lam;
+      const al = (b[3] / 255) * 0.8 * fadeOf(b[0], b[1], b[2]), k = 0.5 + 0.55 * lam;
       c = c.map((ch, i) => ch + (b[i] * k - ch) * al);
     }
     const side = Math.max(0, (x * L[0] + y * L[1]) / (Math.hypot(L[0], L[1]) * (r || 1)));

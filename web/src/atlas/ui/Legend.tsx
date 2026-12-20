@@ -7,8 +7,8 @@ import { Kind } from './Kind';
 
 interface Props { t: ClientT; f: Format; id: LayerId; layer: GridLayer | null; basemapCredit?: string; methodHref: string; median: number | null; model: string; fineM?: number | null }
 
-const shownUnit = (u: string) => (u === 'K' ? '°C' : u === 'deg' ? '°' : u === '% of area' ? '%' : u);
-const shownValue = (u: string, v: number) => (u === 'K' ? v - 273.15 : v);
+export const shownUnit = (u: string) => (u === 'K' ? '°C' : u === 'deg' ? '°' : u === '% of area' ? '%' : u);
+export const shownValue = (u: string, v: number) => (u === 'K' ? v - 273.15 : v);
 
 /** Colour ramp of the active layer; for He-3 also where typical soil sits, the 18+ and pole notes, and the sources line. */
 export function Legend({ t, f, id, layer, basemapCredit, methodHref, median, model, fineM }: Props) {
@@ -48,7 +48,7 @@ export function Legend({ t, f, id, layer, basemapCredit, methodHref, median, mod
   );
 }
 
-/** "Below 1.5 ppb: a faint dark red wash. Very low, not missing." with a swatch of the wash over the grey Moon. */
+/** "Below 1.5 ppb: grey, a touch darker than the Moon. Very low, not missing." with a swatch of the wash over the grey Moon. */
 function LowBand({ t, f, layer }: { t: ClientT; f: Format; layer: GridLayer }) {
   const tint = lowTint(layer);
   return (

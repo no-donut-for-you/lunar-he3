@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Atlas from '@/atlas/Atlas';
+import Atlas from '@/atlas/AtlasLoader';
 import '@/atlas/atlas.css';
 import '@/atlas/atlas-side.css';
 import '@/atlas/atlas-report.css';
@@ -22,12 +22,14 @@ import { fmtBytes, loadRelease } from '@/components/data/release';
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
-const dict = clientDict(locale, ['atlas', 'inspect', 'report', 'compare', 'units', 'sites', 'places', 'pro', 'kind', 'range', 'ground', 'screen']);
+const full = clientDict(locale, ['atlas', 'inspect', 'report', 'compare', 'units', 'sites', 'places', 'pro', 'kind', 'range', 'ground', 'screen']);
+// The atlas names places (name and IAU name); their blurbs belong to the place pages, so they stay out of the HTML.
+const dict = { ...full, sites: Object.fromEntries(Object.entries(full.sites as Record<string, { name: string; iau: string }>).map(([id, s]) => [id, { name: s.name, iau: s.iau }])) };
 const price = { low: market.price.current.low, high: market.price.current.high };
 const srcset = (f: string) => POSTER_SIZES.map((w) => `/images/atlas-${f}-${w}.webp ${w}w`).join(', ');
 const wide = diameterFraction('wide'), tall = diameterFraction('tall');
-// The map area starts after the 320 px layer panel on wide screens (atlas-side.css, --side-w).
-const wideSizes = `(min-width: 1100px) calc(${(wide * 100).toFixed(2)}vw - ${Math.round(wide * 320)}px), ${(wide * 100).toFixed(2)}vw`;
+// The map fills the screen width (design v2), so the poster is a fixed share of the viewport.
+const wideSizes = `${(wide * 100).toFixed(2)}vw`;
 const zip = loadRelease().zip;
 const facts: AtlasFacts = {
   places: placeValues(sites as Site[]), median: soilMedian(), generated: modelDate(),

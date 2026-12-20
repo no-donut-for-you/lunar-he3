@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { normalizeManifest, regionStats } from '../grid';
+import { percentileOf, readRegion } from '../reading';
+import { summarize, type PlaceSummary } from '../summary';
 import { groundOf, type Ground } from '../ground';
 import { GROUND_GRIDS } from '../layers';
 import { HE3_MAX_LAT } from '../reading';
-import type { GridLayer, Manifest, PlaceValue, Site } from '../types';
+import type { GridLayer, Manifest, PlaceValue, Site, Stats } from '../types';
 
 /** Build-time reads of the published grids (Node only): the same area means the browser computes, without its 6 MB download. */
 const DIR = join(process.cwd(), 'public', 'grids');
@@ -22,6 +24,28 @@ function load() {
   }
   cache = { manifest, grids };
   return cache;
+}
+
+/** The point grids the atlas reads at a pick (conditions and how sure), read once when a place page first asks. */
+const POINT = ['he3_quality', 'tio2', 'feo', 'elevation', 'slope', 'temp_max', 'temp_min', 'illumination'];
+function loadPoint() {
+  const c = load();
+  for (const id of POINT) {
+    const l = c.manifest.layers[id];
+    if (c.grids[id] || !l?.file) continue;
+    const b = readFileSync(join(DIR, l.file));
+    c.grids[id] = new Int16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+  }
+  return c;
+}
+
+/** A named place as the atlas panel sees it (summary, percentile) plus its region statistics for the place page. */
+export function placeSummary(s: Site): { sum: PlaceSummary; percentile: number | null; region: Record<string, Stats | null> } {
+  const { manifest, grids } = loadPoint();
+  const samples = manifest.layers.he3?.samples ?? [];
+  const sum = summarize(manifest, grids, s, s, s.radiusKm, samples);
+  const percentile = sum.he3 != null ? percentileOf(manifest, grids, 'he3', sum.he3) : null;
+  return { sum, percentile, region: readRegion(manifest, grids, s, s.radiusKm) };
 }
 
 /** He-3 central, low and high as area means over each named place (polar cells left out, as on the map). */
@@ -65,6 +89,9 @@ export function soilMedian(): number | null {
 }
 
 export const modelDate = (): string | null => load().manifest.generated ?? null;
+
+/** The grids manifest, normalized as the atlas reads it. */
+export const gridManifest = (): Manifest => load().manifest;
 
 /** Ground numbers of a named place (area means over its circle), the same as the atlas report. */
 export function placeGround(s: Site): Ground | null {

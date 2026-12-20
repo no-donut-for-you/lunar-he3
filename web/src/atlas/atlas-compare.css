@@ -31,37 +31,22 @@
   .cmp-cols { grid-template-columns: 1fr; }
 }
 
-.atlas.nogl-on .map { display: none; }
+/* Without WebGL: the same screen, with the still map in place of the globe (the poster is hidden so it does not show twice). */
 main:has(.nogl-on) .atlas-poster { display: none; }
-.nogl { position: absolute; inset: 0; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr); gap: 40px; padding: 28px 40px 40px; align-content: start; }
-.nogl-banner { display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 1px solid color-mix(in srgb, var(--info) 35%, transparent); background: color-mix(in srgb, var(--info) 6%, transparent); border-radius: var(--r-md); padding: 14px 18px; margin-bottom: 20px; font-size: var(--fs-ui); }
-.nogl-banner p { margin: 0; color: var(--text-2); }
-.nogl-banner strong { color: var(--text); }
-.nogl-banner a { color: var(--info); white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
-.still { position: relative; margin: 0; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--bg-2); }
-.still-disc { position: relative; width: min(100%, 64dvh); aspect-ratio: 1; margin: 0 auto; }
+.atlas.nogl-on .globe { display: none; }
+.nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 96px 380px 72px 24px; }
+.nogl-banner { position: absolute; z-index: 7; top: 92px; inset-inline-start: var(--gap); max-width: 560px; margin: 0; color: var(--text-2); font-size: var(--fs-small); line-height: 1.5; }
+.nogl-banner strong { color: var(--text); font-weight: 600; }
+.nogl-banner a { color: var(--info); }
+.still { margin: 0; }
+.still-disc { position: relative; width: min(64dvh, 100%); aspect-ratio: 1; }
 .still-disc img { width: 100%; height: 100%; display: block; }
-.still-label { position: absolute; translate: -6px -50%; padding: 3px 8px 3px 18px; border-radius: 8px; background: color-mix(in srgb, var(--bg) 85%, transparent); border: 1px solid var(--line-2); font-size: var(--fs-small); white-space: nowrap; pointer-events: none; }
-.still-label::before { content: ""; position: absolute; inset-inline-start: 6px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--text); }
-.still-legend { width: min(300px, 100%); margin-top: 16px; }
-.still figcaption { position: absolute; inset-inline-end: 24px; bottom: 24px; border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: 4px 10px; color: var(--text-2); }
-.nogl-list .label-mono { color: var(--text-2); margin: 0; }
-.nogl-h { font-size: 1.25rem; font-weight: 600; margin: 6px 0 16px; }
-.nogl-list ol { list-style: none; margin: 0; padding: 0; }
-.nogl-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 110px 78px; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); text-align: start; cursor: pointer; }
-.nogl-row:hover .nogl-name span:first-child { color: var(--accent-2); }
-.nogl-name { display: flex; flex-direction: column; min-width: 0; font-weight: 550; }
-.nogl-name .muted { font-size: var(--fs-small); font-weight: 400; color: var(--text-2); }
-.nogl-row .muted { color: var(--text-2); }
-.nogl-v { text-align: end; font-family: var(--mono); }
-.nogl-dl { width: 100%; margin-top: 20px; min-height: 48px; }
+.still-label { position: absolute; translate: -6px -50%; padding-inline-start: 14px; font-size: var(--fs-small); color: var(--text); text-shadow: 0 1px 3px #000, 0 0 8px #000; white-space: nowrap; pointer-events: none; }
+.still-label::before { content: ""; position: absolute; inset-inline-start: 2px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--text); }
 @media (max-width: 900px) {
-  .nogl { grid-template-columns: 1fr; padding: 16px; gap: 24px; }
-  .nogl-banner { flex-direction: column; align-items: flex-start; }
-  .still { padding: 12px; }
-  .still figcaption { position: static; display: inline-block; margin-top: 12px; }
-  .nogl-row { grid-template-columns: 24px minmax(0, 1fr) 64px 64px; gap: 8px; }
+  .nogl { padding: 150px 16px 60%; place-items: start center; }
+  .nogl-banner { top: 64px; inset-inline: var(--gap); }
+  .still-disc { width: min(60vw, 30dvh); }
+  .still-label { display: none; }
+  .atlas.nogl-on .richest { max-height: 44%; }
 }
-.nogl-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
-.nogl-list li .nogl-row { border-bottom: 0; }
-.nogl-page { font-size: var(--fs-small); color: var(--info); min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }

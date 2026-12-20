@@ -140,28 +140,11 @@
     },
     "searchPh": "Ort, Mission oder Koordinaten suchen",
     "goTo": "Zu diesen Koordinaten",
-    "guide": {
-      "kicker": "Erste Schritte",
-      "count": "{n} von {total} erledigt",
-      "title": "Das meiste Helium-3 in drei Schritten finden",
-      "layer": "Wählen Sie, was Sie sehen",
-      "layerOn": "{layer} ist an. Probieren Sie Titan, um zu sehen, warum.",
-      "place": "Tippen Sie auf einen Ort auf dem Mond",
-      "placeSub": "Oder wählen Sie einen der Vorschläge unten",
-      "compare": "Bis zu 3 Orte vergleichen",
-      "compareSub": "Nebeneinander, mit Spannen",
-      "skip": "Anleitung überspringen",
-      "how": "So lesen Sie die Karte",
-      "ticked": "erledigt"
-    },
-    "startPlace": "Mit einem Ort beginnen",
     "hover": "Unter dem Mauszeiger",
     "hoverPolar": "Keine Schätzung über 70° Breite",
     "clickReport": "klicken für den Bericht",
     "medianSoil": "{v} Kartenmedian, Mond unterhalb von 70°",
     "poleNote": "Über {lat}° Breite: keine Schätzung.",
-    "whole": "Ganzer Mond",
-    "nextRichest": "Nächstreicher Ort: {name}",
     "nogl": {
       "title": "Die 3D-Karte ist in diesem Browser aus.",
       "body": "WebGL ist ausgeschaltet. Sie bekommen trotzdem eine feste Karte, jeden Ortsbericht und die Daten.",
@@ -173,7 +156,7 @@
       "download": "Die Grids herunterladen",
       "downloadSize": "Die Grids herunterladen ({size})"
     },
-    "lowBand": "Unter {v} ppb: ein schwacher dunkelroter Schimmer. Sehr wenig, keine fehlenden Daten.",
+    "lowBand": "Unter {v} ppb: schlichtes Grau, etwas dunkler als der Mond. Sehr wenig, keine fehlenden Daten.",
     "hoverLow": "Unter {v} ppb: sehr wenig, keine fehlenden Daten.",
     "layerNote": {
       "workable10": "Aus der Umlaufbahn über eine Basis von 474 m gemessen, die Blöcke und kleine Krater verbirgt: Das Gelände ist rauer. Eine Hilfe zur Vorauswahl, keine Prüfung eines Landeplatzes.",
@@ -183,7 +166,21 @@
       "regolith": "Modelliert: Rajšić et al. (2026) haben 67 Punktschätzungen (Radar, Seismik, Krater) auf den ganzen Mond übertragen. Überall mindestens 2,5 m, daher unterscheidet sie keine Orte und hat im Prospektionswert kein Gewicht."
     },
     "groundHeading": "Boden für Landung und Abbau",
-    "fineNote": "Feinere Details (etwa {m} m) auf der Vorderseite, wenn Sie hineinzoomen; gleiches Modell, gleiche Unsicherheit."
+    "fineNote": "Feinere Details (etwa {m} m) auf der Vorderseite, wenn Sie hineinzoomen; gleiches Modell, gleiche Unsicherheit.",
+    "first": {
+      "lead": "um zu sehen, wie viel Helium-3 wir dort schätzen und wie sicher wir sind. Oder beginnen Sie mit den reichsten Orten:"
+    },
+    "span": "{min} bis {max} {unit}",
+    "p": {
+      "tickIn": "Weißer Strich: Boden von {name}, hier {v} ppb gemessen.",
+      "tickNear": "Weißer Strich: Boden von {name}, {v} ppb gemessen, {km} km entfernt.",
+      "top": "Unter den reichsten {p} % des Mondes.",
+      "richer": "Reicher als {p} % des Mondes.",
+      "compare": "Vergleichen",
+      "nextLead": "Nächstreicher Ort:",
+      "next": "{name}, {v} ppb",
+      "back": "Zurück zur Übersicht"
+    }
   },
   "inspect": {
     "here": "Gewählter Punkt",
@@ -194,13 +191,10 @@
     "terrain": "Gelände",
     "mare": "Dunkle Ebene (Mare)",
     "highlands": "Helles Hochland",
-    "compare": "Zum Vergleich",
-    "inCompare": "Im Vergleich",
     "noData": "Hier keine Daten",
     "range": "{low} bis {high}",
     "polarNote": "In Polnähe hat unser Modell keine Probe zum Abgleich. Manche Fachleute vermuten, dass die Kälte hier mehr Helium-3 hält; gemessen hat das niemand.",
     "landingSite": "Landestelle",
-    "percentile": "Reicher als {p} % des Mondes",
     "dayNight": "Tag / Nacht",
     "dayNightValue": "{day} / {night}",
     "slope": "Hangneigung",
@@ -223,9 +217,6 @@
     "price": "Preis heute auf der Erde",
     "priceValue": "{low} bis {high} US-Dollar pro Liter ({lowKg} bis {highKg} Millionen US-Dollar pro kg)",
     "perKm2": "Pro km², wenn der ganze Kreis bis 3 m abgetragen wird",
-    "avgPlace": "Helium-3, Mittel dieses Ortes",
-    "atPoint": "Helium-3 an diesem Punkt",
-    "top": "Obere {p} % des Mondes",
     "rangeLabel": "Zentral {c} ppb, Spanne {low} bis {high} ppb",
     "howSure": "Wie sicher",
     "howSureLead": "Wie sicher:",
@@ -249,9 +240,7 @@
     },
     "and": "{a} und {b}",
     "copyLink": "Link kopieren",
-    "ofMax": "{n}/{max}",
     "more": "Voller Bericht",
-    "swipe": "Vollen Bericht und Zeitleiste öffnen",
     "amounts": "Mengen in einem Gebiet",
     "mini": {
       "km2": "pro km², obere 3 m",
@@ -290,8 +279,7 @@
       "below": "Der Messwert liegt unter diesem Bereich. Der Bereich ist die Schätzung der Karte hier; eine Probe ist nur eine Stelle Boden, und die Karte kann sich irren."
     },
     "ground": "Boden",
-    "placePage": "Seite zu diesem Ort",
-    "fineDetail": "Kartendetail hier: etwa {m} m. Die Zahlen stammen aus dem {km}-km-Raster."
+    "placePage": "Seite zu diesem Ort"
   },
   "compare": {
     "title": "Orte vergleichen",
@@ -907,10 +895,9 @@
     "orbit": "Aus der Umlaufbahn gemessen"
   },
   "range": {
-    "low": "niedrig",
-    "central": "zentral",
-    "high": "hoch",
-    "meaning": "In einem fairen Test enthielt die Spanne {{cov.cal}} von {{cov.calN}} gemessenen Landestellen: Lesen Sie sie als Wahrscheinlichkeit von etwa drei Vierteln, nicht als Gewissheit."
+    "meaning": "In einem fairen Test enthielt die Spanne {{cov.cal}} von {{cov.calN}} gemessenen Landestellen: Lesen Sie sie als Wahrscheinlichkeit von etwa drei Vierteln, nicht als Gewissheit.",
+    "lowV": "{v} niedrig",
+    "highV": "{v} hoch"
   },
   "nextStep": "Nächster Schritt",
   "story": {
@@ -1127,6 +1114,9 @@
     "citeNone": "{work}, Modell {model} (Version {version}). {name}: keine Helium-3-Schätzung oberhalb von 70° Breite. DOI: {doi}. {url} (abgerufen am {date}).",
     "doiPending": "noch nicht vergeben",
     "notScored": "nicht bewertet, weil sich die beiden veröffentlichten Werte widersprechen",
-    "pointNote": "Der Test nutzt die Karte am Landepunkt, wie bei jedem Ort auf der Anzeigetafel, nicht das Flächenmittel aus dem ersten Kasten."
+    "pointNote": "Der Test nutzt die Karte am Landepunkt, wie bei jedem Ort auf der Anzeigetafel, nicht das Flächenmittel aus dem ersten Kasten.",
+    "data": "Daten zu diesem Ort",
+    "scientists": "Für Forschende",
+    "mapCaption": "Helium-3-Schätzung rund um {name}"
   }
 }

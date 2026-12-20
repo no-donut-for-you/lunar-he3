@@ -140,28 +140,11 @@
     },
     "searchPh": "Search a place, a mission or coordinates",
     "goTo": "Go to these coordinates",
-    "guide": {
-      "kicker": "Getting started",
-      "count": "{n} of {total} done",
-      "title": "Find the richest helium-3 in three steps",
-      "layer": "Choose what to see",
-      "layerOn": "{layer} is on. Try Titanium to see why.",
-      "place": "Tap a place on the Moon",
-      "placeSub": "Or pick one of the suggestions below",
-      "compare": "Compare up to 3 places",
-      "compareSub": "Side by side, with ranges",
-      "skip": "Skip the guide",
-      "how": "How to read the map",
-      "ticked": "done"
-    },
-    "startPlace": "Start with a place",
     "hover": "Under your cursor",
     "hoverPolar": "No estimate above 70° latitude",
     "clickReport": "click for the report",
     "medianSoil": "{v} map median, Moon below 70°",
     "poleNote": "Above {lat}° latitude: no estimate.",
-    "whole": "Whole Moon",
-    "nextRichest": "Next richest: {name}",
     "nogl": {
       "title": "The 3D map is off in this browser.",
       "body": "WebGL is turned off. You still get a still map, every place report and the data.",
@@ -173,7 +156,7 @@
       "download": "Download the grids",
       "downloadSize": "Download the grids ({size})"
     },
-    "lowBand": "Below {v} ppb: a faint dark red wash. Very low, not missing.",
+    "lowBand": "Below {v} ppb: plain grey, a touch darker than the Moon. Very low, not missing.",
     "hoverLow": "Below {v} ppb: very low, not missing.",
     "layerNote": {
       "workable10": "Measured from orbit over a 474 m baseline, which hides boulders and small craters: real ground is rougher. A screening aid, not a landing-site check.",
@@ -183,7 +166,21 @@
       "regolith": "Modeled: Rajšić et al. (2026) spread 67 point estimates (radar, seismic, craters) over the whole Moon. At least 2.5 m everywhere, so it cannot tell places apart and has no weight in the prospect score."
     },
     "groundHeading": "Ground for landing and digging",
-    "fineNote": "Finer detail (about {m} m) on the near side when you zoom in; same model, same uncertainty."
+    "fineNote": "Finer detail (about {m} m) on the near side when you zoom in; same model, same uncertainty.",
+    "first": {
+      "lead": "to see how much helium-3 we estimate there, and how sure we are. Or start with the richest places:"
+    },
+    "span": "{min} to {max} {unit}",
+    "p": {
+      "tickIn": "White tick: {name} soil, {v} ppb measured here.",
+      "tickNear": "White tick: {name} soil, {v} ppb measured {km} km away.",
+      "top": "Among the richest {p}% of the Moon.",
+      "richer": "Richer than {p}% of the Moon.",
+      "compare": "Compare",
+      "nextLead": "Next richest:",
+      "next": "{name}, {v} ppb",
+      "back": "Back to the summary"
+    }
   },
   "inspect": {
     "here": "Selected point",
@@ -194,13 +191,10 @@
     "terrain": "Terrain",
     "mare": "Dark plain (mare)",
     "highlands": "Bright highlands",
-    "compare": "Add to compare",
-    "inCompare": "In compare",
     "noData": "No data here",
     "range": "{low} to {high}",
     "polarNote": "Near the poles our model has no sample to check against. Some scientists think the cold keeps more helium-3 here; nobody has measured it.",
     "landingSite": "Landing site",
-    "percentile": "Richer than {p}% of the Moon",
     "dayNight": "Day / night",
     "dayNightValue": "{day} / {night}",
     "slope": "Slope",
@@ -223,9 +217,6 @@
     "price": "Price on Earth today",
     "priceValue": "{low} to {high} USD per liter ({lowKg} to {highKg} million USD per kg)",
     "perKm2": "Per km², digging the whole circle to 3 m",
-    "avgPlace": "Helium-3, average of this place",
-    "atPoint": "Helium-3 at this point",
-    "top": "Top {p}% of the Moon",
     "rangeLabel": "Central {c} ppb, range {low} to {high} ppb",
     "howSure": "How sure",
     "howSureLead": "How sure:",
@@ -249,9 +240,7 @@
     },
     "and": "{a} and {b}",
     "copyLink": "Copy link",
-    "ofMax": "{n}/{max}",
     "more": "Full report",
-    "swipe": "Open the full report and timeline",
     "amounts": "Amounts over an area",
     "mini": {
       "km2": "per km², top 3 m",
@@ -290,8 +279,7 @@
       "below": "The measured value is below this range. The range is the map's estimate here; a sample is one spot of soil, and the map can be wrong."
     },
     "ground": "Ground",
-    "placePage": "Page for this place",
-    "fineDetail": "Map detail here: about {m} m. The numbers come from the {km} km grid."
+    "placePage": "Page for this place"
   },
   "compare": {
     "title": "Compare places",
@@ -907,10 +895,9 @@
     "orbit": "Measured from orbit"
   },
   "range": {
-    "low": "low",
-    "central": "central",
-    "high": "high",
-    "meaning": "In a fair test the range held {{cov.cal}} of {{cov.calN}} measured landing sites: read it as roughly a 3 in 4 chance, not a certainty."
+    "meaning": "In a fair test the range held {{cov.cal}} of {{cov.calN}} measured landing sites: read it as roughly a 3 in 4 chance, not a certainty.",
+    "lowV": "{v} low",
+    "highV": "{v} high"
   },
   "nextStep": "Next step",
   "story": {
@@ -1127,6 +1114,9 @@
     "citeNone": "{work}, model {model} (release {version}). {name}: no helium-3 estimate above 70° latitude. DOI: {doi}. {url} (accessed {date}).",
     "doiPending": "not assigned yet",
     "notScored": "not scored, because the two published values disagree",
-    "pointNote": "The test uses the map at the landing point, as every site on the scoreboard does, not the area mean shown in the first card."
+    "pointNote": "The test uses the map at the landing point, as every site on the scoreboard does, not the area mean shown in the first card.",
+    "data": "Data for this place",
+    "scientists": "For scientists",
+    "mapCaption": "Helium-3 estimate around {name}"
   }
 }

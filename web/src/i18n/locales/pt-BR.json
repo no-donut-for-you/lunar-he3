@@ -140,28 +140,11 @@
     },
     "searchPh": "Busque um lugar, uma missão ou coordenadas",
     "goTo": "Ir para estas coordenadas",
-    "guide": {
-      "kicker": "Primeiros passos",
-      "count": "{n} de {total} feitos",
-      "title": "Encontre o hélio-3 mais rico em três passos",
-      "layer": "Escolha o que ver",
-      "layerOn": "{layer} está ligado. Experimente Titânio para ver por quê.",
-      "place": "Toque em um lugar da Lua",
-      "placeSub": "Ou escolha uma das sugestões abaixo",
-      "compare": "Compare até 3 lugares",
-      "compareSub": "Lado a lado, com as faixas",
-      "skip": "Pular o guia",
-      "how": "Como ler o mapa",
-      "ticked": "feito"
-    },
-    "startPlace": "Comece por um lugar",
     "hover": "Sob o cursor",
     "hoverPolar": "Sem estimativa acima de 70° de latitude",
     "clickReport": "clique para ver o relatório",
     "medianSoil": "{v} mediana do mapa, Lua abaixo de 70°",
     "poleNote": "Acima de {lat}° de latitude: sem estimativa.",
-    "whole": "Lua inteira",
-    "nextRichest": "Próximo mais rico: {name}",
     "nogl": {
       "title": "O mapa 3D está desligado neste navegador.",
       "body": "O WebGL está desativado. Você ainda tem um mapa fixo, o relatório de cada lugar e os dados.",
@@ -173,7 +156,7 @@
       "download": "Baixar as grades",
       "downloadSize": "Baixar as grades ({size})"
     },
-    "lowBand": "Abaixo de {v} ppb: um leve tom vermelho-escuro. Muito baixo, não falta de dados.",
+    "lowBand": "Abaixo de {v} ppb: cinza liso, um pouco mais escuro que a Lua. Muito baixo, não falta de dados.",
     "hoverLow": "Abaixo de {v} ppb: muito baixo, não falta de dados.",
     "layerNote": {
       "workable10": "Medido da órbita numa base de 474 m, que esconde blocos e crateras pequenas: o chão real é mais acidentado. Serve para triagem, não para aprovar um local de pouso.",
@@ -183,7 +166,21 @@
       "regolith": "Modelado: Rajšić et al. (2026) estenderam 67 estimativas pontuais (radar, sismologia, crateras) para a Lua inteira. Tem pelo menos 2,5 m em toda parte, então não distingue lugares e não pesa na pontuação de prospecção."
     },
     "groundHeading": "Chão para pousar e escavar",
-    "fineNote": "Mais detalhe (cerca de {m} m) no lado visível quando você aproxima o mapa. Mesmo modelo, mesma incerteza."
+    "fineNote": "Mais detalhe (cerca de {m} m) no lado visível quando você aproxima o mapa. Mesmo modelo, mesma incerteza.",
+    "first": {
+      "lead": "para ver quanto hélio-3 estimamos ali e com que certeza. Ou comece pelos lugares mais ricos:"
+    },
+    "span": "{min} a {max} {unit}",
+    "p": {
+      "tickIn": "Marca branca: solo de {name}, {v} ppb medidos aqui.",
+      "tickNear": "Marca branca: solo de {name}, {v} ppb medidos a {km} km.",
+      "top": "Entre os {p}% mais ricos da Lua.",
+      "richer": "Mais rico que {p}% da Lua.",
+      "compare": "Comparar",
+      "nextLead": "Próximo mais rico:",
+      "next": "{name}, {v} ppb",
+      "back": "Voltar ao resumo"
+    }
   },
   "inspect": {
     "here": "Ponto escolhido",
@@ -194,13 +191,10 @@
     "terrain": "Terreno",
     "mare": "Planície escura (mar)",
     "highlands": "Terras altas claras",
-    "compare": "Comparar",
-    "inCompare": "Na comparação",
     "noData": "Sem dados aqui",
     "range": "{low} a {high}",
     "polarNote": "Perto dos polos, nosso modelo não tem amostra para conferir. Alguns cientistas acham que o frio retém mais hélio-3 ali; ninguém mediu.",
     "landingSite": "Local de pouso",
-    "percentile": "Mais rico que {p}% da Lua",
     "dayNight": "Dia / noite",
     "dayNightValue": "{day} / {night}",
     "slope": "Declive",
@@ -223,9 +217,6 @@
     "price": "Preço hoje na Terra",
     "priceValue": "{low} a {high} dólares por litro ({lowKg} a {highKg} milhões de dólares por kg)",
     "perKm2": "Por km², escavando todo o círculo até 3 m",
-    "avgPlace": "Hélio-3, média deste lugar",
-    "atPoint": "Hélio-3 neste ponto",
-    "top": "Entre os {p}% mais ricos da Lua",
     "rangeLabel": "Central {c} ppb, faixa de {low} a {high} ppb",
     "howSure": "Grau de certeza",
     "howSureLead": "Grau de certeza:",
@@ -249,9 +240,7 @@
     },
     "and": "{a} e {b}",
     "copyLink": "Copiar link",
-    "ofMax": "{n}/{max}",
     "more": "Relatório completo",
-    "swipe": "Abrir o relatório completo e a linha do tempo",
     "amounts": "Quantidades numa área",
     "mini": {
       "km2": "por km², primeiros 3 m",
@@ -290,8 +279,7 @@
       "below": "O valor medido fica abaixo desta faixa. A faixa é a estimativa do mapa aqui; uma amostra é um único ponto de solo, e o mapa pode errar."
     },
     "ground": "Chão",
-    "placePage": "Página deste lugar",
-    "fineDetail": "Detalhe do mapa aqui: cerca de {m} m. Os números vêm da grade de {km} km."
+    "placePage": "Página deste lugar"
   },
   "compare": {
     "title": "Comparar lugares",
@@ -907,10 +895,9 @@
     "orbit": "Medido da órbita"
   },
   "range": {
-    "low": "baixo",
-    "central": "central",
-    "high": "alto",
-    "meaning": "Num teste justo, a faixa incluiu {{cov.cal}} de {{cov.calN}} locais de pouso medidos: leia como uma chance de mais ou menos 3 em 4, não como uma certeza."
+    "meaning": "Num teste justo, a faixa incluiu {{cov.cal}} de {{cov.calN}} locais de pouso medidos: leia como uma chance de mais ou menos 3 em 4, não como uma certeza.",
+    "lowV": "{v} baixo",
+    "highV": "{v} alto"
   },
   "nextStep": "Próximo passo",
   "story": {
@@ -1127,6 +1114,9 @@
     "citeNone": "{work}, modelo {model} (versão {version}). {name}: sem estimativa de hélio-3 acima de 70° de latitude. DOI: {doi}. {url} (acesso em {date}).",
     "doiPending": "ainda não atribuído",
     "notScored": "não avaliado, porque os dois valores publicados discordam",
-    "pointNote": "O teste usa o mapa no ponto de pouso, como todos os locais do placar, não a média da área mostrada no primeiro cartão."
+    "pointNote": "O teste usa o mapa no ponto de pouso, como todos os locais do placar, não a média da área mostrada no primeiro cartão.",
+    "data": "Dados deste lugar",
+    "scientists": "Para cientistas",
+    "mapCaption": "Estimativa de hélio-3 ao redor de {name}"
   }
 }

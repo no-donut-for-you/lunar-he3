@@ -1,6 +1,7 @@
 import type { GridLayer, LayerId, Manifest } from './types';
 import { HE3_MAX_LAT } from './reading';
 
+
 /** Layers shown in the picker, in order. `grid` is the manifest id used for values; `ground` layers are listed under their own heading. */
 export const LAYERS: Array<{ id: LayerId; grid: string | null; ground?: boolean }> = [
   { id: 'he3', grid: 'he3' },
@@ -54,15 +55,11 @@ export const BASE_BRIGHTNESS = 0.9;
 
 export interface LowTint { color: string; alpha: number; maxLat: number }
 
-/** Opacity of the low-band wash: the ramp's own opacity there (about 0.1) disappears on the grey Moon, so the wash is stronger. */
-const TINT_ALPHA = 0.3;
-
 /**
- * The faint wash for the band the tiles leave clear (He-3 below 1.5 ppb): the ramp's first (dark red) stop above the band,
- * only where the model makes an estimate, so very low soil never looks like missing data.
+ * The wash for the band the tiles leave clear (He-3 below 1.5 ppb): neutral, a touch darker than the grey Moon, only
+ * where the model makes an estimate, so very low soil stays grey and still differs from the poles, which have no estimate.
  */
 export function lowTint(layer: GridLayer | null): LowTint | null {
   if (!layer?.lowBand || !layer.stops?.length) return null;
-  const below = layer.lowBand.below;
-  return { color: (layer.stops.find((x) => x.value > below) ?? layer.stops[0]).color, alpha: Math.max(TINT_ALPHA, layer.lowBand.alpha * OVERLAY_ALPHA), maxLat: HE3_MAX_LAT };
+  return { color: '#0b0c0f', alpha: 0.18, maxLat: HE3_MAX_LAT };
 }

@@ -23,7 +23,7 @@ export function LayerBar({ t, manifest, layers, active, onChange }: Props) {
   return (
     <>
       <div class="layers" role="radiogroup" aria-labelledby="layers-h">
-        <h2 id="layers-h" class="label-mono step-h"><span aria-hidden="true">1 · </span>{t('atlas.whatToSee')}</h2>
+        <h2 id="layers-h" class="label-mono step-h">{t('atlas.whatToSee')}</h2>
         {layers.filter((id) => !isGround(id)).map(row)}
       </div>
       {ground.length > 0 && (

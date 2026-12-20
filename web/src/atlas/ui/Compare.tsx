@@ -3,8 +3,8 @@ import { RangeBar } from '@/components/ui/RangeBar';
 import type { Format } from '../format';
 import type { Point } from '../types';
 import { largest, overlaps, type PlaceSummary } from '../summary';
-import { miniRows } from './MiniNums';
-import { sampleLabel } from './ValueCard';
+import { miniRows } from './Nums';
+import { sampleLabel } from './Value';
 import { groundRows } from './GroundFacts';
 
 export interface CompareItem { sum: PlaceSummary; title: string; kindLabel: string | null }

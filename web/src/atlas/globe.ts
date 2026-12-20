@@ -8,6 +8,7 @@ import widgetsCss from 'cesium/Build/Cesium/Widgets/widgets.css?url';
 import type { Mission, Point, Rect } from './types';
 import { MOON_RADIUS_KM } from './geo';
 import { BASE_BRIGHTNESS, OVERLAY_ALPHA, type LowTint } from './layers';
+import { FADE_COLOR, FADE_CUT } from './fade';
 
 Ellipsoid.default = Ellipsoid.MOON;
 const MOON = Ellipsoid.MOON;
@@ -29,7 +30,8 @@ export function loadWidgetsCss(): Promise<void> {
 /** Finer tiles drawn instead of the overlay inside `rect`, from zoom `minZoom` on; `has` says which tiles were written. */
 export interface FineSource { url: string; minZoom: number; maxZoom: number; rect: Rect; has: (z: number, x: number, y: number) => boolean }
 
-export interface TileSource { url: string; maxZoom: number; credit?: string; tint?: LowTint | null; fine?: FineSource | null }
+/** `fade`: the faint end of the ramp fades into the grey Moon (helium-3, see fade.ts). */
+export interface TileSource { url: string; maxZoom: number; credit?: string; tint?: LowTint | null; fine?: FineSource | null; fade?: boolean }
 
 type LayerOpts = ConstructorParameters<typeof ImageryLayer>[1];
 
@@ -51,7 +53,9 @@ function layerFrom(src: TileSource, alpha = 1, opts: LayerOpts = {}, fine: FineS
     provider.requestImage = (x, y, level, request) => (fine.has(level, x, y) ? get(x, y, level, request) : Promise.resolve(clear()));
   }
   provider.errorEvent.addEventListener(() => { /* missing tiles at the poles or edges are expected */ });
-  return new ImageryLayer(provider, { alpha, ...opts });
+  // Helium-3: the faint, dark end of the opaque Helio tiles is cut on the GPU, so low highland soil shows the grey Moon (fade.ts).
+  const fade = src.fade ? { colorToAlpha: Color.fromCssColorString(FADE_COLOR), colorToAlphaThreshold: FADE_CUT } : {};
+  return new ImageryLayer(provider, { alpha, ...fade, ...opts });
 }
 
 const rectOf = (r: Rect) => Rectangle.fromDegrees(r.west, r.south, r.east, r.north);

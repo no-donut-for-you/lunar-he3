@@ -1,5 +1,6 @@
 /** 2D-canvas fallback for browsers without WebGL2: bilinear sampling, anti-aliased limb, same lighting as the shader. */
 import { fitCanvas, loadImage, type Globe, type View } from './ortho';
+import { fadeOf } from '@/atlas/fade';
 
 interface Tex { d: Uint8ClampedArray; w: number; h: number }
 const RAD = Math.PI / 180;
@@ -52,7 +53,7 @@ export function createCpuGlobe(canvas: HTMLCanvasElement): Globe {
         const grey = (18 + 0.299 * px[0] + 0.587 * px[1] + 0.114 * px[2]) * shade; let r = grey, g = grey, b = grey;
         if (over && v.mix > 0) {
           bilinear(over, u, w, po);
-          const a = (po[3] / 255) * v.mix, k = 0.72 + 0.34 * lam;
+          const a = (po[3] / 255) * (v.layer === 'he3' ? fadeOf(po[0], po[1], po[2]) : 1) * v.mix, k = 0.72 + 0.34 * lam;
           r += (po[0] * k - r) * a; g += (po[1] * k - g) * a; b += (po[2] * k - b) * a;
         }
         const i = (py * W + qx) * 4;

@@ -1,5 +1,6 @@
 /** WebGL2 renderer for the story globe. Textures are equirectangular images; filtering, limb and lighting happen in the shader. */
 import { FRAG, VERT } from './shader';
+import { FADE } from '@/atlas/fade';
 
 export interface View { lat: number; lon: number; zoom: number; layer: string; mix: number }
 export interface Globe { load(layer: string, url: string): Promise<void>; draw(v: View): void; resize(): void }
@@ -75,6 +76,7 @@ export function createGlobe(canvas: HTMLCanvasElement): Globe | null {
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, over ?? tex.basemap);
       gl.uniform1f(u('mixA'), over ? v.mix : 0);
+      gl.uniform2f(u('fadeLo'), v.layer === 'he3' ? FADE.lo / 255 : 0, v.layer === 'he3' ? FADE.hi / 255 : 0);
       gl.uniform1f(u('lat0'), v.lat * RAD);
       gl.uniform1f(u('lon0'), v.lon * RAD);
       gl.uniform1f(u('zoom'), v.zoom);

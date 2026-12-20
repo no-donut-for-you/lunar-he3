@@ -140,28 +140,11 @@
     },
     "searchPh": "Busca un lugar, una misión o coordenadas",
     "goTo": "Ir a estas coordenadas",
-    "guide": {
-      "kicker": "Primeros pasos",
-      "count": "{n} de {total} hechos",
-      "title": "Encuentra el helio-3 más rico en tres pasos",
-      "layer": "Elige qué ver",
-      "layerOn": "{layer} está activado. Prueba Titanio para ver por qué.",
-      "place": "Toca un lugar de la Luna",
-      "placeSub": "O elige una de las sugerencias de abajo",
-      "compare": "Compara hasta 3 lugares",
-      "compareSub": "Uno al lado del otro, con rangos",
-      "skip": "Saltar la guía",
-      "how": "Cómo leer el mapa",
-      "ticked": "hecho"
-    },
-    "startPlace": "Empieza por un lugar",
     "hover": "Bajo tu cursor",
     "hoverPolar": "Sin estimación por encima de 70° de latitud",
     "clickReport": "haz clic para ver el informe",
     "medianSoil": "{v} mediana del mapa, Luna por debajo de 70°",
     "poleNote": "Por encima de {lat}° de latitud: sin estimación.",
-    "whole": "Toda la Luna",
-    "nextRichest": "Siguiente más rico: {name}",
     "nogl": {
       "title": "El mapa 3D está desactivado en este navegador.",
       "body": "WebGL está desactivado. Aun así tienes un mapa fijo, el informe de cada lugar y los datos.",
@@ -173,7 +156,7 @@
       "download": "Descargar las cuadrículas",
       "downloadSize": "Descargar las cuadrículas ({size})"
     },
-    "lowBand": "Por debajo de {v} ppb: un leve tono rojo oscuro. Muy bajo, no faltan datos.",
+    "lowBand": "Por debajo de {v} ppb: gris liso, algo más oscuro que la Luna. Muy bajo, no faltan datos.",
     "hoverLow": "Por debajo de {v} ppb: muy bajo, no faltan datos.",
     "layerNote": {
       "workable10": "Medido desde órbita con una base de 474 m, que oculta bloques y cráteres pequeños: el terreno real es más irregular. Sirve para filtrar, no para aprobar un sitio de alunizaje.",
@@ -183,7 +166,21 @@
       "regolith": "Modelado: Rajšić et al. (2026) extendieron 67 estimaciones puntuales (radar, sismología, cráteres) a toda la Luna. Es de al menos 2,5 m en todas partes, así que no distingue lugares y no pesa en la puntuación de prospección."
     },
     "groundHeading": "Terreno para alunizar y excavar",
-    "fineNote": "Más detalle (unos {m} m) en la cara visible cuando acercas el mapa. Mismo modelo, misma incertidumbre."
+    "fineNote": "Más detalle (unos {m} m) en la cara visible cuando acercas el mapa. Mismo modelo, misma incertidumbre.",
+    "first": {
+      "lead": "para ver cuánto helio-3 estimamos allí y qué tan seguros estamos. O empieza por los lugares más ricos:"
+    },
+    "span": "{min} a {max} {unit}",
+    "p": {
+      "tickIn": "Marca blanca: suelo de {name}, {v} ppb medidos aquí.",
+      "tickNear": "Marca blanca: suelo de {name}, {v} ppb medidos a {km} km.",
+      "top": "Entre el {p} % más rico de la Luna.",
+      "richer": "Más rico que el {p} % de la Luna.",
+      "compare": "Comparar",
+      "nextLead": "Siguiente más rico:",
+      "next": "{name}, {v} ppb",
+      "back": "Volver al resumen"
+    }
   },
   "inspect": {
     "here": "Punto seleccionado",
@@ -194,13 +191,10 @@
     "terrain": "Terreno",
     "mare": "Llanura oscura (mar)",
     "highlands": "Tierras altas claras",
-    "compare": "Añadir a comparar",
-    "inCompare": "En comparación",
     "noData": "No hay datos aquí",
     "range": "{low} a {high}",
     "polarNote": "Cerca de los polos nuestro modelo no tiene ninguna muestra con la que compararse. Algunos científicos creen que el frío retiene más helio-3 aquí; nadie lo ha medido.",
     "landingSite": "Lugar de alunizaje",
-    "percentile": "Más rico que el {p} % de la Luna",
     "dayNight": "Día / noche",
     "dayNightValue": "{day} / {night}",
     "slope": "Pendiente",
@@ -223,9 +217,6 @@
     "price": "Precio actual en la Tierra",
     "priceValue": "{low} a {high} USD por litro ({lowKg} a {highKg} millones de USD por kg)",
     "perKm2": "Por km², excavando todo el círculo hasta 3 m",
-    "avgPlace": "Helio-3, promedio de este lugar",
-    "atPoint": "Helio-3 en este punto",
-    "top": "El {p} % más rico de la Luna",
     "rangeLabel": "Central {c} ppb, rango de {low} a {high} ppb",
     "howSure": "Qué tan seguro",
     "howSureLead": "Qué tan seguro:",
@@ -249,9 +240,7 @@
     },
     "and": "{a} y {b}",
     "copyLink": "Copiar enlace",
-    "ofMax": "{n}/{max}",
     "more": "Informe completo",
-    "swipe": "Abrir el informe completo y la cronología",
     "amounts": "Cantidades en un área",
     "mini": {
       "km2": "por km², primeros 3 m",
@@ -290,8 +279,7 @@
       "below": "El valor medido está por debajo de este rango. El rango es la estimación del mapa aquí; una muestra es un solo punto de suelo, y el mapa puede equivocarse."
     },
     "ground": "Terreno",
-    "placePage": "Página de este lugar",
-    "fineDetail": "Detalle del mapa aquí: unos {m} m. Las cifras salen de la cuadrícula de {km} km."
+    "placePage": "Página de este lugar"
   },
   "compare": {
     "title": "Comparar lugares",
@@ -907,10 +895,9 @@
     "orbit": "Medido desde órbita"
   },
   "range": {
-    "low": "bajo",
-    "central": "central",
-    "high": "alto",
-    "meaning": "En una prueba justa, el rango contuvo {{cov.cal}} de {{cov.calN}} lugares de alunizaje medidos: léelo como una probabilidad de más o menos 3 de 4, no como una certeza."
+    "meaning": "En una prueba justa, el rango contuvo {{cov.cal}} de {{cov.calN}} lugares de alunizaje medidos: léelo como una probabilidad de más o menos 3 de 4, no como una certeza.",
+    "lowV": "{v} bajo",
+    "highV": "{v} alto"
   },
   "nextStep": "Siguiente paso",
   "story": {
@@ -1127,6 +1114,9 @@
     "citeNone": "{work}, modelo {model} (versión {version}). {name}: sin estimación de helio-3 por encima de 70° de latitud. DOI: {doi}. {url} (consultado el {date}).",
     "doiPending": "aún sin asignar",
     "notScored": "sin evaluar, porque los dos valores publicados no coinciden",
-    "pointNote": "La prueba usa el mapa en el punto de alunizaje, como todos los lugares del marcador, no la media de la zona que muestra la primera tarjeta."
+    "pointNote": "La prueba usa el mapa en el punto de alunizaje, como todos los lugares del marcador, no la media de la zona que muestra la primera tarjeta.",
+    "data": "Datos de este lugar",
+    "scientists": "Para científicos",
+    "mapCaption": "Estimación de helio-3 alrededor de {name}"
   }
 }

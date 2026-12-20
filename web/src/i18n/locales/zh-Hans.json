@@ -140,28 +140,11 @@
     },
     "searchPh": "搜索地点、任务或坐标",
     "goTo": "前往此坐标",
-    "guide": {
-      "kicker": "入门",
-      "count": "已完成 {n}/{total}",
-      "title": "三步找到氦-3 最丰富的地方",
-      "layer": "选择显示内容",
-      "layerOn": "正在显示{layer}。试试钛，看看原因。",
-      "place": "点击月球上的一个地方",
-      "placeSub": "或从下方的推荐中选择",
-      "compare": "最多对比 3 个地点",
-      "compareSub": "并排显示，附带范围",
-      "skip": "跳过引导",
-      "how": "如何读这张地图",
-      "ticked": "已完成"
-    },
-    "startPlace": "从一个地点开始",
     "hover": "光标所在位置",
     "hoverPolar": "纬度 70° 以上不做估算",
     "clickReport": "点击查看报告",
     "medianSoil": "{v} 地图中位数（纬度70°以下的月球）",
     "poleNote": "纬度 {lat}° 以上：不做估算。",
-    "whole": "整个月球",
-    "nextRichest": "下一个最丰富：{name}",
     "nogl": {
       "title": "此浏览器关闭了 3D 地图。",
       "body": "WebGL 已关闭。你仍可查看静态地图、每个地点的报告和数据。",
@@ -173,7 +156,7 @@
       "download": "下载网格数据",
       "downloadSize": "下载网格数据（{size}）"
     },
-    "lowBand": "低于 {v} ppb：以极淡的暗红色显示。只是含量很低，并非缺少数据。",
+    "lowBand": "低于 {v} ppb：以比月面稍暗的灰色显示。只是含量很低，并非缺少数据。",
     "hoverLow": "低于 {v} ppb：只是含量很低，并非缺少数据。",
     "layerNote": {
       "workable10": "由轨道以474米基线测得，看不到巨石和小撞击坑，实际地面更崎岖。仅用于初步筛选，不是着陆点核查。",
@@ -183,7 +166,21 @@
       "regolith": "模型估算：Rajšić等（2026）把67个点的估算值（雷达、地震、撞击坑）推广到整个月球。各处至少2.5米，无法区分地点，因此在远景评分中权重为0。"
     },
     "groundHeading": "着陆与挖掘所需的地面",
-    "fineNote": "放大正面时显示更细的细节（约{m}米）。模型相同，不确定性也相同。"
+    "fineNote": "放大正面时显示更细的细节（约{m}米）。模型相同，不确定性也相同。",
+    "first": {
+      "lead": "查看我们在那里估算的氦-3含量，以及有多确定。也可以从最富集的地点开始："
+    },
+    "span": "{min} 至 {max} {unit}",
+    "p": {
+      "tickIn": "白色刻度：{name}土壤，此处实测 {v} ppb。",
+      "tickNear": "白色刻度：{name}土壤，在 {km} km 外实测 {v} ppb。",
+      "top": "属于月球最富集的前 {p}%。",
+      "richer": "比月球 {p}% 的地方更富集。",
+      "compare": "对比",
+      "nextLead": "下一个最富集的地点：",
+      "next": "{name}，{v} ppb",
+      "back": "返回摘要"
+    }
   },
   "inspect": {
     "here": "所选位置",
@@ -194,13 +191,10 @@
     "terrain": "地形",
     "mare": "暗色平原（月海）",
     "highlands": "明亮高地",
-    "compare": "加入对比",
-    "inCompare": "已加入对比",
     "noData": "此处无数据",
     "range": "{low}至{high}",
     "polarNote": "在极区附近，我们的模型没有样品可供核对。一些科学家认为，这里的低温能保留更多氦-3，但尚无人实测。",
     "landingSite": "着陆点",
-    "percentile": "高于月球 {p}% 的地区",
     "dayNight": "白天 / 夜间",
     "dayNightValue": "{day} / {night}",
     "slope": "坡度",
@@ -223,9 +217,6 @@
     "price": "目前地球上的价格",
     "priceValue": "每升 {low}至{high} 美元（每千克 {lowKg}至{highKg} 百万美元）",
     "perKm2": "每平方千米（整个圆形区域挖至 3 米深）",
-    "avgPlace": "氦-3，此地点的平均值",
-    "atPoint": "此位置的氦-3",
-    "top": "月球前 {p}%",
     "rangeLabel": "中心值 {c} ppb，范围 {low} 至 {high} ppb",
     "howSure": "可信程度",
     "howSureLead": "可信程度：",
@@ -249,9 +240,7 @@
     },
     "and": "{a}和{b}",
     "copyLink": "复制链接",
-    "ofMax": "{n}/{max}",
     "more": "完整报告",
-    "swipe": "打开完整报告和时间线",
     "amounts": "一片区域内的数量",
     "mini": {
       "km2": "每平方千米，表层 3 米",
@@ -290,8 +279,7 @@
       "below": "实测值低于这个范围。范围是地图在这里的估计；样品只是一处土壤，地图也可能出错。"
     },
     "ground": "地面",
-    "placePage": "此地点页面",
-    "fineDetail": "此处地图细节：约{m}米。数值来自{km}千米网格。"
+    "placePage": "此地点页面"
   },
   "compare": {
     "title": "对比地点",
@@ -907,10 +895,9 @@
     "orbit": "轨道测量"
   },
   "range": {
-    "low": "下限",
-    "central": "中心",
-    "high": "上限",
-    "meaning": "在公平的检验中，范围覆盖了{{cov.calN}}个实测着陆点中的{{cov.cal}}个：请把它理解为大约四分之三的把握，而不是确定无疑。"
+    "meaning": "在公平的检验中，范围覆盖了{{cov.calN}}个实测着陆点中的{{cov.cal}}个：请把它理解为大约四分之三的把握，而不是确定无疑。",
+    "lowV": "低 {v}",
+    "highV": "高 {v}"
   },
   "nextStep": "下一步",
   "story": {
@@ -1127,6 +1114,9 @@
     "citeNone": "{work}，模型{model}（版本{version}）。{name}：纬度70°以上，无氦-3估算。DOI：{doi}。{url}（访问于{date}）。",
     "doiPending": "尚未分配",
     "notScored": "不评分，因为两个已发表数值不一致",
-    "pointNote": "与成绩表上的每个地点一样，检验采用地图在着陆点的数值，而不是第一张卡片中显示的面积平均值。"
+    "pointNote": "与成绩表上的每个地点一样，检验采用地图在着陆点的数值，而不是第一张卡片中显示的面积平均值。",
+    "data": "此地点的数据",
+    "scientists": "给研究人员",
+    "mapCaption": "{name}周边的氦-3估算"
   }
 }

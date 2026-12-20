@@ -11,7 +11,7 @@ import type { Ground } from '../ground';
 interface Props {
   t: ClientT; f: Format; point: Point; radiusKm: number; onRadius: (km: number) => void;
   stats: Record<string, Stats | null>; missions: Mission[]; price: { low: number; high: number }; methodHref: string; children?: preact.ComponentChildren;
-  ground: Ground | null; groundLoading: boolean; placeHref: string | null;
+  ground: Ground | null; groundLoading: boolean; onDownload: () => void;
 }
 
 function Slider(p: { label: string; value: number; min: number; max: number; step: number; shown: string; onChange: (v: number) => void }) {
@@ -25,7 +25,7 @@ function Slider(p: { label: string; value: number; min: number; max: number; ste
   );
 }
 
-/** The full report below the summary: amounts over an area, conditions, missions nearby, then the section for professionals. */
+/** The full report of a free point (named places have their own page): amounts over an area, conditions, missions nearby, then the section for professionals. */
 export function ReportMore(p: Props) {
   const { t, f, stats: s } = p;
   const [eff, setEff] = useState<number>(DEFAULTS.efficiency);
@@ -83,7 +83,7 @@ export function ReportMore(p: Props) {
         </>
       )}
       {p.children}
-      <p class="provenance">{p.placeHref && <><a href={p.placeHref}>{t('report.placePage')}</a> · </>}<a href={p.methodHref}>{t('report.method')}</a></p>
+      <p class="provenance"><button type="button" class="link" onClick={p.onDownload}>{t('report.download')}</button> · <a href={p.methodHref}>{t('report.method')}</a></p>
     </div>
   );
 }

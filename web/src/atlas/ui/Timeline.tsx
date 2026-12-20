@@ -4,7 +4,8 @@ import { sampleValue } from '../sure';
 import type { PlaceEvent } from '../timeline';
 import { Kind } from './Kind';
 
-interface Props { t: ClientT; f: Format; events: PlaceEvent[]; model: string; he3: number | null; low: number | null; high: number | null; locale: string }
+/** `h2`: on the place page the list is a section of its own; in the atlas report it sits under the place name (h3). */
+interface Props { t: ClientT; f: Format; events: PlaceEvent[]; model: string; he3: number | null; low: number | null; high: number | null; locale: string; h2?: boolean }
 
 const monthYear = (iso: string, locale: string) => {
   const d = new Date(`${iso}T00:00:00Z`);
@@ -12,10 +13,11 @@ const monthYear = (iso: string, locale: string) => {
 };
 
 /** This place over time: missions and their soil, the orbit map, then our model version. */
-export function Timeline({ t, f, events, model, he3, low, high, locale }: Props) {
+export function Timeline({ t, f, events, model, he3, low, high, locale, h2 }: Props) {
+  const H = h2 ? 'h2' : 'h3';
   return (
     <section class="tl-wrap" aria-labelledby="tl-h">
-      <h3 id="tl-h" class="label-mono">{t('report.tl.title')}</h3>
+      <H id="tl-h" class="label-mono">{t('report.tl.title')}</H>
       <ol class="tl">
         {events.map((e, i) => {
           if (e.kind === 'mission') {
