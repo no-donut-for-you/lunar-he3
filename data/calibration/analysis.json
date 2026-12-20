@@ -1,0 +1,670 @@
+{
+ "a": {
+  "n_samples": 62,
+  "n_sites": 6,
+  "sites": [
+   "Apollo 11",
+   "Apollo 12",
+   "Apollo 14",
+   "Apollo 15",
+   "Apollo 16",
+   "Apollo 17"
+  ],
+  "models": {
+   "M0": {
+    "coef": [
+     1.7044,
+     0.8241
+    ],
+    "olsP": [
+     2.13e-08,
+     2.99e-27
+    ],
+    "inSampleRmse": 1.728,
+    "losoRmse": 2.283,
+    "lastCoefBoot95": [
+     0.5941,
+     1.1969
+    ]
+   },
+   "M1": {
+    "coef": [
+     -1.5946,
+     0.9774,
+     0.048
+    ],
+    "olsP": [
+     0.00817,
+     8.17e-50,
+     2.3e-09
+    ],
+    "inSampleRmse": 1.364,
+    "losoRmse": 2.118,
+    "lastCoefBoot95": [
+     0.0175,
+     0.0879
+    ],
+    "maturitySignificant": false
+   },
+   "M2": {
+    "coef": [
+     1.1988,
+     0.3221,
+     0.0138
+    ],
+    "olsP": [
+     1.42e-10,
+     9.41e-07,
+     5.36e-26
+    ],
+    "inSampleRmse": 1.018,
+    "losoRmse": 1.398,
+    "lastCoefBoot95": [
+     0.0119,
+     0.0362
+    ],
+    "maturitySignificant": true
+   }
+  },
+  "M0_allTiO2": {
+   "n": 62,
+   "coef": [
+    1.7044,
+    0.8241
+   ],
+   "losoRmse": 2.283,
+   "inSampleRmse": 1.728
+  }
+ },
+ "b": {
+  "replicate": {
+   "pooledSd": 1.27,
+   "dof": 52,
+   "groups": 25
+  },
+  "withinSite": {
+   "pooledSd": 1.705,
+   "dof": 205,
+   "groups": 6
+  },
+  "withinSiteResidualM0": {
+   "pooledSd": 1.712,
+   "dof": 55,
+   "groups": 4
+  },
+  "withinCell": {
+   "pooledSd": 1.395,
+   "dof": 199,
+   "groups": 12
+  },
+  "withinCellResidualM0": {
+   "pooledSd": 1.632,
+   "dof": 49,
+   "groups": 9
+  },
+  "perSite": {
+   "Apollo 11": {
+    "n": 3,
+    "mean": 9.75,
+    "sd": 1.956,
+    "min": 8.078,
+    "max": 11.9
+   },
+   "Apollo 12": {
+    "n": 3,
+    "mean": 4.66,
+    "sd": 0.773,
+    "min": 4.05,
+    "max": 5.53
+   },
+   "Apollo 14": {
+    "n": 1,
+    "mean": 3.081,
+    "sd": null,
+    "min": 3.081,
+    "max": 3.081
+   },
+   "Apollo 15": {
+    "n": 20,
+    "mean": 3.108,
+    "sd": 0.78,
+    "min": 1.467,
+    "max": 4.467
+   },
+   "Apollo 16": {
+    "n": 143,
+    "mean": 2.161,
+    "sd": 0.722,
+    "min": 0.378,
+    "max": 4.681
+   },
+   "Apollo 17": {
+    "n": 37,
+    "mean": 4.409,
+    "sd": 3.697,
+    "min": 0.02,
+    "max": 11.505
+   },
+   "Chang'e-5": {
+    "n": 2,
+    "mean": 7.479,
+    "sd": 5.289,
+    "min": 3.739,
+    "max": 11.219
+   },
+   "Chang'e-6": {
+    "n": 1,
+    "mean": 4.448,
+    "sd": null,
+    "min": 4.448,
+    "max": 4.448
+   },
+   "Luna 24": {
+    "n": 5,
+    "mean": 4.418,
+    "sd": 1.566,
+    "min": 2.051,
+    "max": 6.03
+   }
+  }
+ },
+ "d": {
+  "truth": {
+   "Apollo 11": 9.75,
+   "Apollo 12": 4.66,
+   "Apollo 14": 3.081,
+   "Apollo 15": 3.108,
+   "Apollo 16": 2.161,
+   "Apollo 17": 4.409,
+   "Luna 16": 7.9,
+   "Luna 20": 3.1,
+   "Luna 24": 4.418
+  },
+  "truthSource": {
+   "Apollo 11": "3 samples",
+   "Apollo 12": "3 samples",
+   "Apollo 14": "1 samples",
+   "Apollo 15": "20 samples",
+   "Apollo 16": "143 samples",
+   "Apollo 17": "37 samples",
+   "Luna 16": "Slyuta 2007 (no per-sample data)",
+   "Luna 20": "Slyuta 2007 (no per-sample data)",
+   "Luna 24": "5 samples"
+  },
+  "slyuta": {
+   "Apollo 11": 15.1,
+   "Apollo 12": 7.1,
+   "Apollo 14": 5.7,
+   "Apollo 15": 4.4,
+   "Apollo 16": 1.4,
+   "Apollo 17": 8.0,
+   "Luna 16": 7.9,
+   "Luna 20": 3.1,
+   "Luna 24": 3.4
+  },
+  "truthStationWeighted_exploratory": {
+   "Apollo 11": 9.75,
+   "Apollo 12": 4.66,
+   "Apollo 14": 3.081,
+   "Apollo 15": 2.659,
+   "Apollo 16": 1.845,
+   "Apollo 17": 6.447,
+   "Luna 24": 4.418
+  },
+  "tio2MapAtLm": {
+   "Apollo 11": 7.69,
+   "Apollo 12": 2.21,
+   "Apollo 14": 3.46,
+   "Apollo 15": 2.02,
+   "Apollo 16": 0.64,
+   "Apollo 17": 6.31,
+   "Luna 16": 6.3,
+   "Luna 20": 1.97,
+   "Luna 24": 3.44,
+   "Chang'e-5": 6.79,
+   "Chang'e-6": 6.11
+  },
+  "tio2SampleSiteMean": {
+   "Apollo 11": 7.44,
+   "Apollo 12": 3.06,
+   "Apollo 14": 1.77,
+   "Apollo 15": 1.49,
+   "Apollo 16": 0.55,
+   "Apollo 17": 5.05,
+   "Luna 24": 1.14,
+   "Luna 16": 3.4,
+   "Luna 20": 0.55,
+   "Chang'e-5": 5.0,
+   "Chang'e-6": 2.7
+  },
+  "m0All": [
+   1.7044,
+   0.8241
+  ],
+  "biasCorrection": [
+   -0.4435,
+   1.0294
+  ],
+  "nStationsBias": 49,
+  "candidates": {
+   "D0": {
+    "losoRmse": 2.489,
+    "medianAbsPct": 27.6,
+    "meanAbsPct": 41.6,
+    "halfWidth2of3": 1.94,
+    "halfWidth9of10": 3.37,
+    "residuals": {
+     "Apollo 11": -0.46,
+     "Apollo 12": -1.29,
+     "Apollo 14": 2.7,
+     "Apollo 15": 0.45,
+     "Apollo 16": -0.26,
+     "Apollo 17": 6.06,
+     "Luna 16": 2.56,
+     "Luna 20": 0.66,
+     "Luna 24": 1.63
+    },
+    "ce6": {
+     "pred": 9.57,
+     "measured": 4.45
+    },
+    "ce5": {
+     "pred": 10.54,
+     "insideSpan": true
+    },
+    "losoRmseVsSlyuta": 2.763
+   },
+   "D1": {
+    "losoRmse": 1.695,
+    "medianAbsPct": 16.0,
+    "meanAbsPct": 24.8,
+    "halfWidth2of3": 1.55,
+    "halfWidth9of10": 2.91,
+    "residuals": {
+     "Apollo 11": -2.79,
+     "Apollo 12": -1.57,
+     "Apollo 14": 1.54,
+     "Apollo 15": 0.08,
+     "Apollo 16": -0.29,
+     "Apollo 17": 3.4,
+     "Luna 16": -1.26,
+     "Luna 20": 0.04,
+     "Luna 24": 0.02
+    },
+    "ce6": {
+     "pred": 6.79,
+     "measured": 4.45
+    },
+    "ce5": {
+     "pred": 7.39,
+     "insideSpan": true
+    }
+   },
+   "D2": {
+    "losoRmse": 1.32,
+    "medianAbsPct": 22.3,
+    "meanAbsPct": 21.4,
+    "halfWidth2of3": 1.4,
+    "halfWidth9of10": 2.2,
+    "residuals": {
+     "Apollo 11": -2.17,
+     "Apollo 12": -1.63,
+     "Apollo 14": 1.28,
+     "Apollo 15": -0.03,
+     "Apollo 16": 0.49,
+     "Apollo 17": 2.3,
+     "Luna 16": -1.07,
+     "Luna 20": -0.07,
+     "Luna 24": -0.13
+    },
+    "ce6": {
+     "pred": 6.53,
+     "measured": 4.45
+    },
+    "ce5": {
+     "pred": 7.1,
+     "insideSpan": true
+    }
+   },
+   "D2oracle": {
+    "losoRmse": 1.78,
+    "medianAbsPct": 30.4,
+    "meanAbsPct": 28.6,
+    "halfWidth2of3": 1.91,
+    "halfWidth9of10": 2.8,
+    "residuals": {
+     "Apollo 11": -2.19,
+     "Apollo 12": -0.46,
+     "Apollo 14": 0.08,
+     "Apollo 15": -0.17,
+     "Apollo 16": 0.93,
+     "Apollo 17": 2.66,
+     "Luna 16": -3.39,
+     "Luna 20": -0.94,
+     "Luna 24": -1.77
+    },
+    "ce6": {
+     "pred": 3.93,
+     "measured": 4.45
+    },
+    "ce5": {
+     "pred": 5.82,
+     "insideSpan": true
+    }
+   },
+   "D3": {
+    "losoRmse": 2.842,
+    "medianAbsPct": 21.6,
+    "meanAbsPct": 27.2,
+    "halfWidth2of3": 1.14,
+    "halfWidth9of10": 3.02,
+    "residuals": {
+     "Apollo 11": 8.1,
+     "Apollo 12": -1.74,
+     "Apollo 14": 1.52,
+     "Apollo 15": -0.21,
+     "Apollo 16": -0.7,
+     "Apollo 17": 0.95,
+     "Luna 16": 0.45,
+     "Luna 20": -0.16,
+     "Luna 24": -0.15
+    },
+    "ce6": {
+     "pred": 8.0,
+     "measured": 4.45
+    },
+    "ce5": {
+     "pred": 7.61,
+     "insideSpan": true
+    }
+   }
+  },
+  "isfeoFromOmat": {
+   "coef": [
+    135.59,
+    -534.73
+   ],
+   "omatAtLm": {
+    "Apollo 11": 0.0794,
+    "Apollo 12": 0.159,
+    "Apollo 14": 0.1551,
+    "Apollo 15": 0.1576,
+    "Apollo 16": 0.1398,
+    "Apollo 17": 0.1525,
+    "Luna 16": 0.1414,
+    "Luna 20": 0.1505,
+    "Luna 24": 0.1644,
+    "Chang'e-5": 0.1644,
+    "Chang'e-6": 0.1394
+   }
+  },
+  "tio2Error": {
+   "rawRmse": 1.536,
+   "rawMean": 1.065,
+   "correctedLosoRmse": 1.407,
+   "ce6Corrected": 5.85,
+   "ce5Corrected": 6.55
+  },
+  "budget": {
+   "oracleSiteRmse": 1.78,
+   "slope": 0.824,
+   "projectedRmseBySigmaT": {
+    "1.54": 2.19,
+    "1.407": 2.12,
+    "1.0": 1.96,
+    "0.7": 1.87,
+    "0.5": 1.83,
+    "0.3": 1.8,
+    "0.0": 1.78
+   }
+  }
+ },
+ "sensitivity": {
+  "surfaceOnly": {
+   "a": {
+    "M0": {
+     "coef": [
+      1.7044,
+      0.8241
+     ],
+     "losoRmse": 2.283,
+     "lastCoefBoot95": [
+      0.5905,
+      1.1983
+     ]
+    },
+    "M1": {
+     "coef": [
+      -1.5946,
+      0.9774,
+      0.048
+     ],
+     "losoRmse": 2.118,
+     "lastCoefBoot95": [
+      0.0175,
+      0.0882
+     ]
+    },
+    "M2": {
+     "coef": [
+      1.1988,
+      0.3221,
+      0.0138
+     ],
+     "losoRmse": 1.398,
+     "lastCoefBoot95": [
+      0.0118,
+      0.0415
+     ]
+    }
+   },
+   "d": {
+    "D0": 2.151,
+    "D1": 1.201,
+    "D2": 1.156,
+    "D2oracle": 1.502,
+    "D3": 2.845
+   }
+  },
+  "noImputed": {
+   "a": {
+    "M0": {
+     "coef": [
+      1.7044,
+      0.8241
+     ],
+     "losoRmse": 2.283,
+     "lastCoefBoot95": [
+      0.5854,
+      1.1983
+     ]
+    },
+    "M1": {
+     "coef": [
+      -1.5946,
+      0.9774,
+      0.048
+     ],
+     "losoRmse": 2.118,
+     "lastCoefBoot95": [
+      0.0176,
+      0.0882
+     ]
+    },
+    "M2": {
+     "coef": [
+      1.1988,
+      0.3221,
+      0.0138
+     ],
+     "losoRmse": 1.398,
+     "lastCoefBoot95": [
+      0.0118,
+      0.0343
+     ]
+    }
+   },
+   "d": {
+    "D0": 2.489,
+    "D1": 1.695,
+    "D2": 1.32,
+    "D2oracle": 1.78,
+    "D3": 2.842
+   }
+  },
+  "withChemProxies": {
+   "a": {
+    "M0": {
+     "coef": [
+      1.896,
+      0.8013
+     ],
+     "losoRmse": 2.375,
+     "lastCoefBoot95": [
+      0.5433,
+      1.3965
+     ]
+    },
+    "M1": {
+     "coef": [
+      -0.0455,
+      0.8818,
+      0.0301
+     ],
+     "losoRmse": 2.599,
+     "lastCoefBoot95": [
+      -0.0293,
+      0.0855
+     ]
+    },
+    "M2": {
+     "coef": [
+      1.494,
+      0.3235,
+      0.0129
+     ],
+     "losoRmse": 2.778,
+     "lastCoefBoot95": [
+      -0.0168,
+      0.0285
+     ]
+    }
+   },
+   "d": {
+    "D0": 2.489,
+    "D1": 1.695,
+    "D2": 1.362,
+    "D2oracle": 1.795,
+    "D3": 2.739
+   }
+  },
+  "noPyroclastic_exploratory": {
+   "a": {
+    "M0": {
+     "coef": [
+      1.5675,
+      0.9287
+     ],
+     "losoRmse": 1.725,
+     "lastCoefBoot95": [
+      0.7277,
+      1.1976
+     ]
+    },
+    "M1": {
+     "coef": [
+      -1.0366,
+      1.0318,
+      0.0382
+     ],
+     "losoRmse": 1.566,
+     "lastCoefBoot95": [
+      0.0175,
+      0.068
+     ]
+    },
+    "M2": {
+     "coef": [
+      1.2236,
+      0.4753,
+      0.0111
+     ],
+     "losoRmse": 1.393,
+     "lastCoefBoot95": [
+      0.0096,
+      0.0343
+     ]
+    }
+   },
+   "d": {
+    "D0": 1.978,
+    "D1": 1.079,
+    "D2": 0.898,
+    "D2oracle": 1.386,
+    "D3": 2.357
+   }
+  },
+  "surfaceNoPyroclastic_exploratory": {
+   "a": {
+    "M0": {
+     "coef": [
+      1.5675,
+      0.9287
+     ],
+     "losoRmse": 1.725,
+     "lastCoefBoot95": [
+      0.7324,
+      1.1969
+     ]
+    },
+    "M1": {
+     "coef": [
+      -1.0366,
+      1.0318,
+      0.0382
+     ],
+     "losoRmse": 1.566,
+     "lastCoefBoot95": [
+      0.0175,
+      0.0681
+     ]
+    },
+    "M2": {
+     "coef": [
+      1.2236,
+      0.4753,
+      0.0111
+     ],
+     "losoRmse": 1.393,
+     "lastCoefBoot95": [
+      0.0096,
+      0.0336
+     ]
+    }
+   },
+   "d": {
+    "D0": 2.102,
+    "D1": 1.152,
+    "D2": 0.987,
+    "D2oracle": 1.298,
+    "D3": 2.37
+   }
+  }
+ },
+ "counts": {
+  "bulkSamples": 215,
+  "sites": [
+   "Apollo 11",
+   "Apollo 12",
+   "Apollo 14",
+   "Apollo 15",
+   "Apollo 16",
+   "Apollo 17",
+   "Chang'e-5",
+   "Chang'e-6",
+   "Luna 24"
+  ],
+  "withTiO2": 62,
+  "withTiO2AndIsFeO": 62
+ }
+}

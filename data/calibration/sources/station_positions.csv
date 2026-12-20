@@ -1,0 +1,63 @@
+site,station,lat,lon,uncertainty_km,position_source
+Apollo 11,LM,0.67416,23.47314,0.05,"LROC landing coordinates (pipeline/calibrate.py SITES; Wagner et al. 2017, LROC 2016 coordinates of human features, https://www.lroc.asu.edu/data/support/downloads/2016_LROC_Coordinates_of_Human_Features.pdf)"
+Apollo 12,LM,-3.01239,-23.42157,0.05,LROC landing coordinates (as Apollo 11)
+Apollo 12,Sharp,-3.02,-23.43,0.3,"IAU Gazetteer of Planetary Nomenclature, feature centre (USGS MOON_nomenclature_center_pts, https://planetarynames.wr.usgs.gov/shapefiles/MOON_nomenclature_center_pts.zip); 2-decimal precision"
+Apollo 12,Head,-3.01,-23.43,0.3,IAU Gazetteer feature centre (as Sharp)
+Apollo 12,Bench,-3.02,-23.43,0.3,IAU Gazetteer feature centre (as Sharp)
+Apollo 12,Halo,-3.02,-23.42,0.3,IAU Gazetteer feature centre (as Sharp)
+Apollo 12,Surveyor,-3.02,-23.42,0.3,IAU Gazetteer feature centre (as Sharp)
+Apollo 14,LM,-3.64530,-17.47136,0.05,LROC landing coordinates (as Apollo 11)
+Apollo 14,Station G,-3.648,-17.466,0.3,"North Triplet / Triplet crater, IAU Gazetteer (-3.65, -17.47); station 30 m NE of North Triplet"
+Apollo 14,Station C,-3.627,-17.438,0.3,"Cone crater rim; IAU Gazetteer Cone centre -3.6248, -17.4336 (diameter 0.33 km), station placed on the SW rim"
+Apollo 15,LM,26.13222,3.63386,0.05,LROC landing coordinates (as Apollo 11)
+Apollo 15,Station 8,26.13406,3.62991,0.05,"ALSEP central station, LROC 2016 coordinates of human features"
+Apollo 15,Station 1,26.03,3.60,1.0,"Elbow crater, IAU Gazetteer centre 26.0296, 3.5991; station on its rim; approximate"
+Apollo 15,Station 2,26.00,3.57,1.0,"lower slope of St. George crater (IAU Gazetteer centre 25.9633, 3.538, diameter 2.4 km), NE flank; approximate"
+Apollo 15,Station 3,26.07,3.62,1.0,"near Rhysling crater (IAU Gazetteer 26.0728, 3.6233); approximate"
+Apollo 15,Station 4,26.04,3.66,1.0,"Dune crater, IAU Gazetteer 26.0368, 3.6624; approximate"
+Apollo 15,Station 6,25.99,3.67,1.0,"Apennine Front near Spur crater (IAU Gazetteer Spur 25.9819, 3.6668); approximate"
+Apollo 15,Station 6A,25.98,3.68,1.0,"Apennine Front upslope of Station 6; approximate"
+Apollo 15,Station 7,25.982,3.667,0.5,"Spur crater, IAU Gazetteer centre"
+Apollo 15,Station 9,26.08,3.58,1.5,"Scarp crater area on the rille-side mare west of the LM; approximate"
+Apollo 15,Station 9A,26.08,3.56,1.5,"Hadley Rille rim west of the LM; approximate"
+Apollo 15,Station 10,26.09,3.57,1.5,"Hadley Rille rim NW of Station 9A; approximate"
+Apollo 16,LM,-8.97341,15.50019,0.05,LROC landing coordinates (as Apollo 11)
+Apollo 16,Station 10,-8.9759,15.4986,0.05,"ALSEP central station, LROC 2016 coordinates of human features"
+Apollo 16,Station 1,-8.9764,15.4521,0.3,"Plum crater, IAU Gazetteer centre"
+Apollo 16,Station 2,-8.985,15.462,0.5,"Buster crater area next to Spook (IAU Gazetteer Spook -8.9816, 15.4774); approximate"
+Apollo 16,Station 4,-9.100,15.516,0.7,"Cinco craters on Stone Mountain, IAU Gazetteer Cinco -9.10, 15.5164"
+Apollo 16,Station 5,-9.090,15.512,1.0,"lower slope of Stone Mountain below Cinco; approximate"
+Apollo 16,Station 6,-9.070,15.508,1.0,"Stone Mountain foot, below Station 5; approximate"
+Apollo 16,Station 8,-9.045,15.455,1.0,"South Ray ray on Cayley plains near Wreck / Trap craters (IAU Gazetteer Wreck -9.0673, 15.4573); approximate"
+Apollo 16,Station 9,-9.020,15.475,1.0,"Cayley plains between Station 8 and the LM; approximate"
+Apollo 16,Station 11,-8.823,15.484,0.5,"North Ray crater south rim (IAU Gazetteer centre -8.8151, 15.4843, diameter 0.95 km)"
+Apollo 16,Station 13,-8.835,15.500,0.7,"Shadow Rock, about 0.5 km SE of the North Ray rim; approximate"
+Apollo 17,LM,20.19091,30.77168,0.01,"Haase et al. 2019, Earth Space Sci. 6, doi:10.1029/2018EA000408, Table 3 (opened https://elib.dlr.de/131963/1/Haase_et_al-2019-Earth_and_Space_Science.pdf)"
+Apollo 17,Station 1,20.15690,30.78653,0.05,"Haase et al. 2019 Table 5, LRV position"
+Apollo 17,Station 1A,20.15690,30.78653,0.2,"Station 1A = Station 1 area (Haase et al. 2019 Table 5)"
+Apollo 17,Station 2,20.09916,30.53033,0.05,"Haase et al. 2019 Table 6, LRV position"
+Apollo 17,Station 2A,20.12,30.55,1.0,"between Station 2 and Nansen / Lara, approximate"
+Apollo 17,Station 3,20.17402,30.56556,0.05,"Haase et al. 2019 Table 7, LRV position"
+Apollo 17,Station 4,20.21532,30.62427,0.05,"Haase et al. 2019 Table 8, LRV position (Shorty crater)"
+Apollo 17,Station 5,20.18572,30.72611,0.05,"Haase et al. 2019 Table 9, LRV position (Camelot crater)"
+Apollo 17,Station 6,20.28993,30.79997,0.05,"Haase et al. 2019 Table 10, LRV position"
+Apollo 17,Station 7,20.29104,30.81714,0.05,"Haase et al. 2019 Table 11, LRV position"
+Apollo 17,Station 8,20.27663,30.87753,0.05,"Haase et al. 2019 Table 12, LRV position"
+Apollo 17,Station 9,20.23141,30.83264,0.05,"Haase et al. 2019 Table 13, LRV position (Van Serg crater)"
+Apollo 17,LRV-1,20.17,30.78,1.0,"EVA 1 route LM to Station 1; approximate"
+Apollo 17,LRV-2,20.16,30.74,1.5,"EVA 2 route LM to Station 2; approximate"
+Apollo 17,LRV-3,20.15,30.70,1.5,"EVA 2 route LM to Station 2; approximate"
+Apollo 17,LRV-4,20.13,30.66,1.5,"EVA 2 route LM to Station 2; approximate"
+Apollo 17,LRV-5,20.12,30.60,1.5,"EVA 2 route LM to Station 2, light mantle; approximate"
+Apollo 17,LRV-6,20.17,30.60,1.5,"EVA 2 light mantle, Station 3 to 4; approximate"
+Apollo 17,LRV-7,20.20,30.66,1.5,"EVA 2 route Station 4 to 5; approximate"
+Apollo 17,LRV-8,20.19,30.70,1.5,"EVA 2 route Station 4 to 5; approximate"
+Apollo 17,LRV-9,20.23,30.80,1.5,"EVA 3 route LM to Station 6; approximate"
+Apollo 17,LRV-10,20.27,30.85,1.5,"EVA 3 route Station 7 to 8; approximate"
+Apollo 17,LRV-11,20.25,30.85,1.5,"EVA 3 route Station 8 to 9; approximate"
+Apollo 17,LRV-12,20.21,30.80,1.5,"EVA 3 route Station 9 to LM; approximate"
+Luna 16,lander,-0.513,56.364,0.1,LROC landing coordinates (pipeline/calibrate.py SITES)
+Luna 20,lander,3.787,56.625,0.1,LROC landing coordinates (pipeline/calibrate.py SITES)
+Luna 24,lander,12.714,62.213,0.1,LROC landing coordinates (pipeline/calibrate.py SITES)
+Chang'e-5,lander,43.06,-51.92,0.1,"pipeline/calibrate.py INDEPENDENT (Li J. et al. 2023)"
+Chang'e-6,lander,-41.6,-153.98,0.1,"pipeline/calibrate.py INDEPENDENT (Zhang X.-H. et al. 2026)"

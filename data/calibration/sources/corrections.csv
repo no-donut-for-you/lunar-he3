@@ -1,0 +1,7 @@
+he_source_file,bibcode_or_doi,page_contains,notes_contains,sample_id,field,new_value,reason
+he_apollo17.csv,1978LPSC....9.1981B,p.1984,,,he4_unit,1e-4 cm3 STP/g,"continuation header prints x1e-2 (4He) and x1e-6 (3He); read literally 4He/3He would be about 24,000 and 4He up to 0.5 cm3/g; p.1983 header (x1e-4, x1e-7) adopted; flagged unit_corrected"
+he_apollo17.csv,1978LPSC....9.1981B,p.1984,,,he3_unit,1e-7 cm3 STP/g,as above
+he_apollo15_16.csv,1978LPSC....9.1885H,p.1894,,,material,secondary,"'other laboratories' sub-table of Heymann et al. 1978: values from Bogard and Nyquist 1973 / Bogard et al. 1973 quoted without unit; kept for reference, excluded from analysis"
+he_luna_change.csv,10.1038/s41561-026-02042-w,,aliquot TF,,he4_unit,1e-6 cm3 STP/g,"header prints 1e-6 ccSTP without /g; only a per-gram reading is possible for 0.28 mg aliquots and it reproduces the paper's mean 4He (7.9 +/- 2.4)e-2 cm3/g"
+he_luna_change.csv,10.1038/s41561-026-02042-w,,aliquot SH1,,he4_value,0.10690,"SH1 total is an absolute amount: 93.536e-6 cm3 STP / 0.875 mg = 0.1069 cm3 STP/g (derived); the paper's 4He range 4.8 to 10.7e-2 includes it"
+he_luna_change.csv,10.1038/s41561-026-02042-w,,aliquot SH1,,he4_unit,cm3 STP/g,as above
