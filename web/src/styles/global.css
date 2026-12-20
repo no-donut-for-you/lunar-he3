@@ -111,6 +111,8 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 
 /* layout */
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+/* Market and Learn widen to the story container on wide screens; the Atlas keeps its panels as they are. */
+@media (min-width: 1800px) { .wrap.wide { max-width: 2000px; padding-inline: 80px; } }
 .prose { max-width: 68ch; font-size: var(--fs-body); }
 .prose h2 { margin-top: 2em; }
 .prose table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 1.25em 0; }

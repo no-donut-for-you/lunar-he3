@@ -18,7 +18,7 @@ const notes = doc?.rendered?.html ?? '';
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a.trim() } })) };
 ---
 <Base locale={locale} title={title} description={t('learn.faqLead')}>
-  <div class="wrap">
+  <div class="wrap wide">
     <LearnHead locale={locale} t={t} title={title} crumb={t('learn.cards.faqTitle')} lead={t('learn.faqLead')} />
     <div class="faq">
       {qs.map((q) => {

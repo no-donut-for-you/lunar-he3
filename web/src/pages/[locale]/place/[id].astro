@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import { ext } from '@/lib/external';
 import CiteBox from '@/components/learn/CiteBox.astro';
 import NumberKind from '@/components/ui/NumberKind.astro';
 import RangeBar from '@/components/ui/RangeBar.astro';
@@ -118,7 +119,7 @@ const max = Math.max(1, he3?.high ?? 0, ...measured) * 1.08;
       <h2 id="src-h">{t('place.sourcesTitle')}</h2>
       <ul class="srcs">
         <li><a href={`${href(locale, 'learn/method')}#data`}>{t('place.sourceModel', { model: d.model })}</a></li>
-        {d.sampleSources.map((s) => <li>{t('place.sourceSample')}: <a href={s.url} rel="noopener">{s.label}</a></li>)}
+        {d.sampleSources.map((s) => <li>{t('place.sourceSample')}: <a href={s.url} {...ext(s.url)}>{s.label}</a></li>)}
         {d.credits.map((s) => <li>{s.title}. {s.citation}</li>)}
       </ul>
     </section>

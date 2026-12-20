@@ -43,7 +43,7 @@ const split = (body: string) => { const at = body.indexOf('</table>'); return at
       document.documentElement.dataset.methodMode = m;
     })();
   </script>
-  <div class="wrap">
+  <div class="wrap wide">
     <LearnHead locale={locale} t={t} title={title} crumb={t('learn.method')} chip={t('method.model', { model })} meta={t('method.updated', { date: localDate(doc?.data.updated ?? '', locale) })} />
     <div class="method-layout">
       <MethodIndex t={t} sections={sections} />

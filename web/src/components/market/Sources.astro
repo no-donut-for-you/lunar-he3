@@ -1,5 +1,6 @@
 ---
 import type { T } from '@/i18n/t';
+import { ext } from '@/lib/external';
 import SectionHead from './SectionHead.astro';
 import MarketExport from './MarketExport.astro';
 interface Src { id: string; title: string; publisher: string; url: string; date: string | null; accessed?: string }
@@ -12,7 +13,7 @@ const { t, items, date } = Astro.props;
   <ol class="sources">
     {items.map((s) => (
       <li id={`src-${s.id}`}>
-        <a href={s.url} rel="noopener nofollow">{s.title}</a>
+        <a href={s.url} {...ext(s.url, 'nofollow')}>{s.title}</a>
         <span>{s.publisher}{s.date ? `, ${date(s.date)}` : s.accessed ? `, ${t('market.accessed', { date: date(s.accessed) })}` : ''}</span>
       </li>
     ))}

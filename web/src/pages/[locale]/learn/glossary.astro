@@ -20,7 +20,7 @@ const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const science = (s?: string) => (s && !s.includes('TODO') ? s : '');
 ---
 <Base locale={locale} title={doc?.data.title ?? t('learn.glossary')} description={t('learn.glossaryLead')}>
-  <div class="wrap">
+  <div class="wrap wide">
     <LearnHead locale={locale} t={t} title={doc?.data.title ?? t('learn.glossary')} lead={t('learn.glossaryLead')} />
     {alphabetic && (
       <nav class="az" aria-label={t('learn.az')}>

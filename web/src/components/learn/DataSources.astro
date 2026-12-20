@@ -1,5 +1,6 @@
 ---
 import type { T } from '@/i18n/t';
+import { ext } from '@/lib/external';
 import { manifest, type Source } from '@/story/legends';
 interface Props { t: T }
 const { t } = Astro.props;
@@ -32,7 +33,7 @@ const doi = (c = '') => c.match(/doi:\s*(\S+)/i)?.[1]?.replace(/[.,;]$/, '');
           <div><dt>{t('learn.data.provider')}</dt><dd>{r.credit}</dd></div>
           <div><dt>{t('learn.data.resolution')}</dt><dd>{r.resolution}</dd></div>
           <div><dt>{t('learn.data.license')}</dt><dd>{r.licence}</dd></div>
-          <div><dt>{t('learn.data.reference')}</dt><dd>{doi(r.citation) ? <a href={`https://doi.org/${doi(r.citation)}`} rel="noopener">{r.citation}</a> : r.citation}</dd></div>
+          <div><dt>{t('learn.data.reference')}</dt><dd>{doi(r.citation) ? <a href={`https://doi.org/${doi(r.citation)}`} {...ext(`https://doi.org/${doi(r.citation)}`)}>{r.citation}</a> : r.citation}</dd></div>
         </dl>
       </li>
     ))}

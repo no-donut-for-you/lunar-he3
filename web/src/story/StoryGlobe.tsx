@@ -13,6 +13,7 @@ const MIX: Record<string, number> = { he3: 0.92, tio2: 0.72, illumination: 0.85 
 /** Sticky globe that follows the chapter in view (event "story:chapter" from progress.ts), with a legend for overlays. */
 export default function StoryGlobe({ views, images, label, legends }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const [layer, setLayer] = useState('basemap');
   const [ready, setReady] = useState(false);
 
@@ -79,17 +80,45 @@ export default function StoryGlobe({ views, images, label, legends }: Props) {
       render(); setReady(true); activate(Number(document.getElementById('story')?.dataset.active ?? 0));
     });
     document.addEventListener('story:chapter', onChapter);
-    const ro = new ResizeObserver(() => { globe.resize(); render(); });
+    const ro = new ResizeObserver(() => { globe.resize(); render(); if (box.current) placeLegend(box.current, c); });
     ro.observe(c);
+    // The legend is observed too: its height changes with the layer, and so does the offset that clears the disc.
+    const lg = box.current?.querySelector('.sg-legend');
+    if (box.current) ro.observe(box.current);
+    if (lg) ro.observe(lg);
     return () => { alive = false; document.removeEventListener('story:chapter', onChapter); ro.disconnect(); cancelAnimationFrame(anim); };
   }
 
   return (
-    <div class="sg">
+    <div class="sg" ref={box}>
       <div class="sg-stage">
         <canvas ref={canvas} class={`story-globe${ready ? ' ready' : ''}`} role="img" aria-label={label} />
         <Legend spec={legends[layer]} />
       </div>
     </div>
   );
+}
+
+/** Disc radius as a share of half the canvas, with room for the largest zoom and the limb glow. */
+const DISC = 0.94 * 1.03;
+const GAP = 16;
+
+/**
+ * Puts the legend beside the disc when the free corner allows it, never on it: "side" offsets it past the stage edge
+ * by the least amount that clears the disc, within the free space of the column plus the grid gap; otherwise "below".
+ */
+function placeLegend(sg: HTMLElement, c: HTMLCanvasElement) {
+  const legend = sg.querySelector<HTMLElement>('.sg-legend');
+  if (!legend) return;
+  const s = c.clientWidth, w = legend.offsetWidth, h = legend.offsetHeight;
+  if (!s || !w) return;
+  const half = s / 2, r = half * DISC + GAP;
+  const dy = half - h;
+  const reach = dy >= r ? 0 : Math.sqrt(r * r - dy * dy);
+  const shift = Math.max(0, w - half + reach);
+  const story = sg.closest<HTMLElement>('.story');
+  const gap = story ? parseFloat(getComputedStyle(story).columnGap) || 0 : 0;
+  const room = sg.clientWidth - s + gap - GAP;
+  if (shift <= room) { sg.dataset.legend = 'side'; sg.style.setProperty('--lg-x', `${Math.round(shift)}px`); }
+  else { sg.dataset.legend = 'below'; sg.style.removeProperty('--lg-x'); }
 }

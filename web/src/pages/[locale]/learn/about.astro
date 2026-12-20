@@ -8,6 +8,7 @@ import { pageCitation } from '@/components/learn/cite';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { translator } from '@/i18n/t';
 import { href } from '@/i18n/paths';
+import { ext } from '@/lib/external';
 import credits from '@/data/credits.json';
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
@@ -16,7 +17,7 @@ const cite = pageCitation(t, locale, '');
 const data = href(locale, 'learn/data');
 ---
 <Base locale={locale} title={t('about.title')} description={t('learn.aboutLead')}>
-  <div class="wrap">
+  <div class="wrap wide">
     <LearnHead locale={locale} t={t} title={t('about.title')} crumb={t('learn.cards.aboutTitle')} lead={t('about.what')} />
     <div class="about prose">
       <p>{t('about.why')}</p>
@@ -27,7 +28,7 @@ const data = href(locale, 'learn/data');
       <section class="block card">
         <h2>{t('about.credits')}</h2>
         <p class="muted">{t('about.creditsLead')}</p>
-        <ul class="credits">{credits.map((c) => <li><a href={c.url} rel="noopener">{c.name}</a><span>{c.org}</span></li>)}</ul>
+        <ul class="credits">{credits.map((c) => <li><a href={c.url} {...ext(c.url)}>{c.name}</a><span>{c.org}</span></li>)}</ul>
       </section>
       <section class="block card">
         <h2>{t('about.license')}</h2>

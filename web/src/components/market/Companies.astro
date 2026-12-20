@@ -3,6 +3,7 @@ import Cite from '@/components/Cite.astro';
 import Confidence from '@/components/Confidence.astro';
 import SectionHead from './SectionHead.astro';
 import type { T } from '@/i18n/t';
+import { ext } from '@/lib/external';
 /** Companies and labs in a 4-column grid with role chips. The role filter needs JS; without it every card stays visible. */
 interface Co { id: string; name: string; country: string; role: string; roles: string[]; url?: string | null; note?: string; confidence?: string; sources?: string[] }
 interface Props { t: T; items: Co[]; cite: (ids?: string[]) => Array<{ id: string; n: number }> }
@@ -22,7 +23,7 @@ const roles = ORDER.filter((r) => items.some((c) => c.roles.includes(r)));
     {items.map((c) => (
       <li class="card co" data-roles={c.roles.join(' ')}>
         <div class="head">
-          <h3>{c.url ? <a href={c.url} rel="noopener nofollow">{c.name}<span class="sr-only"> ({t('market.external')})</span></a> : c.name}</h3>
+          <h3>{c.url ? <a href={c.url} {...ext(c.url, 'nofollow')}>{c.name}<span class="sr-only"> ({t('market.external')})</span></a> : c.name}</h3>
           <span class="roles">{c.roles.map((r) => <span class="role label-mono">{t(`market.role.${r}`)}</span>)}</span>
         </div>
         <p class="country">{c.country}</p>

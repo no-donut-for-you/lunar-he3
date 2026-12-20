@@ -1,4 +1,5 @@
 import type { ClientT } from '@/i18n/client';
+import { ext } from '@/lib/external';
 import { RangeBar } from '@/components/ui/RangeBar';
 import type { Format } from '../format';
 import { POSTER_SIZES, posterXY } from '../poster';
@@ -20,7 +21,7 @@ export function NoGL({ t, f, places, gridsHref, gridsSize, legend, onPick, place
       <div class="nogl-map">
         <div class="nogl-banner" role="status">
           <p><strong>{t('atlas.nogl.title')}</strong> {t('atlas.nogl.body')}</p>
-          <a href="https://get.webgl.org/" target="_blank" rel="noopener">{t('atlas.nogl.how')}</a>
+          <a href="https://get.webgl.org/" {...ext('https://get.webgl.org/')}>{t('atlas.nogl.how')}</a>
         </div>
         <figure class="still">
           <div class="still-disc">

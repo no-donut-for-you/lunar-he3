@@ -1,9 +1,8 @@
 /* Home story layout: hero (chapter 0) and chapters on the left, one sticky globe on the right.
    Desktop: rail | chapter | globe. Tablet: chapter | globe. Phone: one column, the globe in the hero only. */
 .story { max-width: 1440px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); display: grid; grid-template-columns: 240px minmax(0, 1fr) minmax(0, 0.8fr); column-gap: clamp(24px, 3.5vw, 56px); }
-/* The globe bleeds past the story column; the window edge cuts it, never the 1440px column. */
+/* Below 1800px the globe bleeds past the story column; the window edge cuts it, never the 1440px column. */
 body:has(.story) { overflow-x: clip; }
-@media (min-width: 1800px) { .story { max-width: 1680px; grid-template-columns: 260px minmax(0, 1fr) minmax(0, 0.9fr); } }
 .story .globe-col { grid-column: 3; grid-row: 1 / span 3; position: sticky; top: var(--header-h); height: calc(100dvh - var(--header-h)); display: grid; align-items: center; justify-items: start; align-self: start; }
 .story .hero { grid-column: 1 / 3; grid-row: 1; }
 .story .hero-foot { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 1; background: var(--bg); box-shadow: 0 0 0 50vw var(--bg); clip-path: inset(0 -50vw); }
@@ -15,7 +14,9 @@ body:has(.story) { overflow-x: clip; }
 .sg-stage { position: relative; width: min(max(100%, 46vw), calc(86dvh - var(--header-h)), 900px); }
 .story-globe { width: 100%; aspect-ratio: 1; display: block; opacity: 0; transition: opacity 900ms var(--ease-out); }
 .story-globe.ready { opacity: 1; }
-.sg-legend { width: 240px; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-1); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); opacity: 0; transform: translateY(6px); transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); position: absolute; bottom: 2%; inset-inline-start: 0; }
+.sg-legend { width: 240px; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-1); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); opacity: 0; transform: translateY(6px); transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); margin-top: var(--s-3); }
+/* StoryGlobe measures the free corner: "side" sits beside the disc (offset --lg-x past the stage edge), otherwise the legend sits under the globe. */
+.sg[data-legend='side'] .sg-legend { position: absolute; margin: 0; bottom: 0; inset-inline-start: calc(-1 * var(--lg-x, 0px)); }
 .sg-legend.on { opacity: 1; transform: none; }
 .sg-legend-title { font-size: var(--fs-small); font-weight: 600; color: var(--text); }
 .sg-legend-bar { height: 10px; border-radius: 5px; margin-top: var(--s-2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); direction: ltr; }
@@ -80,4 +81,19 @@ body:has(.story) { overflow-x: clip; }
   .hero-facts { grid-template-columns: minmax(0, 1fr); }
   .hero-places ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-places a { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px 14px; border-radius: var(--r-md); line-height: 1.3; height: 100%; }
+}
+
+/* Wide screens (1800px+): a 2000px container, hero text | whole Moon (5fr | 7fr), the rail only beside the chapters.
+   The window edge is far away here, so the stage stays inside its column and the Moon is drawn whole. */
+@media (min-width: 1800px) {
+  .story { max-width: 2000px; padding-inline: 80px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 80px; }
+  .story .hero { grid-column: 1; min-height: calc(100dvh - var(--header-h) - 140px); max-width: none; }
+  .story .globe-col { grid-column: 2; height: calc(100dvh - var(--header-h) - 140px); justify-items: end; }
+  .story .rail-col { grid-column: 1; grid-row: 3; width: 220px; justify-self: start; }
+  .story .chapters { grid-column: 1; grid-row: 3; margin-inline-start: 260px; }
+  .sg { justify-items: end; }
+  .sg-stage { width: min(calc(100dvh - var(--header-h) - 160px), 100%, 1100px); }
+  .hero-title { font-size: clamp(2.75rem, 1.4rem + 3.6vw, 6.5rem); }
+  .story .hero .lead { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem); max-width: 640px; }
+  .hero-places, .hero-facts { max-width: 640px; }
 }

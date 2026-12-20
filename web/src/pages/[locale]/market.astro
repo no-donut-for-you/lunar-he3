@@ -44,7 +44,7 @@ const tabs = [
 ---
 <Base locale={locale} title={t('market.title')} description={t('market.lead')}>
   <link slot="head" rel="alternate" type="application/atom+xml" title={t('market.feed.title')} href={urls.feed} />
-  <div class="wrap market">
+  <div class="wrap wide market">
     <MarketHead t={t} updated={t('market.updated', { date: date(m.updated) })} updatedIso={m.updated} recent={recentPast(m.timeline, today)} date={date} />
     <MarketTabs label={t('market.tabs.label')} items={tabs} />
 

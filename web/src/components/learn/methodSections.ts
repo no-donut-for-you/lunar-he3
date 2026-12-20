@@ -1,4 +1,5 @@
 import { plainText, readSecs } from './readTime';
+import { extHtml } from '@/lib/external';
 
 /** One section of the method page: the short version (plain), a numbered technical section, or the sources. */
 export interface MethodSection {
@@ -13,7 +14,7 @@ const strip = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').tr
 function cleanInputs(body: string) {
   return body.replace(/<table>[\s\S]*?<\/table>/, (table) => table.replace(
     /<td>([^<]*?)\s*(\([^)]*\))?\s*(\[[^\]]*\])?\.?\s*<a href="([^"]+)"[^>]*>[^<]*<\/a>\s*<\/td>/g,
-    (_, name: string, ref = '', src = '', url: string) => `<td><a href="${url}" rel="noopener">${name.trim()}</a> <span class="ref">${[ref, src].filter(Boolean).join(' ')}</span></td>`,
+    (_, name: string, ref = '', src = '', url: string) => `<td><a href="${url}"${extHtml(url)}>${name.trim()}</a> <span class="ref">${[ref, src].filter(Boolean).join(' ')}</span></td>`,
   ));
 }
 

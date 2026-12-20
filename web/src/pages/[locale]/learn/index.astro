@@ -23,7 +23,7 @@ const n1 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 });
 const [pre, em, post] = splitEm(t('learn.heading'), t('learn.headingEm'));
 ---
 <Base locale={locale} title={t('learn.title')} description={t('learn.intro')}>
-  <div class="wrap hub">
+  <div class="wrap wide hub">
     <header class="head">
       <p class="label-mono kick">{t('learn.kicker')}</p>
       <h1 class="display">{pre}{em && <em>{em}</em>}{post}</h1>

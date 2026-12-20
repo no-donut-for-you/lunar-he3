@@ -32,7 +32,7 @@ const ld = datasetLd(r, cff, { name: `${cff.title ?? 'Helunar lunar helium-3 atl
 const meta = date ? t('downloads.meta', { id, date: localDate(date, locale) }) : t('downloads.release', { id });
 ---
 <Base locale={locale} title={t('downloads.title')} description={t('downloads.lead')}>
-  <div class="wrap">
+  <div class="wrap wide">
     <LearnHead locale={locale} t={t} title={t('downloads.title')} lead={t('downloads.lead')} chip={meta} />
     <article class="prose data">
       <section class="release card">
