@@ -46,6 +46,12 @@ def cog(src, out, name, title, units, note, licence):
     """Float32 Cloud Optimized GeoTIFF on the Moon sphere, with title, units and licence in its tags."""
     vrt = f"/vsimem/{name}.vrt"
     ds = gdal.Translate(vrt, str(src), format="VRT", outputSRS=CRS, outputType=gdal.GDT_Float32)
+    source = gdal.Open(str(src))
+    code = source.GetRasterBand(1).GetNoDataValue()
+    if code is not None and code == code:   # a Byte source with a no-data code (he3_fine_quality, 255): code to NaN
+        gt, size = ds.GetGeoTransform(), (ds.RasterXSize, ds.RasterYSize)
+        ds = gdal.Warp("", ds, format="MEM", srcNodata=code, dstNodata=float("nan"), width=size[0], height=size[1],
+                       outputBounds=(gt[0], gt[3] + size[1] * gt[5], gt[0] + size[0] * gt[1], gt[3]))
     band = ds.GetRasterBand(1)
     band.SetNoDataValue(float("nan"))
     band.SetDescription(title)

@@ -4,10 +4,11 @@ import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
 import Stat from '@/components/ui/Stat.astro';
 import { calibrationFacts } from './calibration';
+import { numberFormat } from '@/lib/num';
 interface Props { t: T; locale: Locale }
 const { t, locale } = Astro.props;
 const f = calibrationFacts();
-const n1 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 });
+const n1 = numberFormat(locale.code, { maximumFractionDigits: 1 });
 const items = [
   { value: t('method.short.clue1'), label: t('method.short.cluesBody') },
   { value: t('method.short.sites', { n: f.n }), label: t('method.short.sitesBody') },

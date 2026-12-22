@@ -47,7 +47,7 @@ Source keys:
 | 33 | by-product | 副産物 | | |
 | 34 | prospect score | 有望度スコア | 見込みスコア, プロスペクトスコア | coined for Helunar; mirrors 「有望地」 in 資源探査 |
 | 35 | extrapolation | 外挿 | 推定外 | JIS 数学編 |
-| 36 | leave-one-out (error) | 一個抜き交差検証（leave-one-out）の誤差 first, then 一個抜き交差検証の誤差 | 1地点除外 (coined), 一個抜き法 alone | WPja 交差検証 (https://ja.wikipedia.org/wiki/交差検証) |
+| 36 | leave-one-out (error) | 一地点抜き検証（leave-one-site-out）の誤差 first, then 一地点抜き検証の誤差 | 一個抜き交差検証 (each group left out is a landing site, not one sample), 1地点除外 (coined) | WPja 交差検証 (https://ja.wikipedia.org/wiki/交差検証) |
 | 37 | RMSE / R² | RMSE（二乗平均平方根誤差）, R² | | JIS 統計 |
 | 38 | range (uncertainty band) | 幅 / 推定幅 | 範囲 alone where ambiguous, 信頼区間 (it is not one) | |
 | 39 | landing site | 着陸地点 | 着陸場所, ランディングサイト | JAXA (SLIM) |
@@ -103,7 +103,7 @@ Source keys:
 
 ## Decisions (terminology adversary, 2026-12-19)
 
-- leave-one-out: 1地点除外 -> 一個抜き交差検証（leave-one-out）の誤差 in glossary.md and methodology.md (table header 一個抜き交差検証のRMSE). Source: https://ja.wikipedia.org/wiki/交差検証
+- leave-one-out: 1地点除外 -> 一個抜き交差検証, then (2026-12-22) 一地点抜き検証 everywhere, because one landing site, not one sample, is left out each time. Source: https://ja.wikipedia.org/wiki/交差検証
 - Mons Rümker: リュムカー山 -> リュムケル山 (market.ja.json). Source: https://ja.wikipedia.org/wiki/嫦娥5号
 - Sinus Viscositatis: 粘りの入り江 -> 粘りの入江 (market.ja.json). Source: https://ja.wikipedia.org/wiki/月の海の一覧
 - PSR: ja.json map.psr 永久影領域（極域） -> 永久影（極域）, same as content (consistency; glossary #19 already chose 永久影). Source: press usage in row #19; no JAXA page confirmed.

@@ -9,7 +9,8 @@ export interface Criteria { slope: 5 | 10; rocks: number; he3: number; near: boo
 
 export const DEFAULT_CRITERIA: Criteria = { slope: 10, rocks: 1, he3: 8, near: true };
 export const ROCK_STEPS = [0.5, 1, 2, 5];
-export const HE3_MAX_MIN = 14;
+/** Top of the helium-3 limit: the richest cell of the map holds just under 13 ppb. */
+export const HE3_MAX_MIN = 12;
 /** A cell passes the slope limit when at least this share of its 237 m pixels is at or under the chosen slope. */
 export const FLAT_SHARE = 50;
 /** Groups smaller than this many cells (about 170 km² at the equator) stay on the map but not in the list. */
@@ -64,7 +65,7 @@ export function rankGroups(groups: ScreenGroup[]): ScreenGroup[] {
   return out;
 }
 
-/** Every cell below 70 degrees whose He-3 central reaches the limit and that passes the ground limits, grouped and ranked. Null until the grids are in. */
+/** Every cell of the He-3 map whose He-3 central reaches the limit and that passes the ground limits, grouped and ranked. Null until the grids are in. */
 export function screenCells(manifest: Manifest | null, grids: Grids, c: Criteria, sites: Site[]): ScreenResult | null {
   if (!manifest) return null;
   const flatId = c.slope === 5 ? 'workable5' : 'workable10';
@@ -133,7 +134,7 @@ export function screenCells(manifest: Manifest | null, grids: Grids, c: Criteria
 export function screenCsv(r: ScreenResult, c: Criteria, name: (g: ScreenGroup) => string, model: string): string {
   const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
   const n = (v: number | null, d = 3) => (v == null ? '' : String(Math.round(v * 10 ** d) / 10 ** d));
-  const notes = `Helunar site screening, model ${model}. Criteria: at least ${FLAT_SHARE}% of each cell at most ${c.slope} deg, rock cover at most ${c.rocks}%, He-3 central at least ${c.he3} ppb${c.near ? ', near side only' : ''}; below 70 deg latitude; unnamed cells grouped in blocks of ${BLOCK_CELLS} x ${BLOCK_CELLS} cells (about 50 km); groups of at least ${MIN_CELLS} cells. Ranked by the low end of the He-3 range; places in one tier have overlapping ranges and the model cannot order them. Regolith left blank where the nearest crater-based estimate is over ${REGOLITH_MAX_KM} km away. Grid 0.25 deg: a screening aid, not a landing-site check. He-3 is a model estimate; slope, rocks, TiO2 and night temperature are measured from orbit; regolith is modelled (Rajsic et al. 2026). Method: https://helunar.com/en/learn/method/ Licence: CC BY 4.0`;
+  const notes = `Helunar site screening, model ${model}. Criteria: at least ${FLAT_SHARE}% of each cell at most ${c.slope} deg, rock cover at most ${c.rocks}%, He-3 central at least ${c.he3} ppb${c.near ? ', near side only' : ''}; below ${HE3_MAX_LAT} deg latitude; unnamed cells grouped in blocks of ${BLOCK_CELLS} x ${BLOCK_CELLS} cells (about 50 km); groups of at least ${MIN_CELLS} cells. Ranked by the low end of the He-3 range; places in one tier have overlapping ranges and the model cannot order them. Regolith left blank where the nearest crater-based estimate is over ${REGOLITH_MAX_KM} km away. Grid 0.25 deg: a screening aid, not a landing-site check. He-3 is a model estimate; slope, rocks, TiO2 and night temperature are measured from orbit; regolith is modelled (Rajsic et al. 2026). Method: https://helunar.com/en/learn/method/ Licence: CC BY 4.0`;
   const rows = [['rank', 'tier', 'place', 'lat', 'lon', 'cells', 'area_km2', 'he3_low_ppb', 'he3_ppb', 'he3_high_ppb', `flat_le_${c.slope}deg_pct`, 'slope_median_deg', 'rocks_pct', 'regolith_m', 'tio2_wt_pct', 'temp_min_k', 'notes']];
   r.groups.forEach((g, i) => rows.push([String(i + 1), String(g.tier), name(g), g.point.lat.toFixed(3), g.point.lon.toFixed(3), String(g.cells), n(g.areaKm2, 0), n(g.low), n(g.he3), n(g.high), n(g.flat, 1), n(g.slopeMedian, 2), n(g.rocks), n(g.regolith, 2), n(g.tio2, 2), n(g.tempMin, 0), i ? '' : notes]));
   return rows.map((x) => x.map(q).join(',')).join('\n') + '\n';

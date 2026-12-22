@@ -2,8 +2,8 @@ import { regionStats, sample } from './grid';
 import type { Grids } from './useAtlasData';
 import type { Manifest, Point, Stats } from './types';
 
-/** The He-3 model makes no claim poleward of this latitude, so its values are never shown there. */
-export const HE3_MAX_LAT = 70;
+/** The He-3 map ends at this latitude, with the titanium maps it is made from (manifest he3UnconstrainedAboveLat). */
+export const HE3_MAX_LAT = 65;
 const isHe3 = (id: string) => id.startsWith('he3') && id !== 'he3_quality';
 const masked = (id: string, lat: number) => isHe3(id) && Math.abs(lat) > HE3_MAX_LAT;
 

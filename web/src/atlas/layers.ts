@@ -55,12 +55,15 @@ export function versioned(url: string, versions?: TileVersions): string {
   return v ? `${url}?v=${v}` : url;
 }
 
-export function legendGradient(layer: GridLayer): string {
-  const stops = layer.stops ?? [];
-  if (!stops.length) return 'linear-gradient(90deg, #222, #eee)';
-  const span = layer.max - layer.min || 1;
-  return `linear-gradient(90deg, ${stops.map((s) => `${s.color} ${(((s.value - layer.min) / span) * 100).toFixed(1)}%`).join(', ')})`;
-}
+/** What the legend of a layer covers: its colour scale, or for helium-3 the part of it that is on the map. */
+export const legendSpan = (layer: Pick<GridLayer, 'min' | 'max' | 'shown'>): [number, number] => layer.shown ?? [layer.min, layer.max];
+
+/** The colours between two values; stops outside them fall off the ends. */
+export const rampCss = (stops: NonNullable<GridLayer['stops']>, [min, max]: [number, number]) =>
+  `linear-gradient(90deg, ${stops.map((s) => `${s.color} ${(((s.value - min) / (max - min || 1)) * 100).toFixed(1)}%`).join(', ')})`;
+
+export const legendGradient = (layer: GridLayer): string =>
+  layer.stops?.length ? rampCss(layer.stops, legendSpan(layer)) : 'linear-gradient(90deg, #222, #eee)';
 
 /** #rrggbb as [r, g, b]. */
 export const rgbOf = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));

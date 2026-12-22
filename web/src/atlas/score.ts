@@ -27,7 +27,7 @@ export interface ScoreInputs {
   regolithM?: number | null; slopeDeg?: number | null; rocksPct?: number | null; sunlightPct?: number | null;
   /** Share of the circle flat enough to work (slope at most WORKABLE_DEG): the area mean of workable10 / 100, else from the mean-slope cells. */
   workableFrac?: number | null;
-  /** Mean He-3 input quality code (0 camera titanium, 1 Lunar Prospector, 2 above 70 deg). */
+  /** Mean He-3 input quality code (0 Kaguya titanium, 1 fill in the orbit gaps). */
   quality?: number | null;
   /** Distance to the nearest site with a measured He-3 soil value. */
   sampleKm?: number | null;

@@ -31,8 +31,10 @@ const dict = clientDict(locale, ['atlas', 'inspect', 'report', 'compare', 'units
 const price = { low: market.price.current.low, high: market.price.current.high };
 // The opening view as one still picture. Its size on the page follows the stage (atlas.css): the height left between the
 // header and the foot of the screen, less the report on small screens.
-const still = (widths: number[]) => getImage({ src: globe, widths, format: 'webp', quality: 62 });
-const [wide, small] = await Promise.all([still([960, 1280, 1500]), still([640, 960])]);
+// AVIF first (about half the bytes for the same picture), WebP for browsers without it.
+const still = (format: 'avif' | 'webp', widths: number[]) => getImage({ src: globe, widths, format, quality: format === 'avif' ? 42 : 62 });
+const WIDE = [960, 1280, 1500], SMALL = [640, 960], NARROW = '(max-width: 1023px)';
+const [wideAvif, smallAvif, wide, small] = await Promise.all([still('avif', WIDE), still('avif', SMALL), still('webp', WIDE), still('webp', SMALL)]);
 const wideSizes = 'min(calc(104vh - 134px), calc(104vw - 620px))', smallSizes = 'calc(104vh - 340px)';
 const zip = loadRelease().zip;
 const facts: AtlasFacts = {
@@ -46,7 +48,9 @@ const gridsSize = facts.gridsBytes != null ? fmtBytes(facts.gridsBytes, locale.c
   <!-- The opening view as a still image: it paints with the page (the LCP element) and stays until the reader turns the Moon. -->
   <div class="atlas-poster" aria-hidden="true">
     <picture>
-      <source media="(max-width: 1023px)" srcset={small.srcSet.attribute} sizes={smallSizes} />
+      <source type="image/avif" media={NARROW} srcset={smallAvif.srcSet.attribute} sizes={smallSizes} />
+      <source media={NARROW} srcset={small.srcSet.attribute} sizes={smallSizes} />
+      <source type="image/avif" srcset={wideAvif.srcSet.attribute} sizes={wideSizes} />
       <img src={wide.src} srcset={wide.srcSet.attribute} sizes={wideSizes} width={globe.width} height={globe.height} alt="" fetchpriority="high" decoding="async" />
     </picture>
   </div>

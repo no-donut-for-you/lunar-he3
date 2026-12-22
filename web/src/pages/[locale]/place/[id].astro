@@ -11,7 +11,6 @@ import { Rows } from '@/atlas/ui/Rows';
 import { Timeline } from '@/atlas/ui/Timeline';
 import { Value, sureText } from '@/atlas/ui/Value';
 import { makeFormat } from '@/atlas/format';
-import { formatCoord } from '@/atlas/geo';
 import { workableFrac } from '@/atlas/ground';
 import { HE3_TOP } from '@/atlas/layers';
 import { placeTimeline } from '@/atlas/timeline';
@@ -32,6 +31,7 @@ import landings from '@/data/landings.json';
 import market from '@/data/market.json';
 import type { Mission } from '@/atlas/types';
 import '@/atlas/atlas-report.css';
+import { numberFormat } from '@/lib/num';
 
 export const getStaticPaths = () => placeStaticPaths(LOCALES);
 const locale = localeByPath(Astro.params.locale as string);
@@ -44,7 +44,7 @@ const { sum, region } = placeSummary(site);
 const name = t(`sites.${id}.name`);
 const cff = parseCff(loadRelease().citation);
 const n1 = (v: number) => f.ppb(v);
-const nmf = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+const nmf = numberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 const nm = (v: number) => nmf.format(v);
 const value = he3?.he3 != null && he3.low != null && he3.high != null ? { c: n1(he3.he3), low: n1(he3.low), high: n1(he3.high) } : null;
 const url = new URL(href(locale, `place/${id}`), 'https://helunar.com').toString();
@@ -70,7 +70,7 @@ const proDict = clientDict(locale, ['pro', 'units', 'inspect']);
 <Base locale={locale} title={title} description={desc} ogImage={`/og/place/${locale.path}/${id}.png`} ogAlt={value ? t('place.ogTitle', { name, c: value.c }) : name}>
   <div class="wrap split pl">
     <div class="pl-head">
-      <PageHead kicker={t(`places.kind.${site.kind}`)} href={atlas} trail={t('learn.trail')} title={name} note={[t(`sites.${id}.iau`), formatCoord(site, 1)].join(' · ')} />
+      <PageHead kicker={t(`places.kind.${site.kind}`)} href={atlas} trail={t('learn.trail')} title={name} note={[t(`sites.${id}.iau`), f.coord(t, site, 1)].join(' · ')} />
       <section aria-label={t('place.valueTitle', { km: site.radiusKm })}><Value t={t} f={f} sum={sum} loading={false} max={gm.layers.he3?.max ?? HE3_TOP} /></section>
       <p class="rp-blurb">{t(`sites.${id}.blurb`)}</p>
       <Rows t={t} f={f} sum={sum} />

@@ -23,7 +23,7 @@ export function exportRows(): ExportRow[] {
   const common = ['confidence', 'sources'];
   return [
     ...market.timeline.map((e, i) => row('timeline', `timeline-${i + 1}`, e.date, e.title, e.detail, e, rest(e, [...common, 'date', 'title', 'detail']))),
-    ...market.contracts.map((c) => row('deal', c.id, c.date ?? null, `${c.buyer} buys from ${c.seller}`, [c.volume, c.period, c.note].filter(Boolean).join('. '), c, rest(c, [...common, 'id', 'date']))),
+    ...market.contracts.map((c) => row('deal', c.id, c.date ?? null, `${c.buyer} ${c.gas ? 'buys helium-3 from' : 'signs with'} ${c.seller}`, [c.volume, c.period, c.note].filter(Boolean).join('. '), c, rest(c, [...common, 'id', 'date']))),
     ...market.supply.map((s) => row('supply', s.id, s.bar?.year != null ? String(s.bar.year) : null, s.name, s.note, s, rest(s, [...common, 'id', 'name', 'note']))),
   ];
 }

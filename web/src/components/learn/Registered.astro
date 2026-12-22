@@ -1,25 +1,27 @@
 ---
-/** Dated predictions for coming missions, one thin row each: the frozen value, what the previous and current maps say there, and how it is scored. */
+/** Dated predictions for coming missions, one thin row each: the frozen value of every model, what a map without a frozen value says there, and how it is scored. */
 import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
 import NumberKind from '@/components/ui/NumberKind.astro';
 import { ext } from '@/lib/external';
 import { href } from '@/i18n/paths';
-import { formatCoord } from '@/atlas/geo';
+import { makeFormat } from '@/atlas/format';
 import { circleValues } from '@/atlas/build/placeStats';
 import { manifest } from '@/story/legends';
-import { registered, type Prediction } from './predictions';
+import { localDate } from './cite';
+import { DESCRIBED, frozenSets, frozenValues, IM3_TIO2, registered, type Prediction } from './predictions';
+import { numberFormat } from '@/lib/num';
 interface Props { t: T; locale: Locale; model: string }
 const { t, locale, model } = Astro.props;
-const frozen = registered.model;
-const n1 = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n1 = numberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const value = (v: { central: number; low: number; high: number }) => t('predict.valueRange', { c: n1.format(v.central), low: n1.format(v.low), high: n1.format(v.high) });
 const none = (p: Prediction) => t(p.status === 'polar' ? 'predict.noEstimate' : 'predict.notPublic');
-// The area mean of the previous live map (from its own frozen release grids) and of today's map, shown beside the frozen value and never written into it.
+// Models without a frozen value (the previous map from its own release grids, or a new live map): the area mean is shown for comparison and never scored.
+const isFrozen = (id: string) => frozenSets.some((s) => s.model === id);
 const prev = String((manifest() as { previousModel?: { id?: string } }).previousModel?.id ?? '');
 const maps = [
-  ...(prev && prev !== frozen ? [{ label: t('predict.col.prev', { model: prev }), release: prev.toLowerCase() as string | undefined }] : []),
-  { label: t('predict.col.now', { model }), release: undefined },
+  ...(prev && !isFrozen(prev) ? [{ label: t('predict.col.prev', { model: prev }), release: prev.toLowerCase() as string | undefined }] : []),
+  ...(isFrozen(model) ? [] : [{ label: t('predict.col.now', { model }), release: undefined }]),
 ];
 const area = (p: Prediction, release?: string) => {
   if (p.status !== 'estimate' || p.lat == null || p.lon == null || p.radiusKm == null) return null;
@@ -29,34 +31,31 @@ const area = (p: Prediction, release?: string) => {
 // The exact condition each entry is scored on (data/scoring-rules.json, the same text in English at /scoring-rules.json).
 const verify = (p: Prediction) => {
   if (p.status === 'polar') return t('predict.verify.polar');
-  if (p.status !== 'estimate' || p.lat == null || p.lon == null || p.central == null || p.low == null || p.high == null) return t('predict.verify.notPublic');
-  const v = t('predict.verify.estimate', { km: p.radiusKm ?? 0, at: formatCoord({ lat: p.lat, lon: p.lon }, 2), low: n1.format(p.low), high: n1.format(p.high), c: n1.format(p.central), frozen });
+  if (p.status !== 'estimate' || p.lat == null || p.lon == null) return t('predict.verify.notPublic');
+  const v = t('predict.verify.estimate', { km: p.radiusKm ?? 0, at: makeFormat(locale.code).coord(t, { lat: p.lat, lon: p.lon }) });
   return p.measures === 'none' ? `${v} ${t('predict.verify.noInstrument')}` : v;
 };
 ---
 <ol class="regs">
-  {registered.predictions.map((p) => (
+  {registered.predictions.map((p) => ({ p, values: frozenValues(p.id) })).map(({ p, values }) => (
     <li id={p.id}>
       <div>
-        <h3>{p.mission}</h3>
-        <p class="when">{p.operator} · {p.date}</p>
+        <h3>{DESCRIBED.includes(p.id) ? t(`predict.mission.${p.id}`) : p.mission}</h3>
+        <p class="when">{p.operator.replace(' and ', ' / ')} · {p.date}</p>
       </div>
       <dl>
         <div><dt>{t('predict.col.area')}</dt><dd>{t(`predict.area.${p.id}`)}{'place' in p && p.place && <> · <a href={href(locale, `place/${p.place}`)}>{t('report.placePage')}</a></>}</dd></div>
-        <div>
-          <dt>{t('predict.col.value')}</dt>
-          <dd>
-            {p.status === 'estimate' && p.central != null && p.low != null && p.high != null
-              ? <><strong>{value({ central: p.central, low: p.low, high: p.high })}</strong> <NumberKind t={t} kind="modelled" /><span class="sub">{t('predict.areaMean', { km: p.radiusKm ?? 0 })}</span></>
-              : <strong>{none(p)}</strong>}
-          </dd>
-        </div>
-        {maps.map((x, i) => {
-          const v = area(p, x.release);
-          return <div><dt>{x.label}</dt><dd>{v ? <>{value(v)}{i === maps.length - 1 && <span class="sub">{t('predict.nowNote', { frozen })}</span>}</> : none(p)}</dd></div>;
-        })}
+        {values.length === 0 && <div><dt>{t('predict.col.value')}</dt><dd><strong>{none(p)}</strong></dd></div>}
+        {values.map((v) => (
+          <div>
+            <dt>{t('predict.col.frozen', { model: v.model, date: localDate(v.registered, locale) })}</dt>
+            <dd><strong>{value(v)}</strong> <NumberKind t={t} kind="modelled" /><span class="sub">{t('predict.areaMean', { km: p.radiusKm ?? 0 })}</span></dd>
+          </div>
+        ))}
+        {maps.map((x) => ({ x, v: area(p, x.release) })).filter(({ v }) => v).map(({ x, v }) => <div><dt>{x.label}</dt><dd>{value(v!)}<span class="sub">{t('predict.nowNote')}</span></dd></div>)}
         <div><dt>{t('predict.col.measures')}</dt><dd>{t(`predict.measures.${p.measures}`)}</dd></div>
         <div><dt>{t('predict.col.score')}</dt><dd>{verify(p)}</dd></div>
+        {p.id === 'im3' && <div class="wide"><dt>{t('predict.whyTitle')}</dt><dd>{t('predict.whyIm3', { now: n1.format(IM3_TIO2.now), before: n1.format(IM3_TIO2.before) })}</dd></div>}
         <div class="wide"><dt>{t('predict.col.source')}</dt><dd><ul>{p.sources.map((s) => <li><a href={s.url} {...ext(s.url)}>{s.title}</a></li>)}</ul></dd></div>
       </dl>
     </li>

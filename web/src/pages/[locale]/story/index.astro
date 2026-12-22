@@ -5,6 +5,7 @@ import NumberedRows from '@/components/ui/NumberedRows.astro';
 import PageHead from '@/components/ui/PageHead.astro';
 import { chapterHref, minutes } from '@/story/page';
 import { loadStory } from '@/story/load';
+import { KEY } from '@/story/progress';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { translator } from '@/i18n/t';
 import { href } from '@/i18n/paths';
@@ -28,6 +29,21 @@ const rows = chapters.map((c) => ({ href: chapterHref(locale, c.n), title: c.tit
       </div>
     </PageHead>
     <NumberedRows rows={rows} states={{ read: t('story.state.read'), current: t('story.state.continue') }} />
+    <script is:inline define:vars={{ KEY, TOTAL: chapters.length }}>
+      // The reader's place, set before the first paint so nothing moves for someone who comes back (saved by story/progress.ts).
+      var p = {}; try { p = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage blocked: a first visit */ }
+      var at = Number.isInteger(p.at) && p.at <= TOTAL ? p.at : 0, read = Array.isArray(p.read) ? p.read : [];
+      document.querySelectorAll('[data-row]').forEach(function (el) {
+        var n = Number(el.dataset.row);
+        el.dataset.state = n === at ? 'current' : read.includes(n) ? 'read' : 'next';
+      });
+      if (at) {
+        var $ = function (s) { return document.querySelector(s); }, fill = function (s) { return s.replace('{n}', at); };
+        var cont = $('[data-continue]'), on = $('[data-on]');
+        cont.textContent = fill(cont.dataset.tpl); cont.href = fill(cont.dataset.href); on.textContent = fill(on.dataset.tpl);
+        cont.hidden = $('[data-over]').hidden = false; $('[data-start]').hidden = true;
+      }
+    </script>
   </div>
   <NextStep kicker={t('story.index.nextKicker')} title={t('home.openAtlas')} body={t('home.next.body')} href={href(locale, 'atlas')} cta={t('home.openAtlas')} />
 </Base>
@@ -37,19 +53,8 @@ const rows = chapters.map((c) => ({ href: chapterHref(locale, c.n), title: c.tit
   if (m) location.replace(m[1] + '/');
 </script>
 <script>
-  import { loadProgress, resetProgress, stateOf } from '@/story/progress';
-  const p = loadProgress();
-  document.querySelectorAll<HTMLElement>('[data-row]').forEach((el) => { el.dataset.state = stateOf(p, Number(el.dataset.row)); });
-  if (p.at) {
-    const $ = (s: string) => document.querySelector<HTMLElement>(s);
-    const cont = $('[data-continue]') as HTMLAnchorElement | null, on = $('[data-on]');
-    const fill = (s = '') => s.replace('{n}', String(p.at));
-    if (cont) { cont.textContent = fill(cont.dataset.tpl); cont.href = fill(cont.dataset.href); cont.hidden = false; }
-    if (on) on.textContent = fill(on.dataset.tpl);
-    $('[data-start]')?.setAttribute('hidden', '');
-    const over = $('[data-over]');
-    if (over) { over.hidden = false; over.addEventListener('click', resetProgress); }
-  }
+  import { resetProgress } from '@/story/progress';
+  document.querySelector('[data-over]')?.addEventListener('click', resetProgress);
 </script>
 <style>
   .si { padding-bottom: var(--band); }

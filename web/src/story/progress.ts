@@ -3,10 +3,10 @@ import { track } from '@/lib/track';
  * Story progress in localStorage "helunar.story": the chapter last opened (`at`) and the chapters read (left for a later
  * one).
  */
-const KEY = 'helunar.story';
-export interface Progress { at: number; read: number[] }
+export const KEY = 'helunar.story';
+interface Progress { at: number; read: number[] }
 
-export function loadProgress(): Progress {
+function loadProgress(): Progress {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? '{}');
     const at = Number.isInteger(v?.at) ? v.at : 0;
@@ -32,6 +32,3 @@ export function openChapter(n: number) {
 export function resetProgress() {
   try { localStorage.removeItem(KEY); } catch { /* nothing stored */ }
 }
-
-/** Chapter state for the index list: read (check), current (orange ring, "Continue") or next. */
-export const stateOf = (p: Progress, n: number) => (p.at === n ? 'current' : p.read.includes(n) ? 'read' : 'next');

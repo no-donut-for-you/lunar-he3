@@ -1,21 +1,20 @@
 ---
 import SectionTop from '@/components/ui/SectionTop.astro';
-import { threeDates } from './timeline';
+import { nextDates } from './timeline';
 import type { MarketCtx } from './ctx';
-/** "Three dates to watch" (design v3): one line, two past dates in grey, today in yellow, the next three as rings.
+/** "Three dates to watch" (design v3): one line, today in yellow, then the next three as rings.
  * Horizontal from 1024 px, vertical below. Every other date waits in "All dates" at the end of the page. */
 interface Props { c: MarketCtx }
 const { t, m, month, today, urls } = Astro.props.c;
-const { past, future } = threeDates(m.timeline, today);
+const next = nextDates(m.timeline, today);
 const remind = { href: urls.calendar, label: t('market.dates.remind'), download: true, attrs: { 'data-track': 'market_calendar', 'data-scope': 'all' } };
 ---
 <section id="timeline" class="band" aria-labelledby="td-title">
   <div class="wrap">
     <SectionTop id="td-title" kicker={t('market.dates.kicker')} title={t('market.dates.title')} link={remind} />
-    <ol class="tl" style={`--n:${past.slice(-2).length + 1 + future.length}`}>
-      {past.slice(-2).map((e) => <li class="past"><time datetime={e.date}>{month(e.date)}</time><p>{e.title}</p></li>)}
+    <ol class="tl" style={`--n:${1 + next.length}`}>
       <li class="now"><time datetime={today}>{t('market.today')}</time><p>{t('market.tl.tracked', { n: m.timeline.length })}</p></li>
-      {future.map((e) => <li><time datetime={e.date}>{month(e.date)}</time><p>{e.title}</p></li>)}
+      {next.map((e) => <li><time datetime={e.date}>{month(e.date)}</time><p>{e.title}</p></li>)}
     </ol>
   </div>
 </section>
@@ -26,11 +25,8 @@ const remind = { href: urls.calendar, label: t('market.dates.remind'), download:
   li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.45rem; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--accent); }
   li::after { content: ""; position: absolute; inset-inline-start: 7px; top: calc(0.45rem + 16px); bottom: -0.45rem; width: 2px; background: var(--dim); }
   li:last-child::after { display: none; }
-  .past { --dim: #6B6B6B; }
-  .past::before { border-color: var(--dim); background: var(--dim); }
   .now::before { background: var(--accent); }
   time { display: block; font-family: var(--display); font-weight: 600; font-size: 1.25rem; line-height: 1.4; }
-  .past time { color: var(--text-2); }
   .now time { color: var(--accent); }
   p { margin: 0.15rem 0 0; max-width: 22em; color: var(--text-2); font-size: 0.9375rem; line-height: 1.55; }
   @media (min-width: 1024px) {

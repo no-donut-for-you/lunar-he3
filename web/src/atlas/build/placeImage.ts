@@ -21,6 +21,9 @@ function pointAt(s: Site, half: number, x: number, y: number) {
 /** Tile level whose pixels are about as fine as the picture's. */
 const levelFor = (kmPerPx: number, max: number) => Math.max(0, Math.min(max, Math.ceil(Math.log2((2 * Math.PI * MOON_RADIUS_KM) / 512 / kmPerPx))));
 
+/** Weight allowed for a picture. The rough ground at the poles goes over it at quality 60; at 30 it looks the same, a quarter lighter. */
+const BYTES_PER_PX = 0.2;
+
 /** The map cropped to a place (square WebP), the same blend as the globe. */
 export async function placeWebp(s: Site, size: number): Promise<Buffer> {
   const half = halfKm(s), kmPx = (2 * half) / size;
@@ -37,5 +40,7 @@ export async function placeWebp(s: Site, size: number): Promise<Buffer> {
     const o = (j * size + i) * 3;
     px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2];
   }
-  return sharp(px, { raw: { width: size, height: size, channels: 3 } }).webp({ quality: 74, effort: 6 }).toBuffer();
+  const picture = sharp(px, { raw: { width: size, height: size, channels: 3 } }), webp = (quality: number) => picture.clone().webp({ quality, effort: 6 }).toBuffer();
+  const out = await webp(60);
+  return out.length > size * size * BYTES_PER_PX ? webp(30) : out;
 }

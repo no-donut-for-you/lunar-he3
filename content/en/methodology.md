@@ -3,7 +3,7 @@ id: methodology
 title: "How the map is made"
 lang: en
 status: draft
-updated: 2026-12-20
+updated: 2026-12-22
 model: "{{model}}"
 ---
 
@@ -17,9 +17,9 @@ Our model, {{model}}, reads helium-3 from one clue: titanium, mapped from orbit.
 
 What we test against changed in {{model}}. Earlier versions were scored against site values compiled in 2007, which for most Apollo sites are higher than the soils measured there. {{model}} uses the mean of the published soil measurements at each site. On those values the previous map, {{prevModel}}, reads too high almost everywhere.
 
-How far off can it be? At the {{fitN}} landing sites, each left out of the fit in turn, the map is off by about {{looB1}} ppb. At Chang'e-6, the one new site we can score, it is off by {{e.ce6}} ppb. At Chang'e-5 two published measurements disagree (3.7 and 11.2 ppb), so we do not score it until a third settles it.
+How far off can it be? At the {{fitN}} landing sites, each left out of the fit in turn (the three Luna sites are never in it), the map is off by about {{looB1}} ppb. At Chang'e-6, the one new site we can score, it is off by {{e.ce6}} ppb. At Chang'e-5 two published measurements disagree (3.7 and 11.2 ppb), so we do not score it until a third settles it.
 
-What the range means: in the same test, every one of the {{fitN}} sites and Chang'e-6 fell inside its range. Nine sites cannot show how often a range of this kind holds, so read it as a likely span, not a certainty. The bottom of the range never goes below {{floor}} ppb, the lowest station mean measured at Apollo 16. Above 70° latitude the map shows nothing.
+What the range means: in the same test, every one of the {{fitN}} sites and Chang'e-6 fell inside its range. Nine sites cannot show how often a range of this kind holds, so read it as a likely span, not a certainty. The bottom of the range never goes below {{floor}} ppb, the lowest station mean measured, at Apollo 16. Above {{maxLat}}° latitude, where the titanium maps end, the map shows nothing.
 
 ## Technical description
 
@@ -30,7 +30,7 @@ What the range means: in the same test, every one of the {{fitN}} sites and Chan
 | ³He concentration in the mixed upper regolith | C | ppb by mass (ng/g) |
 | Low and high end of the range | C_low, C_high | ppb by mass |
 | One-sigma uncertainty of the central value | s | ppb by mass |
-| Quality code (which titanium source) | Q | 0, 1 (empty above 70°) |
+| Quality code (which titanium source) | Q | 0, 1 (empty above {{maxLat}}°) |
 | Declared alternative relation (within-site fit) | C_A | ppb by mass |
 | ³He per unit area to 3 m depth | I | g/m² (1 g/m² = 1 t/km²) |
 | Inventory over a region | M = Σ I · A_cell | tonnes |
@@ -39,7 +39,9 @@ What the range means: in the same test, every one of the {{fitN}} sites and Chan
 
 LHA-1 started from the structure of Fa and Jin (2007) [S5] and Johnson et al. (1999) [S7]: ³He rises linearly with TiO₂. Since version 1.2 the central map has no solar wind fluence term. {{model}} keeps that form and changes three things: the values it is scored against, the titanium map and the way the relation is fitted (section 13).
 
-**Step 1. Titanium, T (wt%).** The mean of two Kaguya Multiband Imager TiO₂ maps, used as published: Yang et al. (2023), the figshare release without Chang'e-5 soils, and Zhang et al. (2023) [S55, S56]. Both cover 65° S to 65° N. Between 65° and 70° latitude, where they have no data, a TiO₂ ensemble of six products fills in, with its own uncertainty. The quality code says which: 0 = Kaguya mean, 1 = ensemble fill. The titanium uncertainty used in the range is {{sigT}} wt% at 0.25°. Above 70° latitude every helium-3 layer, the quality code included, is empty.
+**Step 1. Titanium, T (wt%).** The mean of two Kaguya Multiband Imager TiO₂ maps, used as published: Yang et al. (2023), the figshare release without Chang'e-5 soils, and Zhang et al. (2023) [S55, S56]. Both cover 65° S to 65° N, and the helium-3 map ends there. Between orbits the two maps have narrow gaps. There a TiO₂ ensemble of six products fills in, with its own uncertainty, but only where the filled value reads no more than {{cut.step}} ppb of helium-3 above the highest-reading Kaguya cell within {{cut.window}}° of latitude and longitude; the other gap cells stay empty. The quality code says which source a cell uses: 0 = Kaguya mean, 1 = ensemble fill. The titanium uncertainty used in the range is {{sigT}} wt% at 0.25°. Above {{maxLat}}° latitude every helium-3 layer, the quality code included, is empty.
+
+Up to data version 1.3.1 the ensemble also filled the band from 65° to 70° latitude. It put false high values on titanium-poor highland soil, so we removed it (section 13).
 
 Both Kaguya maps were trained by their authors on returned Apollo and Luna soils, and Zhang et al. (2023) on Chang'e-5 soils too. So at the {{fitN}} landing sites the titanium is not an independent reading. Chang'e-6 is the only site where it is (section 5).
 
@@ -78,7 +80,7 @@ Var(a + b·T) is the uncertainty of the fitted line at that titanium value, σ_T
 
 **Step 6. Flags.**
 - Values above 18 ppb would be marked as extrapolation, and no measured bulk soil is above it [S58]. With {{model}} no cell reaches it.
-- Above 70° latitude every helium-3 layer is empty: in the grids, the GeoTIFFs, the map tiles and the downloads. There are no samples there, the Kaguya titanium maps stop at 65°, and nobody knows whether very cold polar soil keeps extra helium (section 8). Totals are for the Moon below 70°.
+- Above {{maxLat}}° latitude every helium-3 layer is empty: in the grids, the GeoTIFFs, the map tiles and the downloads. The Kaguya titanium maps stop there, there are no samples, and nobody knows whether very cold polar soil keeps extra helium (section 8). Totals are for the Moon below {{maxLat}}°.
 
 ### 3. Inputs
 
@@ -88,7 +90,7 @@ The analysis grid is 0.25° (1440 × 720 cells), simple cylindrical, on the IAU 
 |---|---|---|---|
 | TiO₂ wt% (He-3 input) | Kaguya Multiband Imager TiO₂, Yang et al. (2023), figshare 24081438 [S55] | 59 m, read at 237 m, 65° S to 65° N | Yang et al.; JAXA/SELENE |
 | TiO₂ wt% (He-3 input) | Kaguya Multiband Imager TiO₂, Zhang et al. (2023), Zenodo 7264329 [S56] | 59 m, read at 237 m, 65° S to 65° N | Zhang et al.; JAXA/SELENE |
-| TiO₂ wt% (65° to 70° fill only) | Ensemble of six TiO₂ products: the two above, LROC WAC (Sato et al. 2017) [S26], Lunar Prospector (Prettyman et al. 2006) [S28], Clementine and the Diviner Christiansen feature | 0.25° | see the release README |
+| TiO₂ wt% (fill in the orbit gaps only) | Ensemble of six TiO₂ products: the two above, LROC WAC (Sato et al. 2017) [S26], Lunar Prospector (Prettyman et al. 2006) [S28], Clementine and the Diviner Christiansen feature | 0.25° | see the release README |
 | TiO₂ wt% (titanium layer shown on the map) | LROC WAC TiO₂ (Sato et al. 2017) [S26]. https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/WAC_TIO2/ | 400 m, 70° S to 70° N | NASA/GSFC/Arizona State University |
 | FeO and maturity (context layers) | Kaguya Multiband Imager FeO and optical maturity (Lemelin et al.) [S27]. https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_MI_mineral_maps/4ppd/ | 0.25°, 50° S to 50° N | JAXA/SELENE; hosted by USGS Astrogeology |
 | Basemap | LROC WAC global mosaic, 64 pixels per degree [S30] | about 474 m, global | NASA/GSFC/Arizona State University |
@@ -125,7 +127,7 @@ This gives about 5 mg/m² per ppb (5 kg per km² per ppb). At the median of Mare
 | Western Oceanus Procellarum | {{med.proc}} | Chang'e-5: 3.7 and 11.2, two studies [S32, S49] |
 | Far-side highlands | {{med.far}} | none |
 
-Total to 3 m for the Moon below 70° latitude, summed from the low, central and high layers: about {{t.low}} t low, {{t.central}} t central and {{t.high}} t high. For comparison, Fa and Jin (2007) give about 650,000 t for the whole Moon [S5]. Above 70° the map has no estimate, so it gives no total there.
+Total to 3 m for the Moon below {{maxLat}}° latitude, summed from the low, central and high layers: about {{t.low}} t low, {{t.central}} t central and {{t.high}} t high. For comparison, Fa and Jin (2007) give about 650,000 t for the whole Moon [S5]. Above {{maxLat}}° the map has no estimate, so it gives no total there.
 
 - **The central total depends on the relation.** With the defensible relations of section 2 the central total runs from {{t.rangeLo}} t (between sites, the central map) to {{t.rangeHi}} t (within sites); site means alone give {{t.siteOls}} t.
 - **Leaving out one site at a time,** the central total runs from {{t.lsoLo}} to {{t.lsoHi}} t with the central relation and from {{t.lsoRemlLo}} to {{t.lsoRemlHi}} t with the within-site one. Six Apollo sites do not pin a global total more tightly than that, and these spreads do not include errors in the titanium maps.
@@ -176,7 +178,7 @@ Apollo 12, 14 and 15 rest on few soils or one laboratory.
 
 The Apollo sites are in the fit, so this is not the fair test. The fair test is the leave-one-site-out one below.
 
-**{{prevModel}}, scored on the new values.** The map value is the {{prevModel}} value as published, so only the measured value changes. {{prevModel}} was fitted to the old values, which were too high at the mare sites; on bulk-soil means it reads high almost everywhere.
+**{{prevModel}}, scored on the new values.** The map value is the {{prevModel}} value as published, so only the measured value changes. {{prevModel}} was fitted to the old values, which were too high at the mare sites; on bulk-soil means it reads high almost everywhere. Signed errors in this section are map minus measured; the scoreboard uses measured minus map.
 
 | Site | {{prevModel}} map (ppb) | Error on the old value | Error on the new value |
 |---|---|---|---|
@@ -193,7 +195,7 @@ The Apollo sites are in the fit, so this is not the fair test. The fair test is 
 
 **Leave one site out.** Each of the {{fitN}} landing sites is predicted by a fit without it, with every width refitted; Chang'e-5 and Chang'e-6 are never fitted. The score is the mean interval score at the 90% level (Gneiting and Raftery 2007: width plus 20 times any miss, lower is better) over the {{fitN}} sites and Chang'e-6, with each range widened by the site's σ_truth so that a noisy measured value is not counted as a miss. Rules and test were committed before the run.
 
-| Model, 0.25° product | Error, leave one site out | Interval score, 10 tests | Same, without Chang'e-6 | Chang'e-6 error |
+| Model, 0.25° product | Error, leave one site out | Interval score, 10 tests | Same, without Chang'e-6 | Chang'e-6 error, map minus measured |
 |---|---|---|---|---|
 | {{model}} | {{looB}} ppb | {{score}} | {{score9}} | {{ce6.err}} ppb |
 | {{prevModel}}, as published | {{p.loo}} ppb | {{p.score}} | {{p.score9}} | {{p.ce6.err}} ppb |
@@ -203,9 +205,9 @@ On the 400 m near-side product the interval score is {{scoreFine}} ({{score9Fine
 
 **How sure are we.**
 - **The gain over {{prevModel}} is clear.** Scored the same way on the new values, {{model}} is better on every summary: a lower error when each site is left out ({{looB}} against {{p.loo}} ppb), a better interval score ({{score}} against {{p.score}}), and a much smaller Chang'e-6 error ({{ce6.err}} against {{p.ce6.err}} ppb).
-- **The gain over a refit of {{prevModel}} rests on Chang'e-6.** On the {{fitN}} Apollo and Luna sites alone, the refit scores better than {{model}} at 0.25° ({{rf.score9}} against {{score9}}). {{model}} comes out ahead ({{score}} against {{rf.score}}, a margin of {{margin}}) only because the refit's range at Chang'e-6 misses the measurement. On the 400 m near-side product, {{model}} is ahead with or without Chang'e-6 ({{score9Fine}} against {{rf.score9Fine}}).
+- **The gain over a refit of {{prevModel}} rests on Chang'e-6.** On the {{fitN}} Apollo and Luna sites alone, the refit scores better than {{model}} at 0.25° ({{rf.score9}} against {{score9}}). {{model}} comes out ahead ({{score}} against {{rf.score}}, a margin of {{margin}}) only because the refit's range at Chang'e-6 misses the measurement. The 400 m near-side product of {{model}} scores {{scoreFine}} with Chang'e-6 and {{score9Fine}} without it, ahead of the refit's 0.25° scores ({{rf.score}} and {{rf.score9}}).
 - **The titanium maps learned from these sites.** Both Kaguya maps were trained on returned Apollo and Luna soils, so the {{fitN}} site tests are not independent for titanium, and the scores above flatter the model. Chang'e-6 is the only clean test, and it is one point.
-- **Nine sites cannot show that a 90% range is a 90% range.** Without the measurement uncertainty, the range contains {{cov.ns}} of {{cov.nsN}} sites at 0.25° and {{cov.fineNs}} of {{cov.fineNsN}} on the 400 m detail. Nine out of nine is what a 66% range and a 99% range would both often give. The site-to-site spread τ rests on {{fitSites}} sites.
+- **Nine sites cannot show that a 90% range is a 90% range.** Without the measurement uncertainty, the range contains {{cov.ns}} of {{cov.nsN}} sites at 0.25° and {{cov.fineNs}} of {{cov.fineNsN}} on the 400 m detail. Nine out of nine fits any range that really holds between about 66% and 100% of the time. The site-to-site spread τ rests on {{fitSites}} sites.
 - **The Chang'e-6 range has two versions.** The map publishes {{s.ce6.lo}} to {{s.ce6.hi}} ppb there. For scoring we widen it by the measurement's own uncertainty ({{ce6.sig}} ppb), which gives {{ce6.sLo}} to {{ce6.sHi}} ppb. The wider interval is used only for scoring.
 - **Without the Apollo 17 orange glass.** Refitting without the volcanic orange glass soil 74220 gives the same choice and the same result: interval score {{shorty.score}}, central total {{t.shorty}} t ({{t.shorty}} to {{t.shortyHi}} t across relations).
 
@@ -214,7 +216,7 @@ On the 400 m near-side product the interval score is {{scoreFine}} ({{score9Fine
 - All {{fitN}} sites are on the near side, at low to mid latitudes, and mostly on maria. Nothing calibrates the far side or the poles.
 - The map compares an average over the stations of a landing site with a few grams from each station.
 - Bulk-soil values hide strong grain-size effects. Most of the helium sits in grains finer than 100 µm. In one Apollo 17 soil, ³He falls from 8.8 ppb in the finest fraction to 1.0 ppb in coarse grains [S24].
-- Samples may have lost helium during collection and storage, perhaps up to 40% [S1]. That would make all values, and the calibration, too low.
+- One Apollo geologist has argued that samples lost helium during collection and storage, so that lab values are too low, perhaps by as much as 40% [S1]. Nobody has measured that loss. If it is real, the calibration and every value on the map are too low too.
 
 **Kept out of the fit.** Chang'e-5 (Oceanus Procellarum, 2020) and Chang'e-6 (far side, 2024) soils are not in the fit and serve as independent checks (section 12) [S32, S46, S49]. Chang'e-5 is also not scored, because Zhang et al. (2023) trained their titanium map on it. Adding either to the fit would make a new model version.
 
@@ -228,19 +230,20 @@ On the 400 m near-side product the interval score is {{scoreFine}} ({{score9Fine
 
 - The range shown is the central value plus and minus 1.645 times s in each cell, where s combines the spread of site means, the uncertainty of the fitted line, the titanium uncertainty and the gap to the alternative relation, with a floor of {{floor}} ppb (section 2, step 4).
 - **What probability it carries.** It is built as a 90% range. With each landing site left out of the fit in turn, {{cov.cal}} of {{cov.calN}} fell inside it, and so did Chang'e-6. Nine sites and one new site are too few to say whether it holds 90% of the time.
-- It does not include possible sample handling loss (0% to +40%) or errors of the titanium maps that their training hides. As a rough judgement, not a computed interval, mare values may be off by about half and highland values by a factor of two or more.
-- Published global totals span about four times, mainly because of depth and density choices: about 650,000 to 660,000 t (Fa and Jin 2007 and 2010) [S5, S6], about 1 million t (Wittenberg et al. 1986) [S4], and about 2.5 million t (Slyuta et al. 2007, with 87% of it in thick highland soil, counting 4.4 to 10.1 m of regolith at 1,900 to 2,000 kg/m³) [S23]. Our central {{t.central}} t ({{t.rangeLo}} to {{t.rangeHi}} t across relations; low {{t.low}} t, high {{t.high}} t) counts the top 3 m below 70° latitude only and is not directly comparable with whole-Moon, full-depth totals.
+- It does not include possible helium loss from the samples (lab values too low, perhaps by as much as 40%) or errors of the titanium maps that their training hides. As a rough judgment, not a computed interval, mare values may be off by about half and highland values by a factor of two or more.
+- Published totals for the whole Moon differ by a factor of about four, mainly because of depth and density choices: about 650,000 to 660,000 t (Fa and Jin 2007 and 2010) [S5, S6], about 1 million t (Wittenberg et al. 1986) [S4], and about 2.5 million t (Slyuta et al. 2007, with 87% of it in thick highland soil, counting 4.4 to 10.1 m of regolith at 1,900 to 2,000 kg/m³) [S23]. Our central {{t.central}} t ({{t.rangeLo}} to {{t.rangeHi}} t across relations; low {{t.low}} t, high {{t.high}} t) counts the top 3 m below {{maxLat}}° latitude only and is not directly comparable with whole-Moon, full-depth totals.
 
 ### 8. Limitations
 
-1. **The poles are unknown.** Some authors argue that very cold polar soil could hold twice as much helium or more (up to about 44 ppb in one theoretical estimate, weakly bound and unreferenced) [S23]; Crawford (2015) states that this "is not currently known" [S1]. We searched the 2015 to 2026 literature for a measured number on helium kept in cold or shadowed soil and found none we could use as a bound. So every helium-3 layer is empty above 70°. A polar layer needs a measurement of helium in polar or cold soil, from a lander that heats soil or from returned polar samples.
-2. **Latitude is not tested.** All {{fitN}} landing sites lie within 27° of the equator. The model assumes helium-3 retention does not change with latitude up to 70°. No sample tests that.
+1. **The poles are unknown.** Some authors argue that very cold polar soil could hold twice as much helium or more (up to about 44 ppb in one theoretical estimate, weakly bound and unreferenced) [S23]; Crawford (2015) states that this "is not currently known" [S1]. We searched the 2015 to 2026 literature for a measured value for helium kept in cold or shadowed soil and found none we could use as an upper or lower limit. The titanium maps we use also end at {{maxLat}}°. So every helium-3 layer is empty above {{maxLat}}°. A polar layer needs a measurement of helium in polar or cold soil, from a lander that heats soil or from returned polar samples.
+2. **Latitude is barely tested.** All {{fitN}} landing sites lie within 27° of the equator. Chang'e-6, at 41.6° S, falls inside the range. The model assumes helium-3 retention does not change with latitude up to {{maxLat}}°. No sample we can score tests that beyond about 42°.
 3. **The best spots are unsampled.** The highest central values lie in places with no samples.
-4. **Titanium stands in for ilmenite.** Glassy, titanium-rich soil holds helium poorly: Apollo 17 orange glass has 8.6 wt% TiO₂ but only 1.1 ppb in its finest fraction [S24]. Chang'e-5 work found helium held in bubbles in the glassy rims of ilmenite grains [S13].
+4. **Titanium stands in for ilmenite.** Glassy, titanium-rich soil may hold little helium: Apollo 17 orange soil, volcanic glass with almost no loose ilmenite and very little exposure [S63], has 8.6 wt% TiO₂ but only 1.1 ppb in its finest fraction [S24]. Chang'e-5 work found helium held in bubbles in the glassy rims of ilmenite grains [S13].
 5. **The titanium maps are trained on the same soils.** Their errors at the landing sites are smaller than elsewhere, so the tests in section 5 are optimistic.
 6. **No maturity term.** Fresh crater ejecta probably hold less helium than the map shows.
 7. **Concentration is not reserve.** The map shows what may be in the soil, not what could be recovered or sold. The scenario tools (sections 9 and 10) are scenarios under assumptions.
 8. **The picture is static.** The model does not simulate helium loss over time.
+9. **The map has faint stripes.** The Kaguya titanium maps carry faint stripes from north to south, about 1.1° apart, the distance between one orbit and the next. Our map keeps them. In the western plains they move the estimate by at most about 0.3 ppb, up or down, far less than its range.
 
 ### 9. Prospect score
 
@@ -248,14 +251,14 @@ The prospect score ranks places under stated assumptions, from 0 to 100. It is n
 
 **Not validated.** The score ranks places under the model's assumptions. No measurement has tested the ranking. The 0.25° analysis cells (about 7.6 km) are for reconnaissance only.
 
-**Gates.** A place gets no score if any of these is true (when the layer is available): less than 20% of the circle is workable (slope at most 10°; where that share is not available, mean slope above 15°), rocks cover more than 5% of the surface, regolith thinner than 1 m (this gate never fires: the modelled thickness is at least 2.5 m everywhere). There is also no score where ³He is not estimated (above 70° latitude): the other factors cannot stand in for grade.
+**Gates.** A place gets no score if any of these is true (when the layer is available): less than 20% of the circle is workable (slope at most 10°; where that share is not available, mean slope above 15°), rocks cover more than 5% of the surface, regolith thinner than 1 m (this gate never fires: the modeled thickness is at least 2.5 m everywhere). There is also no score where ³He is not estimated (above {{maxLat}}° latitude, and in gap cells left empty): the other factors cannot stand in for grade.
 
 **Factors.** Each factor becomes a number from 0 to 1 with a clamped linear ramp, `s = clamp((x - x0) / (x1 - x0), 0, 1)`.
 
 | Factor | Input | Score 0 at | Score 1 at | Default weight | Why |
 |---|---|---|---|---|---|
 | Grade | {{model}} central ³He (ppb) | 3 ppb | 18 ppb | 35 | Output rises in step with grade; 18 ppb is above every measured bulk soil, and values above it are extrapolation |
-| Mineable depth | min(regolith thickness, 3 m), modelled regolith layer (Rajšić et al. 2026) [S39] | 1 m | 3 m | 0 | Designs dig to 3 m [S22, S34]. The modelled thickness is at least 2.5 m everywhere, so the factor would read 0.75 to 1 at every place and cannot tell places apart: weight 0 |
+| Mineable depth | min(regolith thickness, 3 m), modeled regolith layer (Rajšić et al. 2026) [S39] | 1 m | 3 m | 0 | Designs dig to 3 m [S22, S34]. The modeled thickness is at least 2.5 m everywhere, so the factor would read 0.75 to 1 at every place and cannot tell places apart: weight 0 |
 | Terrain | lower of the workable score (share of the circle with slope at most 10°, from 237 m LOLA pixels: 30% gives 0, 90% gives 1) and the rock score (Diviner rock cover: 0.5% or less gives 1, 2% or more gives 0) [S29, S54] | | | 30 | A rich but rough place is not a prospect; taking the lower score stops a flat but rocky place scoring well. A cell mean above 2% rocks means fresh ejecta somewhere in the cell |
 | Ground truth nearby | ³He input quality (Kaguya titanium 1, ensemble fill 0.5) × distance to the nearest site with measured ³He (1 within 100 km, falling to 0.3 at 1,500 km and beyond) | | | 10 | Places far from any measured soil, or on the coarser fill, are discounted; the factor does not rise with grade |
 | Earth contact | longitude from the sub-Earth point: within 80° gives 1, 80° to 100° gives 0.5, beyond gives 0 | | | 10 | Direct radio contact with Earth avoids a relay satellite |
@@ -321,15 +324,15 @@ By-products k (kg released per kg of ³He, one Apollo 11 soil heated to 700 °C,
 
 **Consistency.** With the Mark II inputs (1,258 t/h, 3,942 h, 10 ppb), the calculator gives about 34 kg per year, about 1 km² per year and about 48 GWh of heat, close to the published 33 kg per year [S34, S35]. This is a calibration, not an independent test: the capture factor was chosen to match it.
 
-**What one 100 t/h machine gives** (daylight only, defaults): about 2.7 kg per year at 10 ppb and 5.4 kg per year at 20 ppb. For scale, 10,000 liters a year, the largest announced purchase, is about 1.35 kg.
+**What one 100 t/h machine gives** (daylight only, defaults): about 2.0 kg per year at {{med.tranq}} ppb, the median of Mare Tranquillitatis, 2.7 kg at 10 ppb and 5.4 kg at 20 ppb. For scale, 10,000 liters a year, the largest announced purchase, is about 1.35 kg.
 
 **Not included.** Launch and delivery cost, machine wear and repair, night operation, lunar dust, and the energy and cost of shipping the product to Earth. Mechanical release (crushing or stirring instead of heating) is not modeled: it worked on helium-implanted simulant in the lab but has not been shown on real lunar soil [S22].
 
 ### 11. Reproducibility
 
-- The code (pipeline, calibration dataset and scripts) and the decision log are public at https://github.com/no-donut-for-you/lunar-he3 . Each published grid carries the model id ({{model}}) and its inputs in its manifest, and this page gives the formulas, coefficients and site values needed to recompute the central map from the public input maps.
+- The code (pipeline, calibration dataset and scripts) and the research notes behind each version are public at https://github.com/no-donut-for-you/lunar-he3 . Each published grid carries the model id ({{model}}) and its inputs in its manifest, and this page gives the formulas, coefficients and site values needed to recompute the central map from the public input maps.
 - Before {{model}} was computed, its rules and the test it had to pass were written down and committed; the result was recorded afterwards, whatever it was. Earlier versions stay downloadable unchanged (section 13).
-- Any change to coefficients, inputs or the calibration table gets a new model version and a dated note saying what changed and why.
+- Any change to coefficients, inputs or the calibration table gets a new model version and a dated note saying what changed and why. A change to the data files alone, such as leaving cells empty, gets a new data version (now {{dataset}}) of the same model.
 
 ### 12. What would change this map
 
@@ -343,7 +346,9 @@ By-products k (kg released per kg of ³He, one Apollo 11 soil heated to 700 °C,
 
 At Chang'e-6 the map reads {{s.ce6.c}} ppb against {{s.ce6.m}} measured, inside the range shown [S46]; {{prevModel}} read {{p.s.ce6.c}} ppb there. At Chang'e-5 the two published measurements disagree by about three times: 3.7 ppb (Li et al. 2023) and 11.2 ppb (Zhang et al. 2024), both bulk soil measured the same way, on different scoops [S32, S49]. **How Chang'e-5 is counted, everywhere on this site.** One site with two published values. We count it once and do not score it, inside or outside, until a third measurement settles which value holds. It is also not a clean test of {{model}}, because Zhang et al. (2023) trained their titanium map on Chang'e-5 soils. The map's {{s.ce5.c}} ppb lies between the two values.
 
-**Far-side solar wind.** Zhang et al. (2026) find Chang'e-6 helium about 2.5 times lower than Chang'e-5 soil measured in the same laboratory, with ilmenite about 2.8 times lower, and conclude that helium follows ilmenite [S46, S49]. That is why the map has no far-side solar wind term since {{prevModel}}.
+**Far-side solar wind.** Zhang et al. (2026) find about 2.5 times as much helium in Chang'e-5 soil as in Chang'e-6 soil measured in the same laboratory, and about 2.8 times as much ilmenite, and report that ilmenite plays a crucial role in how much helium the soil holds [S46, S49]. That the far side shows no bonus from its extra solar wind is our reading of those numbers, and it is why the map has had no far-side solar wind term since {{prevModel}}.
+
+**A test the map does not pass well.** Measured in one laboratory, Chang'e-5 soil holds about {{ce56.lab}} times the helium of Chang'e-6 soil. Our map gives about {{ce56.map}} times ({{s.ce5.c}} against {{s.ce6.c}} ppb). The map shows less contrast between these two soils than the measurements do.
 
 Adding soil maturity (Kaguya OMAT) as a second clue did not help when it was tested on an earlier version: as a linear term it raised the leave-one-out error. Read high values on young lava plains with this in mind.
 
@@ -353,7 +358,7 @@ Adding soil maturity (Kaguya OMAT) as a second clue did not help when it was tes
 - Lab helium-3 values from returned samples: more Chang'e-5 and Chang'e-6 soil, and future sample-return missions. Chang'e-7 and Chang'e-8 do not bring soil back.
 - More bulk analyses at Apollo 12, 14 and 15, and at Luna 16 and 24, where the measured value rests on few soils.
 
-What will not test it: Griffin-1 (no earlier than January 2027) lands near the south pole, inside the area above 70° where the map gives no helium-3 estimate. And cameras, in orbit or on a rover such as Interlune's on Griffin-1, read titanium and soil maturity, the model's own clues, so their estimates cannot check a map built from the same clues [S47].
+What will not test it: Griffin-1 (no earlier than January 2027) lands near the south pole, inside the area above {{maxLat}}° where the map gives no helium-3 estimate. And cameras, in orbit or on a rover, such as Interlune's camera on Griffin-1, read titanium, the model's own clue, and soil maturity, so their estimates cannot check a map built from titanium [S47].
 
 Each new measurement is compared with the map as published, and any change to the model gets a new version (section 11).
 
@@ -364,10 +369,18 @@ Each new measurement is compared with the map as published, and any change to th
 - **The measured values we test against.** Bulk-soil means per site (T\*v2) in place of the values compiled by Slyuta et al. (2007), which at six Apollo sites and Luna 20 are not bulk-soil means. Luna 16 and Luna 24 keep Slyuta's values. Each site now carries its own measurement uncertainty, and the errors of {{prevModel}} are recomputed on the new values (section 5).
 - **A relation fitted between sites.** He-3 = {{fx.c0}} + {{fx.c1}} × TiO₂, fitted on {{fitSoils}} bulk soils from {{fitSites}} Apollo sites so that the slope comes from differences between sites. The within-site fit ({{fx.r0}} + {{fx.r1}} × TiO₂) is the declared alternative and widens the range where the two disagree.
 - **A new titanium map.** The mean of two Kaguya Multiband Imager maps (Yang et al. 2023; Zhang et al. 2023), in place of the LROC WAC and Lunar Prospector blend. Both were trained on Apollo and Luna soils, so the site tests are optimistic (section 5).
-- **Mare lower, highlands about the same.** At Chang'e-6 the central value falls from {{p.s.ce6.c}} to {{s.ce6.c2}} ppb ({{s.ce6.m}} measured), and the range there, {{s.ce6.lo}} to {{s.ce6.hi}} ppb, now contains the measurement. Ranges are narrower overall.
-- **The total stays about the same.** Central {{t.central}} t against {{p.t.central}} t for {{prevModel}}, published with its range across relations, {{t.rangeLo}} to {{t.rangeHi}} t. The high total falls from {{p.t.high}} to {{t.high}} t.
+- **Mare lower, far-side highlands higher.** The far-side highland median goes from {{p.med.far}} to {{med.far}} ppb. At Chang'e-6 the central value falls from {{p.s.ce6.c}} to {{s.ce6.c2}} ppb ({{s.ce6.m}} measured), and the range there, {{s.ce6.lo}} to {{s.ce6.hi}} ppb, now contains the measurement. Ranges are narrower overall.
+- **The total stays about the same.** Central {{t.central}} t against {{p.t.central}} t for {{prevModel}} over the same area, published with its range across relations, {{t.rangeLo}} to {{t.rangeHi}} t. The high total falls from {{p.t.high}} to {{t.high}} t.
 - **The floor** is now the lowest station mean measured at a landing site ({{floor}} ppb, Apollo 16 Station 11), not an assumption.
-- **Not changed.** Nothing above 70° latitude, no maturity term, no solar wind term, and the 400 m near-side map recomputed with the same rule.
+- **Near-side detail.** The 400 m map is made with the new formula too, so its values changed with it.
+- **Not changed.** No maturity term and no solar wind term.
+
+**Data version {{dataset}} (December 22, 2026): the same model on a smaller map.** The formula, the tests, the scores and every value read from the Kaguya maps are unchanged. Two groups of filled cells are now empty:
+
+- **The band from 65° to 70° latitude.** The Kaguya titanium maps end at {{maxLat}}°. Beyond that the earlier files used the ensemble without a Kaguya map in it. The highest values of the whole map were there, on highland soil that is poor in titanium, and no returned soil can test them. They showed as bright specks near the poles.
+- **{{cut.cells}} cells below {{maxLat}}°.** In the gaps between Kaguya orbits a filled value now stays only if it reads no more than {{cut.step}} ppb above the highest-reading Kaguya cell within {{cut.window}}° of latitude and longitude. The removed cells read up to {{cut.top}} ppb, while no Kaguya cell within that distance reads more than {{cut.around}}. The other {{cut.kept}} of {{cut.filled}} filled cells stay, marked by quality code 1.
+
+The part left out held about {{cut.t}} t, so the central total goes from {{cut.before}} to {{t.central}} t. The 400 m near-side map follows the same rule. From this version on, the model changes only when a new measurement or an outside review gives a reason.
 
 **Versions.**
 
@@ -377,15 +390,15 @@ Each new measurement is compared with the map as published, and any change to th
 | Central relation | between sites, {{fx.c0}} + {{fx.c1}} × TiO₂ | titanium only, fitted on 9 site values |
 | Titanium input | Kaguya Multiband Imager mean | LROC WAC and Lunar Prospector blend |
 | Range | central ± 1.645 s, floor {{floor}} ppb | spread of three versions widened by a fixed width, floor {{p.floor}} ppb |
-| Above 70° latitude | empty in every layer | empty in every layer |
+| Above {{maxLat}}° latitude | empty in every layer | values up to 70°, empty above |
 | Error, leave one site out, new values | {{looB}} ppb | {{p.loo}} ppb |
 | Interval score, 10 tests, new values | {{score}} | {{p.score}} |
 | Chang'e-6 central (measured {{s.ce6.m}}) | {{s.ce6.c2}} ppb, range {{s.ce6.lo}} to {{s.ce6.hi}} | {{p.s.ce6.c}} ppb, range {{p.s.ce6.lo}} to {{p.s.ce6.hi}} |
 | Mare Tranquillitatis median | {{med.tranq}} ppb | {{p.med.tranq}} ppb |
-| Total, top 3 m, below 70° (low, central, high) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
-| Files | [downloads/lha-1.3](/downloads/lha-1.3/SHA256SUMS) | [downloads/lha-1.2](/downloads/lha-1.2/SHA256SUMS) and [downloads/lha-1.1](/downloads/lha-1.1/SHA256SUMS), kept unchanged |
+| Total, top 3 m, below {{maxLat}}° (low, central, high) | {{t.low}}, {{t.central}}, {{t.high}} t | {{p.t.low}}, {{p.t.central}}, {{p.t.high}} t |
+| Files | [downloads/lha-1.3.2](/downloads/lha-1.3.2/SHA256SUMS); earlier data versions [1.3.1](/downloads/lha-1.3.1/SHA256SUMS) and [1.3](/downloads/lha-1.3/SHA256SUMS), kept unchanged | [downloads/lha-1.2](/downloads/lha-1.2/SHA256SUMS) and [downloads/lha-1.1](/downloads/lha-1.1/SHA256SUMS), kept unchanged |
 
-The prediction scoreboard stays frozen with the values it was registered with; the current and previous maps are shown beside them only for comparison.
+The prediction scoreboard keeps every value as it was registered. The values of {{model}} were registered as a second set on December 22, 2026, beside the first set, which an earlier model made. Each set is scored as a prediction of its own model, and the values of other versions are shown only for comparison.
 
 ## Sources
 
@@ -397,7 +410,7 @@ The prediction scoreboard stays frozen with the values it was registered with; t
 - **S7** Johnson, J. R., Swindle, T. D. and Lucey, P. G. (1999). Estimated solar wind-implanted helium-3 distribution on the Moon. *Geophysical Research Letters* 26(3), 385 to 388. https://doi.org/10.1029/1998GL900305
 - **S44** Hapgood, M. A. (2007). Modelling long-term trends in lunar exposure to the Earth's plasmasheet. *Annales Geophysicae* 25, 2037 to 2044. https://doi.org/10.5194/angeo-25-2037-2007
 - **S45** Williams, J.-P., Paige, D. A., Greenhagen, B. T. and Sefton-Nash, E. (2017). The global surface temperatures of the Moon as measured by the Diviner Lunar Radiometer Experiment. *Icarus* 283, 300 to 325. https://doi.org/10.1016/j.icarus.2016.08.012
-- **S8** NASA Science (2008). The Moon and the magnetotail ("takes about six days to cross"; the model uses Hapgood's 4.5 days, step 2). https://science.nasa.gov/science-news/science-at-nasa/2008/17apr_magnetotail
+- **S8** NASA Science (2008). The Moon and the magnetotail ("takes about six days to cross"). https://science.nasa.gov/science-news/science-at-nasa/2008/17apr_magnetotail
 - **S12** NASA JPL, PIA00302, Nearside of Earth's Moon as seen by Clementine (maria cover about 16% of the surface). https://www.jpl.nasa.gov/images/pia00302-nearside-of-earths-moon-as-seen-by-the-clementine-spacecraft
 - **S13** Li et al. (2022). Taking advantage of glass: capturing and retaining the helium gas on the Moon. *Materials Futures* 1, 035101. https://doi.org/10.1088/2752-5724/ac74af. Chang'e-5 ilmenite helium bubbles. Press coverage: Chinese Academy of Sciences (2026-07-24), https://english.cas.cn/newsroom/cas-in-media/202607/t20260729_1179339.shtml
 - **S14** Maybell Quantum supply agreement with Interlune. The Quantum Insider, 2025-05-08. https://thequantuminsider.com/2025/05/08/maybell-quantum-secures-helium-3-supply-from-interlune-for-scalable-cryogenics/. Dilution refrigerators hold about 5 to 40 liters each (PostQuantum, 2026-05-23), https://postquantum.com/building-quantum-computers/quantum-cryogenic-infrastructure-helium3/
@@ -420,7 +433,7 @@ The prediction scoreboard stays frozen with the values it was registered with; t
 - **S40** Interlune and Vermeer full-scale excavator prototype, designed for 100 t of regolith per hour (company statement, 2025). https://www.equipmentworld.com/technology/article/15746296/vermeer-helps-build-interlune-lunar-excavator-to-harvest-helium3
 - **S42** Pepin, R. O. et al. (1970). Rare gases in Apollo 11 lunar material. Cited through S22.
 - **S43** Gibson, E. K. (1971). Cited through S34.
-- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). Deeper solar wind penetration on the Moon's farside from noble gas records. *Nature Geoscience* 19, 887 to 892. https://doi.org/10.1038/s41561-026-02042-w. Chang'e-6 regolith: ³He of 4.42 ppb (2.69 to 5.99), our arithmetic from the published ⁴He and ³He/⁴He. Chang'e-6 ⁴He about 2.5 times and ilmenite about 2.8 times lower than Chang'e-5.
+- **S46** Zhang, X.-H., Su, F., Li, Y.-J. et al. (2026). Deeper solar wind penetration on the Moon's farside from noble gas records. *Nature Geoscience* 19, 887 to 892. https://doi.org/10.1038/s41561-026-02042-w. Chang'e-6 regolith: ³He of 4.42 ppb (2.69 to 5.99), our arithmetic from the published ⁴He and ³He/⁴He. Chang'e-5 soil holds about 2.5 times as much ⁴He and about 2.8 times as much ilmenite.
 - **S47** Interlune instruments: multispectral camera on the Astrolab FLIP rover, Astrobotic Griffin-1 (Astrolab, 2025-08-05), https://www.astrolab.space/2025/08/05/interlune-to-fly-multispectral-camera-on-astrolab-flip-rover-to-measure-helium-3-on-the-moon/ ; NASA-funded payload on a 2028 commercial lander (Interlune, 2026-05-04), https://www.interlune.space/press-release/interlune-awarded-6-9-million-contract-from-nasa-for-lunar-resource-development. Griffin-1: no earlier than January 2027 (NASA and Voyager, late 2026, via Wikipedia, read 2026-12-19; Astrobotic's last update, 2025-10-24, gave a July 2026 window), https://en.wikipedia.org/wiki/Griffin_Mission_One
 - **S49** Zhang, X., Su, F., Avice, G., Stuart, F. M. et al. (2024). Presence of non-solar derived krypton and xenon unveiled by Chang'e-5 lunar soils. *Earth and Planetary Science Letters* 637, 118725. https://doi.org/10.1016/j.epsl.2024.118725. Nine subsamples of scooped Chang'e-5 soil: ³He of 11.2 ppb, our arithmetic from ⁴He (19.85 ± 2.1) × 10⁻² cm³ STP/g and ³He/⁴He (4.20 ± 0.02) × 10⁻⁴.
 - **S50** Heber, V. S. et al. (2009). Noble gas composition of the solar wind as collected by the Genesis mission. *Geochimica et Cosmochimica Acta* 73, 7414 to 7432. https://doi.org/10.1016/j.gca.2009.09.013. Solar wind ³He/⁴He (4.64 ± 0.09) × 10⁻⁴.
@@ -432,3 +445,4 @@ The prediction scoreboard stays frozen with the values it was registered with; t
 - **S56** Zhang, L. et al. (2023). *Icarus* 397, 115505. https://doi.org/10.1016/j.icarus.2023.115505. Kaguya Multiband Imager TiO₂ map, calibrated on Apollo, Luna and Chang'e-5 soils. Data: https://doi.org/10.5281/zenodo.7264329
 - **S57** Eugster, O. et al. (1975). Proceedings of the 6th Lunar Science Conference, 1989 to 2007. Luna 20 bulk soil, one aliquot: 2.33 ppb ³He.
 - **S58** Helunar per-sample calibration dataset (2026): 685 published helium analyses of 106 samples from 32 papers, with stations, transcription and corrections, in data/calibration/ of https://github.com/no-donut-for-you/lunar-he3 . Soil chemistry from the Handbook of Lunar Soils (Morris et al. 1983, JSC 19069), https://www.lpi.usra.edu/lunar/samples/LunarSoils.pdf
+- **S63** NASA Lunar Sample Compendium (Meyer, 2010), sample 74220, the Apollo 17 orange soil: 66 to 84% orange glass, 7 to 29% black glass, at most 0.3% ilmenite grains, and an exposure index (Is/FeO) of 1, extremely immature. https://curator.jsc.nasa.gov/lunar/lsc/74220.pdf

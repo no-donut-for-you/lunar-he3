@@ -8,7 +8,7 @@ import { localDate } from '@/components/learn/cite';
 import { href } from '@/i18n/paths';
 import type { Locale } from '@/i18n/config';
 import type { MarketCtx } from './ctx';
-/** Shell of every market page: the photo head, the page's bands, its sources closed at the end and, on sub pages, the next step. */
+/** Shell of every market page: the photo head, the page's bands, its sources closed at the end with "not investment advice" and, on sub pages, the next step. */
 interface Props { locale: Locale; c: MarketCtx; title: string; lead: string; sources: string[]; next?: { title: string; body: string; href: string; cta: string } }
 const { locale, c, title, lead, sources, next } = Astro.props;
 const { t, m, urls } = c;
@@ -21,10 +21,11 @@ const head = next
   <link slot="head" rel="alternate" type="application/atom+xml" title={t('market.feed.title')} href={urls.feed} />
   <PhotoHead src={plateau} position="50% 60%" title={title} lead={lead} {...head} />
   <slot />
-  <div class="wrap refs"><slot name="refs" /><Sources c={c} ids={sources} /></div>
+  <div class="wrap refs"><slot name="refs" /><Sources c={c} ids={sources} /><p class="advice">{t('market.notAdvice')}</p></div>
   {next && <NextStep kicker={t('nextStep')} title={next.title} body={next.body} href={next.href} cta={next.cta} />}
 </Base>
 <style>
   .refs { padding-bottom: var(--band); }
   .refs > :global(.acc:first-child) { border-top: 1px solid var(--line); }
+  .advice { margin: 1.5rem 0 0; font-size: var(--fs-small); color: var(--muted); }
 </style>

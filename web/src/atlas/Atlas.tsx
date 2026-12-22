@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { makeT, type Dict } from '@/i18n/client';
 import { makeFormat } from './format';
-import { distanceKm, formatCoord } from './geo';
+import { distanceKm } from './geo';
 import { available, gridFor, HE3_TOP, lookOf, lowTint, polarOf, tileUrl, versioned } from './layers';
 import { fineAt, hasTile } from './fine';
 import { nextRichest, richest, siteAt } from './places';
-import { percentileOf, readPoint, readRegion, HE3_MAX_LAT } from './reading';
+import { percentileOf, readPoint, readRegion } from './reading';
 import { fractionAtMost } from './grid';
 import { groundOf, workableFrac } from './ground';
 import { WORKABLE_DEG } from './score';
@@ -96,12 +96,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const order = useMemo(() => richest(sites, facts.places), [sites, facts]);
   const searchSites = useMemo(() => [...order.map((o) => o.site), ...sites.filter((s) => !order.some((o) => o.site.id === s.id))], [order, sites]);
   const samples = manifest?.layers.he3?.samples ?? [];
-  const sum = useMemo(() => {
-    if (!state.pick) return null;
-    const s = summarize(manifest, pickGrids, state.pick, site, state.radiusKm, samples);
-    const known = site && placeOf.get(site.id); // the same area means, written into the page at build time: shown while the grids load
-    return known && s.he3 == null ? { ...s, he3: known.he3, low: known.low, high: known.high } : s;
-  }, [state.pick, site, state.radiusKm, manifest, pickGrids]);
+  const sum = useMemo(() => (state.pick ? summarize(manifest, pickGrids, state.pick, site, state.radiusKm, samples, site && placeOf.get(site.id)) : null), [state.pick, site, state.radiusKm, manifest, pickGrids]);
   const region = useMemo(() => (state.pick ? readRegion(manifest, pickGrids, state.pick, state.radiusKm) : {}), [state.pick, state.radiusKm, manifest, pickGrids]);
   const ground = useMemo(() => (state.pick && sheet === 'report' ? groundOf(manifest, grids, state.pick, state.radiusKm) : null), [state.pick, state.radiusKm, sheet, manifest, grids]);
   // Share of the circle at most 10 degrees: from the 237 m workable10 layer, else from the 64 ppd mean-slope cells.
@@ -118,7 +113,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
   const events = useMemo(() => (state.pick ? placeTimeline(state.pick, site?.radiusKm ?? state.radiusKm, missions, samples, facts.generated) : []), [state.pick, site, manifest]);
   const inCompare = !!state.pick && state.compare.some((c) => distanceKm(c, state.pick!) < 1);
   const nameOf = (s: Site | null, p: Point) => (s ? t(`sites.${s.id}.name`) : `${f.one(p.lat)}°, ${f.one(p.lon)}°`);
-  const groupName = (g: ScreenGroup) => (g.site ? t(`sites.${g.site.id}.name`) : formatCoord(g.point, 1));
+  const groupName = (g: ScreenGroup) => (g.site ? t(`sites.${g.site.id}.name`) : f.coord(t, g.point, 1));
   const compareItems = state.compare.map((p) => {
     const s = siteAt(sites, p);
     return { sum: summarize(manifest, grids, p, s, 50, samples), title: nameOf(s, p), kindLabel: s ? t(`places.kind.${s.kind}`) : null };
@@ -170,7 +165,7 @@ export default function Atlas({ dict, locale, sites, missions, price, methodHref
         <Names names={shownNames} pick={picked} pickName={site ? names.find((n) => n.site === site)?.text ?? t(`sites.${site.id}.name`) : null} radiusKm={state.radiusKm} onView={globe.onView} layout={`${state.layer} ${v.more} ${globe.close} ${!!manifest}`} hit={nameHit} />
         {globe.detail ? <Loading class="globe-detail">{t('atlas.loadingDetail')}</Loading>
           : !globe.lightOn && !globe.painted && !off && <Loading class="globe-detail" after={900}>{t('atlas.loadingData')}</Loading>}
-        {hover.hover && <HoverTip t={t} f={f} hover={hover.hover} v={readPoint(manifest, pickGrids, hover.hover.p)} polar={Math.abs(hover.hover.p.lat) > HE3_MAX_LAT} />}
+        {hover.hover && <HoverTip t={t} f={f} hover={hover.hover} v={readPoint(manifest, pickGrids, hover.hover.p)} whole={!!grids.he3} />}
       </div>
       <Side t={t} layer={state.layer} open={v.layersOpen} onOpen={v.setLayersOpen}
         search={<Search t={t} f={f} sites={searchSites} he3={he3Of} missions={missions} inputRef={v.search} onSite={goSite} onPoint={goPoint} />}

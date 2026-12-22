@@ -99,7 +99,7 @@ A 2021 estimate of the US stockpile is about 90,000 L (UNCERTAIN, secondary).
 | Skeptic view: a 300-400 kg/yr lunar demand pitch would mean tens of thousands of new fridges a year against an installed base in the low thousands | https://postquantum.com/quantum-systems-integration/helium-3-quantum-computing/ ; https://newspaceeconomy.ca/2026/12/06/__trashed-8/ (2026-12-06) | SECONDARY (analysis) |
 | Total He-3 market of USD 635M by 2030 | https://www.strategicmarketresearch.com/market-report/helium-3-market | UNCERTAIN |
 
-Tracker note: the contracts give a hard floor. Bluefors (up to 10,000 L/yr from 2028) plus Maybell ("thousands" L/yr from 2029) already exceed the 2010-2011 federal allocations (8,800-15,300 L/yr).
+Tracker note: the contracts give a ceiling, not a floor: "up to" 10,000 L/yr from 2028 for Bluefors and "thousands" of L/yr from 2029 for Maybell. If every liter were taken, they would be about the size of the 2010-2011 federal allocations (8,800-15,300 L/yr).
 
 ---
 

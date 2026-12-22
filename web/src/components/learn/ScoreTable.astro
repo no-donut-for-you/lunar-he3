@@ -6,10 +6,11 @@ import NumberKind from '@/components/ui/NumberKind.astro';
 import { href } from '@/i18n/paths';
 import sites from '@/data/sites.json';
 import type { ScoreRow } from './predictions';
+import { numberFormat } from '@/lib/num';
 interface Props { t: T; locale: Locale; rows: ScoreRow[]; labelledby: string }
 const { t, locale, rows, labelledby } = Astro.props;
-const n1 = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const nm = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+const n1 = numberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nm = numberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 const siteOf = (name: string) => (sites as Array<{ id: string; sample?: string }>).find((s) => s.sample === name)?.id;
 const result = (r: ScoreRow) => (r.inside === null ? { cls: 'ns', key: 'notScored' } : r.inside ? { cls: 'in', key: 'inside' } : { cls: 'out', key: 'outside' });
 ---

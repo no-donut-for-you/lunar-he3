@@ -1,6 +1,5 @@
 import type { ClientT } from '@/i18n/client';
 import type { Format } from '../format';
-import { formatCoord } from '../geo';
 import { FLAT_SHARE, HE3_MAX_MIN, MIN_CELLS, REGOLITH_MAX_KM, ROCK_STEPS, TOP_N, type Criteria, type ScreenGroup, type ScreenResult } from '../screen';
 import type { Point } from '../types';
 import { Kind } from './Kind';
@@ -70,7 +69,7 @@ export function Screen({ t, f, c, result, name, detail, copied, onChange, onPick
                     <span class="scr-name">{name(g)}</span>
                     <span class="num gold">{f.ppb(g.low)} {t('units.ppb')}</span>
                     <span class="scr-sub num">{t('screen.lowOf', { c: f.ppb(g.he3), high: f.ppb(g.high) })}</span>
-                    <span class="scr-sub num">{[g.site ? formatCoord(g.point, 1) : null, t('screen.area', { area: f.big(g.areaKm2) }), fineLabel(g.point)].filter(Boolean).join(' · ')}</span>
+                    <span class="scr-sub num">{[g.site ? f.coord(t, g.point, 1) : null, t('screen.area', { area: f.big(g.areaKm2) }), fineLabel(g.point)].filter(Boolean).join(' · ')}</span>
                     <span class="scr-sub num">{opsLine(g)}</span>
                   </button>
                 </li>

@@ -12,8 +12,6 @@ interface Props {
   samples: Point[]; workableFrac: number | null;
 }
 
-const level = (n: number) => (n >= 75 ? 'strong' : n >= 55 ? 'good' : n >= 35 ? 'fair' : 'low');
-
 export function ProSection({ t, f, point, stats: s, price, samples, workableFrac }: Props) {
   const [preset, setPreset] = useState<keyof typeof PRESETS>('balanced');
   const m = (id: string) => s[id]?.mean ?? null;
@@ -33,7 +31,7 @@ export function ProSection({ t, f, point, stats: s, price, samples, workableFrac
       <h3>{t('pro.score')}</h3>
       <div class="score-row">
         <div>
-          <div class="score num">{r.score != null ? r.score : '·'}<small>/100</small>{r.score != null && <span class="score-level">{t(`pro.level.${level(r.score)}`)}</span>}</div>
+          <div class="score num">{r.score != null ? r.score : '·'}<small>/100</small></div>
           {r.score != null && <div class="gauge"><span style={{ width: `${r.score}%` }} /></div>}
         </div>
         <label class="preset">

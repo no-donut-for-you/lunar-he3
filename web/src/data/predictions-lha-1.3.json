@@ -1,0 +1,17 @@
+{
+  "registered": "2026-12-22",
+  "model": "LHA-1.3",
+  "dataset": "1.3.2",
+  "rule": "Frozen on the registration date. These entries are never edited, only scored when soil from the area is measured. They stand beside the LHA-1.1 entries of /predictions.json (registered 2026-12-20) and replace none of them: each set is scored as a prediction of its own model.",
+  "method": "Area mean of the grids he3, he3_low and he3_high of model LHA-1.3, dataset 1.3.2, over a circle of radiusKm around the published landing area. The map gives no estimate above 65 degrees latitude. Every other entry of /predictions.json has no number here either: its landing area is above 65 degrees latitude or not public.",
+  "predictions": [
+    {
+      "id": "im3", "mission": "IM-3", "operator": "Intuitive Machines / NASA CLPS", "date": "2027", "measures": "none",
+      "place": "reinergamma", "status": "estimate", "lat": 7.585, "lon": -58.725, "radiusKm": 30, "central": 3.39, "low": 0.97, "high": 6.49,
+      "sources": [
+        { "title": "NASA, CLPS flight: Intuitive Machines IM-3 (Reiner Gamma)", "url": "https://www.nasa.gov/event/clps-flight-intuitive-machines-im-3/" },
+        { "title": "Lunar Vertex study area at Reiner Gamma, EGU General Assembly 2024, abstract EGU24-21717", "url": "https://meetingorganizer.copernicus.org/EGU24/EGU24-21717.html" }
+      ]
+    }
+  ]
+}

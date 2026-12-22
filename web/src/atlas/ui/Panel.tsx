@@ -1,7 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import type { ClientT } from '@/i18n/client';
 import type { Format } from '../format';
-import { formatCoord } from '../geo';
 import type { PlaceSummary } from '../summary';
 import type { Site } from '../types';
 import { Rows } from './Rows';
@@ -28,7 +27,7 @@ export interface PanelProps {
 export function Panel(p: PanelProps) {
   const { t, f, sum } = p;
   const { tall, props } = useSheet(`${sum.point.lat},${sum.point.lon}`, p.expanded ? p.onCollapse : p.onClose);
-  const name = p.title ?? formatCoord(sum.point, 2);
+  const name = p.title ?? f.coord(t, sum.point);
   const rank = rankLine(t, p.percentile);
   const more = t('report.more');
   return (

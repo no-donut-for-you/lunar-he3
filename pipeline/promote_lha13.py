@@ -438,7 +438,8 @@ def sites_csv13(manifest, out):
                         v["lha12"].get("residualNewTruth", ""), v["lha12"].get("residualOldTruth", "")])
 
 
-def docs13(manifest, out, r):
+def docs13(manifest, out, r, extra=None):
+    """README, citation and change log of a release; extra adds names for the templates of a later dataset."""
     h, m = manifest["layers"]["he3"], manifest["he3Model"]
     inv, ev = h["inventory"], h["validationLoo"]
     g, fn, l12, rf = (ev[k] for k in (f"{VERSION} / 10 tests", f"{VERSION} fine / 10 tests",
@@ -473,7 +474,7 @@ def docs13(manifest, out, r):
         shorty_is=f"{r['sensitivityNoShortyGlass']['scores']['g4'][INPUT]['meanIS10']:.2f}",
         a11_cell=f"{release.cell(out / 'he3.tif', 0.674, 23.473):.2f}", maxlat=he3_model.UNCONSTRAINED_ABOVE_LAT,
         medians=", ".join(f"{k} {v} ppb" for k, v in inv["medianPpb"].items()),
-        fine_mean=manifest["he3_fine"]["meanPpb"]["he3_fine"])
+        fine_mean=manifest["he3_fine"]["meanPpb"]["he3_fine"], **(extra or {}))
     for doc in ("README.md", "CITATION.cff"):
         (out / doc).write_text(Template((DOCS / doc).read_text()).substitute(values))
     history = (REL / KEEP[-1] / "CHANGELOG.md").read_text().split("\n", 1)[1].lstrip("\n")

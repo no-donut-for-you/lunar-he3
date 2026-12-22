@@ -4,7 +4,8 @@ import { href } from '@/i18n/paths';
 import { marketFor, sourceIndex } from '@/data/market';
 import { dateFormatter } from './format';
 import { feedUrls } from './feeds';
-import { span } from './chartGeom';
+import { spanOf } from './chartGeom';
+import { numberFormat } from '@/lib/num';
 
 export const SUBPAGES = ['prices', 'supply', 'companies'] as const;
 export type Sub = (typeof SUBPAGES)[number];
@@ -13,8 +14,8 @@ export type Sub = (typeof SUBPAGES)[number];
 export function marketCtx(locale: Locale) {
   const t = translator(locale);
   const m = marketFor(locale.code);
-  const money = new Intl.NumberFormat(locale.code, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-  const num = new Intl.NumberFormat(locale.code);
+  const money = numberFormat(locale.code, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const num = numberFormat(locale.code);
   const fmt = (n: number) => money.format(n);
   const first = m.price.history[0];
   // Conservative ratio: today's low against the oldest high, rounded down to the tens.
@@ -23,7 +24,7 @@ export function marketCtx(locale: Locale) {
     t, m, fmt, code: locale.code, cite: sourceIndex(m), num: (n: number) => num.format(n), date: dateFormatter(locale.code), month: dateFormatter(locale.code, 'month'),
     range: (a: string, b: string) => t('inspect.range', { low: a, high: b }),
     today: new Date().toISOString().slice(0, 10), urls: feedUrls(locale),
-    priceGrowth: { times, year: first ? span(first.period)[1] : 0 },
+    priceGrowth: { times, year: first ? spanOf(first)[1] : 0 },
     sub: (s: Sub) => href(locale, `market/${s}`),
   };
 }

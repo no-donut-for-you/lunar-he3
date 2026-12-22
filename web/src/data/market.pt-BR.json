@@ -1,11 +1,12 @@
 {
   "price": {
     "current": {
-      "note": "Nenhum preço oficial é publicado: o DOE Isotope Program dos EUA, que vende hélio-3, não divulga preço por litro. Fontes do setor falam em cerca de 1.900 a 2.600 dólares por litro (PostQuantum, 1.900 a 2.600, maio de 2026; Pulsar Helium, 2.000 a 2.500, citando como fonte o DOE Isotope Program dos EUA), e o Edelgas Group, em cerca de 2.500 (relatório de 2024). O litro aqui é de gás em temperatura e pressão padrão; 1 quilograma dá cerca de 7.400 a 7.500 litros. Em maio de 2025, o DOE aceitou comprar 3 litros da Interlune a um preço próximo ao preço comercial de mercado da época, mas o valor não foi divulgado. A Interlune, empresa que planeja vendê-lo, dá um valor próprio de 20 milhões de dólares por quilograma, cerca de 2.700 dólares por litro; esse valor não entra na nossa faixa."
+      "note": "Nenhum preço oficial é publicado: o Programa de Isótopos do Departamento de Energia dos EUA (DOE), que vende hélio-3, não divulga preço por litro. Fontes do setor falam em cerca de 1.900 a 2.600 dólares por litro (PostQuantum, 1.900 a 2.600, maio de 2026; Pulsar Helium, 2.000 a 2.500, citando como fonte o Programa de Isótopos do DOE), e o Edelgas Group, em cerca de 2.500 (relatório de 2024). O litro aqui é de gás em temperatura e pressão padrão; 1 quilograma dá cerca de 7.400 a 7.500 litros. Em maio de 2025, o DOE aceitou comprar 3 litros da Interlune a um preço próximo ao de mercado da época, mas o valor não foi divulgado. A Interlune, empresa que planeja vender hélio-3, fala em 20 milhões de dólares por quilograma, cerca de 2.700 dólares por litro; esse valor é da própria vendedora. Os valores da imprensa para o contrato da Bluefors (mais de 300 milhões de dólares por no máximo 100.000 litros) dão pelo menos cerca de 3.000 dólares por litro. Por isso mostramos cerca de 2.000 a 3.000 dólares."
     }
   },
   "history": {
     "0": {
+      "period": "antes de 2008",
       "note": "Leilões do governo. Os preços ficaram estáveis."
     },
     "1": {
@@ -15,8 +16,8 @@
       "note": "Vendas racionadas. 365 para usuários federais e comerciais, 485 para uso médico."
     },
     "3": {
-      "period": "2010 (mercado livre)",
-      "note": "Durante a escassez, alguns compradores pagaram mais de 2.000 dólares por litro fora do sistema de racionamento."
+      "period": "2010 a 2011 (mercado livre)",
+      "note": "Durante a escassez, alguns compradores pagaram mais de 2.000 dólares por litro fora do sistema de racionamento. Um deles pagou 2.150 por litro numa compra de 50 litros. Em 2011, um centro de pesquisa com nêutrons da França recebeu uma oferta de 817 litros a 2.400 por litro e disse que era caro demais."
     },
     "4": {
       "note": "Vendas racionadas. 600 federal, 720 médico, 1.000 comercial."
@@ -28,7 +29,7 @@
   "supply": {
     "us-tritium": {
       "name": "Estoque de trítio dos EUA (Savannah River Site)",
-      "note": "O hélio-3 se forma quando o trítio armazenado decai. Ele é coletado em Savannah River e vendido pelo DOE Isotope Program. O número de 8.000 litros é uma estimativa de 2011. Hoje o DOE diz apenas que milhares de litros são liberados por ano. Uma estimativa mais recente de empresas (Pulsar Helium e Lunar Helium-3 Mining, outubro de 2026) põe a produção dos EUA em cerca de 1 a 2 kg (cerca de 7.400 a 14.900 litros) por ano, com menos de 5 kg em estoque."
+      "note": "O hélio-3 se forma quando o trítio armazenado decai. O gás é coletado em Savannah River e vendido pelo Programa de Isótopos do Departamento de Energia dos EUA (DOE). O número de 8.000 litros é uma estimativa de 2011. Hoje o DOE diz apenas que disponibiliza milhares de litros por ano. Uma estimativa mais recente de empresas (Pulsar Helium e Lunar Helium-3 Mining, outubro de 2026) põe a produção dos EUA em cerca de 1 a 2 kg (cerca de 7.400 a 14.900 litros) por ano, com menos de 5 kg em estoque. Tudo isso vale só para os EUA: relatórios do setor põem a oferta mundial em cerca de 22.000 a 30.000 litros por ano, e nenhum deles cita uma fonte primária. O hélio-3 foi o terceiro isótopo mais enviado pelo programa dos EUA nos anos fiscais de 2020 a 2025, com 583 remessas."
     },
     "us-stockpile": {
       "name": "Estoque do governo dos EUA",
@@ -44,7 +45,7 @@
     },
     "interlune-cold-capture": {
       "name": "Interlune Cold Capture (hélio-3 do hélio do gás natural dos EUA)",
-      "note": "Produziu hélio-3 com 99% de pureza num teste. A Interlune diz que poderia produzir até 2,5 kg (cerca de 18.600 litros) por ano se o método fosse usado em larga escala. É uma afirmação da empresa, não a produção atual."
+      "note": "A Interlune diz que o processo produziu hélio-3 com 99% de pureza num teste e poderia produzir até 2,5 kg (cerca de 18.600 litros) por ano se fosse usado em larga escala. São afirmações da empresa, não a produção atual. Nesse teto, ela cobriria o maior contrato assinado, que é de até 10.000 litros por ano."
     },
     "pulsar-topaz": {
       "name": "Poço Topaz da Pulsar Helium (Minnesota)",
@@ -62,7 +63,7 @@
     },
     "neutron-detection": {
       "use": "Detectores de nêutrons (portais de fronteira, ciência, poços de petróleo)",
-      "note": "Foi isso que provocou a escassez de 2008. Cada portal de monitoramento de fronteira usava cerca de 50 litros. A maioria dos detectores novos usa boro ou lítio no lugar."
+      "note": "Foi isso que provocou a escassez de 2008. Cada portal de monitoramento de fronteira usava cerca de 50 litros. Muitos detectores mais novos usam boro ou lítio no lugar do hélio-3."
     },
     "lung-mri": {
       "use": "Ressonância magnética do pulmão",
@@ -70,7 +71,7 @@
     },
     "fusion": {
       "use": "Combustível de fusão (deutério com hélio-3)",
-      "note": "A Helion planeja usá-lo no futuro, mas pretende produzir o próprio hélio-3 a partir de deutério em suas máquinas, então seus planos não são demanda por hélio-3 da Lua. Nenhuma máquina funcionou com esse combustível até hoje."
+      "note": "A Helion planeja usá-lo no futuro, mas pretende produzir o próprio hélio-3 a partir de deutério em suas máquinas, então seus planos não geram demanda por hélio-3 da Lua. Máquinas já fizeram fusão com esse combustível em testes, mas nenhuma produziu mais energia do que gastou."
     },
     "federal": {
       "use": "Programas federais dos EUA",
@@ -79,9 +80,10 @@
   },
   "contracts": {
     "doe-interlune": {
+      "buyer": "Programa de Isótopos do Departamento de Energia dos EUA",
       "volume": "3 litros de hélio-3 da Lua",
       "period": "Entrega até abril de 2029",
-      "note": "Preço fixado perto do preço de mercado na data da assinatura. A Interlune a chama de primeira compra governamental de um recurso do espaço; a NASA já tinha concordado, em 2020, em comprar pequenas quantidades de solo lunar de quatro empresas, por 1 a 15.000 dólares cada."
+      "note": "Preço fixado perto do preço de mercado na data da assinatura. A Interlune diz que é a primeira compra governamental de um recurso do espaço; a NASA já tinha concordado, em 2020, em comprar pequenas quantidades de solo lunar de quatro empresas, por 1 a 15.000 dólares cada. Até onde conseguimos apurar, nenhuma missão capaz de trazer gás da Lua até a data de entrega foi anunciada."
     },
     "maybell-interlune": {
       "volume": "Milhares de litros por ano",
@@ -92,8 +94,14 @@
       "value": "Mais de 300 milhões de dólares (segundo a imprensa, não confirmado pelas empresas)",
       "note": "A Interlune diz que as primeiras entregas podem ser de hélio-3 separado do hélio na Terra (Cold Capture), e não de hélio-3 da Lua."
     },
+    "doe-blackmoon": {
+      "buyer": "Programa de Isótopos do Departamento de Energia dos EUA",
+      "volume": "Hélio-3 da Lua, quantidade não divulgada",
+      "period": "Data de entrega não divulgada",
+      "note": "Só a empresa anunciou o contrato. Ela pretende fazer a primeira missão robótica em até cinco anos e chegar à produção em até oito."
+    },
     "nasa-interlune-payload": {
-      "volume": "Uma carga útil para extrair hélio-3 do solo lunar",
+      "volume": "Uma carga útil de teste para liberar e medir hélio-3 do solo lunar",
       "period": "18 meses, voo em 2028",
       "value": "6,9 milhões de dólares"
     },
@@ -121,7 +129,12 @@
     "interlune": {
       "country": "EUA",
       "role": "Planeja coletar hélio-3 na Lua. Também separa hélio-3 na Terra.",
-      "note": "Fundada em 2020. Comandada por Rob Meyerson, ex-presidente da Blue Origin. O astronauta Harrison Schmitt, da Apollo 17, é consultor. Informa 23 milhões de dólares em capital de risco e quase 500 milhões de dólares em contratos de compra assinados."
+      "note": "Fundada em 2020. Comandada por Rob Meyerson, ex-presidente da Blue Origin. O astronauta Harrison Schmitt, da Apollo 17, é um dos fundadores e hoje é consultor estratégico. Captou 18 milhões de dólares em investimento semente em 2024. Diz somar mais de 500 milhões de dólares entre pedidos de compra vinculantes e contratos governamentais. O número é da própria empresa, e seu maior contrato define um volume máximo, não um volume fixo."
+    },
+    "black-moon-energy": {
+      "country": "EUA",
+      "role": "Planeja coletar hélio-3 na Lua.",
+      "note": "Anunciou em março de 2026 um contrato para fornecer hélio-3 ao Departamento de Energia dos EUA e, em agosto de 2026, um possível acordo de fornecimento com a empresa de fusão TAE Technologies. Nenhum dos dois informa quantidade ou preço. Pretende fazer a primeira missão robótica em até cinco anos e chegar à produção em até oito."
     },
     "bluefors": {
       "country": "Finlândia",
@@ -147,12 +160,13 @@
     "astrolab": {
       "country": "EUA",
       "role": "Constrói o rover FLIP, que leva a câmera de hélio-3 da Interlune.",
-      "note": "O FLIP viaja no módulo de pouso Griffin-1, da Astrobotic."
+      "note": "O FLIP viaja no módulo de pouso Griffin-1, construído pela Astrobotic (hoje Voyager Lunar Systems)."
     },
     "astrobotic": {
+      "name": "Voyager Lunar Systems (antiga Astrobotic)",
       "country": "EUA",
       "role": "Constrói o módulo de pouso Griffin.",
-      "note": "A Griffin-1 está prevista para não antes de janeiro de 2027, num Falcon Heavy."
+      "note": "A Voyager Technologies comprou a Astrobotic em 2026. A Griffin-1 só deve voar a partir de janeiro de 2027, num Falcon Heavy."
     },
     "magna-petra": {
       "country": "EUA",
@@ -171,13 +185,13 @@
     },
     "pulsar": {
       "country": "EUA / Canadá",
-      "role": "Exploradora de hélio com um poço rico em hélio-3 em Minnesota.",
+      "role": "Exploradora de hélio. Seu gás de Minnesota tem traços de hélio-3, cerca de 11 a 12 ppb do gás. Esse valor não pode ser comparado com os ppb do solo lunar.",
       "note": "Assinou um acordo de avaliação com a Lunar Helium-3 Mining em outubro de 2026 (primeiro uma análise de gabinete, depois um possível piloto; meta de pelo menos 95% de pureza)."
     },
     "helion": {
       "country": "EUA",
       "role": "Empresa de fusão que quer usar hélio-3 como combustível.",
-      "note": "Constrói uma usina de 50 MW para a Microsoft. Diz que as primeiras operações serão em 2028, e a potência total, depois. Ainda não funcionou com combustível de hélio-3. Pretende produzir o próprio hélio-3 a partir de deutério em suas máquinas."
+      "note": "Está construindo uma usina de 50 MW para a Microsoft. Diz que a usina começa a operar em 2028 e chega à potência total depois. Diz que uma máquina anterior, a Trenta, fez fusão com hélio-3 em testes; não há notícia de que a máquina atual tenha funcionado com ele. Pretende produzir o próprio hélio-3 a partir de deutério em suas máquinas."
     },
     "cas-nimte": {
       "name": "Academia Chinesa de Ciências (NIMTE)",
@@ -201,7 +215,7 @@
     },
     "change6": {
       "target": "Bacia Apollo, lado oculto",
-      "he3Relevance": "Primeiras amostras do lado oculto. Seu solo tem cerca de 4,4 ppb de hélio-3 (Zhang et al. 2026), e o hélio acompanha a ilmenita, o mineral de titânio."
+      "he3Relevance": "Primeiras amostras do lado oculto. Seu solo tem cerca de 4,4 ppb de hélio-3 (Zhang et al. 2026), e a equipe que o mediu relata que o hélio acompanha a ilmenita, o mineral de titânio."
     },
     "blueghost1": {
       "target": "Monte Latreille, Mar das Crises",
@@ -217,8 +231,9 @@
     },
     "griffin1": {
       "name": "Griffin Mission One (com o rover FLIP)",
+      "agency": "Voyager Lunar Systems (Astrobotic) / Astrolab / NASA CLPS",
       "target": "Perto da cratera Nobile, região polar sul",
-      "he3Relevance": "Leva a câmera da Interlune, o primeiro instrumento feito para estimar o hélio-3 a partir de imagens tiradas na superfície. Ela lê titânio e idade do solo, as mesmas pistas do nosso mapa, e pousa perto do polo sul, onde o mapa não afirma nada.",
+      "he3Relevance": "Leva a câmera da Interlune. Até onde conseguimos apurar, é o primeiro instrumento feito para estimar o hélio-3 a partir de imagens tiradas na superfície. Ela lê o titânio e a idade do solo. Nosso mapa usa só o titânio e não dá nenhuma estimativa perto do polo sul, onde esta missão pousa.",
       "dateNote": "Não antes de janeiro de 2027 (NASA e Voyager, fim de 2026). Metas anteriores: fim de 2026, julho de 2026."
     },
     "change7": {
@@ -295,7 +310,7 @@
       "detail": "Oito países concordaram com regras para atividades na Lua, incluindo o uso de recursos."
     },
     "2021-12#8": {
-      "title": "Canadá começa a produzir hélio-3",
+      "title": "Canadá planeja produzir hélio-3",
       "detail": "A Laurentis planejava começar a extração em Darlington até o fim de 2021, e a Air Liquide assinou para vendê-lo."
     },
     "2024-03-13#9": {
@@ -372,7 +387,7 @@
     },
     "2026-07-20#27": {
       "title": "Hélio-3 puro obtido de hélio dos EUA",
-      "detail": "A Interlune produziu na Terra hélio-3 com 99% de pureza. Ela diz ter quase 500 milhões de dólares em contratos de compra assinados."
+      "detail": "A Interlune diz ter produzido na Terra hélio-3 com 99% de pureza e ter quase 500 milhões de dólares em contratos de venda assinados. As duas informações são da própria empresa."
     },
     "2026-07-24#28": {
       "title": "Bolhas de hélio-3 no solo da Chang'e-5",
@@ -400,15 +415,27 @@
     },
     "2027-01#34": {
       "title": "Lançamento da Griffin-1 (não antes de janeiro de 2027)",
-      "detail": "Vai levar a primeira câmera feita para procurar hélio-3 na Lua. Pousa perto do polo sul, onde nosso mapa não afirma nada."
+      "detail": "O Griffin-1 vai levar uma câmera feita para procurar hélio-3 na Lua. Ele pousa perto do polo sul, onde nosso mapa não dá nenhuma estimativa."
     },
     "2028#35": {
       "title": "Teste de extração da Interlune e Artemis IV (previstos)",
-      "detail": "A Interlune planeja sua primeira extração de hélio-3 na Lua. A NASA planeja o primeiro pouso tripulado desde 1972. As entregas à Bluefors podem começar, possivelmente com hélio-3 da Terra (Cold Capture)."
+      "detail": "A Interlune planeja um teste que libera e mede hélio-3 de algumas pás de solo lunar. Nada volta para a Terra, e nenhum módulo de pouso foi anunciado ainda. A NASA planeja o primeiro pouso tripulado desde 1972. As entregas à Bluefors podem começar, possivelmente com hélio-3 da Terra (Cold Capture)."
     },
     "2029-04#36": {
       "title": "Prazo de entrega de hélio-3 ao DOE",
       "detail": "A Interlune precisa entregar 3 litros de hélio-3 lunar ao DOE até esta data."
+    },
+    "2026-06-02#37": {
+      "title": "Voyager Technologies fecha acordo para comprar a Astrobotic",
+      "detail": "A Astrobotic constrói o módulo de pouso Griffin. Em 13 de julho, a compra já estava concluída, e a empresa agora opera como Voyager Lunar Systems."
+    },
+    "2026-08-05#38": {
+      "title": "TAE e Black Moon Energy anunciam um possível fornecimento",
+      "detail": "A Black Moon Energy, uma startup lunar, pode vir a fornecer hélio-3 à TAE, uma empresa de fusão. Sem quantidade e sem preço: não é uma compra."
+    },
+    "2026-03-18#39": {
+      "title": "Black Moon Energy anuncia contrato com o DOE",
+      "detail": "A empresa diz que vai fornecer hélio-3 da Lua ao Departamento de Energia dos EUA. Não informou quantidade, preço nem data."
     }
   }
 }

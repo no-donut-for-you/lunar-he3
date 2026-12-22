@@ -6,7 +6,7 @@ import { largest, overlaps, type PlaceSummary } from '../summary';
 import { Kind } from './Kind';
 import { Loading } from './Loading';
 import { placeRows } from './Rows';
-import { sampleLabel } from './Value';
+import { noValue, sampleLabel } from './Value';
 import { groundRows } from './GroundFacts';
 import { XButton } from './XButton';
 
@@ -54,7 +54,7 @@ export function Compare({ t, f, items, loading, copied, onRemove, onClear, onClo
                       lowLabel={f.ppb(s.low ?? s.he3)} highLabel={f.ppb(s.high ?? s.he3)}
                       label={t('report.rangeLabel', { c: f.ppb(s.he3), low: f.ppb(s.low ?? s.he3), high: f.ppb(s.high ?? s.he3) })} />
                   </>
-                ) : loading ? <Loading>{t('atlas.loadingData')}</Loading> : <p class="pv-none">{t('inspect.notEstimated')}</p>}
+                ) : loading ? <Loading>{t('atlas.loadingData')}</Loading> : <p class="pv-none">{noValue(t, s.point.lat)}</p>}
                 <dl class="cmp-table">
                   {placeRows(t, f, s).filter((r) => r.id !== 'side').map((r) => <div key={r.id}><dt>{t(`compare.row.${r.id}`)}</dt><dd class="num">{r.value}</dd></div>)}
                   {groundRows(t, f, s.ground).map((r) => <div key={r.id}><dt>{r.label}</dt><dd class="num">{r.value}</dd></div>)}

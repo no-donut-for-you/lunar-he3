@@ -3,7 +3,7 @@ id: glossary
 title: "Glossar"
 lang: de
 status: draft
-updated: 2026-12-19
+updated: 2026-12-22
 # Each term: `plain` is shown by default; `science` is the optional "for scientists" line.
 # Source ids refer to the source lists in story.md, methodology.md and faq.md.
 terms:
@@ -41,7 +41,7 @@ terms:
 
   - term: "Ilmenit"
     plain: "Ein dunkles Mineral aus Eisen, Titan und Sauerstoff, das Helium gut festhält."
-    science: "FeTiO₃. Hält implantiertes He 10- bis 100-mal besser als Pyroxen, Olivin oder Plagioklas (S25); die Reihenfolge der Rückhaltung ist im Boden von Chang'e-5 bestätigt (S32), und das Helium von Chang'e-6 folgt seinem Ilmenitgehalt (S46)."
+    science: "FeTiO₃. Hält laut einer veröffentlichten Studie 10- bis 100-mal mehr implantiertes He zurück als Pyroxen, Olivin oder Plagioklas (S25); einen Labortest hinter dieser Zahl haben wir nicht gefunden. Die Reihenfolge der Rückhaltung ist im Boden von Chang'e-5 bestätigt (S32), und das Team, das den Boden von Chang'e-6 gemessen hat, berichtet, dass Ilmenit eine entscheidende Rolle dabei spielt, wie viel Helium dieser Boden enthält (S46)."
 
   - term: "Titandioxid (TiO₂)"
     plain: "Der Titananteil im Boden, auf unserer Karte als Hinweis darauf genutzt, wo Ilmenit liegt."
@@ -69,7 +69,7 @@ terms:
 
   - term: "Inventar"
     plain: "Unsere Schätzung des gesamten Helium-3 im Boden eines bestimmten Gebiets."
-    science: "Konzentration × Schüttdichte × Tiefe × Fläche. Der Atlas verwendet 1660 kg/m³ und 3 m, damit entspricht 1 ppb etwa 5 mg pro m² (S1, S33). {{model}}, oberste 3 m, Mond unterhalb von 70°: etwa {{t.low}} t (niedrig), {{t.central}} t (zentral), {{t.high}} t (hoch); {{t.rangeLo}} bis {{t.rangeHi}} t für den zentralen Wert über faire Beziehungen hinweg; etwa {{highland}} % der zentralen Menge in titanarmen Zellen (meist Hochland); keine Schätzung oberhalb von 70°."
+    science: "Konzentration × Schüttdichte × Tiefe × Fläche. Der Atlas verwendet 1660 kg/m³ und 3 m, damit entspricht 1 ppb etwa 5 mg pro m² (S1, S33). {{model}}, oberste 3 m, Mond unterhalb von {{maxLat}}°: etwa {{t.low}} t (niedrig), {{t.central}} t (zentral), {{t.high}} t (hoch); {{t.rangeLo}} bis {{t.rangeHi}} t für den zentralen Wert über die vertretbaren Titanbeziehungen hinweg; etwa {{highland}} % der zentralen Menge in titanarmen Zellen (meist Hochland); keine Schätzung oberhalb von {{maxLat}}°."
 
   - term: "Schüttdichte"
     plain: "Wie viel ein bestimmtes Volumen losen Bodens wiegt, einschließlich der Luftlücken."
@@ -89,11 +89,11 @@ terms:
 
   - term: "Kältefalle"
     plain: "Ein Ort, so kalt, dass dort ankommende Gase gefrieren und bleiben können."
-    science: "Ob das sehr flüchtige Helium in kaltem polarem Regolith besser zurückgehalten wird, ist nicht bekannt (S1); der Atlas gibt oberhalb von 70° Breite keine Schätzung für Helium-3 an."
+    science: "Ob das sehr flüchtige Helium in kaltem polarem Regolith besser zurückgehalten wird, ist nicht bekannt (S1); der Atlas gibt oberhalb von {{maxLat}}° Breite keine Schätzung für Helium-3 an."
 
   - term: "Fernerkundung"
-    plain: "Den Mond aus der Umlaufbahn mit Kameras und anderen Instrumenten messen, statt ihn zu berühren."
-    science: "Hier vor allem multispektrale Reflexion (TiO₂, FeO, Reife), Laseraltimetrie (Höhe, Hangneigung, Sonnenlicht) und Gammaspektroskopie (Titan im Hochland und an den Polen)."
+    plain: "Den Mond aus der Umlaufbahn mit Kameras und anderen Instrumenten untersuchen, statt ihn zu berühren."
+    science: "Hier vor allem multispektrale Reflexion (TiO₂, FeO, Reife) und Laseraltimetrie (Höhe, Hangneigung, Sonnenlicht)."
 
   - term: "Probenrückführung"
     plain: "Eine Mission, die echten Mondboden zur Erde bringt, damit Labore ihn messen können."
@@ -113,7 +113,7 @@ terms:
 
   - term: "Prospektionswert"
     plain: "Eine Bewertung von 0 bis 100, wie gut ein Ort für den Abbau aussieht, nach Regeln, die Sie ändern können."
-    science: "Gewichteter Mittelwert linear skalierter Faktoren (Gehalt, Tiefe, Gelände, gemessene Probe in der Nähe, Erdkontakt, Sonnenlicht) nach Ausschlussgrenzen für bearbeitbaren Boden, Gestein und Tiefe; kein Wert, wo ³He nicht geschätzt wird, oberhalb von 70° (Methodik, Abschnitt 9). Nicht validiert und keine Ressourcenschätzung."
+    science: "Gewichteter Mittelwert linear skalierter Faktoren (Gehalt, Tiefe, Gelände, gemessene Probe in der Nähe, Erdkontakt, Sonnenlicht) nach Ausschlussgrenzen für bearbeitbaren Boden, Gestein und Tiefe; kein Wert, wo ³He nicht geschätzt wird, etwa oberhalb von {{maxLat}}° (Methodik, Abschnitt 9). Nicht validiert und keine Ressourcenschätzung."
 
   - term: "Entmischungskryostat"
     plain: "Ein Gerät, das mithilfe von Helium-3 Dinge auf einen winzigen Bruchteil eines Grads über dem absoluten Nullpunkt kühlt."
@@ -121,7 +121,7 @@ terms:
 
   - term: "D-He3-Fusion"
     plain: "Eine Form der Kernfusion, die Deuterium (schweren Wasserstoff) mit Helium-3 verschmilzt und weniger radioaktiven Abfall erzeugt."
-    science: "D + ³He → ⁴He + p + 18,35 MeV, etwa 163 MWh Wärme pro Gramm ³He. Läuft am besten nahe 60 keV, etwa dreimal heißer als D-T, und D-D-Nebenreaktionen erzeugen weiterhin einige Neutronen (S1, E1)."
+    science: "D + ³He → ⁴He + p + 18,35 MeV, etwa 163 MWh Wärme pro Gramm ³He. Läuft am besten nahe 60 keV, etwa drei- bis fünfmal so heiß wie D-T, und D-D-Nebenreaktionen erzeugen trotzdem einige Neutronen (S1, S62, E1)."
 
   - term: "Tritium"
     plain: "Eine radioaktive Form von Wasserstoff, die langsam zu Helium-3 zerfällt; die wichtigste Quelle für Helium-3 auf der Erde."

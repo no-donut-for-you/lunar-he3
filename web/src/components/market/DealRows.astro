@@ -4,12 +4,12 @@ import NumberKind from '@/components/ui/NumberKind.astro';
 import { dateKey } from './format';
 import type { MarketCtx } from './ctx';
 import './market.css';
-/** Deals as thin rows, newest first: date, who buys from whom, what, and whether both sides confirmed it. `full` adds the period, the
- * value, the note and the sources; without it only the newest five show. */
+/** Deals as thin rows, newest first: date, who buys from whom, what, and whether both sides confirmed it. `full` lists every
+ * agreement with its period, value, note and sources; without it only the purchases of helium-3 itself show (market.json `gas`: from the Moon or from Earth). */
 interface Props { c: MarketCtx; full?: boolean }
 const { c, full } = Astro.props;
 const { t, m, month, cite } = c;
-const rows = [...m.contracts].sort((a, b) => dateKey(b.date).localeCompare(dateKey(a.date))).slice(0, full ? undefined : 5);
+const rows = m.contracts.filter((d) => full || d.gas).sort((a, b) => dateKey(b.date).localeCompare(dateKey(a.date)));
 ---
 <ul class="m-rows" style="--cols: 10.03rem minmax(0, 0.78fr) minmax(0, 1fr) auto">
   {rows.map((d) => (

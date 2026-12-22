@@ -11,13 +11,14 @@ import { looPpb } from '@/story/data';
 import { chartRows, chartScale, largestMiss } from './calibration';
 import CalibrationTable from './CalibrationTable.astro';
 import './calibration.css';
+import { numberFormat } from '@/lib/num';
 interface Props { t: T; locale: Locale; id: string; level?: 2 | 3 | 4; kicker?: string }
 const { t, locale, id, level = 2, kicker } = Astro.props;
 const rows = chartRows(t);
 const { max, ticks } = chartScale(rows);
 const miss = largestMiss(rows);
-const n1 = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const loo = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 }).format(looPpb());
+const n1 = numberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const loo = numberFormat(locale.code, { maximumFractionDigits: 1 }).format(looPpb());
 const range = (r: { low: number; high: number }) => ({ low: n1.format(r.low), high: n1.format(r.high) });
 const alt = t('learn.chart.alt', { n: rows.length, a: rows[0].name, am: n1.format(rows[0].measured), ac: n1.format(rows[0].map), b: miss.name, bm: n1.format(miss.measured), bc: n1.format(miss.map) });
 const held = rows.filter((r) => r.inside).length;

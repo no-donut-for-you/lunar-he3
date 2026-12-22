@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below, and cite the source datasets listed in README.md."
+type: dataset
+title: "Helunar lunar helium-3 atlas"
+version: "$cff_version"
+doi: "10.5281/zenodo.25450716"
+date-released: "$date"
+license: CC-BY-4.0
+authors:
+  - name: "Helunar contributors"
+keywords: [Moon, helium-3, TiO2, regolith, LRO, Lunar Prospector, Kaguya]
+notes: "Model $version, dataset $cff_version. Previous versions: dataset 1.3.1 (model LHA-1.3, 2026-12-20), https://helunar.com/downloads/lha-1.3.1/ ; dataset 1.3.0 (model LHA-1.3, 2026-12-20), https://helunar.com/downloads/lha-1.3/ ; LHA-1.2 (2026-12-20), https://helunar.com/downloads/lha-1.2/ ; LHA-1.1 (2026-12-19), https://helunar.com/downloads/lha-1.1/"

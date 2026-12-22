@@ -4,7 +4,7 @@
  * (typoHtml), the atlas and the other islands from their dictionary (typo).
  */
 const NBSP = '\u00a0';
-const UNIT = /([\d}]) (?=(?:ppb|wt%|km²?|kg|t|m|L|°C)(?![A-Za-zÀ-ÿ\d]))/g;
+const UNIT = /([\d}]) (?=(?:ppb|wt%|%|km²?|kg|t|m|L|°C)(?![A-Za-zÀ-ÿ\d]))/g;
 
 /** The repairs a plain text can carry: spaces that must not break, "about" kept with its number, no space after CJK punctuation. */
 export const typo = (s: string) => s

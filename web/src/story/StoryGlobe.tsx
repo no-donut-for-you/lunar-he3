@@ -54,7 +54,7 @@ export default function StoryGlobe({ view, images, label, legend, align = 'cente
     <div class="sg" data-legend={align}>
       <div class="sg-stage">
         <canvas ref={canvas} class={`story-globe${ready ? ' ready' : ''}`} role="img" aria-label={label} />
-        <Legend spec={layer === 'basemap' ? undefined : legend} />
+        {legend && <Legend spec={legend} on={layer !== 'basemap'} />}
       </div>
     </div>
   );

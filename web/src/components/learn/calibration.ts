@@ -1,4 +1,5 @@
 import type { T } from '@/i18n/t';
+import { HE3_MAX_LAT } from '@/atlas/reading';
 import { manifest } from '@/story/legends';
 import { fitSites, looPpb } from '@/story/data';
 import { independentRows, looRows, scored, type ScoreRow } from './predictions';
@@ -26,8 +27,11 @@ const byMeasured = (rows: ScoreRow[]) => [...rows].sort((a, b) => b.measured - a
 export const chartRows = (t: T): ChartRow[] =>
   byMeasured(scored([...looRows(), ...independentRows()])).map((r) => ({ name: siteName(t, r.name), measured: r.measured, map: r.central, low: r.low, high: r.high, inside: !!r.inside }));
 
-/** Rows of the table under the chart: the same, plus the site the chart leaves out because its two published values disagree. */
-export const tableRows = (t: T) => byMeasured([...looRows(), ...independentRows()]).map((r) => ({ ...r, name: siteName(t, r.name) }));
+/** Rows of the table under the chart: the same, plus the site the chart leaves out because its two published values disagree.
+ * `use`: the formula is fitted on the Apollo soils; the Luna sites are only tested, and Chang'e is an independent check. */
+export const tableRows = (t: T) => byMeasured([...looRows(), ...independentRows()]).map((r) => ({
+  ...r, name: siteName(t, r.name), use: r.test !== 'loo' ? 'no' as const : r.name.startsWith('Apollo') ? 'yes' as const : 'tested' as const,
+}));
 
 /** The row the map misses by the most (its values are written on the chart, like the richest one's). */
 export const largestMiss = (rows: ChartRow[]) => rows.reduce((a, b) => (Math.abs(b.map - b.measured) > Math.abs(a.map - a.measured) ? b : a));
@@ -41,7 +45,7 @@ export function calibrationFacts() {
     n: fitSites(),
     loo: looPpb(),
     ratio: ce6 ? ce6.modelled / ce6.measured : 0,
-    maxLat: h.he3UnconstrainedAboveLat ?? 70,
+    maxLat: h.he3UnconstrainedAboveLat ?? HE3_MAX_LAT,
   };
 }
 

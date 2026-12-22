@@ -11,7 +11,7 @@ const grids = new Map<string, Promise<Int16Array>>();
 /* Raw pipeline manifest (see pipeline/README.md); normalized into GridLayer entries. */
 interface RawLayer {
   title?: string; units: string; source?: { title?: string; credit?: string; placeholder?: boolean };
-  grid?: { file: string; scale: number; offset: number; nodata: number; lat_coverage?: [number, number] };
+  grid?: { file: string; scale: number; offset: number; nodata: number; stats?: { min: number; max: number }; lat_coverage?: [number, number] };
   legend?: { min: number; max: number; units: string; stops: Array<{ value: number; color: string }>; transparentBelow?: number; alphaRamp?: Array<[number, number]> };
   tiles?: { url: string; maximumLevel: number };
   model?: { id: string; placeholder?: boolean }; validation?: Sample[]; kind?: string; images?: string[];
@@ -24,13 +24,16 @@ function lowBandOf(g: RawLayer['legend']): GridLayer['lowBand'] {
   return { below: Math.round((g.min + g.transparentBelow * (g.max - g.min)) * 100) / 100, alpha: g.alphaRamp?.[0]?.[1] ?? 0.12 };
 }
 
+/** Lowest and highest value of a grid as whole numbers around them. */
+export const shownSpan = (s?: { min: number; max: number }): [number, number] | undefined => (s ? [Math.floor(s.min), Math.ceil(s.max)] : undefined);
+
 export function normalizeManifest(raw: RawManifest): Manifest {
   const layers: Manifest['layers'] = {};
   for (const [id, l] of Object.entries(raw.layers)) {
     layers[id] = {
       id, file: l.grid?.file ?? '', width: raw.grid.width, height: raw.grid.height,
       scale: l.grid?.scale ?? 1, offset: l.grid?.offset ?? 0, nodata: l.grid?.nodata ?? -32768,
-      units: l.legend?.units ?? l.units, min: l.legend?.min ?? 0, max: l.legend?.max ?? 1, stops: l.legend?.stops,
+      units: l.legend?.units ?? l.units, min: l.legend?.min ?? 0, max: l.legend?.max ?? 1, stops: l.legend?.stops, shown: id === 'he3' ? shownSpan(l.grid?.stats) : undefined,
       tiles: l.tiles?.url.replace(/\/\{z\}.*$/, ''), maxZoom: l.tiles?.maximumLevel, credit: l.source?.credit, sourceTitle: l.source?.title,
       placeholder: !!(l.model?.placeholder ?? l.source?.placeholder), samples: l.validation, lowBand: lowBandOf(l.legend),
       kind: l.kind === 'measured from orbit' ? 'orbit' : l.kind === 'modelled' ? 'modelled' : undefined, images: !!l.images?.length,

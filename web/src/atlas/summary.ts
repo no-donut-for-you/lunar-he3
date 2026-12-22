@@ -3,7 +3,7 @@ import { groundOf, type Ground } from './ground';
 import { readPlace } from './reading';
 import { sureOf, type Sure } from './sure';
 import type { Grids } from './useAtlasData';
-import type { Manifest, Point, Sample, Site } from './types';
+import type { Manifest, PlaceValue, Point, Sample, Site } from './types';
 
 export interface PlaceSummary {
   point: Point; site: Site | null; values: Record<string, number | null>;
@@ -15,14 +15,16 @@ export interface PlaceSummary {
 /**
  * The numbers one place shows everywhere (report, bottom sheet, compare column): He-3 central, low and high
  * (area means for a named place, the cell for a free point), slope the same way, and how sure the map is.
+ * `known`: a named place's area means from the build, shown while the grids load.
  */
-export function summarize(manifest: Manifest | null, grids: Grids, p: Point, site: Site | null, radiusKm: number, samples: Sample[]): PlaceSummary {
+export function summarize(manifest: Manifest | null, grids: Grids, p: Point, site: Site | null, radiusKm: number, samples: Sample[], known?: PlaceValue | null): PlaceSummary {
   const values = readPlace(manifest, grids, p, site?.radiusKm ?? null);
   const sl = manifest?.layers.slope, g = grids.slope;
   const slope = site && sl && g ? regionStats(sl, g, p, site.radiusKm)?.mean ?? null : values.slope ?? null;
-  const sure = sureOf(p, site?.radiusKm ?? radiusKm, values.he3_quality ?? null, samples);
+  const v = values.he3 == null && known?.he3 != null ? known : { he3: values.he3 ?? null, low: values.he3_low ?? null, high: values.he3_high ?? null };
+  const sure = sureOf(p, site?.radiusKm ?? radiusKm, values.he3_quality ?? null, samples, 'he3' in values && v.he3 == null);
   const ground = groundOf(manifest, grids, p, site?.radiusKm ?? radiusKm);
-  return { point: p, site, values, he3: values.he3 ?? null, low: values.he3_low ?? null, high: values.he3_high ?? null, slope, sure, ground };
+  return { point: p, site, values, he3: v.he3, low: v.low, high: v.high, slope, sure, ground };
 }
 
 /** Pairs of compared places whose He-3 ranges overlap: which one is richer is then not certain. */

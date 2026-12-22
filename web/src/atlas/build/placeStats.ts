@@ -89,7 +89,7 @@ export function circleValues(at: { lat: number; lon: number }, radiusKm: number,
   return { central: mean('he3'), low: mean('he3_low'), high: mean('he3_high') };
 }
 
-/** Area-weighted median of the He-3 map below 70 degrees: what a typical patch of soil reads. */
+/** Area-weighted median of the He-3 map: what a typical patch of soil reads. */
 export function soilMedian(): number | null {
   const { manifest, grids } = load();
   const l: GridLayer | undefined = manifest.layers.he3, g = grids.he3;

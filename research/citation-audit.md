@@ -101,6 +101,6 @@ Rajšić et al. (2026) PSJ 7, 166 (S39) is already used; fix the title (row 34).
 ### 2.7 Searched, nothing that changes the map
 
 - No new global ³He map or inventory from Chang'e (or other) data published 2023 to 2026 was found; Fa and Jin (2007, 2010) remain the latest orbital inventories, Ding 2023 is local (Chang'e-3).
-- "Kim 2019": no such ³He paper could be located through Crossref or web search, and none is cited in our content. Nothing to fix.
+- "Kim 2019": corrected on 2026-12-22. An earlier version of this note said no such ³He paper could be located. It exists: Kim, K. J., Wöhler, C., Berezhnoy, A. A., Bhatt, M. and Grumpe, A. (2019). Prospective ³He-rich landing sites on the Moon. *Planetary and Space Science* 177, 104686. https://doi.org/10.1016/j.pss.2019.07.001. It is not cited in our content yet.
 - Instrument and method papers without new lunar data: He3-Seeker robotic mapping (arXiv 2606.28746, synthetic map from FeO/TiO₂), RF atomic magnetometer prospecting (arXiv 2506.12386). Not needed in the atlas.
 - Not read in full, worth a later look: Chang'e-5 plagioclase He/Ne/Ar diffusive loss (University of Glasgow eprint 368990); Chinese review of lunar ³He utilization, Strategic Study of CAE 2026, doi:10.15302/J-SSCAE-2026.02.016; molecular-dynamics release studies on ilmenite (Minerals 11, 319, 2021; J. Deep Space Explor. 2026), which suggest higher optimal temperatures than 700 °C but are simulations, not sample data.

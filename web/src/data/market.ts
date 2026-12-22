@@ -13,6 +13,8 @@ export function marketFor(code: string): Market {
   for (const k of ['supply', 'demand', 'contracts', 'companies', 'missions'] as const) apply(m[k] as Array<Record<string, unknown>>, k, (x) => String(x.id));
   apply(m.timeline as Array<Record<string, unknown>>, 'timeline', (x, i) => `${x.date}#${i}`);
   apply(m.price.history as Array<Record<string, unknown>>, 'history', (_, i) => String(i));
+  // The price chart reads its years from the English label ("pre-2008"), so a translated label can say it in words.
+  m.price.history.forEach((x, i) => Object.assign(x, { years: base.price.history[i].period }));
   if (over.price?.current) Object.assign(m.price.current, over.price.current);
   return m;
 }

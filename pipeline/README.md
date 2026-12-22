@@ -18,7 +18,8 @@ pipeline/.venv/bin/python -m pipeline grids [layer ...]  # values, COGs, grids, 
 pipeline/.venv/bin/python -m pipeline layers [layer ...] # same plus tiles
 pipeline/.venv/bin/python -m pipeline fine               # he3_fine: LHA-1.2 on 400 m WAC TiO2, near-side box
 pipeline/.venv/bin/python -m pipeline release            # data/release/lha-1.2/ (never touches earlier releases)
-pipeline/.venv/bin/python -m pipeline.promote_lha13 [check|layers|fine|release]  # LHA-1.3 from data/candidate/lha-1.3-r1 (live; dataset 1.3.1)
+pipeline/.venv/bin/python -m pipeline.promote_lha13 [check|layers|fine|release]  # LHA-1.3 from data/candidate/lha-1.3-r1 (dataset 1.3.1)
+pipeline/.venv/bin/python -m pipeline.promote_lha13_cut [check|layers|fine|release|verify]  # dataset 1.3.2 (live): the cut, from the published 1.3.1 files
 ```
 
 Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finished steps are skipped (output newer than inputs); delete a file in `data/work/` or `data/tiles/<layer>/.done` to redo it. Raw downloads are about 7.0 GB (4.0 GB of them for the operational layers: Diviner rock abundance and LOLA LDEM_128).
@@ -36,13 +37,15 @@ Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finis
 | `layers/wac.py`, `lola.py`, `tio2.py`, `mi.py`, `diviner.py`, `illum.py`, `he3.py` | one module per source |
 | `layers/rocks.py`, `fine_slope.py`, `regolith.py` | operational screening layers (research/operational-layers.md) |
 | `cells.py` | block-wise aggregation of 128 ppd sources straight onto the 0.25 deg grid |
-| `he3_model.py`, `calibrate.py`, `inventory.py` | He-3 model LHA-1.2 formulas, site calibration, totals below 70 deg |
+| `he3_model.py`, `calibrate.py`, `inventory.py` | He-3 model LHA-1.2 formulas, site calibration, totals (below 70 deg in that version) |
 | `candidate_lha12.py`, `candidate_lha12_v2.py` | the LHA-1.2 candidates and the nested leave-one-out test (reused by `layers/he3.py` for `validationLoo`); LHA-1.1 inputs kept in `data/work/lha11/` |
 | `he3_fine.py`, `fine_check.py` | he3_fine: LHA-1.2 unchanged on native 400 m WAC TiO2, 60S-60N x 90W-90E, COGs, tiles z4-6, check against the 0.25 deg grid, manifest key `he3_fine` (research/he3-fine.md) |
 | `grids.py` | Int16 grids and their manifest entries |
 | `candidate_lha13.py`, `candidate_lha13_r1.py` | LHA-1.3 candidate and amendment R1 (gate, no-Shorty-glass release check), outputs in `data/candidate/lha-1.3-r1/` |
 | `promote_lha13.py` | promotes the R1 candidate (C-MI) to the live grids, COGs, tiles, manifest and `data/release/lha-1.3.1/`; afterwards `build`, `fine` and `release` leave the He-3 layers alone |
 | `mi_fill.py` | C-MI TiO2 assembly: joint coverage of the two MI maps and the shifted ensemble fill in the MI orbit gaps (dataset 1.3.1) |
+| `cut_rule.py` | dataset 1.3.2: which He-3 values are left out (above 65 deg, and false highs in the MI orbit gaps) and the totals on the cells that stay |
+| `promote_lha13_cut.py` | dataset 1.3.2: applies the cut to the 0.25 deg and 400 m files, tiles, images and manifest, writes `data/release/lha-1.3.2/` and checks every value against 1.3.1 |
 | `build.py` | runs everything and writes the manifest |
 
 ## Sources and what was done to them
@@ -59,7 +62,7 @@ Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finis
 | rocks | Diviner rock abundance `dgdr_ra_avg_cyl_128_img.img/.lbl`, https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_gdr_l3/cylindrical/img/ | NASA/GSFC/UCLA Diviner team; Bandfield et al. (2011) JGR 116, E00H02, doi:10.1029/2011JE003866 (slope-corrected per Bandfield et al. 2016, label). Public domain, credit requested | 128 ppd (~237 m), 80S-80N | RA = DN x 0.001, clipped to 0..1, x 100; cell = mean of observed pixels (needs >= 25% of the 1,024 pixels); tiles z0-2 |
 | workable5, workable10, slope_median | LOLA GDR `ldem_128.img/.lbl`, same LOLA URL as above | NASA/GSFC LOLA Science Team (Smith et al. 2010). Public domain, credit requested | 128 ppd (~237 m), global, interpolated between tracks | Height = DN x 0.5 m; slope with the same gradients as `lola.py` at 128 ppd; per cell: % of pixels with slope <= 5 and <= 10 deg, median slope; tiles z0-2 |
 | regolith, regolith_nearest | Rajsic et al. (2026) PSJ doi:10.3847/PSJ/ae7a6f; `RegolithData_Literature.xlsx` (54 published estimates), https://github.com/mattjsquared/lunar-surface-regolith/tree/v2.0.0 , plus their 13 crater-group estimates (notebook output, in `regolith.py`) | Code and tables GPL-3.0; cite paper and software v2.0.0 doi:10.5281/zenodo.18829373 | 67 points | IDW, 9 nearest, power 2, chord distance (as the paper); regolith_nearest = great-circle km to the nearest estimate; regolith tiles z0-2, regolith_nearest grid only |
-| he3, he3_low, he3_high, he3_alt_a, he3_quality | `he3_model.py` (LHA-1.2, research/lha-1.2-review.md) | Helunar model | 16 ppd | See below; tiles z0-3 for he3 only; all NaN above 70 deg |
+| he3, he3_low, he3_high, he3_alt_a, he3_quality | `he3_model.py` (LHA-1.2, research/lha-1.2-review.md) | Helunar model | 16 ppd | See below; tiles z0-3 for he3 only; all NaN above 70 deg (the live dataset 1.3.2 ends at 65 deg) |
 
 All derived products are labelled EPSG:4326 only for `gdal2tiles` (it needs it for the geodetic profile); the numbers are degrees on the 1737.4 km Moon sphere (IAU_2015:30100). COGs carry `+proj=longlat +R=1737400`.
 
@@ -70,9 +73,13 @@ All derived products are labelled EPSG:4326 only for `gdal2tiles` (it needs it f
 1. TiO2 at 16 ppd: LROC WAC TiO2 (Sato et al. 2017, averaged from 64 ppd) where it is at or above its 2 wt% detection limit; below that (the WAC 1 wt% placeholder) Lunar Prospector GRS TiO2 (Prettyman et al. 2006, 2 deg equal-area bins, bilinear to 16 ppd). Floor 0.3 wt%. Grid `he3_quality`: 0 = WAC, 1 = Lunar Prospector low-Ti.
 2. Calibrations B = a + b T (central) and A = (a + b T) Fn / F_ref (alternative, layer `he3_alt_a`) are fitted by least squares on the nine Slyuta et al. (2007) sites, using the mean of the 3 x 3 cells of the map's own TiO2 around each station. C (Ding et al. 2023) is kept as published. Fn = cos(lat) (2 - s (2 - g(p))) / 2 with magnetotail f = 4.5 / 29.53 and shielding s = 0.77 (Hapgood 2007), used by A only.
 3. `he3` = B. `he3_low` = min(A, max(0.85, min(A, B, C) - w)), `he3_high` = max(A, B, C) + w, w = the larger leave-one-out RMSE of A and B, plus 1 ppb where `he3_quality` = 1 (in proportion to the LP share). The 0.85 ppb floor is an assumption (0.47 ppb alternative; both totals in the manifest). Values above 18 ppb are extrapolation (legend `overflowAbove`).
-4. Every He-3 layer is NaN poleward of 70 deg (`he3UnconstrainedAboveLat`).
+4. In LHA-1.2 every He-3 layer is NaN poleward of 70 deg (`he3UnconstrainedAboveLat`; 65 deg in the live dataset 1.3.2, see below).
 5. Validation: per-site values (`validation`) and the nested leave-one-out test of the published range against LHA-1.1 (`validationLoo`, the release gate).
-6. Inventory: top 3 m at 1660 kg/m3 (Crawford 2015), summed with exact spherical cell areas, Moon below 70 deg.
+6. Inventory: top 3 m at 1660 kg/m3 (Crawford 2015), summed with exact spherical cell areas, Moon below 70 deg in LHA-1.2.
+
+## Live He-3 layers (model LHA-1.3, dataset 1.3.2)
+
+The live helium-3 files come from `promote_lha13.py` (model) and `promote_lha13_cut.py` (cut), not from the LHA-1.2 steps above. The cut leaves values out and changes none: nothing poleward of 65 deg, where the two Kaguya MI TiO2 maps end, and in the MI orbit gaps no filled value more than 1 ppb above every MI cell within 2 deg. Measurements and limits: research/lha-1.3-data-1.3.2.md.
 
 ## Grid format (for the web app)
 

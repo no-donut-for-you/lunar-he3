@@ -8,10 +8,11 @@ import type { T } from '@/i18n/t';
 import { href } from '@/i18n/paths';
 import { fitSites } from '@/story/data';
 import { storyLegends } from '@/story/legends';
+import { numberFormat } from '@/lib/num';
 /** "The same plain, seen two ways": the camera's photo beside the same view with our estimate, one legend under both. */
 interface Props { t: T; locale: Locale }
 const { t, locale } = Astro.props;
-const num = new Intl.NumberFormat(locale.code);
+const num = numberFormat(locale.code);
 const legend = storyLegends(t, (n) => num.format(n)).he3;
 const checks = [t('home.atlas.check1'), t('home.atlas.check2', { n: fitSites() }), t('home.atlas.check3')];
 const pics = [
@@ -38,7 +39,7 @@ const pics = [
         ))}
       </div>
       <div class="legend">
-        <span>{t('atlas.layer.he3')}</span><span class="ramp" aria-hidden="true"></span><span class="scale">{t('home.atlas.scale', { n: legend.max.replace('+', '') })}</span>
+        <span>{t('atlas.layer.he3')}</span><span class="ramp" aria-hidden="true" style={`background:${legend.ramp}`}></span><span class="scale">{t('home.three.ppbValue', { low: legend.min, high: legend.max })}</span>
         <NumberKind t={t} kind="modelled" />
       </div>
       <p class="cap">{t('home.atlas.caption', { km: num.format(1300) })}</p>
@@ -59,7 +60,7 @@ const pics = [
   figure + figure figcaption { color: var(--accent); }
   figure :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 320 / 470; object-fit: cover; border-radius: 6px; }
   .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; margin-top: 0.9rem; font-size: var(--fs-small); color: var(--text-2); }
-  .ramp { width: 150px; height: 6px; border-radius: 3px; background: var(--helio); }
+  .ramp { width: 150px; height: 6px; border-radius: 3px; }
   .scale { color: var(--muted); }
   .legend :global(.kind) { margin-inline-start: auto; }
   .cap { margin: 0.5rem 0 0; font-size: var(--fs-small); color: var(--muted); }

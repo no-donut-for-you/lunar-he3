@@ -6,6 +6,7 @@ import { DEFAULTS, kgInCircle, LITERS_PER_KG, soilTonnesPerKg } from '../he3';
 import type { Mission, Point, Stats } from '../types';
 import { Facts } from './Facts';
 import { GroundFacts } from './GroundFacts';
+import { noValue } from './Value';
 import type { Ground } from '../ground';
 
 interface Props {
@@ -68,7 +69,7 @@ export function ReportMore(p: Props) {
           <p class="note">{t('report.valueNote')} {t('report.uncertainty')}</p>
         </>
       ) : (
-        <p class="note">{t('inspect.noData')}</p>
+        <p class="note">{noValue(t, p.point.lat)}</p>
       )}
       <h3>{t('report.conditions')}</h3>
       <Facts t={t} f={f} v={means} />

@@ -12,7 +12,7 @@ import { Loading } from './Loading';
 export function sureText(t: ClientT, f: Format, sum: PlaceSummary): string {
   const s = sum.sure;
   const why = t(`report.how.${s.ti}.${s.where}`, { name: s.sample?.name ?? '', km: s.km != null ? f.int(s.km) : '' });
-  return `${t(`report.level.${s.level}`)}. ${why}`;
+  return t('report.sentences', { a: t(`report.level.${s.level}`), b: why });
 }
 
 export const sampleLabel = (t: ClientT, f: Format, sum: PlaceSummary) =>
@@ -33,12 +33,15 @@ export function rankLine(t: ClientT, percentile: number | null): string {
   return percentile >= 50 ? t('atlas.p.top', { p: Math.max(1, Math.round(100 - percentile)) }) : t('atlas.p.richer', { p: Math.round(percentile) });
 }
 
+/** Why a place has no helium-3 value: past the end of the map, or a gap in it. */
+export const noValue = (t: ClientT, lat: number) =>
+  Math.abs(lat) > HE3_MAX_LAT ? t('inspect.notEstimated', { lat: HE3_MAX_LAT }) : t('inspect.noData');
+
 interface Props { t: ClientT; f: Format; sum: PlaceSummary; loading: boolean; max: number }
 
 /** The big helium-3 value, its range on the scale of the map and the measured soil as a white line; for the poles and missing data, why there is none. */
 export function Value({ t, f, sum, loading, max }: Props) {
-  if (Math.abs(sum.point.lat) > HE3_MAX_LAT) return <p class="pv-none">{t('inspect.notEstimated')}</p>;
-  if (sum.he3 == null) return loading ? <Loading class="pv-none">{t('atlas.loadingData')}</Loading> : <p class="pv-none">{t('inspect.noData')}</p>;
+  if (sum.he3 == null) return loading && Math.abs(sum.point.lat) <= HE3_MAX_LAT ? <Loading class="pv-none">{t('atlas.loadingData')}</Loading> : <p class="pv-none">{noValue(t, sum.point.lat)}</p>;
   const { sample } = sum.sure;
   const marks: Mark[] = sampleMarks(sample, sampleContext(t, f, sum));
   const low = f.ppb(sum.low ?? sum.he3), high = f.ppb(sum.high ?? sum.he3);

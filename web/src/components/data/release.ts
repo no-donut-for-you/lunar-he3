@@ -1,11 +1,12 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { numberFormat } from '@/lib/num';
 
 /** Build-time reader for a data release in data/release/<id>/, served at /downloads/<id>/. Every part may be missing. */
-export const RELEASE = 'lha-1.3.1';
+export const RELEASE = 'lha-1.3.2';
 /** Earlier releases, newest first, kept byte-identical and downloadable. */
-export const PREVIOUS = ['lha-1.3', 'lha-1.2', 'lha-1.1'];
+export const PREVIOUS = ['lha-1.3.1', 'lha-1.3', 'lha-1.2', 'lha-1.1'];
 const ROOT = join(process.cwd(), '..', 'data', 'release');
 
 interface Layer { title?: string; units?: string; credit?: string; cog?: string; source?: { credit?: string; licence?: string } }
@@ -78,5 +79,5 @@ export function fmtBytes(n: number | undefined, locale: string, digits = 1): str
   const units = ['B', 'kB', 'MB', 'GB'];
   let i = 0; let v = n;
   while (v >= 1000 && i < units.length - 1) { v /= 1000; i++; }
-  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: i ? digits : 0 }).format(v)} ${units[i]}`;
+  return `${numberFormat(locale, { maximumFractionDigits: i ? digits : 0 }).format(v)} ${units[i]}`;
 }

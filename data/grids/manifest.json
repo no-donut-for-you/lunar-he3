@@ -833,7 +833,7 @@
     "he3": {
       "title": "Helium-3 surface concentration (LHA-1.3, central)",
       "units": "ppb",
-      "note": "Central = 1.207 + 0.998 TiO2 (between-site relation), TiO2 = mean of the Kaguya MI maps. Values above 18 ppb are extrapolation; no data above 70 deg latitude, where no sample constrains the model; see he3_quality",
+      "note": "Central = 1.207 + 0.998 TiO2 (between-site relation), TiO2 = mean of the Kaguya MI maps. Values above 18 ppb are extrapolation. No data above 65 deg latitude, where the MI maps end, nor in the filled gap cells of pipeline/cut_rule.py; see he3_quality",
       "credit": "Helunar LHA-1.3",
       "source": {
         "title": "Helunar He-3 model LHA-1.3",
@@ -843,21 +843,21 @@
       "grid": {
         "file": "he3.i16",
         "bytes": 2073600,
-        "sha256": "8f427433fa8e58ed",
+        "sha256": "e7dcad95852163f2",
         "dtype": "int16",
         "scale": 0.01,
         "offset": 0.0,
         "nodata": -32768,
         "stats": {
           "min": 1.2071,
-          "max": 14.9474,
-          "area_weighted_mean": 2.5231,
-          "valid_fraction": 0.7778
+          "max": 12.8363,
+          "area_weighted_mean": 2.5306,
+          "valid_fraction": 0.7219
         },
         "lat_coverage": [
           [
-            -70.0,
-            70.0
+            -65.0,
+            65.0
           ]
         ]
       },
@@ -918,9 +918,9 @@
         "minimumLevel": 0,
         "maximumLevel": 3
       },
-      "maskAboveLat": 70,
+      "maskAboveLat": 65,
       "model": "LHA-1.3",
-      "he3UnconstrainedAboveLat": 70,
+      "he3UnconstrainedAboveLat": 65,
       "fit": {
         "between": {
           "beta": [
@@ -3010,17 +3010,17 @@
         }
       },
       "inventory": {
-        "scope": "Moon below 70 deg latitude (no estimate above)",
+        "scope": "Moon below 65 deg latitude (no estimate above)",
         "tonnesTop3m": {
-          "low": 172259,
-          "central": 447882,
-          "high": 1012924
+          "low": 166876,
+          "central": 433151,
+          "high": 979188
         },
-        "altATonnesTop3m": 567441,
+        "altATonnesTop3m": 548043,
         "altA": "REML random-intercept relation (layer he3_alt_a)",
         "centralRangeOverRelations": [
-          447882,
-          567450
+          433151,
+          548051
         ],
         "centralRangeRelations": [
           "between-site",
@@ -3029,38 +3029,38 @@
         ],
         "byRelation": {
           "between": {
-            "he3_low": 172259,
-            "he3": 447882,
-            "he3_high": 1012924
+            "he3_low": 166876,
+            "he3": 433151,
+            "he3_high": 979188
           },
           "reml": {
-            "he3_low": 191048,
-            "he3": 567450,
-            "he3_high": 1005191
+            "he3_low": 185523,
+            "he3": 548051,
+            "he3_high": 970828
           },
           "pooled": {
-            "he3_low": 171586,
-            "he3": 494555,
-            "he3_high": 1017956
+            "he3_low": 166203,
+            "he3": 477928,
+            "he3_high": 983436
           },
           "siteOls": {
-            "he3_low": 176585,
-            "he3": 466772,
-            "he3_high": 1124878
+            "he3_low": 171202,
+            "he3": 451707,
+            "he3_high": 1088278
           }
         },
         "leaveOneSiteOutCentralRange": {
           "between": [
-            444595,
-            469561
+            429980,
+            454262
           ],
           "reml": [
-            469467,
-            640463
+            454163,
+            618426
           ]
         },
         "boundsNote": "low and high are sums of cell bounds, not quantiles of the total",
-        "shareHighland": 0.699,
+        "shareHighland": 0.696,
         "highlandDefinition": "TiO2 input below 2 wt% (a low-titanium proxy for highlands; it also takes in the lowest-Ti mare)",
         "floor": {
           "floorPpb": 0.848,
@@ -3069,15 +3069,15 @@
             "Station 11"
           ],
           "isAssumption": false,
-          "lowWithoutFloorTonnes": 40949,
-          "floorShareOfLow": 0.762,
-          "lowAreaAtFloorShare": 0.907
+          "lowWithoutFloorTonnes": 40931,
+          "floorShareOfLow": 0.755,
+          "lowAreaAtFloorShare": 0.904
         },
         "noShortyGlass": {
-          "central": 457035,
+          "central": 442069,
           "centralRangeOverRelations": [
-            457035,
-            554866
+            442069,
+            536054
           ]
         },
         "overflow": {
@@ -3092,6 +3092,12 @@
           "Far-side highlands": 1.86
         },
         "previous": {
+          "he3_low": 193053,
+          "he3": 439541,
+          "he3_high": 1214773
+        },
+        "previousScope": "LHA-1.2 on the same cells",
+        "previousAsPublishedBelow70": {
           "he3_low": 197183,
           "he3": 449487,
           "he3_high": 1254153
@@ -3111,7 +3117,7 @@
       "grid": {
         "file": "he3_low.i16",
         "bytes": 2073600,
-        "sha256": "55c2ff9fb4af67ff",
+        "sha256": "0b109bef7e7ce558",
         "dtype": "int16",
         "scale": 0.01,
         "offset": 0.0,
@@ -3119,19 +3125,19 @@
         "stats": {
           "min": 0.8484,
           "max": 8.6524,
-          "area_weighted_mean": 0.9704,
-          "valid_fraction": 0.7778
+          "area_weighted_mean": 0.9749,
+          "valid_fraction": 0.7219
         },
         "lat_coverage": [
           [
-            -70.0,
-            70.0
+            -65.0,
+            65.0
           ]
         ]
       },
-      "maskAboveLat": 70,
+      "maskAboveLat": 65,
       "model": "LHA-1.3",
-      "he3UnconstrainedAboveLat": 70
+      "he3UnconstrainedAboveLat": 65
     },
     "he3_high": {
       "title": "Helium-3, high bound",
@@ -3146,27 +3152,27 @@
       "grid": {
         "file": "he3_high.i16",
         "bytes": 2073600,
-        "sha256": "aa6d72a23847573f",
+        "sha256": "12b3b2054cdd0d57",
         "dtype": "int16",
         "scale": 0.01,
         "offset": 0.0,
         "nodata": -32768,
         "stats": {
           "min": 3.7517,
-          "max": 38.0908,
-          "area_weighted_mean": 5.7063,
-          "valid_fraction": 0.7778
+          "max": 17.1377,
+          "area_weighted_mean": 5.7207,
+          "valid_fraction": 0.7219
         },
         "lat_coverage": [
           [
-            -70.0,
-            70.0
+            -65.0,
+            65.0
           ]
         ]
       },
-      "maskAboveLat": 70,
+      "maskAboveLat": 65,
       "model": "LHA-1.3",
-      "he3UnconstrainedAboveLat": 70
+      "he3UnconstrainedAboveLat": 65
     },
     "he3_alt_a": {
       "title": "Helium-3, declared alternative (REML random-intercept relation)",
@@ -3181,32 +3187,32 @@
       "grid": {
         "file": "he3_alt_a.i16",
         "bytes": 2073600,
-        "sha256": "b754fdaa7dff06fd",
+        "sha256": "e60b59f7bebabb25",
         "dtype": "int16",
         "scale": 0.01,
         "offset": 0.0,
         "nodata": -32768,
         "stats": {
           "min": 2.2861,
-          "max": 11.7932,
-          "area_weighted_mean": 3.1967,
-          "valid_fraction": 0.7778
+          "max": 10.3325,
+          "area_weighted_mean": 3.2018,
+          "valid_fraction": 0.7219
         },
         "lat_coverage": [
           [
-            -70.0,
-            70.0
+            -65.0,
+            65.0
           ]
         ]
       },
-      "maskAboveLat": 70,
+      "maskAboveLat": 65,
       "model": "LHA-1.3",
-      "he3UnconstrainedAboveLat": 70
+      "he3UnconstrainedAboveLat": 65
     },
     "he3_quality": {
       "title": "He-3 TiO2 input source",
       "units": "code",
-      "note": "Code per cell: 0 = mean of the Kaguya MI TiO2 maps (both maps on at least half the cell), 1 = TiO2 ensemble fill (65 to 70 deg and MI orbit gaps); no data above 70 deg",
+      "note": "Code per cell: 0 = mean of the Kaguya MI TiO2 maps (both maps on at least half the cell), 1 = TiO2 ensemble fill in the MI orbit gaps; no data where there is no He-3 value",
       "credit": "Helunar LHA-1.3",
       "source": {
         "title": "Helunar He-3 model LHA-1.3",
@@ -3216,7 +3222,7 @@
       "grid": {
         "file": "he3_quality.i16",
         "bytes": 2073600,
-        "sha256": "468794233967d2b4",
+        "sha256": "134dd6f5c7039ff2",
         "dtype": "int16",
         "scale": 1.0,
         "offset": 0.0,
@@ -3224,19 +3230,19 @@
         "stats": {
           "min": 0.0,
           "max": 1.0,
-          "area_weighted_mean": 0.0513,
-          "valid_fraction": 0.7778
+          "area_weighted_mean": 0.0161,
+          "valid_fraction": 0.7219
         },
         "lat_coverage": [
           [
-            -70.0,
-            70.0
+            -65.0,
+            65.0
           ]
         ]
       },
-      "maskAboveLat": 70,
+      "maskAboveLat": 65,
       "model": "LHA-1.3",
-      "he3UnconstrainedAboveLat": 70
+      "he3UnconstrainedAboveLat": 65
     },
     "he3_sigma": {
       "title": "Helium-3, one-sigma uncertainty of the central",
@@ -3251,27 +3257,27 @@
       "grid": {
         "file": "he3_sigma.i16",
         "bytes": 2073600,
-        "sha256": "31ac62a4c25cba50",
+        "sha256": "2abfd79cabf8294a",
         "dtype": "int16",
         "scale": 0.01,
         "offset": 0.0,
         "nodata": -32768,
         "stats": {
           "min": 1.3881,
-          "max": 14.0689,
-          "area_weighted_mean": 1.935,
-          "valid_fraction": 0.7778
+          "max": 8.347,
+          "area_weighted_mean": 1.9393,
+          "valid_fraction": 0.7219
         },
         "lat_coverage": [
           [
-            -70.0,
-            70.0
+            -65.0,
+            65.0
           ]
         ]
       },
-      "maskAboveLat": 70,
+      "maskAboveLat": 65,
       "model": "LHA-1.3",
-      "he3UnconstrainedAboveLat": 70
+      "he3UnconstrainedAboveLat": 65
     },
     "rocks": {
       "title": "Rock abundance (Diviner)",
@@ -3776,7 +3782,7 @@
     }
   },
   "product": "Helunar",
-  "generated": "2026-12-20",
+  "generated": "2026-12-22",
   "grid": {
     "width": 1440,
     "height": 720,
@@ -3883,15 +3889,15 @@
       "truth": "T*v2",
       "rules": "decisions/log.md R1 (commit a403970)"
     },
-    "tio2": "mean of Yang et al. (2023, figshare 24081438) and Zhang et al. (2023, Zenodo 7264329) Kaguya MI TiO2, as published; sigma_T 1.77 wt% (0.25 deg), 1.25 wt% (400 m box), where both maps have data; elsewhere (65-70 deg, MI orbit gaps) the R1 TiO2 ensemble with its own sigma, in the gaps shifted by the local MI step at the gap edges",
+    "tio2": "mean of Yang et al. (2023, figshare 24081438) and Zhang et al. (2023, Zenodo 7264329) Kaguya MI TiO2, as published; sigma_T 1.77 wt% (0.25 deg), 1.25 wt% (400 m box), where both maps have data; where the two maps do not both have data (MI orbit gaps) the R1 TiO2 ensemble with its own sigma, shifted by the local MI step at the gap edges; left out where it reads more than 1 ppb of helium-3 above every MI cell within 2 deg",
     "tio2Caveat": "Both MI maps were trained by their producers on Apollo and Luna soils (Zhang 2023 also on Chang'e-5): the leave-one-site-out scores are not out of sample for TiO2; Chang'e-6 is the only clean TiO2 test",
     "quality": {
       "0": "TiO2 from the mean of the Kaguya MI maps (Yang et al. 2023, Zhang et al. 2023)",
-      "1": "TiO2 from the R1 TiO2 ensemble where the two MI maps do not both have data: 65 to 70 deg, and the MI orbit gaps, where it is shifted by the local MI step at the gap edges (pipeline/mi_fill.py)",
-      "nodata": "above 70 deg latitude: no estimate (model unconstrained)"
+      "1": "TiO2 from the R1 TiO2 ensemble in the MI orbit gaps, shifted by the local MI step at the gap edges (pipeline/mi_fill.py)",
+      "nodata": "above 65 deg latitude, and filled gap cells that read more than 1 ppb above every MI cell within 2 deg (pipeline/cut_rule.py): no estimate"
     },
-    "unconstrainedAboveLat": 70,
-    "polarMask": "every He-3 layer (central, low, high, alt, sigma, quality, fine) is no data poleward of 70 deg",
+    "unconstrainedAboveLat": 65,
+    "polarMask": "every He-3 layer (central, low, high, alt, sigma, quality) is no data poleward of 65 deg",
     "overflowAbove": 18,
     "signOff": "research/lha-1.3-release-notes.md part C",
     "previous": {
@@ -3932,9 +3938,23 @@
       },
       "truth": "Slyuta et al. (2007)"
     },
-    "credit": "Helunar LHA-1.3, calibrated on bulk-soil means of Apollo soils (T*v2) with Kaguya MI TiO2 (Yang et al. 2023; Zhang et al. 2023)"
+    "credit": "Helunar LHA-1.3, calibrated on bulk-soil means of Apollo soils (T*v2) with Kaguya MI TiO2 (Yang et al. 2023; Zhang et al. 2023)",
+    "cut": {
+      "dataset": "1.3.2",
+      "maxLat": 65,
+      "stepPpb": 1.0,
+      "windowDeg": 2,
+      "polarCells": 57600,
+      "polarTonnes": 14525,
+      "gapCells": 298,
+      "gapTonnes": 207,
+      "filledCellsBefore": 13764,
+      "highestLeftOutPpb": 12.39,
+      "highestAroundPpb": 3.5,
+      "centralTonnesBefore": 447882
+    }
   },
-  "he3UnconstrainedAboveLat": 70,
+  "he3UnconstrainedAboveLat": 65,
   "images": "images/<layer>_{2048,1024}.webp: whole globe, equirectangular 2:1, lon -180 at left, north up, same colours as the tiles, transparent where no data",
   "he3_fine": {
     "id": "he3_fine",
@@ -3980,15 +4000,15 @@
       }
     },
     "sizes": {
-      "cogMB": 1424.8,
-      "tilesMB": 7.9,
+      "cogMB": 1424.7,
+      "tilesMB": 18.7,
       "tiles": 3712
     },
     "inputs": {
-      "tio2": "mean of the Yang 2023 and Zhang 2023 MI TiO2 at 1/76 deg; sigma_T 1.25 wt%, where both maps have data; elsewhere the R1 ensemble, in the MI orbit gaps shifted by the local MI step at the gap edges",
+      "tio2": "mean of the Yang 2023 and Zhang 2023 MI TiO2 at 1/76 deg; sigma_T 1.25 wt%, where both maps have data; where the two maps do not both have data (MI orbit gaps) the R1 TiO2 ensemble with its own sigma, shifted by the local MI step at the gap edges; left out where it reads more than 1 ppb of helium-3 above every MI cell within 2 deg",
       "calibration": "between-site: C0 = 1.207 + 0.998 T, from the full R1 fit, not refitted"
     },
-    "quality": "he3_fine_quality: 0 = Kaguya MI mean, 1 = TiO2 ensemble",
+    "quality": "he3_fine_quality: 0 = Kaguya MI mean, 1 = TiO2 ensemble in the MI orbit gaps, no data = left out",
     "limits": [
       "the low/high range is the model's; a 400 m pixel does not have a 400 m-scale error",
       "the Chang'e-6 check of the 0.25 deg model applies unchanged",
@@ -3996,8 +4016,8 @@
     ],
     "meanPpb": {
       "he3_fine": 2.895,
-      "he3_fine_low": 1.269,
-      "he3_fine_high": 5.307,
+      "he3_fine_low": 1.268,
+      "he3_fine_high": 5.306,
       "he3_fine_sigma": 1.466
     },
     "consistency": {
@@ -4005,84 +4025,89 @@
       "tolerancePpb": 0.25,
       "he3": {
         "all": {
-          "cells": 345600,
-          "meanDiffPpb": -0.0005,
-          "meanAbsDiffPpb": 0.0167,
-          "rmsePpb": 0.0681,
-          "p95AbsPpb": 0.0699,
-          "p99AbsPpb": 0.2961,
-          "maxAbsPpb": 3.6643,
-          "shareWithinTolerance": 0.9872,
-          "meanAbsDiffRelative": 0.0058
+          "cells": 345594,
+          "meanDiffPpb": -0.0013,
+          "meanAbsDiffPpb": 0.0161,
+          "rmsePpb": 0.0643,
+          "p95AbsPpb": 0.068,
+          "p99AbsPpb": 0.2823,
+          "maxAbsPpb": 3.0382,
+          "shareWithinTolerance": 0.988,
+          "meanAbsDiffRelative": 0.0056
         },
         "wacCells": {
           "cells": 339343,
-          "meanDiffPpb": -0.0012,
-          "meanAbsDiffPpb": 0.0117,
-          "rmsePpb": 0.0416,
-          "p95AbsPpb": 0.0504,
-          "p99AbsPpb": 0.1738,
-          "maxAbsPpb": 3.6643,
-          "shareWithinTolerance": 0.9952,
-          "meanAbsDiffRelative": 0.004
+          "meanDiffPpb": -0.0018,
+          "meanAbsDiffPpb": 0.0112,
+          "rmsePpb": 0.0366,
+          "p95AbsPpb": 0.0491,
+          "p99AbsPpb": 0.1644,
+          "maxAbsPpb": 1.4618,
+          "shareWithinTolerance": 0.9959,
+          "meanAbsDiffRelative": 0.0039
         }
       },
       "he3_low": {
         "all": {
-          "cells": 345600,
-          "meanDiffPpb": 0.1893,
-          "meanAbsDiffPpb": 0.1916,
-          "rmsePpb": 0.3618,
+          "cells": 345594,
+          "meanDiffPpb": 0.1889,
+          "meanAbsDiffPpb": 0.1912,
+          "rmsePpb": 0.3615,
           "p95AbsPpb": 0.789,
-          "p99AbsPpb": 0.8013,
+          "p99AbsPpb": 0.801,
           "maxAbsPpb": 3.9821,
-          "shareWithinTolerance": 0.7381,
-          "meanAbsDiffRelative": 0.1775
+          "shareWithinTolerance": 0.7386,
+          "meanAbsDiffRelative": 0.1771
         },
         "wacCells": {
           "cells": 339343,
-          "meanDiffPpb": 0.1899,
-          "meanAbsDiffPpb": 0.1919,
-          "rmsePpb": 0.3613,
-          "p95AbsPpb": 0.789,
-          "p99AbsPpb": 0.7993,
-          "maxAbsPpb": 2.2702,
-          "shareWithinTolerance": 0.7372,
-          "meanAbsDiffRelative": 0.1783
+          "meanDiffPpb": 0.1896,
+          "meanAbsDiffPpb": 0.1916,
+          "rmsePpb": 0.3611,
+          "p95AbsPpb": 0.7889,
+          "p99AbsPpb": 0.7992,
+          "maxAbsPpb": 1.721,
+          "shareWithinTolerance": 0.7376,
+          "meanAbsDiffRelative": 0.178
         }
       },
       "he3_high": {
         "all": {
-          "cells": 345600,
-          "meanDiffPpb": -0.7646,
-          "meanAbsDiffPpb": 0.7661,
-          "rmsePpb": 0.7722,
-          "p95AbsPpb": 0.8155,
-          "p99AbsPpb": 0.9809,
-          "maxAbsPpb": 9.2223,
-          "shareWithinTolerance": 0.0063,
-          "meanAbsDiffRelative": 0.1262
+          "cells": 345594,
+          "meanDiffPpb": -0.7656,
+          "meanAbsDiffPpb": 0.7667,
+          "rmsePpb": 0.7729,
+          "p95AbsPpb": 0.8163,
+          "p99AbsPpb": 0.9814,
+          "maxAbsPpb": 10.8242,
+          "shareWithinTolerance": 0.0059,
+          "meanAbsDiffRelative": 0.1263
         },
         "wacCells": {
           "cells": 339343,
-          "meanDiffPpb": -0.7688,
-          "meanAbsDiffPpb": 0.7692,
-          "rmsePpb": 0.7706,
-          "p95AbsPpb": 0.8116,
-          "p99AbsPpb": 0.9388,
-          "maxAbsPpb": 4.4841,
-          "shareWithinTolerance": 0.0006,
-          "meanAbsDiffRelative": 0.1266
+          "meanDiffPpb": -0.7695,
+          "meanAbsDiffPpb": 0.7697,
+          "rmsePpb": 0.771,
+          "p95AbsPpb": 0.8122,
+          "p99AbsPpb": 0.9393,
+          "maxAbsPpb": 2.4042,
+          "shareWithinTolerance": 0.0003,
+          "meanAbsDiffRelative": 0.1267
         }
       },
       "pass": false,
       "candidate": {
-        "meanDiff": -0.0,
-        "share|d|<0.5": 0.9962
+        "meanDiff": -0.001,
+        "share|d|<0.5": 0.9967
       },
       "note": "LHA-1.2 tolerance kept for comparison; the R1 review accepted 99.3% of cells within 0.5 ppb"
     },
-    "doc": "research/lha-1.3-candidate.md"
+    "doc": "research/lha-1.3-candidate.md",
+    "cut": {
+      "filled": 3019094,
+      "leftOut": 28949,
+      "highestLeftOutPpb": 34.68
+    }
   },
   "modelDate": "2026-12-20",
   "previousModel": {
@@ -4123,5 +4148,5 @@
     },
     "truth": "Slyuta et al. (2007)"
   },
-  "dataset": "1.3.1"
+  "dataset": "1.3.2"
 }

@@ -1,0 +1,10 @@
+## $version ($date), dataset version $cff_version
+
+Data cut, same model. The fit, the truth, every validation score and every value that stays are unchanged. Dataset 1.3.1 stays downloadable unchanged at https://helunar.com/downloads/lha-1.3.1/ . The measurements behind this change are in research/lha-1.3-data-1.3.2.md of the source code.
+
+- **The He-3 layers end at $maxlat deg latitude.** The two Kaguya MI TiO2 maps end there. From 65 to 70 deg dataset 1.3.1 used a TiO2 ensemble of six products without a member from those maps. It put false high values on titanium-poor highland soil: the 18 highest cells of the 1.3.1 map were all in that band, which showed as bright specks near the poles. $cut_polarCells cells left out, $cut_polarTonnes t of the central total.
+- **$cut_gapCells false cells below $maxlat deg.** In the MI orbit gaps the same kind of fill is kept only where it reads no more than $cut_stepPpb ppb above the highest MI cell within $cut_windowDeg deg. The cells left out read up to $cut_highestLeftOutPpb ppb, where no MI cell that near reads more than $cut_highestAroundPpb ppb; all of them lie between 50 and 65 deg latitude, almost all beyond 60 deg. $cut_gapTonnes t. The other $cut_filledKept filled cells stay, marked by `he3_quality` 1.
+- **The same rule in the 400 m near-side files.** $fine_leftOut of $fine_filled filled pixels left out (highest $fine_highestLeftOutPpb ppb). Mean of the box $fine_mean ppb.
+- **Totals for the Moon below $maxlat deg** (top 3 m): low $tonnes_low t, central $tonnes t, high $tonnes_high t (dataset 1.3.1, below 70 deg: $old_low / $old_central / $old_high t). Central over the defensible relations $range_lo to $range_hi t. Leaving one site out: $loso_b t (between-site) and $loso_r t (REML). LHA-1.2 on the same cells: $prev_low / $prev / $prev_high t.
+- **Empty pixels of the 400 m quality file.** `fine/he3_fine_quality.tif` now marks 59,066 pixels without a value as no data. Dataset 1.3.1 held the number 255 there.
+- **Not changed.** Every other layer (TiO2, FeO, OMAT, terrain, light, temperature, rocks, regolith) has the same files, with the same checksums.

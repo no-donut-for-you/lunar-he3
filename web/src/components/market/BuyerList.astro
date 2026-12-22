@@ -2,7 +2,7 @@
 import SectionTop from '@/components/ui/SectionTop.astro';
 import DealRows from './DealRows.astro';
 import type { MarketCtx } from './ctx';
-/** "Who is buying" (design v3): the five newest deals, then a link to all of them. */
+/** "Who is buying" (design v3): the deals for the gas itself, then a link to every agreement. */
 interface Props { c: MarketCtx }
 const { c } = Astro.props;
 const all = { href: `${c.sub('companies')}#deals`, label: c.t('market.buy.all', { n: c.m.contracts.length }) };

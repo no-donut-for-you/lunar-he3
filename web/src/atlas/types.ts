@@ -18,6 +18,8 @@ export interface GridLayer {
   units: string;
   min: number;
   max: number;
+  /** He-3 layer only: the values the map really holds, rounded outwards, so the legend shows no colour that is nowhere on it. */
+  shown?: [number, number];
   stops?: ColorStop[];
   tiles?: string;
   maxZoom?: number;

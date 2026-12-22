@@ -1,17 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import market from '../../data/market.json';
-import { allDates, threeDates } from './timeline';
+import { allDates, nextDates } from './timeline';
 import { toBars, widthOf } from './flows';
-import { gapYears, kindOf } from './chartGeom';
+import { gapYears, kindOf, spanOf } from './chartGeom';
+import { marketFor } from '../../data/market';
 
 const ev = (date: string) => ({ date, title: date, detail: '' });
 
-describe('threeDates', () => {
+describe('timeline dates', () => {
   const items = ['2020', '2021-05', '2022', '2023-01-02', '2024', '2025', '2026-12', '2027-01', '2028', '2029-04', '2030'].map(ev);
-  it('splits at today, partial dates in the current month count as past', () => {
-    const p = threeDates(items, '2026-12-19');
-    expect(p.past.map((e) => e.date)).toEqual(['2024', '2025', '2026-12']);
-    expect(p.future.map((e) => e.date)).toEqual(['2027-01', '2028', '2029-04']);
+  it('watches the next three only; partial dates in the current month count as past', () => {
+    expect(nextDates(items, '2026-12-19').map((e) => e.date)).toEqual(['2027-01', '2028', '2029-04']);
   });
   it('lists every date newest first on each side of today', () => {
     const a = allDates(items, '2026-12-19');
@@ -28,11 +27,21 @@ describe('market data', () => {
     ]);
     expect(widthOf(bars)(bars[2])).toBe('100.00%');
   });
+  it('marks the purchases of the gas itself: four from the Moon, one from Earth', () => {
+    const of = (gas: string) => market.contracts.filter((c) => c.gas === gas).map((c) => c.id);
+    expect(of('moon')).toEqual(['doe-interlune', 'maybell-interlune', 'bluefors-interlune', 'doe-blackmoon']);
+    expect(of('earth')).toEqual(['airliquide-laurentis']);
+  });
   it('gives every company at least one role', () => {
     for (const c of market.companies) expect(c.roles.length).toBeGreaterThan(0);
   });
   it('finds the years with no published price', () => {
     expect(gapYears(market.price.history)).toEqual([2012, 2023]);
+  });
+  it('reads the same years on every page, whatever the language of the label', () => {
+    for (const code of ['de', 'es', 'fr', 'ja', 'ko', 'pt-BR', 'zh-Hans']) {
+      expect(marketFor(code).price.history.map(spanOf), code).toEqual(market.price.history.map(spanOf));
+    }
   });
   it('colours price marks by confidence', () => {
     expect(market.price.history.map(kindOf)).toEqual(['official', 'official', 'official', 'reported', 'official', 'estimate']);

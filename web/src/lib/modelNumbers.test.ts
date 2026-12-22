@@ -30,7 +30,7 @@ describe('model numbers in the copy', () => {
   });
   it('keeps old model values out of the copy', () => {
     const OLD = [/423[.,  ]?000/, /423[.,  ]?327/, /1[.,  ]?323[.,  ]?902/, /66[.,  ]?632/, /LHA-1\.1(?![.\d])/,
-      /449[.,  ]?000/, /44[.,]9 ?万/, /197[.,  ]?000/, /1[.,  ]?25[04][.,  ]?000/, /\b9[.,]57\b/];
+      /449[.,  ]?000/, /44[.,]9 ?万/, /448[.,   ]?000/, /44[.,]8 ?万/, /197[.,  ]?000/, /1[.,  ]?25[04][.,  ]?000/, /\b9[.,]57\b/];
     for (const dir of readdirSync(CONTENT)) {
       for (const f of readdirSync(join(CONTENT, dir))) {
         const text = readFileSync(join(CONTENT, dir, f), 'utf8');

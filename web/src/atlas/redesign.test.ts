@@ -26,10 +26,11 @@ describe('atlas redesign helpers', () => {
     expect(search('karman', rows, [m])[0]).toMatchObject({ kind: 'site' });
     expect(search('luna', rows, [m])[0]).toMatchObject({ kind: 'mission' });
   });
-  it('never says more than medium, and none above 70 degrees', () => {
+  it('never says more than medium, and none where the map has no value', () => {
     expect(sureOf(apollo11, 30, 0, [apollo11]).level).toBe('medium');
     expect(sureOf(apollo11, 30, 0, [apollo11]).where).toBe('inside');
-    expect(sureOf({ lat: 80, lon: 0 }, 50, 2, [apollo11]).level).toBe('none');
+    expect(sureOf({ lat: 80, lon: 0 }, 50, null, [apollo11]).level).toBe('none');
+    expect(sureOf({ lat: 62, lon: 0 }, 50, null, [apollo11], true).level).toBe('none');
     expect(sureOf({ lat: -40, lon: 170 }, 50, 1, [apollo11]).where).toBe('far');
   });
   it("marks Chang'e-5 as its measured span", () => {

@@ -9,6 +9,7 @@ const title = g.times >= 10 ? t('market.history.title', { n: g.times, year: g.ye
 const labels = {
   official: t('market.chart.official'), reported: t('market.chart.reported'), estimate: t('market.chart.estimate'), axis: t('market.chart.axis'),
   title, today: t('market.chart.today'), gap: (from: number, to: number) => t('market.history.gap', { from, to }),
+  join: (a: string, b: string) => t('report.sentences', { a, b }),
 };
 ---
 <section id="history" class="band" aria-labelledby="history-title">

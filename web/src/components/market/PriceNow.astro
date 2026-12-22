@@ -1,19 +1,34 @@
 ---
 import RangeBar from '@/components/ui/RangeBar.astro';
 import Stat from '@/components/ui/Stat.astro';
+import { LITERS_PER_KG } from '@/atlas/he3';
 import type { MarketCtx } from './ctx';
-/** Today's reported price and the same range drawn on a 0 to 4,000 dollar scale. No central figure is published, so none is drawn. */
+import { numberFormat } from '@/lib/num';
+/** Today's reported price and the same range drawn on a 0 to 4,000 dollar scale, then per gram and per kilogram, and what the whole
+ * market is worth at that price. No central figure is published, so none is drawn. */
 interface Props { c: MarketCtx }
-const { t, m, fmt, range } = Astro.props.c;
+const { t, m, code, num, fmt, range } = Astro.props.c;
 const MAX = 4000;
 const { low, high } = m.price.current;
 const price = range(fmt(low), fmt(high));
+const short = numberFormat(code, { style: 'currency', currency: 'USD', notation: 'compact', maximumSignificantDigits: 2 });
+const span = (a: number, b: number, f = (n: number) => short.format(n)) => range(f(a), f(b));
+const thousands = (n: number) => fmt(Math.round(n / 1000) * 1000);
+const gram = span((low * LITERS_PER_KG) / 1000, (high * LITERS_PER_KG) / 1000, thousands);
+const world = m.worldSupply;
 ---
 <section class="wrap split now" aria-label={t('market.priceNow')}>
   <div><Stat t={t} value={price} label={t('market.three.priceUnit')} kind="claimed" kindLabel={t('market.three.priceKind')} /></div>
   <div class="scale"><RangeBar low={low} central={(low + high) / 2} high={high} min={0} max={MAX} lowLabel={fmt(0)} highLabel={fmt(MAX)} label={t('market.pc.scale', { range: price, max: fmt(MAX) })} /></div>
+  <div class="more">
+    <p>{t('market.now.units', { gram, kg: span(low * LITERS_PER_KG, high * LITERS_PER_KG) })}</p>
+    <p>{t('market.now.size', { liters: range(num(world.low), num(world.high)), usd: span(world.low * low, world.high * high) })}</p>
+  </div>
 </section>
 <style>
   .now { align-items: end; padding-block: 2.3rem var(--band); }
+  .more { display: grid; gap: 0.6rem; max-width: 44em; color: var(--text-2); }
+  .more p { margin: 0; }
+  @media (min-width: 1024px) { .more { grid-column: 1 / -1; margin-top: 1.6rem; } }
   .scale :global(.central) { display: none; }
 </style>

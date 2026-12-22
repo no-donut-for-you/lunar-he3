@@ -39,7 +39,7 @@ const siteLd = {
   <head>
     {/* Latin faces start with the HTML. The full-bleed atlas paints only its poster first, so its text face waits. */}
     {!['ja', 'ko', 'zh-Hans'].includes(locale.code) && <link rel="preload" as="font" type="font/woff2" href={displayUrl} crossorigin />}
-    {!fullBleed && !['ja', 'ko', 'zh-Hans'].includes(locale.code) && <link rel="preload" as="font" type="font/woff2" href={textUrl} crossorigin />}
+    {!fullBleed && <link rel="preload" as="font" type="font/woff2" href={textUrl} crossorigin />}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>

@@ -14,12 +14,6 @@ export function wrapLon(lon: number): number {
   return ((((lon + 180) % 360) + 360) % 360) - 180;
 }
 
-export function formatCoord(p: Point, digits = 2): string {
-  const ns = p.lat >= 0 ? 'N' : 'S';
-  const ew = p.lon >= 0 ? 'E' : 'W';
-  return `${Math.abs(p.lat).toFixed(digits)}° ${ns}, ${Math.abs(p.lon).toFixed(digits)}° ${ew}`;
-}
-
 export function nearest<T extends Point>(p: Point, items: T[]): { item: T; km: number } | null {
   let best: { item: T; km: number } | null = null;
   for (const item of items) {

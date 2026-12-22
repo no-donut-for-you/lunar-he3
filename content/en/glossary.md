@@ -3,7 +3,7 @@ id: glossary
 title: "Glossary"
 lang: en
 status: draft
-updated: 2026-12-19
+updated: 2026-12-22
 # Each term: `plain` is shown by default; `science` is the optional "for scientists" line.
 # Source ids refer to the source lists in story.md, methodology.md and faq.md.
 terms:
@@ -41,7 +41,7 @@ terms:
 
   - term: "Ilmenite"
     plain: "A dark mineral made of iron, titanium and oxygen that holds on to helium well."
-    science: "FeTiO₃. Retains implanted He 10 to 100 times better than pyroxene, olivine or plagioclase (S25); the order of retention is confirmed in Chang'e-5 soil (S32), and Chang'e-6 helium follows its ilmenite content (S46)."
+    science: "FeTiO₃. One published study says it retains 10 to 100 times more implanted He than pyroxene, olivine or plagioclase (S25); we found no laboratory test behind that number. The order of retention is confirmed in Chang'e-5 soil (S32), and the team that measured Chang'e-6 soil reports that ilmenite plays a crucial role in how much helium the soil holds (S46)."
 
   - term: "Titanium dioxide (TiO₂)"
     plain: "The amount of titanium in the soil, used on our map as a clue to where ilmenite is."
@@ -69,7 +69,7 @@ terms:
 
   - term: "Inventory"
     plain: "Our estimate of the total helium-3 held in the soil of a given area."
-    science: "Concentration × bulk density × depth × area. The atlas uses 1,660 kg/m³ and 3 m, so 1 ppb is about 5 mg per m² (S1, S33). {{model}}, top 3 m, Moon below 70°: about {{t.low}} t low, {{t.central}} t central, {{t.high}} t high; {{t.rangeLo}} to {{t.rangeHi}} t for the central across fair relations; about {{highland}}% of the central total in low-titanium (mostly highland) cells; no estimate above 70°."
+    science: "Concentration × bulk density × depth × area. The atlas uses 1,660 kg/m³ and 3 m, so 1 ppb is about 5 mg per m² (S1, S33). {{model}}, top 3 m, Moon below {{maxLat}}°: about {{t.low}} t low, {{t.central}} t central, {{t.high}} t high; {{t.rangeLo}} to {{t.rangeHi}} t for the central across the defensible relations; about {{highland}}% of the central total in low-titanium (mostly highland) cells; no estimate above {{maxLat}}°."
 
   - term: "Bulk density"
     plain: "How much a given volume of loose soil weighs, including the air gaps."
@@ -89,11 +89,11 @@ terms:
 
   - term: "Cold trap"
     plain: "A place so cold that gases landing there may freeze and stay."
-    science: "Whether very volatile helium is retained better in cold polar regolith is not known (S1); the atlas gives no helium-3 estimate above 70° latitude."
+    science: "Whether very volatile helium is retained better in cold polar regolith is not known (S1); the atlas gives no helium-3 estimate above {{maxLat}}° latitude."
 
   - term: "Remote sensing"
     plain: "Measuring the Moon from orbit with cameras and other instruments instead of touching it."
-    science: "Here mainly multispectral reflectance (TiO₂, FeO, maturity), laser altimetry (elevation, slope, sunlight) and gamma ray spectroscopy (titanium in the highlands and at the poles)."
+    science: "Here mainly multispectral reflectance (TiO₂, FeO, maturity) and laser altimetry (elevation, slope, sunlight)."
 
   - term: "Sample return"
     plain: "A mission that brings real Moon soil back to Earth so labs can measure it."
@@ -113,7 +113,7 @@ terms:
 
   - term: "Prospect score"
     plain: "A 0 to 100 rating of how good a place looks for mining, using rules you can change."
-    science: "Weighted mean of ramped factors (grade, depth, terrain, ground truth nearby, Earth contact, sunlight) after workable-ground, rock and depth gates; no score where ³He is not estimated, above 70° (methodology, section 9). Not validated, and not a resource estimate."
+    science: "Weighted mean of ramped factors (grade, depth, terrain, ground truth nearby, Earth contact, sunlight) after workable-ground, rock and depth gates; no score where ³He is not estimated, such as above {{maxLat}}° (methodology, section 9). Not validated, and not a resource estimate."
 
   - term: "Dilution refrigerator"
     plain: "A machine that cools things to a tiny fraction of a degree above absolute zero, using helium-3."
@@ -121,7 +121,7 @@ terms:
 
   - term: "D-He3 fusion"
     plain: "A kind of fusion that joins deuterium (heavy hydrogen) with helium-3 and makes less radioactive waste."
-    science: "D + ³He → ⁴He + p + 18.35 MeV, about 163 MWh of heat per gram of ³He. Works best near 60 keV, about 3 times hotter than D-T, and D-D side reactions still make some neutrons (S1, E1)."
+    science: "D + ³He → ⁴He + p + 18.35 MeV, about 163 MWh of heat per gram of ³He. Works best near 60 keV, about 3 to 5 times hotter than D-T, and D-D side reactions still make some neutrons (S1, S62, E1)."
 
   - term: "Tritium"
     plain: "A radioactive form of hydrogen that slowly turns into helium-3; it is Earth's main source of helium-3."

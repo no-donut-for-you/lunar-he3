@@ -2,11 +2,12 @@
 /** Prices on a log scale: one range bar per period, its kind told apart by fill, the years with no price hatched. Hover, tap or focus shows the note. */
 import ChartSvg from './ChartSvg.astro';
 import { gapYears, yearOf, type Kind, type PriceRow } from './chartGeom';
-export interface ChartLabels { official: string; reported: string; estimate: string; axis: string; title: string; today: string; gap: (from: number, to: number) => string }
+export interface ChartLabels { official: string; reported: string; estimate: string; axis: string; title: string; today: string; gap: (from: number, to: number) => string; join: (a: string, b: string) => string }
 interface Props { rows: PriceRow[]; current: PriceRow; today: string; fmt: (n: number) => string; range: (a: string, b: string) => string; labels: ChartLabels }
 const { rows, current, today, fmt, range, labels: L } = Astro.props;
 const price = (r: PriceRow) => (r.low === r.high ? fmt(r.low) : range(fmt(r.low), fmt(r.high)));
-const describe = (r: PriceRow) => `${r.period}: ${price(r)}${r.note ? `. ${r.note}` : ''}`;
+const head = (r: PriceRow) => `${r.period}: ${price(r)}`;
+const describe = (r: PriceRow) => (r.note ? L.join(head(r), r.note) : head(r));
 // One drawing per screen size, each close to its real width, so 14 px chart text stays about 14 px.
 const YEARS = [2000, 2005, 2010, 2015, 2020, 2025];
 const sizes = [
@@ -27,7 +28,7 @@ const props = { rows, current, fmt, describe, label: L.title, today: yearOf(toda
     {(Object.keys(name) as Kind[]).map((k) => <li><i class={`sw ${k}`} />{name[k]}</li>)}
     <li><i class="sw today" />{L.today}</li>
   </ul>
-  <figcaption>{gap && <em class="gap-note">{L.gap(gap[0], gap[1])}. </em>}{L.axis}</figcaption>
+  <figcaption>{gap && <em class="gap-note">{L.join(L.gap(gap[0], gap[1]), '')}</em>}{L.axis}</figcaption>
 </figure>
 <script>
   for (const stage of document.querySelectorAll<HTMLElement>('[data-chart]')) {

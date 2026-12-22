@@ -30,7 +30,7 @@
   },
   "home": {
     "kicker": "O atlas do hélio-3 da Lua",
-    "title": "Já há compradores para um gás que ninguém coletou",
+    "title": "Hélio-3 que ainda está na Lua já tem comprador",
     "start": "Começar a história",
     "legend": {
       "he3": "Hélio-3, ppb",
@@ -64,25 +64,24 @@
       "short": "Toque em qualquer lugar para ver a estimativa, a faixa dela e o que foi medido por perto.",
       "check1": "Estimativa baixa, central e alta em cada ponto",
       "check2": "Testado com solo real de {n} locais de pouso",
-      "check3": "Inclinação, luz do Sol e rochas, para pousar e escavar",
+      "check3": "Inclinação, luz do Sol e rochas, para uma primeira olhada no lugar",
       "camera": "O que a câmera vê",
       "estimate": "O que estimamos",
       "cameraShort": "A câmera",
       "estimateShort": "Nossa estimativa",
       "altCamera": "O Mar da Tranquilidade como a câmera o vê: uma planície cinza-escura",
       "altEstimate": "A mesma planície com a nossa estimativa de hélio-3 por cima: quase toda fica amarela",
-      "caption": "Mar da Tranquilidade, a {km} km de altura. Foto e relevo: NASA LRO.",
-      "scale": "0 a {n}+ ppb"
+      "caption": "Mar da Tranquilidade, a {km} km de altura. Foto e relevo: NASA LRO."
     },
     "numbers": {
       "kicker": "Os números",
       "title": "Muito gás, muito espalhado",
       "lead": "Cada número diz de onde vem: um laboratório mediu, nosso mapa estimou ou uma empresa declarou.",
-      "tonnes": "de hélio-3 nos 3 m de cima da Lua, abaixo de 70° de latitude. Faixa de {low} a {high} t",
-      "ppb": "nas planícies escuras mais ricas, a mediana da nossa estimativa",
+      "tonnes": "de hélio-3 nos 3 m superiores da Lua, entre as latitudes {{maxLat}}° norte e {{maxLat}}° sul. A estimativa baixa é de {low} t, e a alta, de {high} t",
+      "ppb": "no solo típico das duas planícies escuras mais ricas (nossa mediana). O solo medido no local da Apollo 11, em uma delas, tem cerca de 11 ppb",
       "gram": "de solo para escavar por um único grama",
       "sitesValue": "{n} locais",
-      "sites": "com solo medido que ajustam o mapa, todos no lado visível"
+      "sites": "das missões Apollo e Luna com solo medido, usados para testar o mapa, todos no lado visível"
     },
     "storyTitleShort": "Nove capítulos curtos",
     "storyStart": "Começar pelo capítulo 1",
@@ -90,8 +89,8 @@
     "market": {
       "kicker": "O mercado",
       "title": "{price} por um litro de gás",
-      "body": "É quanto relatórios do setor dizem que ele custa na Terra hoje. Nenhum preço oficial é publicado. Um comprador assinou por até {n} litros por ano vindos da Lua, a partir de {year}.",
-      "today": "{dates} datas acompanhadas, {deals} acordos assinados",
+      "body": "É o que indicam hoje os relatórios do setor e o valor que a imprensa dá ao maior contrato assinado. Nenhum preço oficial é publicado. Um comprador assinou contrato de até {n} litros por ano a partir de {year}. As primeiras entregas podem ser de hélio-3 separado do hélio na Terra.",
+      "today": "{dates} datas acompanhadas, {deals} acordos, {moon} deles para comprar hélio-3 da Lua",
       "cta": "Ver preços, acordos e datas"
     },
     "faq": {
@@ -145,7 +144,6 @@
     "sourceModel": "Nossa estimativa (modelo {model})",
     "he3Inputs": "titânio de dois mapas feitos com a sonda japonesa Kaguya (Yang et al. 2023, Zhang et al. 2023), testado com a média do hélio-3 dos solos das Apollo e Luna medidos em cada local de pouso",
     "sourceMore": "Como sabemos",
-    "overflow": "Acima de {max} ppb, o valor passa da nossa amostra de solo mais rica: é extrapolação.",
     "heading": "Atlas do hélio-3 da Lua",
     "metaDescription": "Explore um mapa aberto do hélio-3 na Lua: concentração estimada, titânio, inclinação, luz do sol e locais de pouso, com a fonte de cada número.",
     "noscript": "O globo interativo precisa de JavaScript. Os mapas também podem ser baixados na página de dados.",
@@ -160,8 +158,8 @@
     },
     "searchPh": "Busque um lugar, uma missão ou coordenadas",
     "goTo": "Ir para estas coordenadas",
-    "hoverPolar": "Sem estimativa acima de 70° de latitude",
-    "medianSoil": "{v} mediana do mapa, Lua abaixo de 70°",
+    "hoverPolar": "Sem estimativa acima de {lat}° de latitude",
+    "medianSoil": "Mediana do mapa: {v} ppb, na Lua abaixo de {lat}° de latitude",
     "poleNote": "Acima de {lat}° de latitude: sem estimativa.",
     "nogl": {
       "title": "O mapa 3D está desligado neste navegador.",
@@ -207,20 +205,20 @@
     "terrain": "Terreno",
     "mare": "Planície escura (mar)",
     "highlands": "Terras altas claras",
-    "noData": "Sem dados aqui",
+    "noData": "Sem estimativa aqui: os mapas de titânio têm uma lacuna neste ponto.",
     "range": "{low} a {high}",
     "landingSite": "Local de pouso",
     "dayNight": "Dia / noite",
     "dayNightValue": "{day} / {night}",
     "slope": "Declive",
-    "notEstimated": "O hélio-3 não é estimado acima de 70° de latitude: não existe amostra de solo dos polos para conferir um modelo."
+    "notEstimated": "O hélio-3 não é estimado acima de {lat}° de latitude: os mapas de titânio terminam ali, e não existe amostra de solo dos polos para conferir um modelo."
   },
   "report": {
     "inPlace": "Hélio-3 no local",
     "recoverable": "Recuperável segundo um projeto no papel",
     "efficiency": "Parcela que uma máquina conseguiria extrair",
     "regolith": "Solo a mover para 1 kg de hélio-3",
-    "valueNote": "Não é o valor deste local: nenhum hélio-3 lunar foi coletado até hoje, e grandes volumes mudariam o preço.",
+    "valueNote": "Não é o valor deste local: nenhum hélio-3 lunar foi extraído até hoje, e grandes volumes mudariam o preço.",
     "conditions": "Condições",
     "missions": "Missões próximas",
     "copied": "Link copiado",
@@ -291,7 +289,8 @@
     "side": {
       "near": "Voltado para a Terra",
       "far": "Nunca voltado para a Terra"
-    }
+    },
+    "sentences": "{a}. {b}"
   },
   "compare": {
     "title": "Comparar lugares",
@@ -315,7 +314,7 @@
   },
   "market": {
     "title": "O mercado de hélio-3",
-    "lead": "Compradores estão fechando contratos de hélio-3 da Lua antes que alguém tenha coletado qualquer quantidade. Veja quanto custa, quem está comprando e o que vem depois.",
+    "lead": "Compradores estão fechando contratos de hélio-3 da Lua antes que alguém tenha extraído qualquer quantidade por lá. Veja quanto custa, quem está comprando e o que vem depois.",
     "updated": "Atualizado em {date}",
     "priceNow": "Preço hoje",
     "priceHistory": "Histórico de preços",
@@ -324,7 +323,7 @@
     "contracts": "Contratos",
     "sources": "Fontes",
     "confidence": {
-      "verified": "Verificado",
+      "verified": "Fonte conferida",
       "secondary": "Noticiado",
       "uncertain": "Não confirmado"
     },
@@ -338,9 +337,9 @@
     "more": "Mais",
     "today": "Hoje",
     "confidenceHint": {
-      "secondary": "Noticiado pela imprensa ou por fontes secundárias, sem confirmação das partes",
+      "secondary": "Noticiado pela imprensa ou informado só por um dos lados",
       "uncertain": "Não confirmado: estimativas, planos ou uma única fonte não verificada",
-      "verified": "Confirmado pelas partes ou por um documento oficial"
+      "verified": "Conferimos que as partes ou um documento oficial dizem isso. Um número dado pela própria empresa continua sendo só uma declaração dela."
     },
     "chart": {
       "official": "Vendas oficiais (DOE dos EUA)",
@@ -388,12 +387,12 @@
       "upTo": "Até, a partir de {from}"
     },
     "history": {
-      "title": "Hoje mais de {n} vezes o preço de antes de {year}",
+      "title": "Hoje mais de {n} vezes o preço dos leilões anteriores a {year}",
       "gap": "Nenhum preço publicado de {from} a {to}",
       "lead": "Cada barra vai do menor ao maior preço publicado no período. A escala é logarítmica."
     },
     "deals": {
-      "title": "{n} acordos assinados"
+      "title": "{n} acordos"
     },
     "co": {
       "kicker": "Quem participa",
@@ -413,7 +412,7 @@
     },
     "next": {
       "title": "Quão confiável é o mapa?",
-      "body": "Os {n} locais de calibração, a fórmula e todos os arquivos de dados.",
+      "body": "Os {n} locais de teste, a fórmula e todos os arquivos de dados.",
       "cta": "Conferir a ciência"
     },
     "cal": {
@@ -448,14 +447,14 @@
     "buy": {
       "title": "Quem está comprando",
       "all": "Os {n} contratos",
-      "from": "da {seller}",
+      "from": "compra da {seller}",
       "signed": "Assinado"
     },
     "sub": {
       "label": "Mais sobre o mercado",
       "prices": {
         "title": "Histórico de preços",
-        "body": "Mais de {n} vezes mais caro desde {year}.",
+        "body": "Mais de {n} vezes o preço dos leilões anteriores a {year}.",
         "cta": "Ver o gráfico"
       },
       "supply": {
@@ -468,7 +467,12 @@
         "body": "Vendedores, compradores, módulos de pouso e laboratórios de fusão.",
         "cta": "Ver quem é quem"
       }
-    }
+    },
+    "now": {
+      "units": "A mesma faixa dá de {gram} por grama, ou de {kg} por quilograma.",
+      "size": "A oferta mundial talvez seja de {liters} litros por ano. A esses preços, o mercado inteiro vale cerca de {usd} por ano. A conta é nossa: nenhuma fonte primária informa essa oferta."
+    },
+    "notAdvice": "Isto não é recomendação de investimento."
   },
   "learn": {
     "title": "Saiba mais",
@@ -533,22 +537,23 @@
         "measured": "Medido (ppb)",
         "central": "Mapa, central (ppb)",
         "range": "Faixa do mapa (ppb)",
-        "used": "Usado para ajustar o mapa"
+        "used": "Usado para ajustar a fórmula"
       },
       "yes": "Sim",
       "no": "Não, checagem independente",
       "two": "{a} ({sa}) e {b} ({sb})",
       "plainLabel": "Em poucas palavras:",
-      "plain": "deixando cada um fora do ajuste por vez, o mapa erra em cerca de {loo} ppb nos locais de pouso, e a faixa incluiu todos os {{cov.calN}}, embora nove locais não mostrem com que frequência uma faixa acerta. Em Chang'e-6, o único local novo que podemos avaliar, o mapa marca cerca de {ratio} vezes o valor medido. Chang'e-5 não é avaliada enquanto seus dois estudos discordam.",
+      "plain": "deixando um local de pouso por vez fora do ajuste, o mapa erra ali em cerca de {loo} ppb, e a faixa incluiu todos os {{cov.calN}}, embora nove locais não mostrem com que frequência uma faixa acerta. Na Chang'e-6, o único local novo que podemos avaliar, o mapa marca cerca de {ratio} vezes o valor medido. A Chang'e-5 não é avaliada enquanto os dois estudos sobre ela discordarem.",
       "short": "A cada vez, tiramos um local de pouso, refazemos o mapa sem ele e comparamos com o solo trazido de lá. Em média, o mapa erra por cerca de {loo} ppb.",
       "phone": "Em média, o mapa erra por cerca de {loo} ppb em um local que ele não viu.",
       "unitShort": "Hélio-3, partes por bilhão",
-      "noteAll": "Os dez solos ficaram dentro da faixa do mapa.",
+      "noteAll": "Os nove locais de pouso e o solo da Chang'e-6 ficaram dentro da faixa do mapa.",
       "noteSome": "{k} de {n} solos ficaram dentro da faixa do mapa.",
       "noteFew": "Dez locais são poucos para provar que será sempre assim.",
-      "noteChange": "A Chang'e-6 nunca foi usada para ajustar o mapa. A Chang'e-5 ficou de fora porque seus dois valores publicados discordam.",
+      "noteChange": "A Chang'e-6 nunca foi usada para ajustar a fórmula. A Chang'e-5 ficou de fora porque seus dois valores publicados discordam.",
       "tip": "{name}: {m} ppb no laboratório, {c} ppb no mapa, faixa de {low} a {high}",
-      "alt": "Pares de colunas para {n} locais de pouso, do solo mais rico ao mais pobre: o valor medido em laboratório ao lado do valor de um mapa feito sem aquele local. {a} é o mais rico, com {am} ppb medidos e {ac} no mapa. {b} é o maior erro, com {bm} ppb medidos e {bc} no mapa."
+      "alt": "Pares de colunas para {n} locais de pouso, do solo mais rico ao mais pobre: o valor medido em laboratório ao lado do valor de um mapa feito sem aquele local. {a} é o mais rico, com {am} ppb medidos e {ac} no mapa. {b} é o maior erro, com {bm} ppb medidos e {bc} no mapa.",
+      "tested": "Não, só testado"
     },
     "next": {
       "method": {
@@ -588,13 +593,18 @@
     "m": "m",
     "t": "t",
     "celsius": "°C",
-    "pct": "%"
+    "pct": "%",
+    "north": "{v}° N",
+    "south": "{v}° S",
+    "east": "{v}° L",
+    "west": "{v}° O",
+    "coord": "{lat}, {lon}"
   },
   "sites": {
     "tranquillitatis": {
       "name": "Mar da Tranquilidade",
       "iau": "Mare Tranquillitatis",
-      "blurb": "Uma planície escura de lava rica em titânio, e uma das melhores candidatas a hélio-3. A Apollo 11 pousou na sua borda."
+      "blurb": "Uma planície escura de lava rica em titânio, e uma das melhores candidatas a hélio-3. A Apollo 11 pousou dentro dela, perto da borda sudoeste."
     },
     "procellarum": {
       "name": "Oceano das Tempestades",
@@ -733,7 +743,7 @@
   "about": {
     "title": "Sobre o Helunar",
     "what": "O Helunar é um atlas aberto do hélio-3 na Lua. Ele transforma ciência publicada e dados públicos de missões em mapas e respostas simples, para curiosos e para profissionais.",
-    "why": "O hélio-3 está virando um mercado de verdade, mas o que se sabe sobre onde ele está fica espalhado em artigos científicos. O Helunar é uma referência aberta e versionada sobre o hélio-3, que qualquer um nessa corrida pode usar sem foguete, atualizada conforme as missões trazem resultados. Cada fonte fica à vista e cada estimativa vem como faixa.",
+    "why": "O hélio-3 tem um mercado pequeno, mas real, e o que se sabe sobre onde ele está na Lua fica espalhado em artigos científicos. O Helunar é uma referência aberta e versionada sobre o hélio-3, que qualquer pessoa pode usar, atualizada conforme as missões trazem resultados. Cada fonte fica à vista e cada estimativa vem como faixa.",
     "credits": "Créditos dos dados",
     "creditsLead": "O Helunar se apoia no trabalho das equipes abaixo. Os dados delas são públicos; qualquer erro no uso que fazemos deles é nosso.",
     "license": "Licença",
@@ -743,7 +753,7 @@
     "contactBody": "Correções, dados e colaborações de pesquisa são bem-vindos.",
     "whoBody": "Não é mantido por uma agência espacial, uma universidade ou uma empresa. O método, os dados e o código são públicos, então qualquer pessoa pode conferir cada número.",
     "changes": "Registro de mudanças",
-    "changesBody": "O modelo {{model}} ({{modelDate}}) é testado com a média dos solos medidos em cada local de pouso, e não com valores compilados em 2007, que eram altos demais na maioria dos locais das Apollo. O titânio vem de dois mapas da sonda Kaguya, e a relação com o titânio é ajustada entre locais. Os valores nos mares ficam mais baixos, o total fica mais ou menos igual ({{t.central}} toneladas, de {{t.rangeLo}} a {{t.rangeHi}} entre relações justas), e a faixa na Chang'e-6 agora contém a medição. O {{prevModel}} ({{prevDate}}) e a versão anterior a ele continuam disponíveis para download sem mudanças.",
+    "changesBody": "O modelo {{model}} ({{modelDate}}) é testado com a média dos solos medidos em cada local de pouso. As versões anteriores usavam valores compilados em 2007, altos demais na maioria dos locais das Apollo; só a Luna 16 e a Luna 24 ainda usam esses valores, porque não há outro disponível. O titânio vem de dois mapas da sonda Kaguya, e a relação entre titânio e hélio-3 vem das diferenças entre os locais. A versão de dados {{dataset}} encerra o mapa em {{maxLat}}° de latitude, onde esses mapas de titânio terminam, e esvazia {{cut.cells}} células preenchidas abaixo dali que marcavam claramente mais que qualquer célula da Kaguya por perto. Todos os valores lidos dos mapas da Kaguya continuam iguais. O total agora é de {{t.central}} toneladas; antes desta mudança, era de {{cut.before}}. Outras formas razoáveis de ajustar a fórmula aos mesmos solos dão totais maiores, de até {{t.rangeHi}}. Desta versão em diante, o modelo só muda quando uma nova medição ou uma revisão externa der motivo. As versões anteriores continuam disponíveis para download sem mudanças.",
     "changesLink": "Registro completo e downloads",
     "maker": {
       "title": "Feito por {name}",
@@ -755,7 +765,7 @@
   },
   "pro": {
     "title": "Para profissionais",
-    "lead": "Uma classificação sob premissas declaradas e um cenário de mineração. Não é uma estimativa de recurso: ninguém coletou amostras nesses lugares ainda.",
+    "lead": "Uma classificação sob premissas declaradas e um cenário de mineração. Não é uma estimativa de recurso: ninguém coletou amostras nesses lugares ainda. O mapa usa células de cerca de 7,6 km de largura, então não serve para decidir onde pousar ou escavar.",
     "score": "Pontuação de prospecção",
     "blocked": "Reprovado num limite rígido",
     "preset": "Pesos",
@@ -814,16 +824,10 @@
       "N2": "Nitrogênio"
     },
     "weight": "peso {n}%",
-    "level": {
-      "low": "Baixo",
-      "fair": "Razoável",
-      "good": "Bom",
-      "strong": "Forte"
-    },
     "machine": "Máquina",
     "process": "Processo",
     "notValidated": "Não validado. Nenhuma medição testou a classificação. Na Chang’e-6, deixada fora do ajuste, o mapa marca {{s.ce6.c}} ppb contra {{s.ce6.m}} ppb medidos. A Chang’e-5 não é avaliada: suas duas medições publicadas discordam (3,7 e 11,2 ppb).",
-    "unconstrained": "Não há estimativa de hélio-3 aqui (acima de 70° de latitude), então não há pontuação de prospecção de hélio-3.",
+    "unconstrained": "Não há estimativa de hélio-3 aqui, então não há pontuação de prospecção.",
     "inputs": "O terreno usa declive e cobertura de rochas medidos da órbita. A profundidade do solo não pesa: o regolito modelado tem pelo menos 2,5 m em toda parte, então não distingue lugares."
   },
   "downloads": {
@@ -836,7 +840,7 @@
     "apiTitle": "Ainda não há API.",
     "api": "As grades são a API: cada valor que o atlas mostra pode ser lido destes arquivos com poucas linhas de código.",
     "files": "Arquivos",
-    "filesLead": "Cada arquivo é um Cloud Optimized GeoTIFF (COG) que cobre a Lua inteira com 0,25° por célula; os arquivos de hélio-3 ficam vazios acima de 70° de latitude. Os tamanhos são de cada arquivo; o zip tem todos.",
+    "filesLead": "Cada arquivo é um Cloud Optimized GeoTIFF (COG) que cobre a Lua inteira com 0,25° por célula; os arquivos de hélio-3 ficam vazios acima de {{maxLat}}° de latitude. Os tamanhos são de cada arquivo; o zip tem todos.",
     "size": "Tamanho",
     "units": "Unidades",
     "licence": "Licença",
@@ -860,7 +864,7 @@
       "he3": "Hélio-3, estimativa central ({{model}})",
       "he3_low": "Hélio-3, limite inferior da faixa",
       "he3_high": "Hélio-3, limite superior da faixa",
-      "he3_quality": "Qualidade da entrada do hélio-3 (0 titânio da Kaguya, 1 mistura de titânio entre 65° e 70°)",
+      "he3_quality": "Qualidade dos dados de entrada do hélio-3 (0 titânio da Kaguya, 1 mistura de mapas de titânio nas lacunas entre órbitas)",
       "tio2": "Dióxido de titânio",
       "feo": "Óxido de ferro",
       "omat": "Maturidade do solo (índice de maturidade óptica)",
@@ -880,17 +884,17 @@
       "he3_fine": "Hélio-3, estimativa central, detalhe do lado visível",
       "he3_fine_low": "Hélio-3, limite inferior da faixa, detalhe do lado visível",
       "he3_fine_high": "Hélio-3, limite superior da faixa, detalhe do lado visível",
-      "he3_fine_quality": "Qualidade da entrada do hélio-3, detalhe do lado visível (0 titânio da Kaguya, 1 mistura de titânio)",
+      "he3_fine_quality": "Qualidade dos dados de entrada do hélio-3, detalhe do lado visível (0 titânio da Kaguya, 1 mistura de mapas de titânio)",
       "sites": "Cada solo com hélio-3 medido, com fontes, valores do mapa e resultados do teste",
       "he3_sigma": "Hélio-3, incerteza de um sigma da estimativa central",
       "he3_fine_sigma": "Hélio-3, incerteza de um sigma, detalhe do lado visível"
     },
-    "ldDescription": "Estimativa aberta do hélio-3 no solo lunar (modelo {{model}}), com a faixa baixa e alta, uma versão alternativa, a qualidade da entrada, as camadas de titânio, ferro, maturidade, altura, inclinação, temperatura e luz do sol que ela usa e camadas do terreno (rochas, terreno plano, inclinação mediana, espessura do solo), em Cloud Optimized GeoTIFFs globais de 0,25°, mais um mapa de hélio-3 de 400 m do lado visível e uma tabela de locais medidos, com somas de verificação. As camadas de hélio-3 ficam vazias acima de 70° de latitude.",
+    "ldDescription": "Estimativa aberta do hélio-3 no solo lunar (modelo {{model}}), com os limites inferior e superior da faixa, uma versão alternativa, a qualidade dos dados de entrada, as camadas de titânio, ferro, maturidade, altitude, inclinação, temperatura e luz solar que ela usa e camadas do terreno (rochas, terreno plano, inclinação mediana, espessura do solo), em Cloud Optimized GeoTIFFs globais de 0,25°, mais um mapa de hélio-3 de 400 m do lado visível e uma tabela de locais medidos, com somas de verificação. As camadas de hélio-3 ficam vazias acima de {{maxLat}}° de latitude.",
     "previousTitle": "Versões anteriores",
     "previous": "As versões anteriores continuam aqui sem mudanças, com suas próprias somas de verificação, para que trabalhos que as citam ainda possam ser conferidos.",
     "previousZip": "Baixar o {id} ({size})",
     "fineTitle": "Detalhe do lado visível, cerca de 400 m",
-    "fineLead": "O mesmo modelo com um titânio mais fino, de 60° S a 60° N e de 90° O a 90° L, em Cloud Optimized GeoTIFFs. Eles são grandes demais para o zip, então cada um é baixado à parte. A incerteza é a mesma do mapa de 0,25°.",
+    "fineLead": "A mesma estimativa, vista mais de perto: não serve para ler crateras isoladas. Usa o mesmo modelo com mapas de titânio mais detalhados, de 60° S a 60° N e de 90° O a 90° L, em Cloud Optimized GeoTIFFs. Eles são grandes demais para o zip, então cada um é baixado à parte. A incerteza é a mesma do mapa de 0,25°.",
     "sitesTitle": "Locais medidos (CSV)",
     "sitesLead": "Uma linha por local com hélio-3 medido: a média de solo bruto com que testamos, sua incerteza e fonte, o valor compilado mais antigo, o mapa sobre as estações de coleta e na sua célula de 0,25°, a previsão deixando um local de fora e o resultado, e o erro do {{prevModel}}. A Chang'e-5 tem uma linha com os dois valores publicados e não é avaliada.",
     "everything": "Tudo, versão {id}",
@@ -1028,8 +1032,8 @@
     "returnedLead": "Para os nove solos usados para testar o mapa, cada previsão vem de um ajuste sem aquele local (deixando um local de fora). O valor medido é a média dos solos brutos medidos no local. Chang'e-5 e Chang'e-6 não estão no ajuste.",
     "summary": "{loo} de {looN} locais de pouso dentro da faixa (deixando um local de fora). Chang'e-6 dentro. Chang'e-5 não avaliada. Erro deixando um local de fora: {rmse} ppb.",
     "rangeNote": "Cada local deixado de fora recebe a faixa de um ajuste sem ele, com as larguras também reajustadas: o mesmo teste que decidiu o modelo {model}. Erro da estimativa central deixando um local de fora: {rmse} ppb.",
-    "registeredTitle": "Registradas em {date}, modelo {model}",
-    "registeredLead": "Nossos valores para as próximas missões, fixados antes do pouso. Nunca serão editados, só avaliados quando o solo da área for medido. Um modelo novo acrescenta entradas; nunca substitui estas.",
+    "registeredTitle": "Valores fixados antes dos pousos",
+    "registeredLead": "Nossos valores para as próximas missões: os do modelo {frozen} foram registrados em {date}, e os do {later}, em {laterDate}. Eles nunca são editados, só avaliados quando o solo da área é medido. Cada um é avaliado como previsão do seu próprio modelo, e nenhum substitui o outro.",
     "col": {
       "site": "Local",
       "test": "Teste",
@@ -1043,7 +1047,8 @@
       "score": "Como é avaliada",
       "source": "Fontes",
       "now": "{model} hoje",
-      "prev": "{model}, mapa anterior"
+      "prev": "{model}, mapa anterior",
+      "frozen": "{model}, registrado em {date}"
     },
     "test": {
       "loo": "Deixado fora do ajuste",
@@ -1051,7 +1056,7 @@
     },
     "inside": "Dentro",
     "outside": "Fora",
-    "noEstimate": "Sem estimativa, fora do modelo (acima de 70° de latitude)",
+    "noEstimate": "Sem estimativa: a área fica perto de um polo, fora do mapa",
     "notPublic": "Área de pouso não divulgada",
     "valueRange": "{c} ppb ({low} a {high})",
     "areaMean": "média da área num raio de {km} km em torno da área de pouso",
@@ -1062,48 +1067,56 @@
       "sample": "Traz solo para a Terra"
     },
     "rule": "Congeladas na data do registro: nunca editadas, só avaliadas.",
-    "file": "Baixar o arquivo congelado (JSON)",
+    "file": "Baixar os valores do {model} (JSON)",
     "area": {
       "im3": "Reiner Gamma, oeste do Oceanus Procellarum",
       "griffin1": "Polo sul, perto da cratera Nobile e do Mons Mouton",
       "prospect": "Ainda não escolhida (a empresa disse preferir locais perto do equador)",
-      "msolo": "Não divulgada para o novo voo (a Missão 3 mirava a bacia Schrödinger, acima de 70° S)",
+      "msolo": "Não divulgada para o novo voo (a Missão 3 mirava a bacia Schrödinger, perto do polo sul)",
       "change7": "Polo sul, borda da cratera Shackleton",
       "change8": "Região do polo sul",
       "chandrayaan4": "Polo sul, perto do Mons Mouton (local MM-4, cerca de 84° S)",
       "lupex": "Polo sul, crista entre as crateras Shackleton e de Gerlache"
     },
-    "nowNote": "o mapa atual, só para comparação; o valor congelado do {frozen} acima é o que vale na avaliação",
+    "nowNote": "só para comparação, nunca avaliado",
     "notScored": "Não avaliado",
     "ce5Note": "A Chang'e-5 é um único local com dois valores publicados que diferem em cerca de três vezes. Nós a contamos uma vez e não a avaliamos até que uma terceira medição decida qual valor vale.",
     "verify": {
-      "estimate": "Avaliada quando for publicado um valor de hélio-3 em solo bruto a até {km} km de {at}: dentro se ficar de {low} a {high} ppb (a faixa congelada do {frozen}), fora caso contrário. O erro é o valor medido menos {c} ppb.",
+      "estimate": "Avaliada quando for publicado um valor de hélio-3 em solo bruto a até {km} km de {at}, uma vez para cada modelo: dentro se ficar na faixa registrada daquele modelo, fora caso contrário. O erro é o valor medido menos o valor central do modelo.",
       "noInstrument": "Esta missão não leva instrumento de hélio, então sozinha não pode avaliar a entrada.",
-      "polar": "Não avaliada: o modelo não dá valor acima de 70° de latitude. Um valor medido aqui seria informado como dado polar, não como acerto nem como erro.",
-      "notPublic": "Ainda não avaliada: a área de pouso não foi divulgada. Quando for, e antes de qualquer medição, acrescentamos a média da área a partir dos arquivos congelados (regra 6, abaixo)."
+      "polar": "Não avaliada: nossos mapas não dão valor perto dos polos. Um valor medido aqui seria informado como dado polar, não como acerto nem como erro.",
+      "notPublic": "Ainda não avaliada: a área de pouso não foi divulgada. Quando for, e antes de qualquer medição, acrescentamos a média da área em cada modelo registrado, a partir dos arquivos congelados dele (regra 6, abaixo)."
     },
     "howTitle": "Como vamos avaliar",
-    "howLead": "Regras fixadas em {date}, antes do pouso de qualquer uma destas missões. Elas valem para todas as entradas acima.",
+    "howLead": "Regras fixadas em {date} e alteradas em {amended}, quando registramos o segundo conjunto de valores, antes do pouso de qualquer uma destas missões. O que conta e a forma de julgar um resultado não mudaram; a redação antiga está no arquivo de regras. As regras valem para todas as entradas acima.",
     "how": {
       "counts": "O que conta: uma concentração de hélio-3 em solo bruto (ppb em massa, ou hélio-4 e a razão entre hélio-3 e hélio-4, com as quais a calculamos), de solo dentro do círculo registrado, medida em laboratório ou aquecida no local, e publicada num artigo revisado por pares ou numa divulgação oficial de dados da missão.",
-      "notCounts": "O que não conta: estimativas feitas a partir de câmeras ou espectros (elas leem o titânio e a idade do solo, as mesmas pistas que o mapa usa) e qualquer valor tirado de um mapa ou de um modelo.",
+      "notCounts": "O que não conta: estimativas feitas a partir de câmeras ou espectros (elas leem o titânio, a pista que o nosso próprio mapa usa, e a idade do solo) e qualquer valor tirado de um mapa ou de um modelo.",
       "value": "Qual valor medido: a média de todas as análises de solo bruto publicadas do local. Se dois valores publicados do mesmo local discordarem, um dentro da faixa e outro fora, a entrada não é avaliada até que outra medição decida. É a regra que usamos para a Chang'e-5.",
       "result": "O resultado: dentro se o valor medido ficar entre os valores baixo e alto congelados, extremos incluídos; fora caso contrário. Também damos o erro, o valor medido menos o valor central congelado. Uma faixa que só se sobrepõe a uma dispersão medida não é um acerto.",
-      "frozen": "Só os valores congelados do {frozen} são avaliados. Os valores dos mapas atual e anterior aparecem ao lado para comparação e nunca são avaliados.",
-      "laterSite": "Entradas sem área de pouso divulgada: quando a área for publicada, e antes de qualquer medição nela, calculamos a média do {frozen} num círculo de 30 km a partir dos arquivos congelados do {frozen} (somas de verificação na página de dados) e a acrescentamos com a data. Só esse valor é avaliado. Um valor acrescentado depois de uma medição nunca é avaliado.",
+      "frozen": "Só os valores registrados são avaliados: os do modelo {frozen} e os do modelo {later}, cada um como previsão do seu próprio modelo. Os valores de outros mapas aparecem ao lado para comparação e nunca são avaliados.",
+      "laterSite": "Entradas sem área de pouso divulgada: quando a área for publicada, e antes de qualquer medição nela, calculamos a média da área num círculo de 30 km de raio a partir dos arquivos congelados de cada modelo registrado ({frozen} e {later}; somas de verificação na página de dados) e acrescentamos as duas médias com a data. Só esses valores são avaliados. Um valor acrescentado depois de uma medição nunca é avaliado.",
       "timing": "Acrescentamos cada avaliação em até 30 dias depois de encontrar a publicação, com a data e a fonte. Os erros continuam nesta página.",
-      "proof": "Prova do congelamento: a soma de verificação SHA-256 do arquivo congelado está abaixo. Um carimbo de tempo externo e um DOI serão acrescentados."
+      "proof": "Prova do congelamento: a soma de verificação SHA-256 de cada arquivo congelado está abaixo. Os mesmos valores estão no registro datado deste projeto no Zenodo (doi.org/10.5281/zenodo.25450716)."
     },
-    "rulesFile": "Baixar as regras de avaliação com a condição de cada entrada (JSON)"
+    "rulesFile": "Baixar as regras de avaliação com a condição de cada entrada (JSON)",
+    "whenNote": "Nenhuma missão pode avaliar o mapa antes de 2028: das que voam antes disso, nenhuma pousa dentro do mapa e também mede hélio. Um novo estudo de laboratório com solo já trazido à Terra poderia fazer isso mais cedo.",
+    "whyTitle": "Por que nossos dois valores diferem",
+    "whyIm3": "Boa parte da diferença vem do titânio: os mapas mais novos, da Kaguya, marcam ali cerca de {now}% em massa de dióxido de titânio, e a mistura antiga de mapas marcava cerca de {before}%. A fórmula também mudou. Agora ela é ajustada com solos brutos de {{fitSites}} locais das Apollo e deixou de supor que alguns lugares recebem mais vento solar que outros.",
+    "mission": {
+      "griffin1": "Griffin-1 com a câmera da Interlune",
+      "prospect": "Carga útil de extração de hélio-3 da Interlune",
+      "msolo": "Instrumento de hélio-3 da Magna Petra (MSOLO, da NASA) em um pousador da ispace"
+    }
   },
   "place": {
     "listTitle": "Lugares com página própria",
     "metaTitle": "{name}: estimativa de hélio-3",
-    "metaDesc": "Hélio-3 em {name}: {c} ppb, faixa de {low} a {high} ppb, no mapa aberto da Helunar. Terreno, amostras, missões e fontes.",
-    "metaDescNone": "{name} no mapa aberto da Helunar: terreno, amostras, missões e fontes. Sem estimativa de hélio-3 acima de 70° de latitude.",
+    "metaDesc": "Hélio-3 em {name}: {c} ppb, faixa de {low} a {high} ppb, no mapa aberto do Helunar. Terreno, amostras, missões e fontes.",
+    "metaDescNone": "{name} no mapa aberto do Helunar: terreno, amostras, missões e fontes. Sem estimativa de hélio-3 acima de {{maxLat}}° de latitude.",
     "ogTitle": "{name}: {c} ppb de hélio-3",
     "ogSub": "{c} ppb de hélio-3 ({low} a {high}) · modelo {model}",
-    "ogSubNone": "Sem estimativa de hélio-3 acima de 70° · modelo {model}",
+    "ogSubNone": "Sem estimativa de hélio-3 acima de {{maxLat}}° · modelo {model}",
     "valueTitle": "Hélio-3, média da área num raio de {km} km",
     "valueNote": "Valor central e faixa do modelo {model}. Cada célula tem sua própria faixa; esta é a média delas na área.",
     "open": "Abrir no atlas",
@@ -1124,7 +1137,7 @@
     "sourceSample": "Valor medido",
     "citeTitle": "Citar este valor",
     "cite": "{work}, modelo {model} (versão {version}). Hélio-3 em {name}, média da área num raio de {km} km: {c} ppb (faixa de {low} a {high}). DOI: {doi}. {url} (acesso em {date}).",
-    "citeNone": "{work}, modelo {model} (versão {version}). {name}: sem estimativa de hélio-3 acima de 70° de latitude. DOI: {doi}. {url} (acesso em {date}).",
+    "citeNone": "{work}, modelo {model} (versão {version}). {name}: sem estimativa de hélio-3 acima de {{maxLat}}° de latitude. DOI: {doi}. {url} (acesso em {date}).",
     "doiPending": "ainda não atribuído",
     "notScored": "não avaliado, porque os dois valores publicados discordam",
     "pointNote": "O teste usa o mapa sobre as estações onde o solo foi coletado (no módulo de pouso, para as Luna e as Chang'e), como em todos os locais do placar, e não a média da área mostrada no primeiro cartão.",

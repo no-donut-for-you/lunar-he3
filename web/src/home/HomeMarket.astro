@@ -3,14 +3,15 @@ import NumberKind from '@/components/ui/NumberKind.astro';
 import type { Locale } from '@/i18n/config';
 import { href } from '@/i18n/paths';
 import { marketCtx } from '@/components/market/ctx';
-import { threeDates } from '@/components/market/timeline';
+import { nextDates } from '@/components/market/timeline';
 /** The market in one look: today's reported price on the left, the next dates on the right as a vertical line that starts today. */
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const { t, m, num, fmt, range, date, today } = marketCtx(locale);
 const { low, high } = m.price.current;
 const deal = m.contracts.find((c) => c.bar?.kind === 'upTo');
-const next = threeDates(m.timeline, today).future;
+const next = nextDates(m.timeline, today);
+const moon = m.contracts.filter((c) => c.gas === 'moon').length;
 ---
 <section class="band" aria-labelledby="hm-title">
   <div class="wrap split hm">
@@ -22,7 +23,7 @@ const next = threeDates(m.timeline, today).future;
       <a class="btn btn-arrow" href={href(locale, 'market')}>{t('home.market.cta')}</a>
     </div>
     <ol class="tl">
-      <li class="now"><time datetime={today}>{t('market.today')}</time><span>{t('home.market.today', { dates: m.timeline.length, deals: m.contracts.length })}</span></li>
+      <li class="now"><time datetime={today}>{t('market.today')}</time><span>{t('home.market.today', { dates: m.timeline.length, deals: m.contracts.length, moon })}</span></li>
       {next.map((e) => <li><time datetime={e.date}>{date(e.date)}</time><span>{e.title}</span></li>)}
     </ol>
   </div>

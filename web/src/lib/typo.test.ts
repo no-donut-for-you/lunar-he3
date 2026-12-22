@@ -7,6 +7,7 @@ describe('typo', () => {
   it('keeps a number with its unit and hélium with its 3', () => {
     expect(typo('about 5 to 7 ppb in 3 m, {low} km away')).toBe('about 5 to 7\u00a0ppb in 3\u00a0m, {low}\u00a0km away');
     expect(typo('5 tonnes of 9 metals')).toBe('5 tonnes of 9 metals');
+    expect(typo('etwa 57 % der Menge')).toBe('etwa 57\u00a0% der Menge');
     expect(typo('L’hélium 3 lunaire')).toBe('L’hélium\u00a03 lunaire');
   });
   it('writes Japanese and Chinese without spaces after punctuation or at folded lines', () => {
@@ -18,8 +19,8 @@ describe('typo', () => {
 
 describe('phrases', () => {
   it('never cuts a word of the home title', () => {
-    expect(phrases(ja.home.title)).toEqual(['まだ', '誰も', '集めていない', 'ガスに、', '買い手が', 'ついています']);
-    expect(phrases(zh.home.title)).toEqual(['还没有', '人', '采集到的', '气体，', '已经有', '买家', '签约']);
+    expect(phrases(ja.home.title)).toEqual(['月の', 'ヘリウム3に、', 'もう', '買い手が', 'つきました']);
+    expect(phrases(zh.home.title)).toEqual(['还在', '月球上的', '氦-3，', '已经有', '买家', '签约']);
   });
   it('keeps prices, counts and helium-3 whole', () => {
     expect(phrases('ガス1リットルで$1,900から$2,600')).toEqual(['ガス1リットルで', '$1,900から', '$2,600']);

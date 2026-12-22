@@ -84,7 +84,6 @@
 .score-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .score { display: flex; align-items: baseline; gap: 8px; font-size: 2.75rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
 .score small { font-size: 1rem; color: var(--text-2); font-weight: 500; letter-spacing: 0; }
-.score-level { font-size: var(--fs-small); font-weight: 500; letter-spacing: 0; color: var(--text-2); }
 .gauge { height: 4px; width: 160px; border-radius: 2px; background: var(--line-2); margin-top: 14px; overflow: hidden; }
 .gauge span, .fbar span { display: block; height: 100%; background: var(--text-2); border-radius: 2px; }
 .preset { display: grid; gap: 4px; font-size: var(--fs-small); }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "delivered": { "liters": 0, "due": "2029-04", "contract": "doe-interlune" },
   "notes": {
     "units": "Prices and volumes are liters of helium-3 gas at standard temperature and pressure. 1 liter weighs about 0.1345 grams, so 1 kilogram is about 7,430 liters.",
@@ -7,16 +7,17 @@
   },
   "price": {
     "current": {
-      "low": 1900,
-      "high": 2600,
+      "low": 2000,
+      "high": 3000,
       "unit": "USD/L",
       "label": "estimate",
-      "note": "No official price is published: the US DOE Isotope Program, which sells helium-3, lists no price per liter. Industry sources report about 1,900 to 2,600 dollars per liter (PostQuantum 1,900 to 2,600, May 2026; Pulsar Helium 2,000 to 2,500, citing the US DOE Isotope Program as its source), and the Edelgas Group about 2,500 (2024 report). A liter here means a liter of gas at standard temperature and pressure; 1 kilogram is about 7,400 to 7,500 liters. In May 2025 DOE agreed to buy 3 liters from Interlune at about the commercial market price of the time, but the price was not disclosed. Interlune, a company that plans to sell it, gives its own figure of 20 million dollars per kilogram, about 2,700 dollars per liter; that figure is not part of our range.",
+      "note": "No official price is published: the US DOE Isotope Program, which sells helium-3, lists no price per liter. Industry sources report about 1,900 to 2,600 dollars per liter (PostQuantum 1,900 to 2,600, May 2026; Pulsar Helium 2,000 to 2,500, citing the US DOE Isotope Program as its source), and the Edelgas Group about 2,500 (2024 report). A liter here means a liter of gas at standard temperature and pressure; 1 kilogram is about 7,400 to 7,500 liters. In May 2025 DOE agreed to buy 3 liters from Interlune at about the commercial market price of the time, but the price was not disclosed. Interlune, a company that plans to sell it, gives its own figure of 20 million dollars per kilogram, about 2,700 dollars per liter; that figure is the seller's own. Press values for the Bluefors deal (over 300 million dollars for at most 100,000 liters) imply at least about 3,000 dollars per liter. So we show about 2,000 to 3,000 dollars.",
       "confidence": "uncertain",
       "sources": [
         "postquantum-cryo",
         "pulsar-about-he3",
         "cim-helium-2025",
+        "heise-interlune-2025",
         "doe-isotopes-he3",
         "leonarddavid-doe-interlune-2026"
       ]
@@ -55,13 +56,14 @@
         ]
       },
       {
-        "period": "2010 open market",
+        "period": "2010 to 2011 open market",
         "low": 2000,
-        "high": 2100,
-        "note": "During the shortage some buyers paid more than 2,000 dollars per liter outside the rationed system.",
+        "high": 2400,
+        "note": "During the shortage some buyers paid more than 2,000 dollars per liter outside the rationed system. One paid 2,150 for each of 50 liters. In 2011 a neutron research center in France was offered 817 liters at 2,400 and said that was too high.",
         "confidence": "secondary",
         "sources": [
           "physicstoday-2010",
+          "physicstoday-2011",
           "crs-r41419"
         ]
       },
@@ -88,18 +90,21 @@
       }
     ]
   },
+  "worldSupply": { "low": 22000, "high": 30000, "sources": ["lowy-2025", "postquantum-cryo"] },
   "supply": [
     {
       "id": "us-tritium",
       "bar": { "kind": "estimate", "year": 2011 },
       "name": "US tritium stockpile (Savannah River Site)",
       "litersPerYear": 8000,
-      "note": "Helium-3 forms as stored tritium decays. It is collected at Savannah River and sold by the DOE Isotope Program. The 8,000 liters figure is a 2011 estimate. DOE now says only that thousands of liters are released each year. A newer company estimate (Pulsar Helium and Lunar Helium-3 Mining, October 2026) puts US output at about 1 to 2 kg (about 7,400 to 14,900 liters) a year, with under 5 kg in stock.",
+      "note": "Helium-3 forms as stored tritium decays. It is collected at Savannah River and sold by the DOE Isotope Program. The 8,000 liters figure is a 2011 estimate. DOE now says only that it makes thousands of liters available each year. A newer company estimate (Pulsar Helium and Lunar Helium-3 Mining, October 2026) puts US output at about 1 to 2 kg (about 7,400 to 14,900 liters) a year, with under 5 kg in stock. All of this is the US alone: industry reports put world supply at about 22,000 to 30,000 liters a year, and none of them names a primary source. Helium-3 was the third most-shipped isotope of the US program in fiscal years 2020 to 2025, with 583 shipments.",
       "confidence": "verified",
       "sources": [
         "doe-isotopes-he3",
         "crs-r41419",
-        "pulsar-lh3m-2026"
+        "pulsar-lh3m-2026",
+        "lowy-2025",
+        "gao-26-108053"
       ]
     },
     {
@@ -140,7 +145,7 @@
       "bar": { "kind": "claim", "liters": 18600 },
       "name": "Interlune Cold Capture (helium-3 from US natural-gas helium)",
       "litersPerYear": null,
-      "note": "Made 99 percent pure helium-3 in a test. Interlune says it could make up to 2.5 kg (about 18,600 liters) a year if used widely. This is a company claim, not current output.",
+      "note": "Interlune says the process made 99 percent pure helium-3 in a test and could make up to 2.5 kg (about 18,600 liters) a year if used widely. These are company claims, not current output. At that ceiling it would cover the largest signed contract, which is for up to 10,000 liters a year.",
       "confidence": "verified",
       "sources": [
         "interlune-cold-capture-2026",
@@ -187,7 +192,7 @@
       "id": "neutron-detection",
       "use": "Neutron detectors (border portals, science, oil wells)",
       "trend": "down",
-      "note": "This drove the 2008 shortage. Each border portal monitor used about 50 liters. Most new detectors now use boron or lithium instead.",
+      "note": "This drove the 2008 shortage. Each border portal monitor used about 50 liters. Many newer detectors use boron or lithium instead.",
       "confidence": "verified",
       "sources": [
         "crs-r41419"
@@ -207,9 +212,10 @@
       "id": "fusion",
       "use": "Fusion fuel (deuterium plus helium-3)",
       "trend": "flat",
-      "note": "Helion plans to use it in the future, but to make its own helium-3 from deuterium in its machines, so its plans are not demand for helium-3 from the Moon. No machine has run on this fuel yet.",
+      "note": "Helion plans to use it in the future, but to make its own helium-3 from deuterium in its machines, so its plans are not demand for helium-3 from the Moon. Machines have fused this fuel in tests, but none has made more energy than it used.",
       "confidence": "secondary",
       "sources": [
+        "ans-jet-1992",
         "helion-polaris-2026",
         "axios-helion-2026",
         "helion-faq"
@@ -231,6 +237,7 @@
   "contracts": [
     {
       "id": "doe-interlune",
+      "gas": "moon",
       "buyer": "US Department of Energy Isotope Program",
       "seller": "Interlune",
       "volume": "3 liters of helium-3 from the Moon",
@@ -238,7 +245,7 @@
       "value": null,
       "status": "signed",
       "date": "2025-05-07",
-      "note": "Price set near the market price on the signing date. Interlune calls it the first government purchase of a resource from space; NASA had already agreed in 2020 to buy small amounts of lunar soil from four companies for 1 to 15,000 dollars each.",
+      "note": "Price set near the market price on the signing date. Interlune calls it the first government purchase of a resource from space; NASA had already agreed in 2020 to buy small amounts of lunar soil from four companies for 1 to 15,000 dollars each. As far as we could find, no mission that could bring gas back from the Moon by the delivery date has been announced.",
       "confidence": "verified",
       "sources": [
         "interlune-doe-2025",
@@ -247,6 +254,7 @@
     },
     {
       "id": "maybell-interlune",
+      "gas": "moon",
       "buyer": "Maybell Quantum",
       "seller": "Interlune",
       "volume": "Thousands of liters per year",
@@ -263,6 +271,7 @@
     },
     {
       "id": "bluefors-interlune",
+      "gas": "moon",
       "bar": { "kind": "upTo", "liters": 10000, "from": 2028 },
       "buyer": "Bluefors",
       "seller": "Interlune",
@@ -280,10 +289,26 @@
       "note": "Interlune says its first deliveries may be helium-3 separated from helium on Earth (Cold Capture), not helium-3 from the Moon."
     },
     {
+      "id": "doe-blackmoon",
+      "gas": "moon",
+      "buyer": "US Department of Energy Isotope Program",
+      "seller": "Black Moon Energy",
+      "volume": "Helium-3 from the Moon, amount not published",
+      "period": "No delivery date published",
+      "value": null,
+      "status": "signed",
+      "date": "2026-03-18",
+      "confidence": "secondary",
+      "sources": [
+        "blackmoon-doe-2026"
+      ],
+      "note": "Only the company has announced it. It aims for a first robotic mission within five years and production within eight."
+    },
+    {
       "id": "nasa-interlune-payload",
       "buyer": "NASA",
       "seller": "Interlune",
-      "volume": "A payload to extract helium-3 from Moon soil",
+      "volume": "A test payload to release and measure helium-3 from Moon soil",
       "period": "18 months, flight in 2028",
       "value": "6.9 million USD",
       "status": "signed",
@@ -325,6 +350,7 @@
     },
     {
       "id": "airliquide-laurentis",
+      "gas": "earth",
       "buyer": "Air Liquide",
       "seller": "Laurentis Energy Partners",
       "volume": "Helium-3 from Darlington tritium",
@@ -361,11 +387,26 @@
       "country": "USA",
       "role": "Plans to harvest helium-3 from the Moon. Also separates helium-3 on Earth.",
       "url": "https://www.interlune.space",
-      "note": "Founded 2020. Led by former Blue Origin president Rob Meyerson. Apollo 17 astronaut Harrison Schmitt is an advisor. Reports 23 million USD of venture money and nearly 500 million USD in signed purchase agreements.",
+      "note": "Founded 2020. Led by former Blue Origin president Rob Meyerson. Apollo 17 astronaut Harrison Schmitt is one of its founders and now a strategic advisor. Raised an 18 million USD seed round in 2024. Says its binding purchase orders and government contracts together are worth more than 500 million USD. That is the company's own figure, and its largest contract sets a maximum volume, not a fixed one.",
       "confidence": "verified",
       "sources": [
         "interlune-about",
+        "interlune-seed-2024",
         "interlune-cold-capture-2026"
+      ]
+    },
+    {
+      "id": "black-moon-energy",
+      "roles": ["seller"],
+      "name": "Black Moon Energy",
+      "country": "USA",
+      "role": "Plans to collect helium-3 on the Moon.",
+      "url": "https://blackmoon.energy",
+      "note": "Announced a contract to supply the US Department of Energy in March 2026 and a possible supply deal with the fusion company TAE Technologies in August 2026. Neither names an amount or a price. Aims for a first robotic mission within five years and production within eight.",
+      "confidence": "secondary",
+      "sources": [
+        "blackmoon-doe-2026",
+        "tae-blackmoon-2026"
       ]
     },
     {
@@ -431,7 +472,7 @@
       "country": "USA",
       "role": "Builds the FLIP rover that carries Interlune's helium-3 camera.",
       "url": "https://www.astrolab.space",
-      "note": "FLIP rides on Astrobotic's Griffin-1 lander.",
+      "note": "FLIP rides on the Griffin-1 lander, built by Astrobotic (now Voyager Lunar Systems).",
       "confidence": "verified",
       "sources": [
         "astrolab-interlune-2025"
@@ -440,13 +481,14 @@
     {
       "id": "astrobotic",
       "roles": ["lander"],
-      "name": "Astrobotic",
+      "name": "Voyager Lunar Systems (formerly Astrobotic)",
       "country": "USA",
       "role": "Builds the Griffin lander.",
       "url": "https://www.astrobotic.com",
-      "note": "Griffin-1 is planned no earlier than January 2027 on a Falcon Heavy.",
+      "note": "Voyager Technologies bought Astrobotic in 2026. Griffin-1 is planned no earlier than January 2027 on a Falcon Heavy.",
       "confidence": "secondary",
       "sources": [
+        "astrobotic-voyager-2026",
         "astrobotic-griffin-update",
         "wiki-griffin1"
       ]
@@ -499,7 +541,7 @@
       "roles": ["explorer"],
       "name": "Pulsar Helium",
       "country": "USA / Canada",
-      "role": "Helium explorer with a helium-3 rich well in Minnesota.",
+      "role": "Helium explorer whose Minnesota gas carries a trace of helium-3, about 11 to 12 ppb of the gas. That cannot be compared with ppb in Moon soil.",
       "url": "https://pulsarhelium.com",
       "note": "Signed an evaluation agreement with Lunar Helium-3 Mining in October 2026 (desk review first, then a possible pilot; target at least 95% purity).",
       "confidence": "verified",
@@ -515,9 +557,10 @@
       "country": "USA",
       "role": "Fusion company that wants to use helium-3 as fuel.",
       "url": "https://www.helionenergy.com",
-      "note": "Building a 50 MW plant for Microsoft. Says first operations in 2028 and full power later. Has not yet run on helium-3 fuel. Plans to make its own helium-3 from deuterium in its machines.",
+      "note": "Building a 50 MW plant for Microsoft. Says first operations in 2028 and full power later. Says an earlier machine, Trenta, fused helium-3 fuel in tests; its current machine has not been reported to run on it. Plans to make its own helium-3 from deuterium in its machines.",
       "confidence": "secondary",
       "sources": [
+        "helion-trenta",
         "helion-polaris-2026",
         "axios-helion-2026",
         "helion-license-2026",
@@ -593,7 +636,7 @@
       "target": "Apollo basin, far side",
       "date": "2024-06-25",
       "status": "success",
-      "he3Relevance": "First samples from the far side. Its soil holds about 4.4 ppb of helium-3 (Zhang et al. 2026), and its helium follows the titanium mineral ilmenite.",
+      "he3Relevance": "First samples from the far side. Its soil holds about 4.4 ppb of helium-3 (Zhang et al. 2026), and the team that measured it reports that its helium goes with the titanium mineral ilmenite.",
       "lat": -41.63,
       "lon": -153.99,
       "coordsConfidence": "secondary",
@@ -651,11 +694,11 @@
     {
       "id": "griffin1",
       "name": "Griffin Mission One (with FLIP rover)",
-      "agency": "Astrobotic / Astrolab / NASA CLPS",
+      "agency": "Voyager Lunar Systems (Astrobotic) / Astrolab / NASA CLPS",
       "target": "Near Nobile crater, south polar region",
       "date": "2027",
       "status": "planned",
-      "he3Relevance": "Carries Interlune's camera, the first instrument built to estimate helium-3 from pictures taken on the surface. It reads titanium and soil age, the same clues our map uses, and lands near the south pole, where the map makes no claim.",
+      "he3Relevance": "Carries Interlune's camera. As far as we could find, it is the first instrument built to estimate helium-3 from pictures taken on the surface. It reads titanium and soil age. Our map uses titanium alone and gives no estimate near the south pole, where this mission lands.",
       "lat": -85.2,
       "lon": 53.5,
       "coordsConfidence": "uncertain",
@@ -894,7 +937,7 @@
     },
     {
       "date": "2021-12",
-      "title": "Canada starts producing helium-3",
+      "title": "Canada plans to produce helium-3",
       "detail": "Laurentis planned to start extraction at Darlington by the end of 2021, and Air Liquide signed to sell it.",
       "category": "supply",
       "confidence": "verified",
@@ -1092,7 +1135,7 @@
     {
       "date": "2026-07-20",
       "title": "Pure helium-3 made from US helium",
-      "detail": "Interlune made 99 percent pure helium-3 on Earth. It says it has nearly 500 million dollars in signed purchase deals.",
+      "detail": "Interlune says it has made 99 percent pure helium-3 on Earth and has nearly 500 million dollars in signed deals to sell it. Both are the company's own statements.",
       "category": "supply",
       "confidence": "verified",
       "sources": [
@@ -1163,7 +1206,7 @@
     {
       "date": "2027-01",
       "predict": "griffin1", "title": "Griffin-1 launch (no earlier than January 2027)",
-      "detail": "Will carry the first camera built to look for helium-3 on the Moon. It lands near the south pole, where our map makes no claim.",
+      "detail": "Griffin-1 will carry a camera built to look for helium-3 on the Moon. It lands near the south pole, where our map gives no estimate.",
       "category": "mission",
       "confidence": "uncertain",
       "sources": [
@@ -1174,7 +1217,7 @@
     {
       "date": "2028",
       "predict": "prospect", "title": "Interlune extraction test and Artemis IV (planned)",
-      "detail": "Interlune plans its first helium-3 extraction on the Moon. NASA plans the first crewed landing since 1972. Bluefors deliveries may start, possibly with helium-3 from Earth (Cold Capture).",
+      "detail": "Interlune plans a test that releases and measures helium-3 from a few scoops of Moon soil. Nothing returns to Earth, and no lander has been named yet. NASA plans the first crewed landing since 1972. Bluefors deliveries may start, possibly with helium-3 from Earth (Cold Capture).",
       "category": "mission",
       "confidence": "uncertain",
       "sources": [
@@ -1192,6 +1235,38 @@
       "confidence": "verified",
       "sources": [
         "interlune-doe-2025"
+      ]
+    },
+    {
+      "date": "2026-06-02",
+      "title": "Voyager Technologies agrees to buy Astrobotic",
+      "detail": "Astrobotic builds the Griffin lander. By July 13 the purchase was complete, and the company now operates as Voyager Lunar Systems.",
+      "category": "company",
+      "confidence": "verified",
+      "sources": [
+        "astrobotic-voyager-deal-2026",
+        "astrobotic-voyager-2026"
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "title": "TAE and Black Moon Energy announce a possible supply deal",
+      "detail": "Black Moon Energy, a lunar startup, may one day supply helium-3 to TAE, a fusion company. No amount and no price: it is not a purchase.",
+      "category": "company",
+      "confidence": "secondary",
+      "sources": [
+        "tae-blackmoon-2026",
+        "neimag-tae-2026"
+      ]
+    },
+    {
+      "date": "2026-03-18",
+      "title": "Black Moon Energy announces a contract with DOE",
+      "detail": "The company says it will supply the US Department of Energy with helium-3 from the Moon. It gave no amount, price or date.",
+      "category": "contract",
+      "confidence": "secondary",
+      "sources": [
+        "blackmoon-doe-2026"
       ]
     }
   ],
@@ -1223,6 +1298,20 @@
       "publisher": "Physics Today",
       "url": "https://physicstoday.aip.org/news/doe-begins-rationing-helium-3",
       "date": "2010"
+    },
+    {
+      "id": "physicstoday-2011",
+      "title": "For some, helium-3 supply picture is brightening",
+      "publisher": "Physics Today",
+      "url": "https://physicstoday.aip.org/news/for-some-helium-3-supply-picture-is-brightening",
+      "date": "2011-05-01"
+    },
+    {
+      "id": "heise-interlune-2025",
+      "title": "Interlune: Helium-3 from the moon for quantum computers on Earth",
+      "publisher": "heise online",
+      "url": "https://heise.de/en/news/Interlune-Helium-3-from-the-moon-for-quantum-computers-on-Earth-10259748.html",
+      "date": "2025-01-28"
     },
     {
       "id": "pulsar-about-he3",
@@ -1664,6 +1753,70 @@
       "publisher": "Nature Geoscience",
       "url": "https://doi.org/10.1038/s41561-026-02042-w",
       "date": "2026"
+    },
+    {
+      "id": "lowy-2025",
+      "title": "The real battle for the Moon's resources is here on Earth",
+      "publisher": "Lowy Institute",
+      "url": "https://www.lowyinstitute.org/the-interpreter/real-battle-moon-s-resources-here-earth",
+      "date": "2025-09-24"
+    },
+    {
+      "id": "gao-26-108053",
+      "title": "Managing Critical Isotopes: DOE Could Better Assess Market Needs and Respond to Risks (GAO-26-108053)",
+      "publisher": "GAO",
+      "url": "https://files.gao.gov/reports/GAO-26-108053/index.html",
+      "date": "2026-06-23"
+    },
+    {
+      "id": "ans-jet-1992",
+      "title": "D-3He Fusion in the Joint European Torus Tokamak: Recent Experimental Results (Jacquinot, Sadler and the JET Team)",
+      "publisher": "Fusion Science and Technology",
+      "url": "https://www.ans.org/pubs/journals/fst/article-29719/",
+      "date": "1992"
+    },
+    {
+      "id": "helion-trenta",
+      "title": "Trenta: Helion's record-breaking 6th fusion prototype",
+      "publisher": "Helion Energy",
+      "url": "https://www.helionenergy.com/trenta/",
+      "date": null,
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "blackmoon-doe-2026",
+      "title": "Black Moon Energy Signs Contract with Department of Energy for Purchase of Lunar Helium-3",
+      "publisher": "Black Moon Energy",
+      "url": "https://blackmoon.energy/press-releases/black-moon-energy-signs-contract-with-department-of-energy-for-purchase-of-lunar-helium-3/",
+      "date": "2026-03-18"
+    },
+    {
+      "id": "neimag-tae-2026",
+      "title": "TAE, Black Moon eye He-3 fusion fuel",
+      "publisher": "Nuclear Engineering International",
+      "url": "https://www.neimagazine.com/news/tae-black-moon-eye-he-3-fusion-fuel/",
+      "date": "2026-08-10"
+    },
+    {
+      "id": "tae-blackmoon-2026",
+      "title": "TAE Technologies and Black Moon Energy Corporation Enter into Strategic Helium-3 Supply and Commercialization Agreement for Fusion Power",
+      "publisher": "TAE Technologies",
+      "url": "https://www.stocktitan.net/news/DJT/tae-technologies-and-black-moon-energy-corporation-enter-into-jtbki7ysw1de.html",
+      "date": "2026-08-05"
+    },
+    {
+      "id": "astrobotic-voyager-deal-2026",
+      "title": "Astrobotic to Join Voyager Technologies, Accelerating America's Moon Base",
+      "publisher": "Astrobotic",
+      "url": "https://www.astrobotic.com/astrobotic-to-join-voyager-technologies-accelerating-americas-moon-base/",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "astrobotic-voyager-2026",
+      "title": "Voyager Awarded $298M NASA Contract Under Completed Astrobotic Acquisition",
+      "publisher": "Astrobotic",
+      "url": "https://www.astrobotic.com/voyager-awarded-298m-nasa-contract-under-completed-astrobotic-acquisition/",
+      "date": "2026-07-13"
     }
   ]
 }

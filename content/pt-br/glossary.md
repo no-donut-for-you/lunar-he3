@@ -3,7 +3,7 @@ id: glossary
 title: "Glossário"
 lang: pt-BR
 status: draft
-updated: 2026-12-19
+updated: 2026-12-22
 # Each term: `plain` is shown by default; `science` is the optional "for scientists" line.
 # Source ids refer to the source lists in story.md, methodology.md and faq.md.
 terms:
@@ -41,7 +41,7 @@ terms:
 
   - term: "Ilmenita"
     plain: "Um mineral escuro de ferro, titânio e oxigênio que retém bem o hélio."
-    science: "FeTiO₃. Retém o He implantado de 10 a 100 vezes melhor que piroxênio, olivina ou plagioclásio (S25); a ordem de retenção é confirmada no solo da Chang'e-5 (S32), e o hélio da Chang'e-6 acompanha seu teor de ilmenita (S46)."
+    science: "FeTiO₃. Um estudo publicado diz que ela retém de 10 a 100 vezes mais He implantado que piroxênio, olivina ou plagioclásio (S25); não encontramos nenhum teste de laboratório por trás desse número. A ordem de retenção é confirmada no solo da Chang'e-5 (S32), e a equipe que mediu o solo da Chang'e-6 relata que a ilmenita tem um papel crucial na quantidade de hélio que ele guarda (S46)."
 
   - term: "Dióxido de titânio (TiO₂)"
     plain: "A quantidade de titânio no solo, usada no nosso mapa como pista de onde está a ilmenita."
@@ -69,7 +69,7 @@ terms:
 
   - term: "Inventário"
     plain: "Nossa estimativa do total de hélio-3 guardado no solo de uma área."
-    science: "Concentração × densidade aparente × profundidade × área. O atlas usa 1.660 kg/m³ e 3 m, então 1 ppb equivale a cerca de 5 mg por m² (S1, S33). {{model}}, 3 m superiores, Lua abaixo de 70°: cerca de {{t.low}} t na baixa, {{t.central}} t na central e {{t.high}} t na alta; de {{t.rangeLo}} a {{t.rangeHi}} t para a central entre as relações justas; cerca de {{highland}}% do total central em células de baixo titânio (sobretudo terras altas); nenhuma estimativa acima de 70°."
+    science: "Concentração × densidade aparente × profundidade × área. O atlas usa 1.660 kg/m³ e 3 m, então 1 ppb equivale a cerca de 5 mg por m² (S1, S33). {{model}}, 3 m superiores, Lua abaixo de {{maxLat}}°: cerca de {{t.low}} t na baixa, {{t.central}} t na central e {{t.high}} t na alta; de {{t.rangeLo}} a {{t.rangeHi}} t para a central entre as relações defensáveis; cerca de {{highland}}% do total central em células de baixo titânio (sobretudo terras altas); nenhuma estimativa acima de {{maxLat}}°."
 
   - term: "Densidade aparente"
     plain: "Quanto pesa um certo volume de solo solto, contando os espaços de ar."
@@ -89,11 +89,11 @@ terms:
 
   - term: "Armadilha fria"
     plain: "Um lugar tão frio que os gases que chegam ali podem congelar e ficar."
-    science: "Não se sabe se o hélio, muito volátil, é mais retido no regolito polar frio (S1); o atlas não dá nenhuma estimativa de hélio-3 acima de 70° de latitude."
+    science: "Não se sabe se o regolito polar frio retém melhor o hélio, que é muito volátil (S1); o atlas não dá nenhuma estimativa de hélio-3 acima de {{maxLat}}° de latitude."
 
   - term: "Sensoriamento remoto"
-    plain: "Medir a Lua da órbita com câmeras e outros instrumentos, sem tocar nela."
-    science: "Aqui, principalmente refletância multiespectral (TiO₂, FeO, maturidade), altimetria a laser (altitude, declive, luz solar) e espectroscopia de raios gama (titânio nas terras altas e nos polos)."
+    plain: "Medir a Lua a partir da órbita, com câmeras e outros instrumentos, sem tocar nela."
+    science: "Aqui, principalmente refletância multiespectral (TiO₂, FeO, maturidade) e altimetria a laser (altitude, declive, luz solar)."
 
   - term: "Retorno de amostras"
     plain: "Uma missão que traz solo lunar de verdade para a Terra, para que laboratórios possam medi-lo."
@@ -113,7 +113,7 @@ terms:
 
   - term: "Pontuação de prospecção"
     plain: "Uma nota de 0 a 100 sobre o quanto um lugar parece bom para mineração, com regras que você pode mudar."
-    science: "Média ponderada de fatores em rampa (teor, profundidade, terreno, amostra medida por perto, contato com a Terra, luz solar) depois dos filtros de terreno trabalhável, rochas e profundidade; sem pontuação onde o ³He não é estimado, acima de 70° (metodologia, seção 9). Não validada, e não é uma estimativa de recurso."
+    science: "Média ponderada de fatores em rampa (teor, profundidade, terreno, amostra medida por perto, contato com a Terra, luz solar) depois dos filtros de terreno trabalhável, rochas e profundidade; sem pontuação onde o ³He não é estimado, como acima de {{maxLat}}° (metodologia, seção 9). Não validada, e não é uma estimativa de recurso."
 
   - term: "Refrigerador de diluição"
     plain: "Uma máquina que resfria coisas a uma fração minúscula de grau acima do zero absoluto, usando hélio-3."
@@ -121,7 +121,7 @@ terms:
 
   - term: "Fusão D-He3"
     plain: "Um tipo de fusão que une deutério (hidrogênio pesado) com hélio-3 e gera menos lixo radioativo."
-    science: "D + ³He → ⁴He + p + 18,35 MeV, cerca de 163 MWh de calor por grama de ³He. Funciona melhor perto de 60 keV, cerca de 3 vezes mais quente que a D-T, e as reações paralelas D-D ainda geram alguns nêutrons (S1, E1)."
+    science: "D + ³He → ⁴He + p + 18,35 MeV, cerca de 163 MWh de calor por grama de ³He. Funciona melhor perto de 60 keV, cerca de 3 a 5 vezes mais quente que a D-T, e as reações paralelas D-D ainda geram alguns nêutrons (S1, S62, E1)."
 
   - term: "Trítio"
     plain: "Uma forma radioativa de hidrogênio que vira hélio-3 aos poucos; é a principal fonte de hélio-3 na Terra."

@@ -21,14 +21,14 @@ export interface Sure { level: SureLevel; ti: 'cam' | 'lp'; where: SampleWhere; 
 /**
  * How sure the map is at a place, in words. It reads the same ground-truth factor as the prospect score
  * (input quality and distance to the nearest measured soil) and never says "high": the model's own
- * leave-one-site-out error is about 1 ppb at the landing sites, and those are optimistic.
+ * leave-one-site-out error is about 1 ppb at the landing sites, and those are optimistic. `empty`: the map has no value there.
  */
-export function sureOf(p: Point, radiusKm: number, quality: number | null, samples: Sample[]): Sure {
+export function sureOf(p: Point, radiusKm: number, quality: number | null, samples: Sample[], empty = false): Sure {
   const n = nearestSample(p, samples);
   const km = n?.km ?? null;
   const where: SampleWhere = km == null ? 'far' : km <= Math.max(radiusKm, 25) ? 'inside' : km <= radiusKm + NEAR_SAMPLE_KM ? 'near' : 'far';
   const ti = quality != null && quality >= 0.5 ? 'lp' : 'cam';
-  if (Math.abs(p.lat) > HE3_MAX_LAT) return { level: 'none', ti, where, sample: n?.s ?? null, km };
+  if (empty || Math.abs(p.lat) > HE3_MAX_LAT) return { level: 'none', ti, where, sample: n?.s ?? null, km };
   const c = factorScores({ point: p, ppb: null, quality: quality ?? 0, sampleKm: km }).confidence ?? 0;
   const level: SureLevel = c >= 0.75 ? 'medium' : c >= 0.35 ? 'low' : 'veryLow';
   return { level, ti, where, sample: where === 'far' ? null : n?.s ?? null, km };

@@ -117,10 +117,10 @@ def run(step, names=None):
             old[name] = publish(name, prod, with_tiles)
     if not frozen:
         manifest.update({"model": he3_model.VERSION, "modelDate": he3_model.DATE, "previousModel": he3_model.PREVIOUS,
-                         "he3Model": he3_model.meta(he3.calibration())})
+                         "he3Model": he3_model.meta(he3.calibration()),
+                         "he3UnconstrainedAboveLat": he3_model.UNCONSTRAINED_ABOVE_LAT})
     manifest.update({
         "product": "Helunar", "generated": datetime.date.today().isoformat(),
-        "he3UnconstrainedAboveLat": he3_model.UNCONSTRAINED_ABOVE_LAT,
         "grid": grid_header(),
         "tiles": {"scheme": "geodetic (equirectangular) XYZ, 2x1 tiles at level 0, 256 px, y=0 at north",
                   "cesium": "UrlTemplateImageryProvider + GeographicTilingScheme({ellipsoid: Ellipsoid.MOON})",

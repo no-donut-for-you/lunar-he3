@@ -1,5 +1,6 @@
 import type { Mark } from '@/components/ui/range';
 import { manifest } from './legends';
+import { numberFormat } from '@/lib/num';
 
 /** Build-time story data: reading time, key figures resolved from the grids manifest, rounding. */
 export type Kind = 'measured' | 'modelled' | 'claimed';
@@ -47,8 +48,8 @@ export function roundTonnes(n: number) {
 /** Rounded tonnes in the reader's number format; Japanese counts in 万 (10,000): 449,000 is 44.9万. */
 export function formatTonnes(n: number, locale: string) {
   const r = roundTonnes(n);
-  if (locale.startsWith('ja') && Math.abs(r) >= 1e4) return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(r / 1e4)}万`;
-  return new Intl.NumberFormat(locale).format(r);
+  if (locale.startsWith('ja') && Math.abs(r) >= 1e4) return `${numberFormat(locale, { maximumFractionDigits: 1 }).format(r / 1e4)}万`;
+  return numberFormat(locale).format(r);
 }
 
 const CJK = /[぀-ヿ㐀-鿿가-힯]/g;
@@ -79,7 +80,7 @@ function resolveRange(k: KeyIn): Range | undefined {
 export function keyFigure(c: ChapterIn, locale: string, rangeText: (low: string, high: string) => string): KeyFigure | undefined {
   const k = c.key;
   if (!k) return undefined;
-  const num = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const num = numberFormat(locale, { maximumFractionDigits: 1 });
   const fmt = (n: number) => (k.format ?? '{n}').replace('{n}', k.ref === 'inventory' ? formatTonnes(n, locale) : num.format(n));
   const r = resolveRange(k);
   const own = k.ref === 'inventory' && r;

@@ -1,7 +1,7 @@
 {
   "title": "Helunar: an open, versioned helium-3 atlas of the Moon",
   "upload_type": "software",
-  "description": "Code and data for Helunar (https://helunar.com), an open, versioned map of helium-3 in lunar regolith with error ranges, calibrated on returned soil samples, with published misses and dated predictions. Model LHA-1.3. Data CC BY 4.0, code MIT.",
+  "description": "Code and data for Helunar (https://helunar.com), an open, versioned map of helium-3 in lunar regolith with error ranges, calibrated on returned soil samples, with published misses and dated predictions. Model LHA-1.3, data version 1.3.2. Data CC BY 4.0, code MIT.",
   "creators": [{ "name": "Farina, Johalf" }],
   "license": "MIT",
   "keywords": ["Moon", "helium-3", "regolith", "TiO2", "lunar resources", "open data"],

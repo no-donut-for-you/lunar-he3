@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import data from '@/data/predictions.json';
+import lha13 from '@/data/predictions-lha-1.3.json';
 import rules from '@/data/scoring-rules.json';
 import { manifest } from '@/story/legends';
 
@@ -60,19 +61,36 @@ export const scored = (rows: ScoreRow[]) => rows.filter((r) => r.inside !== null
 export const rmse = (rows: ScoreRow[]) => Math.sqrt(rows.reduce((s, r) => s + (r.central - r.measured) ** 2, 0) / (rows.length || 1));
 
 export type Prediction = (typeof data.predictions)[number];
+/** Entries whose name describes the mission: said in the page's language (predict.mission.<id>; the English is the registered text). */
+export const DESCRIBED = ['griffin1', 'prospect', 'msolo'];
+/** The list of missions, as first registered. */
 export const registered = data;
+/** The frozen sets, oldest first, each served at /<file> and never edited: a new model adds a set and replaces none. */
+export const frozenSets = [
+  { file: 'predictions.json', model: data.model, registered: data.registered, data },
+  { file: 'predictions-lha-1.3.json', model: lha13.model, registered: lha13.registered, data: lha13 },
+];
 
-/** The served /predictions.json, byte for byte, and its SHA-256 (shown on the scoreboard as proof of the freeze). */
-export const frozenText = () => JSON.stringify(data, null, 2);
-export const frozenSha = () => createHash('sha256').update(frozenText()).digest('hex');
+/** A frozen file as served, byte for byte, and its SHA-256 (shown on the scoreboard as proof of the freeze). */
+export const frozenText = (d: unknown) => JSON.stringify(d, null, 2);
+export const frozenSha = (d: unknown) => createHash('sha256').update(frozenText(d)).digest('hex');
 
-/** How one registered entry gets scored: its kind of condition and, for an estimate, the circle and the frozen range. */
+/** The registered numbers of one entry, oldest model first; empty where no model gives one. */
+export const frozenValues = (id: string) => frozenSets.flatMap(({ model, registered: date, data: d }) =>
+  (d.predictions as Prediction[]).filter((p) => p.id === id && p.central != null && p.low != null && p.high != null)
+    .map((p) => ({ model, registered: date, central: p.central!, low: p.low!, high: p.high! })));
+
+/** Titanium dioxide (wt%) that each model read over the IM-3 circle, for the note on why its two values differ (checked in the tests). */
+export const IM3_TIO2 = { before: 3.7, now: 2.2 };
+
+/** How one registered entry gets scored: its kind of condition and, for an estimate, the circle and the frozen ranges. */
 export function verification(p: Prediction) {
   const kind = p.status === 'estimate' ? 'estimate' : p.status === 'polar' ? 'polar' : 'notPublic';
   const text = rules.conditions[kind] + (kind === 'estimate' && p.measures === 'none' ? ` ${rules.conditions.noInstrument}` : '');
+  const [frozen, ...alsoFrozen] = frozenValues(p.id);
   return {
     kind, condition: text,
-    ...(kind === 'estimate' ? { area: { lat: p.lat, lon: p.lon, radiusKm: p.radiusKm }, frozen: { model: data.model, central: p.central, low: p.low, high: p.high } } : {}),
+    ...(kind === 'estimate' ? { area: { lat: p.lat, lon: p.lon, radiusKm: p.radiusKm }, frozen, alsoFrozen } : {}),
     selfMeasures: p.measures === 'direct' || p.measures === 'sample',
   };
 }

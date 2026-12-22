@@ -5,10 +5,11 @@ import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
 import { fillModel } from '@/lib/modelNumbers';
 import { fitSites, formatTonnes, inventory } from '@/story/data';
+import { numberFormat } from '@/lib/num';
 /** Four numbers, each with where it comes from: the inventory, the richest plains, the soil for one gram, the sites behind the map. */
 interface Props { t: T; locale: Locale }
 const { t, locale } = Astro.props;
-const num = new Intl.NumberFormat(locale.code);
+const num = numberFormat(locale.code);
 const inv = inventory();
 const tonnes = inv?.tonnesTop3m;
 const unit = t('units.t');

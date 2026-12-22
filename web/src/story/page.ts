@@ -6,6 +6,7 @@ import type { StoryView } from './StoryGlobe';
 import { layerImage, storyLegends } from './legends';
 import { withDataVersion } from '@/atlas/build/dataVersion';
 import { keyFigure, mapQuery, readSeconds, type ChapterIn, type KeyFigure } from './data';
+import { numberFormat } from '@/lib/num';
 
 export interface StoryChapter {
   n: number; id: string; title: string; claim: string; lead: string; body: string; secs: number; key?: KeyFigure;
@@ -21,7 +22,7 @@ export function globeFor(v: StoryView | undefined, t: T, locale: Locale) {
   const overlay = k !== 'basemap' ? layerImage(k) : undefined;
   const layer = overlay ? k : 'basemap';
   const images: Record<string, string> = { basemap: withDataVersion('/images/basemap_2048.webp'), ...(overlay ? { [layer]: overlay } : {}) };
-  const legends: Record<string, LegendSpec> = storyLegends(t, (n) => new Intl.NumberFormat(locale.code).format(n));
+  const legends: Record<string, LegendSpec> = storyLegends(t, (n) => numberFormat(locale.code).format(n));
   return { view: { ...v, layer }, images, legend: legends[layer] };
 }
 

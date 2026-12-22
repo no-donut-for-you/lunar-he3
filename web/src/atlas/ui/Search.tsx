@@ -2,7 +2,6 @@ import { useMemo, useState } from 'preact/hooks';
 import type { RefObject } from 'preact';
 import type { ClientT } from '@/i18n/client';
 import type { Format } from '../format';
-import { formatCoord } from '../geo';
 import { search, type Hit } from '../search';
 import type { Mission, Point, Site } from '../types';
 import { Lens } from './icons';
@@ -28,7 +27,7 @@ export function Search({ t, f, sites, he3, missions, inputRef, onSite, onPoint }
     else if (e.key === 'Enter' && hits[i]) { e.preventDefault(); go(hits[i]); }
     else if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen(false); inputRef.current?.blur(); }
   };
-  const label = (h: Hit) => (h.kind === 'coord' ? formatCoord(h.point, 1) : h.name);
+  const label = (h: Hit) => (h.kind === 'coord' ? f.coord(t, h.point, 1) : h.name);
   return (
     <div class={`search${open ? ' open' : ''}`}>
       <div class="search-box pill">

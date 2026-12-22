@@ -7,21 +7,24 @@ import Registered from '@/components/learn/Registered.astro';
 import NextStep from '@/components/ui/NextStep.astro';
 import SectionTop from '@/components/ui/SectionTop.astro';
 import { localDate, pageCitation } from '@/components/learn/cite';
-import { frozenSha, independentRows, looRows, registered, rmse } from '@/components/learn/predictions';
+import { frozenSets, frozenSha, independentRows, looRows, registered, rmse } from '@/components/learn/predictions';
 import { calibrationFacts } from '@/components/learn/calibration';
 import { manifest } from '@/story/legends';
 import rules from '@/data/scoring-rules.json';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { translator } from '@/i18n/t';
 import { href } from '@/i18n/paths';
+import { numberFormat } from '@/lib/num';
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
-const n2 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 2 });
+const n2 = numberFormat(locale.code, { maximumFractionDigits: 2 });
 const model = String(manifest().model ?? registered.model);
 const loo = looRows();
 const fitLoo = calibrationFacts().loo || rmse(loo);
 const cite = pageCitation(t, locale, 'learn/predictions');
+const [first, last] = [frozenSets[0], frozenSets[frozenSets.length - 1]].map((s) => ({ model: s.model, date: localDate(s.registered, locale) }));
+const sets = { frozen: first.model, date: first.date, later: last.model, laterDate: last.date };
 ---
 <Base locale={locale} title={t('predict.title')} description={t('predict.lead')}>
   <div class="wrap"><LearnHead locale={locale} t={t} title={t('predict.title')} lead={t('predict.lead')} note={t('method.model', { model })} /></div>
@@ -40,18 +43,19 @@ const cite = pageCitation(t, locale, 'learn/predictions');
 
   <section class="band" aria-labelledby="reg-h">
     <div class="wrap">
-      <SectionTop id="reg-h" title={t('predict.registeredTitle', { date: localDate(registered.registered, locale), model: registered.model })} lead={t('predict.registeredLead')} />
+      <SectionTop id="reg-h" title={t('predict.registeredTitle')} lead={t('predict.registeredLead', sets)} />
+      <div class="notes when"><p>{t('predict.whenNote')}</p></div>
       <Registered t={t} locale={locale} model={model} />
-      <div class="notes"><p>{t('predict.rule')} <a href="/predictions.json" download>{t('predict.file')}</a></p></div>
+      <div class="notes"><p>{t('predict.rule')}</p><p class="files">{frozenSets.map((s) => <a href={`/${s.file}`} download>{t('predict.file', { model: s.model })}</a>)}</p></div>
     </div>
   </section>
 
   <section class="band" aria-labelledby="how-h">
     <div class="wrap">
-      <SectionTop id="how-h" title={t('predict.howTitle')} lead={t('predict.howLead', { date: localDate(rules.adopted, locale) })} />
-      <ol class="how">{rules.rules.map((r) => <li>{t(`predict.how.${r.id}`, { frozen: registered.model })}</li>)}</ol>
+      <SectionTop id="how-h" title={t('predict.howTitle')} lead={t('predict.howLead', { date: localDate(rules.adopted, locale), amended: localDate(rules.amendments[rules.amendments.length - 1].date, locale) })} />
+      <ol class="how">{rules.rules.map((r) => <li>{t(`predict.how.${r.id}`, sets)}</li>)}</ol>
       <div class="notes">
-        <p>SHA-256 predictions.json <code>{frozenSha()}</code></p>
+        {frozenSets.map((s) => <p>SHA-256 {s.file} <code>{frozenSha(s.data)}</code></p>)}
         <p><a href="/scoring-rules.json" download>{t('predict.rulesFile')}</a></p>
       </div>
       <CiteBox t={t} text={cite.text} accessed={cite.accessed} />
@@ -63,6 +67,8 @@ const cite = pageCitation(t, locale, 'learn/predictions');
   .notes { display: grid; gap: 0.75rem; margin-top: 1.75rem; font-size: var(--fs-ui); color: var(--text-2); }
   .notes p { max-width: 44em; margin: 0; }
   .notes a { color: var(--accent); }
+  .when { margin: 0 0 1.75rem; }
+  .files { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
   .notes code { font-family: var(--mono); font-size: 0.85em; overflow-wrap: anywhere; }
   .how { display: grid; gap: 1rem; max-width: 40em; margin: 0; padding-inline-start: 1.4em; color: var(--text-2); }
   .how li { margin: 0; padding-inline-start: 0.4em; }

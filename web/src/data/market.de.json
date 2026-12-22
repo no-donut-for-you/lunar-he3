@@ -1,11 +1,12 @@
 {
   "price": {
     "current": {
-      "note": "Es wird kein offizieller Preis veröffentlicht: Das DOE Isotope Program der USA, das Helium-3 verkauft, nennt keinen Preis pro Liter. Branchenquellen nennen etwa 1900 bis 2600 Dollar pro Liter (PostQuantum 1900 bis 2600, Mai 2026; Pulsar Helium 2000 bis 2500, mit dem DOE Isotope Program der USA als Quelle), die Edelgas Group etwa 2500 (Bericht von 2024). Gemeint ist ein Liter Gas bei Normalbedingungen (Standardtemperatur und Standarddruck); 1 Kilogramm sind etwa 7400 bis 7500 Liter. Im Mai 2025 vereinbarte das DOE, 3 Liter von Interlune zu etwa dem damaligen kommerziellen Marktpreis zu kaufen; der Preis wurde nicht genannt. Interlune, ein Unternehmen, das das Gas verkaufen will, nennt eine eigene Zahl von 20 Millionen Dollar pro Kilogramm, etwa 2700 Dollar pro Liter; diese Zahl gehört nicht zu unserer Spanne."
+      "note": "Es wird kein offizieller Preis veröffentlicht: Das DOE Isotope Program der USA, das Helium-3 verkauft, nennt keinen Preis pro Liter. Branchenquellen nennen etwa 1900 bis 2600 Dollar pro Liter (PostQuantum 1900 bis 2600, Mai 2026; Pulsar Helium 2000 bis 2500, mit dem DOE Isotope Program der USA als Quelle), die Edelgas Group etwa 2500 (Bericht von 2024). Gemeint ist ein Liter Gas bei Normalbedingungen (Standardtemperatur und Standarddruck); 1 Kilogramm sind etwa 7400 bis 7500 Liter. Im Mai 2025 vereinbarte das US-Energieministerium (DOE), 3 Liter von Interlune etwa zum damaligen kommerziellen Marktpreis zu kaufen; der Preis wurde nicht genannt. Interlune, ein Unternehmen, das das Gas verkaufen will, beziffert den Preis auf 20 Millionen Dollar pro Kilogramm, etwa 2700 Dollar pro Liter; das ist die eigene Angabe des Verkäufers. Presseangaben zum Bluefors-Vertrag (über 300 Millionen Dollar für höchstens 100.000 Liter) ergeben mindestens etwa 3000 Dollar pro Liter. Deshalb zeigen wir etwa 2000 bis 3000 Dollar."
     }
   },
   "history": {
     "0": {
+      "period": "vor 2008",
       "note": "Staatliche Auktionen. Die Preise blieben stabil."
     },
     "1": {
@@ -15,8 +16,8 @@
       "note": "Rationierte Verkäufe. 365 für staatliche und gewerbliche Nutzer, 485 für medizinische Zwecke."
     },
     "3": {
-      "period": "2010 freier Markt",
-      "note": "Während des Engpasses zahlten manche Käufer außerhalb des Rationierungssystems mehr als 2000 Dollar pro Liter."
+      "period": "2010 bis 2011, freier Markt",
+      "note": "Während des Engpasses zahlten manche Käufer außerhalb des Rationierungssystems mehr als 2000 Dollar pro Liter. Einer zahlte für 50 Liter je 2150. Im Jahr 2011 wurden einem Zentrum für Neutronenforschung in Frankreich 817 Liter für je 2400 angeboten; das Zentrum nannte diesen Preis zu hoch."
     },
     "4": {
       "note": "Rationierte Verkäufe. 600 staatlich, 720 medizinisch, 1000 gewerblich."
@@ -28,7 +29,7 @@
   "supply": {
     "us-tritium": {
       "name": "Tritiumvorrat der USA (Savannah River Site)",
-      "note": "Helium-3 entsteht beim Zerfall von gelagertem Tritium. Es wird in Savannah River gesammelt und vom DOE Isotope Program verkauft. Die Zahl von 8000 Litern ist eine Schätzung von 2011. Das DOE sagt heute nur, dass jedes Jahr einige tausend Liter freigegeben werden. Eine neuere Unternehmensschätzung (Pulsar Helium und Lunar Helium-3 Mining, Oktober 2026) beziffert die US-Produktion auf etwa 1 bis 2 kg (etwa 7400 bis 14.900 Liter) pro Jahr, bei einem Vorrat unter 5 kg."
+      "note": "Helium-3 entsteht beim Zerfall von gelagertem Tritium. Es wird in Savannah River gesammelt und vom DOE Isotope Program verkauft. Die Zahl von 8000 Litern ist eine Schätzung von 2011. Das US-Energieministerium (DOE) sagt heute nur, dass jedes Jahr einige tausend Liter freigegeben werden. Eine neuere Unternehmensschätzung (Pulsar Helium und Lunar Helium-3 Mining, Oktober 2026) beziffert die US-Produktion auf etwa 1 bis 2 kg (etwa 7400 bis 14.900 Liter) pro Jahr, bei einem Vorrat unter 5 kg. Das alles betrifft nur die USA: Branchenberichte beziffern das weltweite Angebot auf etwa 22.000 bis 30.000 Liter pro Jahr, und keiner davon nennt eine Primärquelle. In den Haushaltsjahren 2020 bis 2025 war Helium-3 mit 583 Lieferungen das am dritthäufigsten versandte Isotop des US-Programms."
     },
     "us-stockpile": {
       "name": "Staatlicher Vorrat der USA",
@@ -44,7 +45,7 @@
     },
     "interlune-cold-capture": {
       "name": "Interlune Cold Capture (Helium-3 aus dem Helium von US-Erdgas)",
-      "note": "Erzeugte in einem Test Helium-3 mit 99 Prozent Reinheit. Interlune sagt, es könnte bei breitem Einsatz bis zu 2,5 kg (etwa 18.600 Liter) pro Jahr herstellen. Das ist eine Unternehmensangabe, keine aktuelle Produktion."
+      "note": "Interlune sagt, das Verfahren habe in einem Test Helium-3 mit 99 Prozent Reinheit erzeugt und könne bei breitem Einsatz bis zu 2,5 kg (etwa 18.600 Liter) pro Jahr herstellen. Das sind Unternehmensangaben, keine aktuelle Produktion. Bei dieser Obergrenze würde es den größten unterzeichneten Vertrag abdecken, der bis zu 10.000 Liter pro Jahr vorsieht."
     },
     "pulsar-topaz": {
       "name": "Bohrung Topaz von Pulsar Helium (Minnesota)",
@@ -62,7 +63,7 @@
     },
     "neutron-detection": {
       "use": "Neutronendetektoren (Grenzkontrollen, Forschung, Ölbohrungen)",
-      "note": "Sie lösten den Engpass von 2008 aus. Jedes Strahlenportal an der Grenze brauchte etwa 50 Liter. Die meisten neuen Detektoren nutzen stattdessen Bor oder Lithium."
+      "note": "Sie lösten den Engpass von 2008 aus. Jedes Strahlenportal an der Grenze brauchte etwa 50 Liter. Viele neuere Detektoren nutzen stattdessen Bor oder Lithium."
     },
     "lung-mri": {
       "use": "MRT-Aufnahmen der Lunge",
@@ -70,7 +71,7 @@
     },
     "fusion": {
       "use": "Fusionsbrennstoff (Deuterium plus Helium-3)",
-      "note": "Helion will es künftig nutzen, plant aber, sein Helium-3 in den eigenen Anlagen aus Deuterium selbst zu erzeugen; seine Pläne sind daher keine Nachfrage nach Helium-3 vom Mond. Noch keine Anlage ist mit diesem Brennstoff gelaufen."
+      "note": "Helion will es künftig nutzen, plant aber, sein Helium-3 in den eigenen Anlagen aus Deuterium selbst zu erzeugen; seine Pläne sind daher keine Nachfrage nach Helium-3 vom Mond. Anlagen haben diesen Brennstoff in Tests verschmolzen, aber keine hat dabei mehr Energie gewonnen, als sie verbrauchte."
     },
     "federal": {
       "use": "Staatliche Programme der USA",
@@ -81,7 +82,7 @@
     "doe-interlune": {
       "volume": "3 Liter Helium-3 vom Mond",
       "period": "Lieferung bis April 2029",
-      "note": "Preis nahe dem Marktpreis am Tag der Unterzeichnung festgelegt. Interlune nennt es den ersten staatlichen Kauf eines Rohstoffs aus dem All; die NASA hatte jedoch schon 2020 vereinbart, kleine Mengen Mondboden von vier Unternehmen für je 1 bis 15.000 Dollar zu kaufen."
+      "note": "Preis nahe dem Marktpreis am Tag der Unterzeichnung festgelegt. Interlune nennt es den ersten staatlichen Kauf eines Rohstoffs aus dem All; die NASA hatte jedoch schon 2020 vereinbart, kleine Mengen Mondboden von vier Unternehmen für je 1 bis 15.000 Dollar zu kaufen. Soweit wir feststellen konnten, ist keine Mission angekündigt, die bis zum Liefertermin Gas vom Mond zurückbringen könnte."
     },
     "maybell-interlune": {
       "volume": "Einige tausend Liter pro Jahr",
@@ -94,8 +95,13 @@
       "value": "Mehr als 300 Millionen US-Dollar (Presseberichte, von den Unternehmen nicht bestätigt)",
       "note": "Interlune sagt, dass die ersten Lieferungen Helium-3 sein könnten, das auf der Erde aus Helium abgetrennt wurde (Cold Capture), nicht Helium-3 vom Mond."
     },
+    "doe-blackmoon": {
+      "volume": "Helium-3 vom Mond, Menge nicht veröffentlicht",
+      "period": "Kein Liefertermin veröffentlicht",
+      "note": "Nur das Unternehmen selbst hat den Vertrag bekannt gegeben. Es strebt eine erste robotische Mission innerhalb von fünf Jahren und die Produktion innerhalb von acht Jahren an."
+    },
     "nasa-interlune-payload": {
-      "volume": "Eine Nutzlast, die Helium-3 aus Mondboden gewinnen soll",
+      "volume": "Eine Testnutzlast, die Helium-3 aus Mondboden freisetzen und messen soll",
       "period": "18 Monate, Flug 2028",
       "value": "6,9 Millionen US-Dollar"
     },
@@ -125,7 +131,12 @@
     "interlune": {
       "country": "USA",
       "role": "Will Helium-3 auf dem Mond gewinnen. Trennt Helium-3 auch auf der Erde ab.",
-      "note": "Gegründet 2020. Geleitet vom früheren Präsidenten von Blue Origin, Rob Meyerson. Der Apollo-17-Astronaut Harrison Schmitt ist Berater. Meldet 23 Millionen US-Dollar Risikokapital und knapp 500 Millionen US-Dollar an unterzeichneten Kaufverträgen."
+      "note": "Gegründet 2020. Geleitet vom früheren Präsidenten von Blue Origin, Rob Meyerson. Der Apollo-17-Astronaut Harrison Schmitt gehört zu den Gründern und ist heute strategischer Berater. Sammelte 2024 in einer Startfinanzierung 18 Millionen US-Dollar ein. Hat nach eigenen Angaben verbindliche Kaufaufträge und Regierungsaufträge über zusammen mehr als 500 Millionen US-Dollar. Diese Zahl stammt vom Unternehmen selbst, und sein größter Vertrag legt eine Höchstmenge fest, keine feste Menge."
+    },
+    "black-moon-energy": {
+      "country": "USA",
+      "role": "Will Helium-3 auf dem Mond gewinnen.",
+      "note": "Gab im März 2026 einen Liefervertrag mit dem US-Energieministerium bekannt und im August 2026 eine mögliche Liefervereinbarung mit dem Fusionsunternehmen TAE Technologies. Beide nennen weder Menge noch Preis. Strebt eine erste robotische Mission innerhalb von fünf Jahren und die Produktion innerhalb von acht Jahren an."
     },
     "bluefors": {
       "country": "Finnland",
@@ -151,12 +162,13 @@
     "astrolab": {
       "country": "USA",
       "role": "Baut den Rover FLIP, der die Helium-3-Kamera von Interlune trägt.",
-      "note": "FLIP fliegt auf dem Lander Griffin-1 von Astrobotic."
+      "note": "FLIP fliegt auf dem Lander Griffin-1, gebaut von Astrobotic (jetzt Voyager Lunar Systems)."
     },
     "astrobotic": {
+      "name": "Voyager Lunar Systems (früher Astrobotic)",
       "country": "USA",
       "role": "Baut den Lander Griffin.",
-      "note": "Griffin-1 ist frühestens für Januar 2027 auf einer Falcon Heavy geplant."
+      "note": "Voyager Technologies kaufte Astrobotic 2026. Griffin-1 ist frühestens für Januar 2027 auf einer Falcon Heavy geplant."
     },
     "magna-petra": {
       "country": "USA",
@@ -175,13 +187,13 @@
     },
     "pulsar": {
       "country": "USA / Kanada",
-      "role": "Heliumexplorer mit einer an Helium-3 reichen Bohrung in Minnesota.",
+      "role": "Sucht nach Helium. Sein Gas aus Minnesota enthält eine Spur Helium-3, etwa 11 bis 12 ppb des Gases. Das lässt sich nicht mit ppb-Werten im Mondboden vergleichen.",
       "note": "Unterzeichnete im Oktober 2026 eine Prüfvereinbarung mit Lunar Helium-3 Mining (zuerst Prüfung am Schreibtisch, dann möglicherweise ein Pilotversuch; Ziel mindestens 95 % Reinheit)."
     },
     "helion": {
       "country": "USA",
       "role": "Fusionsunternehmen, das Helium-3 als Brennstoff nutzen will.",
-      "note": "Baut ein 50-MW-Kraftwerk für Microsoft. Nennt erste Betriebsaufnahme 2028 und volle Leistung später. Ist noch nicht mit Helium-3-Brennstoff gelaufen. Plant, sein Helium-3 in den eigenen Anlagen aus Deuterium selbst zu erzeugen."
+      "note": "Baut ein 50-MW-Kraftwerk für Microsoft. Nach eigenen Angaben beginnt der Betrieb 2028, die volle Leistung folgt später. Gibt an, dass eine frühere Anlage, Trenta, in Tests Helium-3-Brennstoff verschmolzen hat; für die heutige Anlage wurde das bisher nicht berichtet. Plant, sein Helium-3 in den eigenen Anlagen aus Deuterium selbst zu erzeugen."
     },
     "cas-nimte": {
       "name": "Chinesische Akademie der Wissenschaften (NIMTE)",
@@ -207,7 +219,7 @@
     "change6": {
       "agency": "CNSA (China)",
       "target": "Apollo-Becken, Rückseite",
-      "he3Relevance": "Erste Proben von der Rückseite. Sein Boden enthält etwa 4,4 ppb Helium-3 (Zhang et al. 2026), und sein Helium folgt dem Titanmineral Ilmenit."
+      "he3Relevance": "Erste Proben von der Rückseite. Der Boden enthält etwa 4,4 ppb Helium-3 (Zhang et al. 2026), und das Team, das ihn gemessen hat, berichtet, dass sein Helium dem Titanmineral Ilmenit folgt."
     },
     "blueghost1": {
       "target": "Mons Latreille, Mare Crisium",
@@ -223,8 +235,9 @@
     },
     "griffin1": {
       "name": "Griffin Mission One (mit dem Rover FLIP)",
+      "agency": "Voyager Lunar Systems (Astrobotic) / Astrolab / NASA CLPS",
       "target": "Nahe dem Krater Nobile, Südpolregion",
-      "he3Relevance": "Trägt die Kamera von Interlune, das erste Instrument, das Helium-3 anhand von Bildern von der Oberfläche schätzen soll. Sie liest Titan und Bodenalter, dieselben Hinweise, die unsere Karte nutzt, und landet nahe dem Südpol, wo die Karte keine Aussage trifft.",
+      "he3Relevance": "Trägt die Kamera von Interlune. Soweit wir feststellen konnten, ist sie das erste Instrument, das Helium-3 anhand von Bildern schätzen soll, die auf der Oberfläche aufgenommen werden. Sie erfasst Titan und Bodenalter. Unsere Karte nutzt nur das Titan und gibt nahe dem Südpol, wo diese Mission landet, keine Schätzung an.",
       "dateNote": "Frühestens Januar 2027 (NASA und Voyager, Ende 2026). Frühere Ziele: Ende 2026, Juli 2026."
     },
     "change7": {
@@ -303,7 +316,7 @@
       "detail": "Acht Staaten einigten sich auf Regeln für Arbeiten auf dem Mond, einschließlich der Nutzung von Ressourcen."
     },
     "2021-12#8": {
-      "title": "Kanada beginnt mit der Produktion von Helium-3",
+      "title": "Kanada plant die Produktion von Helium-3",
       "detail": "Laurentis wollte die Gewinnung in Darlington bis Ende 2021 starten, und Air Liquide unterzeichnete einen Vertrag, um das Helium-3 zu verkaufen."
     },
     "2024-03-13#9": {
@@ -380,7 +393,7 @@
     },
     "2026-07-20#27": {
       "title": "Reines Helium-3 aus Helium der USA",
-      "detail": "Interlune stellte auf der Erde Helium-3 mit 99 Prozent Reinheit her. Es nennt knapp 500 Millionen Dollar an unterzeichneten Kaufverträgen."
+      "detail": "Interlune hat nach eigenen Angaben auf der Erde Helium-3 mit 99 Prozent Reinheit hergestellt und Verkaufsverträge über knapp 500 Millionen Dollar unterzeichnet. Beide Angaben stammen vom Unternehmen selbst."
     },
     "2026-07-24#28": {
       "title": "Helium-3-Bläschen im Boden von Chang'e-5",
@@ -408,15 +421,27 @@
     },
     "2027-01#34": {
       "title": "Start von Griffin-1 (frühestens Januar 2027)",
-      "detail": "Wird die erste Kamera tragen, die gebaut wurde, um auf dem Mond nach Helium-3 zu suchen. Sie landet nahe dem Südpol, wo unsere Karte keine Aussage trifft."
+      "detail": "Griffin-1 wird eine Kamera tragen, die gebaut wurde, um auf dem Mond nach Helium-3 zu suchen. Sie landet nahe dem Südpol, wo unsere Karte keine Schätzung angibt."
     },
     "2028#35": {
       "title": "Gewinnungstest von Interlune und Artemis IV (geplant)",
-      "detail": "Interlune plant seine erste Gewinnung von Helium-3 auf dem Mond. Die NASA plant die erste bemannte Landung seit 1972. Lieferungen an Bluefors könnten beginnen, möglicherweise mit Helium-3 von der Erde (Cold Capture)."
+      "detail": "Interlune plant einen Test, der Helium-3 aus ein paar Schaufeln Mondboden freisetzt und misst. Nichts davon kommt zur Erde zurück, und ein Lander ist noch nicht benannt. Die NASA plant die erste bemannte Landung seit 1972. Lieferungen an Bluefors könnten beginnen, möglicherweise mit Helium-3 von der Erde (Cold Capture)."
     },
     "2029-04#36": {
       "title": "Lieferfrist für Helium-3 an das DOE",
       "detail": "Interlune muss bis zu diesem Datum 3 Liter Helium-3 vom Mond an das DOE liefern."
+    },
+    "2026-06-02#37": {
+      "title": "Voyager Technologies vereinbart Kauf von Astrobotic",
+      "detail": "Astrobotic baut den Lander Griffin. Bis zum 13. Juli war der Kauf abgeschlossen, und das Unternehmen firmiert jetzt als Voyager Lunar Systems."
+    },
+    "2026-08-05#38": {
+      "title": "TAE und Black Moon Energy geben mögliche Lieferung bekannt",
+      "detail": "Black Moon Energy, ein Mond-Start-up, könnte künftig Helium-3 an TAE liefern, ein Fusionsunternehmen. Weder Menge noch Preis: Es ist kein Kauf."
+    },
+    "2026-03-18#39": {
+      "title": "Black Moon Energy meldet Vertrag mit dem DOE",
+      "detail": "Das Unternehmen sagt, es werde das US-Energieministerium mit Helium-3 vom Mond beliefern. Menge, Preis und Datum nannte es nicht."
     }
   }
 }

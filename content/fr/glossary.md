@@ -3,7 +3,7 @@ id: glossary
 title: "Glossaire"
 lang: fr
 status: draft
-updated: 2026-12-19
+updated: 2026-12-22
 # Each term: `plain` is shown by default; `science` is the optional "for scientists" line.
 # Source ids refer to the source lists in story.md, methodology.md and faq.md.
 terms:
@@ -41,7 +41,7 @@ terms:
 
   - term: "Ilménite"
     plain: "Un minéral sombre fait de fer, de titane et d’oxygène, qui retient bien l’hélium."
-    science: "FeTiO₃. Retient l’He implanté de 10 à 100 fois mieux que le pyroxène, l’olivine ou le plagioclase (S25) ; cet ordre de rétention est confirmé dans le sol de Chang'e-5 (S32), et l’hélium de Chang'e-6 suit sa teneur en ilménite (S46)."
+    science: "FeTiO₃. Une étude publiée affirme qu’elle retient de 10 à 100 fois plus d’He implanté que le pyroxène, l’olivine ou le plagioclase (S25) ; nous n’avons trouvé aucun essai en laboratoire à l’appui de ce chiffre. L’ordre de rétention est confirmé dans le sol de Chang'e-5 (S32), et l’équipe qui a mesuré le sol de Chang'e-6 rapporte que l’ilménite joue un rôle crucial dans la quantité d’hélium que ce sol contient (S46)."
 
   - term: "Dioxyde de titane (TiO₂)"
     plain: "La quantité de titane dans le sol, utilisée sur notre carte comme indice de la présence d’ilménite."
@@ -69,7 +69,7 @@ terms:
 
   - term: "Inventaire"
     plain: "Notre estimation de la quantité totale d’hélium 3 contenue dans le sol d’une zone donnée."
-    science: "Concentration × masse volumique apparente × profondeur × surface. L’atlas retient 1 660 kg/m³ et 3 m : 1 ppb correspond donc à environ 5 mg par m² (S1, S33). {{model}}, 3 premiers mètres, Lune en deçà de 70° : environ {{t.low}} t en bas, {{t.central}} t en valeur centrale, {{t.high}} t en haut de fourchette ; de {{t.rangeLo}} à {{t.rangeHi}} t pour la valeur centrale selon les relations défendables ; environ {{highland}} % du total central dans des cellules pauvres en titane (surtout des hautes terres) ; pas d’estimation au-delà de 70°."
+    science: "Concentration × masse volumique apparente × profondeur × surface. L’atlas retient 1 660 kg/m³ et 3 m : 1 ppb correspond donc à environ 5 mg par m² (S1, S33). {{model}}, 3 premiers mètres, Lune en deçà de {{maxLat}}° : environ {{t.low}} t en bas, {{t.central}} t en valeur centrale, {{t.high}} t en haut de fourchette ; de {{t.rangeLo}} à {{t.rangeHi}} t pour la valeur centrale selon les relations défendables ; environ {{highland}} % du total central dans des cellules pauvres en titane (surtout des hautes terres) ; pas d’estimation au-delà de {{maxLat}}°."
 
   - term: "Masse volumique apparente"
     plain: "Le poids d’un volume donné de sol meuble, vides d’air compris."
@@ -89,11 +89,11 @@ terms:
 
   - term: "Piège froid"
     plain: "Un endroit si froid que les gaz qui s’y déposent peuvent geler et y rester."
-    science: "On ignore si l’hélium, très volatil, est mieux retenu dans le régolithe polaire froid (S1) ; l’atlas ne donne aucune estimation de l’hélium 3 au-delà de 70° de latitude."
+    science: "On ignore si l’hélium, très volatil, est mieux retenu dans le régolithe polaire froid (S1) ; l’atlas ne donne aucune estimation de l’hélium 3 au-delà de {{maxLat}}° de latitude."
 
   - term: "Télédétection"
     plain: "Mesurer la Lune depuis l’orbite avec des caméras et d’autres instruments, sans la toucher."
-    science: "Ici surtout la réflectance multispectrale (TiO₂, FeO, maturité), l’altimétrie laser (altitude, pente, ensoleillement) et la spectroscopie gamma (titane dans les hautes terres et aux pôles)."
+    science: "Ici surtout la réflectance multispectrale (TiO₂, FeO, maturité) et l’altimétrie laser (altitude, pente, ensoleillement)."
 
   - term: "Retour d’échantillons"
     plain: "Une mission qui rapporte du vrai sol lunaire sur Terre pour que des laboratoires le mesurent."
@@ -113,7 +113,7 @@ terms:
 
   - term: "Score de prospection"
     plain: "Une note de 0 à 100 qui indique si un lieu paraît favorable à l’exploitation, selon des règles que vous pouvez modifier."
-    science: "Moyenne pondérée de facteurs normalisés par rampe (teneur, profondeur, terrain, mesures au sol à proximité, contact avec la Terre, ensoleillement) après les critères éliminatoires de terrain praticable, de roches et de profondeur ; pas de score là où le ³He n’est pas estimé, au-delà de 70° (méthodologie, section 9). Non validé, et pas une estimation de ressources."
+    science: "Moyenne pondérée de facteurs normalisés par rampe (teneur, profondeur, terrain, mesures au sol à proximité, contact avec la Terre, ensoleillement) après les critères éliminatoires de terrain praticable, de roches et de profondeur ; pas de score là où le ³He n’est pas estimé, par exemple au-delà de {{maxLat}}° (méthodologie, section 9). Non validé, et pas une estimation de ressources."
 
   - term: "Réfrigérateur à dilution"
     plain: "Une machine qui refroidit des objets à une infime fraction de degré au-dessus du zéro absolu, grâce à l’hélium 3."
@@ -121,7 +121,7 @@ terms:
 
   - term: "Fusion deutérium-hélium 3"
     plain: "Un type de fusion qui unit le deutérium (hydrogène lourd) et l’hélium 3 et produit moins de déchets radioactifs."
-    science: "D + ³He → ⁴He + p + 18,35 MeV, soit environ 163 MWh de chaleur par gramme de ³He. Fonctionne au mieux vers 60 keV, environ 3 fois plus chaud que la fusion D-T, et des réactions secondaires D-D produisent encore quelques neutrons (S1, E1)."
+    science: "D + ³He → ⁴He + p + 18,35 MeV, soit environ 163 MWh de chaleur par gramme de ³He. Fonctionne au mieux vers 60 keV, environ 3 à 5 fois plus chaud que la fusion D-T, et des réactions secondaires D-D produisent encore quelques neutrons (S1, S62, E1)."
 
   - term: "Tritium"
     plain: "Une forme radioactive d’hydrogène qui se transforme lentement en hélium 3 ; c’est la principale source d’hélium 3 sur Terre."
