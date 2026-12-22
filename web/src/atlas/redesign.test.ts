@@ -3,7 +3,8 @@ import { parseCoord, search } from './search';
 import { overlaps, largest } from './summary';
 import { sampleMarks, sureOf } from './sure';
 import { placeTimeline, LRO_YEAR } from './timeline';
-import { posterPoint, posterXY } from './poster';
+import { circleAround, fitting, nameBox, pickBox, placeNames } from './names';
+import { distanceKm } from './geo';
 import { nextRichest } from './places';
 import type { Mission, Sample, Site } from './types';
 
@@ -49,13 +50,30 @@ describe('atlas redesign helpers', () => {
     expect(ev[1].year).toBe(LRO_YEAR);
     expect(ev[0].kind === 'mission' && ev[0].sample?.measured).toBe(15.1);
   });
-  it('projects a point onto the poster and back', () => {
-    const p = { lat: 8.5, lon: 31.4 };
-    const xy = posterXY('wide', p)!;
-    const back = posterPoint('wide', xy.x, xy.y)!;
-    expect(back.lat).toBeCloseTo(p.lat, 4);
-    expect(back.lon).toBeCloseTo(p.lon, 4);
-    expect(posterXY('wide', { lat: 0, lon: -165 })).toBeNull();
+  it('names a landing site by its mission, once, and the best known places first', () => {
+    const site = (id: string, kind: string, lat: number, lon: number) => ({ id, kind, lat, lon, radiusKm: 50 }) as Site;
+    const sites = [site('vonkarman', 'highland', -44.8, 175.9), site('apollo11', 'landing', 0.67, 23.47), site('tranquillitatis', 'mare', 8.5, 31.4), site('aristarchus', 'highland', 23.7, -47.4)];
+    const missions = [{ id: 'apollo11', name: 'Apollo 11', lat: 0.674, lon: 23.473 }, { id: 'luna17', name: 'Luna 17', lat: 38.2, lon: -35 }] as Mission[];
+    const names = placeNames(sites, missions, (s) => s.id);
+    expect(names.map((n) => n.text)).toEqual(['tranquillitatis', 'Apollo 11', 'vonkarman', 'aristarchus', 'Luna 17']);
+    expect(names.map((n) => n.tier)).toEqual([0, 0, 1, 2, 2]);
+    expect(names.at(-1)!.site).toBeNull();
+  });
+  it('keeps names apart and inside the map, the first ones first', () => {
+    const map = { x0: 0, y0: 0, x1: 300, y1: 200 };
+    const boxes = [nameBox({ x: 40, y: 50 }, 80), nameBox({ x: 60, y: 55 }, 80), null, nameBox({ x: 260, y: 100 }, 80), nameBox({ x: 40, y: 90 }, 80)];
+    expect(fitting(boxes, map)).toEqual([true, false, false, false, true]);
+    expect(fitting(boxes, map, [{ x0: 0, y0: 0, x1: 300, y1: 70 }])).toEqual([false, false, false, false, true]);
+  });
+  it('writes the picked name before its ring where the map ends', () => {
+    const map = { x0: 0, y0: 0, x1: 390, y1: 500 };
+    expect(pickBox({ x: 100, y: 100 }, 140, map).before).toBe(false);
+    expect(pickBox({ x: 280, y: 100 }, 140, map)).toMatchObject({ before: true, box: { x0: 114, x1: 297 } });
+    // no room on either side: it stays after the ring
+    expect(pickBox({ x: 150, y: 100 }, 380, map).before).toBe(false);
+  });
+  it('draws the circle of a place at its real size', () => {
+    for (const c of circleAround({ lat: 80, lon: 170 }, 120, 12)) expect(distanceKm({ lat: 80, lon: 170 }, c)).toBeCloseTo(120, 3);
   });
   it('steps down the richest list and wraps', () => {
     const s = (id: string) => ({ site: { id } as Site });

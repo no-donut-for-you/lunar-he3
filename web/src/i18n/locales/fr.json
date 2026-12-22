@@ -17,22 +17,20 @@
       "story": "Comprendre l’hélium 3 en 9 chapitres",
       "atlas": "Explorez la carte, touchez un lieu",
       "market": "Prix, accords et dates à suivre",
-      "learn": "Notre degré de certitude, données et méthode"
+      "learn": "Notre degré de certitude, données et méthode",
+      "data": "Téléchargements gratuits, sommes de contrôle et comment citer"
     },
-    "done": "(terminé)",
-    "modelHint": "Version du modèle et date de publication. Ouvrir les données et téléchargements.",
     "menu": "Menu",
     "close": "Fermer le menu",
     "links": {
       "faq": "Questions",
-      "data": "Données et téléchargements",
       "about": "À propos et crédits"
     },
-    "data": "Données {version}"
+    "dataShort": "Données"
   },
   "home": {
     "kicker": "L’atlas de l’hélium 3 sur la Lune",
-    "title": "Des acheteurs ont déjà signé pour un gaz que personne n’a récolté.",
+    "title": "Des acheteurs ont signé pour un gaz que personne n’a récolté",
     "start": "Lire le récit",
     "legend": {
       "he3": "Hélium 3, ppb",
@@ -46,31 +44,69 @@
     "ogTitle": "Où la Lune garde son hélium 3",
     "sources": "Sources",
     "inMethod": "Aussi dans les sources de la méthode",
-    "titleEm": "personne n’a récolté",
     "three": {
-      "title": "En trois chiffres",
-      "he3Value": "Environ {n} t",
-      "he3Label": "d’hélium 3 dans les 3 premiers mètres de la Lune, en deçà de 70° de latitude",
-      "he3Range": "Fourchette de {low} à {high} t",
-      "ppbValue": "{low} à {high} ppb",
-      "ppbLabel": "sur les plaines sombres les plus riches, médiane de notre estimation",
-      "ppbRange": "Écart d’environ {n} ppb aux sites d’alunissage laissés hors de l’ajustement, {{e.ce6}} ppb à Chang'e-6",
-      "priceLabel": "par litre de gaz sur Terre aujourd’hui, selon le secteur",
-      "priceNote": "Aucun prix officiel n’est publié"
+      "ppbValue": "{low} à {high} ppb"
     },
     "openAtlas": "Ouvrir l’atlas",
-    "leadShort": "L’hélium-3 refroidit les ordinateurs quantiques et pourrait un jour alimenter la fusion. Sur la Lune, il se trouve dans la poussière, très dispersé. Helunar montre où, et avec quelle certitude.",
-    "readStory": "Lire le récit · {min} min",
+    "leadShort": "L’hélium 3 refroidit les ordinateurs quantiques et pourrait un jour alimenter la fusion. Sur la Lune, il se trouve dans la poussière, très dispersé. Helunar montre où, et avec quelle certitude.",
+    "readStory": "Lire le récit, {min} min",
     "storyKicker": "Le récit",
-    "storyTitle": "{n} chapitres courts, une idée chacun",
+    "storyTitle": "Neuf chapitres courts, une idée chacun",
     "next": {
-      "kicker": "Commencez ici",
       "body": "Touchez un point de la Lune pour voir l’estimation et sa fourchette."
+    },
+    "heroNote": "Gratuit et ouvert · {n} langues · Chaque chiffre avec sa source",
+    "heroCredit": "Cratère Copernic, dessiné à partir des données de la NASA LRO",
+    "atlas": {
+      "kicker": "L’atlas",
+      "title": "La même plaine, vue de deux façons",
+      "body": "Pour la caméra, la mer de la Tranquillité n’est qu’une plaine sombre. Son sol est riche en titane, l’indice que nous utilisons pour trouver l’hélium. Touchez un lieu pour voir l’estimation, sa fourchette et ce qui a été mesuré à proximité.",
+      "short": "Touchez un lieu pour voir l’estimation, sa fourchette et ce qui a été mesuré à proximité.",
+      "check1": "Estimation basse, centrale et haute en chaque point",
+      "check2": "Testé sur du vrai sol de {n} sites d’alunissage",
+      "check3": "Pente, ensoleillement et rochers, pour se poser et creuser",
+      "camera": "Ce que voit la caméra",
+      "estimate": "Ce que nous estimons",
+      "cameraShort": "La caméra",
+      "estimateShort": "Notre estimation",
+      "altCamera": "La mer de la Tranquillité vue par la caméra : une plaine gris foncé",
+      "altEstimate": "La même plaine avec notre estimation d’hélium 3 par-dessus : presque tout devient jaune",
+      "caption": "Mer de la Tranquillité, à {km} km d’altitude. Photo et relief : NASA LRO.",
+      "scale": "0 à {n}+ ppb"
+    },
+    "numbers": {
+      "kicker": "Les chiffres",
+      "title": "Beaucoup de gaz, très dispersé",
+      "lead": "Chaque chiffre dit d’où il vient : un laboratoire l’a mesuré, notre carte l’a estimé ou une entreprise l’a annoncé.",
+      "tonnes": "d’hélium 3 dans les 3 premiers mètres de la Lune, sous 70° de latitude. Fourchette de {low} à {high} t",
+      "ppb": "sur les plaines sombres les plus riches, la médiane de notre estimation",
+      "gram": "de sol à creuser pour un seul gramme",
+      "sitesValue": "{n} sites",
+      "sites": "au sol mesuré sur lesquels la carte est ajustée, tous sur la face visible"
+    },
+    "storyTitleShort": "Neuf chapitres courts",
+    "storyStart": "Commencer par le chapitre 1",
+    "storyAll": "Les {n} chapitres",
+    "market": {
+      "kicker": "Le marché",
+      "title": "{price} pour un litre de gaz",
+      "body": "C’est ce qu’il coûte aujourd’hui sur Terre selon les rapports du secteur. Aucun prix officiel n’est publié. Un acheteur a signé pour jusqu’à {n} litres par an venus de la Lune, à partir de {year}.",
+      "today": "{dates} dates suivies, {deals} contrats signés",
+      "cta": "Voir les prix, les contrats et les dates"
+    },
+    "faq": {
+      "kicker": "Questions fréquentes",
+      "title": "Questions",
+      "lead": "Les quinze questions les plus posées, chacune avec une réponse courte.",
+      "all": "Voir toutes les questions"
+    },
+    "final": {
+      "title": "Choisissez un lieu sur la Lune",
+      "body": "Voyez combien d’hélium 3 nous y estimons, et avec quelle certitude."
     }
   },
   "atlas": {
     "title": "Atlas",
-    "layers": "Carte",
     "tapHint": "Touchez un point de la Lune",
     "search": "Chercher un lieu",
     "missions": "Missions",
@@ -87,7 +123,7 @@
       "workable10": "Sol plat, 10° ou moins",
       "workable5": "Sol plat, 5° ou moins",
       "slope_median": "Pente médiane",
-      "rocks": "Couverture rocheuse",
+      "rocks": "Rochers",
       "regolith": "Épaisseur du sol"
     },
     "layerHint": {
@@ -114,22 +150,7 @@
     "metaDescription": "Explorez une carte ouverte de l’hélium 3 sur la Lune : concentration estimée, titane, pente, ensoleillement et sites d’alunissage, avec la source de chaque chiffre.",
     "noscript": "Le globe interactif nécessite JavaScript. Les cartes peuvent aussi être téléchargées sur la page des données.",
     "loadingData": "Chargement des valeurs de la carte",
-    "whatToSee": "Que voir",
-    "layerWhy": {
-      "he3": "Notre estimation, en parties par milliard",
-      "tio2": "L'indice principal : l'ilménite retient le mieux l'hélium",
-      "omat": "Un sol plus ancien a recueilli plus de vent solaire",
-      "elevation": "Altitude mesurée par le laser LOLA",
-      "slope": "Un terrain plat est plus facile à creuser",
-      "illumination": "Énergie pour les machines, pôles seulement",
-      "basemap": "Mosaïque de la caméra LRO",
-      "workable10": "Là où un engin pourrait creuser",
-      "workable5": "Là où un atterrisseur pourrait se poser",
-      "slope_median": "Pente typique dans chaque cellule",
-      "rocks": "Les blocs bloquent les engins et renversent les atterrisseurs",
-      "regolith": "Modélisée à partir de 67 points : contexte seulement"
-    },
-    "missionsWhy": "Sites d'atterrissage, avec l'année",
+    "whatToSee": "Afficher sur la Lune",
     "views": "Face de la Lune",
     "view": {
       "near": "Face visible",
@@ -139,9 +160,7 @@
     },
     "searchPh": "Chercher un lieu, une mission ou des coordonnées",
     "goTo": "Aller à ces coordonnées",
-    "hover": "Sous votre curseur",
     "hoverPolar": "Pas d'estimation au-delà de 70° de latitude",
-    "clickReport": "cliquez pour le rapport",
     "medianSoil": "{v} médiane de la carte, Lune en deçà de 70°",
     "poleNote": "Au-delà de {lat}° de latitude : pas d'estimation.",
     "nogl": {
@@ -149,14 +168,10 @@
       "body": "WebGL est désactivé. Vous avez quand même une carte fixe, chaque rapport de lieu et les données.",
       "how": "Comment l'activer",
       "alt": "Carte fixe de la face visible de la Lune avec notre estimation d'hélium 3 sur la mosaïque photo",
-      "caption": "Image fixe · face visible",
-      "kicker": "Lieux, du plus riche au moins riche",
-      "listTitle": "Ouvrez un lieu pour son rapport complet",
       "download": "Télécharger les grilles",
       "downloadSize": "Télécharger les grilles ({size})"
     },
     "lowBand": "Sous {v} ppb : gris uni, un peu plus sombre que la Lune. Très faible, pas une donnée manquante.",
-    "hoverLow": "Sous {v} ppb : très faible, pas une donnée manquante.",
     "layerNote": {
       "workable10": "Mesurée depuis l’orbite sur une base de 474 m, qui masque les blocs et les petits cratères : le terrain réel est plus accidenté. Une aide au tri, pas la validation d’un site d’alunissage.",
       "workable5": "Mesurée depuis l’orbite sur une base de 474 m, qui masque les blocs et les petits cratères : le terrain réel est plus accidenté. Une aide au tri, pas la validation d’un site d’alunissage.",
@@ -164,23 +179,24 @@
       "rocks": "Mesurée depuis l’orbite par l’instrument Diviner. Les roches de moins d’environ 1 m ne sont pas comptées. Pas de données au-delà de 80° de latitude.",
       "regolith": "Modélisée : Rajšić et al. (2026) ont étendu 67 estimations ponctuelles (radar, sismique, cratères) à toute la Lune. Au moins 2,5 m partout : elle ne distingue donc pas les lieux et ne pèse pas dans le score de prospection."
     },
-    "groundHeading": "Sol pour se poser et creuser",
     "fineNote": "Détail plus fin (environ {m} m) sur la face visible quand vous zoomez. Même modèle, même incertitude.",
     "first": {
-      "lead": "pour voir combien d’hélium 3 nous y estimons, et avec quelle certitude. Ou commencez par les lieux les plus riches :"
+      "lead": "Vous verrez combien d’hélium 3 nous y estimons, et avec quelle certitude. Ou commencez par les lieux les plus riches :"
     },
     "span": "{min} à {max} {unit}",
     "p": {
-      "tickIn": "Trait blanc : sol de {name}, {v} ppb mesurés ici.",
-      "tickNear": "Trait blanc : sol de {name}, {v} ppb mesurés à {km} km.",
       "top": "Parmi les {p} % les plus riches de la Lune.",
       "richer": "Plus riche que {p} % de la Lune.",
       "compare": "Comparer",
       "nextLead": "Suivant par richesse :",
       "next": "{name}, {v} ppb",
-      "back": "Retour au résumé"
+      "back": "Retour au résumé",
+      "range": "Fourchette de {low} à {high}",
+      "line": "Trait blanc : sol de {name}, {v}",
+      "lineShort": "Sol de {name} : {v}"
     },
-    "loadingDetail": "Chargement des détails plus fins"
+    "loadingDetail": "Chargement des détails plus fins",
+    "more": "Plus"
   },
   "inspect": {
     "here": "Point sélectionné",
@@ -193,7 +209,6 @@
     "highlands": "Hautes terres claires",
     "noData": "Pas de données ici",
     "range": "de {low} à {high}",
-    "polarNote": "Près des pôles, notre modèle n’a aucun échantillon de référence. Certains scientifiques pensent que le froid y retient davantage d’hélium 3 ; personne ne l’a mesuré.",
     "landingSite": "Site d’alunissage",
     "dayNight": "Jour / nuit",
     "dayNightValue": "{day} / {night}",
@@ -242,19 +257,6 @@
     "copyLink": "Copier le lien",
     "more": "Rapport complet",
     "amounts": "Quantités sur une zone",
-    "mini": {
-      "km2": "par km², 3 premiers mètres",
-      "gram": "de sol pour 1 gramme",
-      "slope": {
-        "flat": "pente, plat",
-        "gentle": "pente, douce",
-        "steep": "pente, raide"
-      },
-      "near": "Visible",
-      "far": "Cachée",
-      "nearSub": "tournée vers la Terre",
-      "farSub": "jamais tournée vers la Terre"
-    },
     "tl": {
       "title": "Ce lieu au fil du temps",
       "landed": "{name} se pose ici",
@@ -274,12 +276,22 @@
       "one": "{name}, un échantillon, dans ce lieu : {v} ppb",
       "two": "{name}, deux études, dans ce lieu : {v} ppb"
     },
-    "sampleOut": {
-      "above": "La valeur mesurée est au-dessus de cette plage. La plage est l’estimation de la carte ici ; un échantillon n’est qu’un point de sol, et la carte peut se tromper.",
-      "below": "La valeur mesurée est en dessous de cette plage. La plage est l’estimation de la carte ici ; un échantillon n’est qu’un point de sol, et la carte peut se tromper."
-    },
     "ground": "Sol",
-    "placePage": "Page de ce lieu"
+    "placePage": "Page de ce lieu",
+    "row": {
+      "km2": "Hélium 3 par km², 3 premiers mètres",
+      "gram": "Sol à creuser pour 1 gramme",
+      "side": "Face"
+    },
+    "slope": {
+      "flat": "{v}, plat",
+      "gentle": "{v}, douce",
+      "steep": "{v}, raide"
+    },
+    "side": {
+      "near": "Tournée vers la Terre",
+      "far": "Jamais tournée vers la Terre"
+    }
   },
   "compare": {
     "title": "Comparer des lieux",
@@ -288,7 +300,6 @@
     "clear": "Tout effacer",
     "open": "Comparer ({n})",
     "emptyOne": "Ajoutez jusqu’à 3 lieux depuis leur panneau pour les comparer.",
-    "step": "Étape 3 · Comparer",
     "side": "{n} lieux côte à côte",
     "overlap": "Les fourchettes de {a} et de {b} se recouvrent : on ne sait pas lequel est le plus riche.",
     "highest": "Valeur centrale la plus haute",
@@ -323,12 +334,6 @@
       "down": "En baisse",
       "flat": "Stable"
     },
-    "deal": {
-      "buyer": "Acheteur",
-      "seller": "Vendeur",
-      "what": "Objet",
-      "signed": "Signé"
-    },
     "external": "ouvre un autre site",
     "more": "Plus",
     "today": "Aujourd’hui",
@@ -355,16 +360,17 @@
     },
     "stat": {
       "liters": "{n} L",
-      "supplyNote": "par an, issus de la désintégration du tritium américain (estimation de {year})",
+      "supplyNote": "par an, issus de la désintégration du tritium américain, estimation de {year}",
       "upTo": "Jusqu’à {n} L",
-      "demandNote": "par an à partir de {year}, un acheteur ({buyer}), signé le {date}"
+      "demandNote": "par an à partir de {year}, un acheteur : {buyer}"
     },
     "tl": {
       "happened": "Ce qui s’est passé",
       "watch": "Ce qui vient",
       "calendar": "Ajouter au calendrier",
       "feed": "Suivre (RSS)",
-      "eventCal": "Ajouter au calendrier : {title}"
+      "eventCal": "Ajouter au calendrier : {title}",
+      "tracked": "{n} dates suivies"
     },
     "flows": {
       "title": "Litres d’hélium 3 par an, quand un chiffre existe",
@@ -436,7 +442,7 @@
     "dates": {
       "kicker": "Ce qui vient ensuite",
       "title": "Trois dates à suivre",
-      "remind": "Recevoir un rappel une semaine avant chaque date",
+      "remind": "Me le rappeler une semaine avant",
       "all": "Toutes les dates"
     },
     "buy": {
@@ -449,7 +455,7 @@
       "label": "Plus sur le marché",
       "prices": {
         "title": "Historique des prix",
-        "body": "Plus de {n} fois plus cher depuis {year}, sur une échelle logarithmique.",
+        "body": "Plus de {n} fois plus cher depuis {year}.",
         "cta": "Voir le graphique"
       },
       "supply": {
@@ -469,7 +475,6 @@
     "method": "Comment la carte fonctionne",
     "glossary": "Glossaire",
     "faq": "Questions",
-    "about": "À propos et crédits",
     "forScientists": "Pour les scientifiques",
     "sources": "Sources",
     "methodLead": "Ce qui entre dans la carte, la formule, et notre degré de certitude.",
@@ -494,27 +499,24 @@
     },
     "az": "Aller à la lettre",
     "linkTo": "Lien vers {term}",
-    "heading": "Comment nous le savons, et avec quelle certitude.",
+    "heading": "Comment nous le savons, et avec quelle certitude",
     "intro": "Personne n’a mesuré l’hélium 3 sur toute la Lune. Ces pages montrent comment la carte est estimée, pour que vous puissiez en juger vous-même.",
     "dataPage": "Données et téléchargements",
     "stepsLabel": "Apprendre, étape par étape",
     "trail": "Vous êtes ici",
     "cards": {
       "faqTitle": "Réponses simples",
-      "faq": "Les {n} questions les plus fréquentes",
+      "faq": "Les {n} questions les plus posées, une réponse courte pour chacune.",
       "methodTitle": "Comment la carte fonctionne",
-      "method": "D’abord la version courte, puis la formule",
+      "method": "D’abord la version courte, puis la formule.",
       "dataTitle": "Données et téléchargements",
-      "data": "{n} grilles, sommes de contrôle, comment citer",
+      "data": "{n} grilles, sommes de contrôle et comment citer. Gratuit sous CC BY 4.0.",
       "aboutTitle": "À propos et crédits",
-      "about": "Qui fait Helunar et quelles données il utilise"
-    },
-    "time": {
-      "method": "{short} min en bref · {full} min en entier"
+      "about": "Qui fait Helunar et quelles données il utilise."
     },
     "chart": {
       "kicker": "Quelle certitude, en une image",
-      "title": "La carte face à chaque sol jamais mesuré",
+      "title": "Nous avons caché la réponse, et la carte s’en est approchée",
       "unit": "Hélium 3 en ppb (parties par milliard, en masse)",
       "check": "contrôle",
       "apollo": "Apollo {n}",
@@ -522,12 +524,10 @@
       "change5": "Chang'e-5",
       "change6": "Chang'e-6",
       "legend": {
-        "measured": "Sol mesuré",
-        "central": "Carte, valeur centrale",
-        "range": "Fourchette de la carte",
-        "independent": "Contrôle indépendant, hors de l’ajustement"
+        "measured": "Sol mesuré en laboratoire",
+        "map": "Ce que dit la carte"
       },
-      "table": "Voir les chiffres",
+      "table": "Voir les fourchettes et les chiffres",
       "col": {
         "site": "Site",
         "measured": "Mesuré (ppb)",
@@ -540,7 +540,15 @@
       "two": "{a} ({sa}) et {b} ({sb})",
       "plainLabel": "En clair :",
       "plain": "en excluant tour à tour chaque site de l’ajustement, la carte s’écarte d’environ {loo} ppb aux sites d’alunissage, et la fourchette les a tous contenus ({{cov.calN}}), même si neuf sites ne peuvent pas montrer à quelle fréquence une fourchette tient. À Chang'e-6, le seul nouveau site que nous pouvons évaluer, la carte indique environ {ratio} fois la valeur mesurée. Chang'e-5 n’est pas évalué tant que ses deux études divergent.",
-      "short": "Chaque site d’alunissage laissé de côté à tour de rôle, la carte s’en écarte d’environ {loo} ppb. La fourchette les a tous contenus ({{cov.calN}}), mais neuf sites ne peuvent pas montrer à quelle fréquence une fourchette tient."
+      "short": "À chaque fois, nous retirons un site d’alunissage, refaisons la carte sans lui et comparons avec le sol rapporté. En moyenne, la carte se trompe d’environ {loo} ppb.",
+      "phone": "En moyenne, la carte se trompe d’environ {loo} ppb sur un site qu’elle n’a pas vu.",
+      "unitShort": "Hélium 3, parties par milliard",
+      "noteAll": "Les dix sols sont tombés dans la fourchette de la carte.",
+      "noteSome": "{k} sols sur {n} sont tombés dans la fourchette de la carte.",
+      "noteFew": "Dix sites ne suffisent pas à prouver que ce sera toujours le cas.",
+      "noteChange": "Chang'e-6 n’a jamais servi à régler la carte. Chang'e-5 est laissé de côté : ses deux valeurs publiées se contredisent.",
+      "tip": "{name} : {m} ppb en laboratoire, {c} ppb sur la carte, fourchette de {low} à {high}",
+      "alt": "Paires de colonnes pour {n} sites d’alunissage, du sol le plus riche au plus pauvre : la valeur mesurée en laboratoire à côté de celle d’une carte faite sans ce site. {a} est le plus riche, {am} ppb mesurés et {ac} sur la carte. {b} montre le plus grand écart, {bm} ppb mesurés et {bc} sur la carte."
     },
     "next": {
       "method": {
@@ -564,18 +572,20 @@
   "footer": {
     "mission": "Un atlas ouvert de l’hélium 3 lunaire : où il pourrait se trouver, en quelle quantité, et ce qu’il faudrait pour l’obtenir.",
     "explore": "Explorer",
-    "sources": "Données et crédits",
     "license": "Données CC BY 4.0 · Modèle {{model}}",
-    "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO et travaux publiés.",
     "analytics": "Nous utilisons Google Analytics pour compter les visites et voir quelles pages sont consultées.",
-    "madeBy": "Réalisé par {name}"
+    "madeBy": "Réalisé par {name}",
+    "aboutCol": "À propos",
+    "who": "Qui fait Helunar",
+    "creditsLink": "Crédits",
+    "contact": "Contact",
+    "projects": "Autres projets",
+    "images": "Images dessinées à partir des données caméra et laser de la NASA LRO. Titane : JAXA Kaguya."
   },
   "units": {
     "ppb": "ppb",
     "wtPct": "% en masse",
     "m": "m",
-    "km": "km",
-    "kg": "kg",
     "t": "t",
     "celsius": "°C",
     "pct": "%"
@@ -740,13 +750,13 @@
       "body": "Helunar est un projet indépendant mené par une personne qui n’est pas scientifique. Il repose uniquement sur des données publiques et des travaux publiés, et reste ouvert aux corrections.",
       "repo": "Code et données sur GitHub"
     },
-    "whyTitle": "Pourquoi Helunar existe"
+    "whyTitle": "Pourquoi Helunar existe",
+    "creditsImages": "Les images de la Lune de ces pages sont des rendus que nous avons dessinés à partir des données de la sonde LRO de la NASA (la mosaïque de sa caméra et le relief mesuré par son laser). Ce ne sont pas des photographies. Le jaune est notre estimation d’hélium 3."
   },
   "pro": {
     "title": "Pour les professionnels",
     "lead": "Un classement selon des hypothèses explicites, et un scénario d’exploitation. Pas une estimation de ressources : personne n’a encore échantillonné ces lieux.",
     "score": "Score de prospection",
-    "scoreOf": "{n} sur 100",
     "blocked": "Critère éliminatoire",
     "preset": "Pondérations",
     "presets": {
@@ -788,7 +798,6 @@
       "heat": "Chaleur nécessaire par an",
       "power": "Puissance de chauffe en fonctionnement",
       "electric": "Électricité par an",
-      "value": "Valeur annuelle au prix actuel",
       "byproducts": "Également libéré par an",
       "for1kg": "Machines pour 1 kg par an",
       "eff": "Rendement global"
@@ -907,15 +916,11 @@
     "orbit": "Mesuré depuis l’orbite"
   },
   "range": {
-    "meaning": "Lors d’un test honnête, la fourchette a contenu les {{cov.calN}} sites d’alunissage mesurés, mais neuf sites ne peuvent pas montrer à quelle fréquence une fourchette tient : lisez-la comme un intervalle probable, pas comme une certitude.",
-    "lowV": "{v} bas",
-    "highV": "{v} haut"
+    "meaning": "Lors d’un test honnête, la fourchette a contenu les {{cov.calN}} sites d’alunissage mesurés, mais neuf sites ne peuvent pas montrer à quelle fréquence une fourchette tient : lisez-la comme un intervalle probable, pas comme une certitude."
   },
   "nextStep": "Étape suivante",
   "story": {
     "chapterOf": "Chapitre {n} sur {total}",
-    "minRead": "{n} min de lecture",
-    "minLeft": "Encore {n} min",
     "rangeTitle": "Notre fourchette, et ce que d’autres ont publié",
     "legend": {
       "central": "Centrale",
@@ -933,12 +938,8 @@
       "whole": "Voir dans l’atlas"
     },
     "prevChapter": "Chapitre précédent",
-    "end": {
-      "step": "Étape {n}",
-      "marketTitle": "Suivre le marché"
-    },
     "index": {
-      "title": "L’hélium 3 sur la Lune, en {min} minutes.",
+      "title": "L’hélium 3 sur la Lune, en {min} minutes",
       "lead": "Une idée par chapitre, avec le chiffre qui la soutient et notre degré de certitude.",
       "on": "Vous en êtes au chapitre {n}.",
       "continue": "Reprendre au chapitre {n}",
@@ -954,7 +955,10 @@
       "more": "Lire tout le chapitre"
     },
     "next": "Suivant : {title}",
-    "nOf": "{n} sur {total}"
+    "photo": {
+      "alt": "La mer de la Tranquillité vue depuis l’orbite, avec notre estimation d’hélium 3 en jaune sur la plaine sombre",
+      "credit": "Mer de la Tranquillité vue de {km} km d’altitude"
+    }
   },
   "method": {
     "model": "Modèle {model}",
@@ -973,9 +977,6 @@
       "errorBody": "écart typique sur un site d’alunissage laissé hors de l’ajustement ({{e.ce6}} ppb à Chang'e-6, le seul nouveau site). Aucune affirmation au-delà de {lat}° de latitude",
       "clue1": "1 indice"
     },
-    "chart": {
-      "fit": "Erreur en excluant un site {loo} ppb"
-    },
     "toTechnical": "Lire la description technique",
     "sectionNav": "Section précédente et suivante",
     "prev": "Section précédente",
@@ -993,7 +994,6 @@
   "screen": {
     "kicker": "Trier les sites",
     "open": "Trier les sites",
-    "why": "Trouvez les lieux qui respectent vos limites",
     "title": "Lieux qui respectent vos limites",
     "slope": "Sol à au plus",
     "slopeValue": "{deg}°",
@@ -1130,6 +1130,7 @@
     "pointNote": "Le test utilise la carte sur les stations où le sol a été prélevé (au point d’atterrissage pour Luna et Chang'e), comme pour chaque site du tableau, et non la moyenne de zone affichée dans le premier encadré.",
     "data": "Données de ce lieu",
     "scientists": "Pour les scientifiques",
-    "mapCaption": "Estimation de l’hélium 3 autour de {name}"
+    "mapCaption": "Estimation de l’hélium 3 autour de {name}",
+    "mapCaptionNone": "Photo prise depuis l’orbite autour de {name}"
   }
 }

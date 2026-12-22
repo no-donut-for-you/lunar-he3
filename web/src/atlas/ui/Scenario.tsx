@@ -23,13 +23,13 @@ export function Scenario({ t, f, ppb, pLow, pHigh }: Props) {
   return (
     <div class="scenario">
       <h3>{t('pro.scenario')}</h3>
-      <div class="kicker sub">{t('pro.machine')}</div>
+      <div class="sub-h">{t('pro.machine')}</div>
       <div class="fields">
         {num('ratePerHour', t('pro.in.rate'), 10, 5000, 10, 't/h')}
         {num('units', t('pro.in.units'), 1, 1000, 1, '×')}
         {num('hoursPerYear', t('pro.in.hours'), 500, 8760, 100, 'h')}
       </div>
-      <div class="kicker sub">{t('pro.process')}</div>
+      <div class="sub-h">{t('pro.process')}</div>
       <div class="fields">
         {num('ppb', t('pro.in.ppb'), 0.5, 60, 0.5, 'ppb')}
         {num('depthM', t('pro.in.depth'), 0.5, 10, 0.5, 'm')}
@@ -40,7 +40,7 @@ export function Scenario({ t, f, ppb, pLow, pHigh }: Props) {
         <div class="label">{t('pro.out.he3')}</div>
         <div class="value num">{f.mass(r.he3Kg)}</div>
         {lo != null && hi != null && <div class="range num">{t('inspect.range', { low: f.mass(lo), high: f.mass(hi) })}</div>}
-        <div class="range muted num">{t('pro.out.liters', { n: f.big(r.he3L) })}</div>
+        <div class="range num">{t('pro.out.liters', { n: f.big(r.he3L) })}</div>
       </div>
       <dl class="facts">
         {row(t('pro.out.eff'), `${f.int(r.efficiency * 100)}%`)}
@@ -53,7 +53,7 @@ export function Scenario({ t, f, ppb, pLow, pHigh }: Props) {
       </dl>
       <h3>{t('pro.out.byproducts')}</h3>
       <dl class="facts">{Object.entries(r.byproductsKg).map(([k, v]) => row(t(`pro.gas.${k}`), f.mass(v)))}</dl>
-      <p class="note muted">{t('pro.scenarioNote')}</p>
+      <p class="note">{t('pro.scenarioNote')}</p>
       <details class="how"><summary>{t('pro.how')}</summary><p class="note">{t('pro.howBody')}</p></details>
     </div>
   );

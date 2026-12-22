@@ -5,7 +5,7 @@ import type { Point } from './types';
 const FINE = '(hover: hover) and (pointer: fine)';
 const EVERY_MS = 60;
 
-/** Throttled point under a mouse pointer (never on touch); its values are read when drawn, so they follow the grids as they load. */
+/** Throttled point under a mouse pointer (never on touch), placed on the map (the parent of the globe's viewport); its values are read when drawn, so they follow the grids as they load. */
 export function useHover(pointAt: (x: number, y: number) => Point | null, onFirst: () => void) {
   const [hover, setHover] = useState<Hover | null>(null);
   const last = useRef(0);
@@ -20,12 +20,12 @@ export function useHover(pointAt: (x: number, y: number) => Point | null, onFirs
     if (now - last.current < EVERY_MS) return;
     last.current = now;
     if (!first.current) { first.current = true; onFirst(); }
-    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    const { clientX, clientY } = e;
+    const el = e.currentTarget as HTMLElement, map = el.parentElement ?? el, r = el.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
     cancelAnimationFrame(frame.current);
     frame.current = requestAnimationFrame(() => {
-      const p = pointAt(clientX, clientY);
-      setHover(p ? { x: clientX - r.left, y: clientY - r.top, w: r.width, h: r.height, p } : null);
+      const p = pointAt(x, y);
+      setHover(p ? { x: x + el.offsetLeft, y: y + el.offsetTop, w: map.clientWidth, h: map.clientHeight, p } : null);
     });
   };
   return { hover, onMove, onLeave: () => { cancelAnimationFrame(frame.current); setHover(null); } };

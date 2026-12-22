@@ -5,6 +5,7 @@ import { placeValues } from '@/atlas/build/placeStats';
 import type { Site } from '@/atlas/types';
 import { manifest } from '@/story/legends';
 import { formatTonnes } from '@/story/data';
+import { mapStrings } from './typo';
 
 /**
  * Build-time only. Every model number the copy quotes, read from the grids manifest (pipeline/build.py), so the story,
@@ -203,12 +204,7 @@ export function fillModel(s: string, code: string): string {
 }
 
 /** The same, through every string of a parsed doc or dictionary. */
-export function fillDeep<T>(x: T, code: string): T {
-  if (typeof x === 'string') return fillModel(x, code) as T;
-  if (Array.isArray(x)) return x.map((y) => fillDeep(y, code)) as T;
-  if (x && typeof x === 'object' && !(x instanceof Date)) return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, fillDeep(y, code)])) as T;
-  return x;
-}
+export const fillDeep = <T>(x: T, code: string): T => mapStrings(x, (s) => fillModel(s, code));
 
 /** Tokens left unresolved in a text (for tests). */
 export const unresolved = (s: string) => [...s.matchAll(TOKEN)].map((m) => m[1]);

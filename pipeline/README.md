@@ -31,6 +31,7 @@ Requires GDAL 3.8+ CLI (`gdalwarp`, `gdaldem`, `gdal2tiles.py`) with WebP. Finis
 | `sources.py` | source URLs, credit, licence, resolution |
 | `catalog.py` | published layers: units, legend range, Int16 scale/offset, max tile level |
 | `ramps.py` | colour-blind-safe ramps, gdaldem tables, legend specs |
+| `recolour_he3.py` | new colours for the published helium-3 map: tiles, images and legend; the values are never written |
 | `gdalutil.py` | shared GDAL helpers: degree labelling, global warp, strip processing, COG, colour, tiles |
 | `layers/wac.py`, `lola.py`, `tio2.py`, `mi.py`, `diviner.py`, `illum.py`, `he3.py` | one module per source |
 | `layers/rocks.py`, `fine_slope.py`, `regolith.py` | operational screening layers (research/operational-layers.md) |

@@ -1,0 +1,28 @@
+---
+import Scene from '@/components/ui/Scene.astro';
+import horizon from '@/assets/scenes/horizonte-he3.webp';
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+/** Last call of the home: one line and the atlas button over the coloured horizon, which ends in the footer. */
+interface Props { t: T; locale: Locale }
+const { t, locale } = Astro.props;
+---
+<section class="final" aria-labelledby="final-title">
+  <Scene src={horizon} widths={[640, 960, 1280, 1600, 1920]} sizes="(max-width: 1023px) 200vw, 112vw" />
+  <div class="wrap">
+    <h2 id="final-title">{t('home.final.title')}</h2>
+    <p class="lead">{t('home.final.body')}</p>
+    <a class="btn btn-primary btn-arrow" href={href(locale, 'atlas')}>{t('home.openAtlas')}</a>
+  </div>
+</section>
+<style>
+  .final { position: relative; isolation: isolate; border-top: 1px solid var(--line); min-height: 34rem; padding-top: 4rem; overflow: hidden; text-align: center; }
+  .final :global(.scene) { z-index: -2; opacity: 0.88; }
+  .final::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 84%, var(--bg) 100%); }
+  h2 { margin-bottom: 1rem; }
+  .lead { margin: 0 auto 1.65rem; max-width: 40ch; color: #C4C4C4; }
+  @media (min-width: 640px) { .final { min-height: 41.1rem; padding-top: 4.65rem; } .lead { max-width: none; } }
+  /* Very wide screens: keep the horizon under the button. */
+  @media (min-width: 1800px) { .final { min-height: max(41.1rem, 42vw); } }
+</style>

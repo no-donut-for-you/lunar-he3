@@ -1,0 +1,42 @@
+---
+import SectionTop from '@/components/ui/SectionTop.astro';
+import Stat from '@/components/ui/Stat.astro';
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { fillModel } from '@/lib/modelNumbers';
+import { fitSites, formatTonnes, inventory } from '@/story/data';
+/** Four numbers, each with where it comes from: the inventory, the richest plains, the soil for one gram, the sites behind the map. */
+interface Props { t: T; locale: Locale }
+const { t, locale } = Astro.props;
+const num = new Intl.NumberFormat(locale.code);
+const inv = inventory();
+const tonnes = inv?.tonnesTop3m;
+const unit = t('units.t');
+// The two richest plains (Mare Tranquillitatis, western Oceanus Procellarum): their medians bound the span.
+const plains = Object.values(inv?.medianPpb ?? {}).sort((a, b) => b - a).slice(0, 2);
+const items = [
+  tonnes && {
+    kind: 'modelled' as const, value: `${formatTonnes(tonnes.central, locale.code)} ${unit}`,
+    label: t('home.numbers.tonnes', { low: formatTonnes(tonnes.low, locale.code), high: formatTonnes(tonnes.high, locale.code) }),
+  },
+  plains.length === 2 && {
+    kind: 'modelled' as const, value: t('home.three.ppbValue', { low: num.format(Math.round(plains[1])), high: num.format(Math.round(plains[0])) }),
+    label: t('home.numbers.ppb'),
+  },
+  { kind: 'modelled' as const, value: `${fillModel('{{dig.tranq}}', locale.code)} ${unit}`, label: t('home.numbers.gram') },
+  { kind: 'measured' as const, value: t('home.numbers.sitesValue', { n: fitSites() }), label: t('home.numbers.sites') },
+].filter((x) => !!x);
+---
+<section class="band" aria-labelledby="hn-title">
+  <div class="wrap">
+    <SectionTop id="hn-title" kicker={t('home.numbers.kicker')} title={t('home.numbers.title')} lead={t('home.numbers.lead')} />
+    <ul class="hn">
+      {items.map((x) => <li><Stat t={t} {...x} /></li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  .hn { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.25rem 3rem; }
+  @media (min-width: 640px) { .hn { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .hn { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

@@ -1,9 +1,11 @@
 ---
 import Base from '@/layouts/Base.astro';
+import Scene from '@/components/ui/Scene.astro';
 import StoryGlobe from '@/story/StoryGlobe';
-import ChapterBar from '@/story/ChapterBar.astro';
 import Chapter from '@/story/Chapter.astro';
-import { globeFor, minutes } from '@/story/page';
+import WholeChapter from '@/story/WholeChapter.astro';
+import spots from '@/assets/scenes/capitulo-he3.webp';
+import { globeFor } from '@/story/page';
 import { loadStory } from '@/story/load';
 import { DEFAULT_LOCALE, LOCALES, localeByPath } from '@/i18n/config';
 import { getDoc } from '@/i18n/docs';
@@ -13,39 +15,49 @@ export async function getStaticPaths() {
   const total = (await getDoc(DEFAULT_LOCALE, 'story'))?.data.chapters?.length ?? 0;
   return LOCALES.flatMap((l) => Array.from({ length: total }, (_, i) => ({ params: { locale: l.path, n: String(i + 1) } })));
 }
+/** Chapters with their own picture; the others show the globe on the chapter's view. */
+const PHOTO: Record<string, { src: typeof spots; km: number }> = { 'best-spots': { src: spots, km: 420 } };
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
 const { chapters, sources } = await loadStory(locale, t);
 const n = Number(Astro.params.n);
 const c = chapters[n - 1];
+const photo = PHOTO[c.id];
 const globe = globeFor(c.view, t, locale);
-const minLeft = minutes(chapters.slice(n - 1).reduce((s, x) => s + x.secs, 0));
 ---
-<Base locale={locale} title={c.claim} description={c.lead} context={t('story.nOf', { n, total: chapters.length })}>
-  <ChapterBar t={t} n={n} total={chapters.length} minLeft={minLeft} />
-  <div class="chp" data-chapter={n} data-total={chapters.length}>
-    <Chapter t={t} locale={locale} c={c} prev={chapters[n - 2]} next={chapters[n]} sources={sources} />
-    <aside class="chp-globe">
-      <StoryGlobe client:media="(min-width: 861px)" view={globe.view} images={globe.images} label={t('meta.tagline')} legend={globe.legend} align="start" />
-      <a class="btn btn-arrow chp-map" href={c.map.href}>{c.map.text}</a>
-    </aside>
-  </div>
+<Base locale={locale} title={c.claim} description={c.lead}>
+  <section class="top" data-chapter={n} data-total={chapters.length}>
+    <div class="wrap">
+      <div class="text"><Chapter t={t} locale={locale} c={c} total={chapters.length} next={chapters[n]} /></div>
+    </div>
+    {photo
+      ? <div class="photo"><Scene src={photo.src} alt={t('story.photo.alt')} priority widths={[640, 960, 1440, 1920]} sizes="(max-width: 1023px) 160vw, 75vw" /></div>
+      : <div class="globe"><StoryGlobe client:media="(min-width: 1024px)" view={globe.view} images={globe.images} label={t('meta.tagline')} legend={globe.legend} align="start" /></div>}
+    {photo && <p class="wrap credit">{t('story.photo.credit', { km: photo.km })}</p>}
+  </section>
+  <WholeChapter t={t} locale={locale} c={c} prev={chapters[n - 2]} next={chapters[n]} sources={sources} />
 </Base>
 <script>
   import { openChapter } from '@/story/progress';
   const el = document.querySelector<HTMLElement>('[data-chapter]');
-  if (el) openChapter(Number(el.dataset.chapter), Number(el.dataset.total));
+  if (el) openChapter(Number(el.dataset.chapter));
 </script>
 <style>
-  .chp { max-width: 1440px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) clamp(16px, 6.6vw, 96px) var(--s-8); display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
-  .chp-globe { position: sticky; top: calc(var(--header-h) + var(--s-6)); display: grid; }
-  .chp-globe :global(.sg-stage) { width: min(100%, 560px, calc(100dvh - var(--header-h) - 220px)); }
-  .chp-map { justify-self: end; margin-top: calc(-1 * var(--s-6)); }
-  @media (min-width: 1800px) { .chp { max-width: 2000px; padding-inline: 80px; grid-template-columns: minmax(0, 720px) minmax(0, 1fr); } .chp-globe :global(.sg-stage) { width: min(100%, 900px, calc(100dvh - var(--header-h) - 220px)); } }
-  @media (max-width: 860px) {
-    .chp { grid-template-columns: minmax(0, 1fr); padding-top: var(--s-5); gap: var(--s-5); }
-    .chp-globe { position: static; }
-    .chp-globe :global(.sg) { display: none; }
-    .chp-map { justify-self: start; margin-top: 0; }
+  .top { position: relative; isolation: isolate; padding-block: 1.5rem 3rem; }
+  .text { max-width: 35.55rem; }
+  .globe { display: none; }
+  /* Phones and tablets: the picture under the text, its top fading in. */
+  .photo { position: relative; height: 72vw; max-height: 30rem; margin: 2rem 0 -3rem; }
+  .photo :global(.scene) { object-position: 60% 30%; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--bg) 0%, transparent 30%); }
+  .credit { position: absolute; inset-inline: 0; bottom: 1rem; margin-block: 0; text-align: end; font-size: var(--fs-small); color: var(--text); text-shadow: 0 1px 6px #000; }
+  @media (min-width: 1024px) {
+    .top { min-height: calc(100svh - var(--header-h)); padding-block: 1.78rem 4rem; }
+    .photo { position: absolute; inset: calc(-1 * var(--header-h)) 0 0 30%; z-index: -1; height: auto; max-height: none; margin: 0; }
+    .photo :global(.scene) { object-position: 50% 50%; }
+    .photo::after { background: linear-gradient(90deg, var(--bg) 0%, rgba(10, 10, 10, 0.75) 22%, transparent 58%); }
+    /* The globe keeps to the right half of the grid, centred on the screen. */
+    .globe { position: absolute; z-index: -1; display: grid; align-items: center; justify-items: end; top: 0; bottom: 0; inset-inline-end: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); width: min(46vw, 44rem); }
+    .globe :global(.sg-stage) { width: min(100%, calc(100svh - var(--header-h) - 11rem)); margin-inline-start: auto; }
   }
 </style>

@@ -1,32 +1,30 @@
 ---
 import Base from '@/layouts/Base.astro';
 import NextStep from '@/components/ui/NextStep.astro';
-import MarketHead from './MarketHead.astro';
+import PhotoHead from '@/components/ui/PhotoHead.astro';
+import plateau from '@/assets/scenes/aristarchus.webp';
 import Sources from './Sources.astro';
+import { localDate } from '@/components/learn/cite';
 import { href } from '@/i18n/paths';
 import type { Locale } from '@/i18n/config';
 import type { MarketCtx } from './ctx';
-/** Shell of every market page: head, the page's blocks, its sources closed at the end, then the "Next" band. */
-interface Props { locale: Locale; c: MarketCtx; title: string; lead: string; crumb?: string; sources: string[]; next: { title: string; body: string; href: string; cta: string } }
-const { locale, c, title, lead, crumb, sources, next } = Astro.props;
-const { t, m, date, urls } = c;
-const trail = crumb ? { href: href(locale, 'market'), label: t('nav.market'), current: crumb, aria: t('learn.trail') } : undefined;
+/** Shell of every market page: the photo head, the page's bands, its sources closed at the end and, on sub pages, the next step. */
+interface Props { locale: Locale; c: MarketCtx; title: string; lead: string; sources: string[]; next?: { title: string; body: string; href: string; cta: string } }
+const { locale, c, title, lead, sources, next } = Astro.props;
+const { t, m, urls } = c;
+const updated = t('market.updated', { date: localDate(m.updated, locale) });
+const head = next
+  ? { kicker: t('nav.market'), href: href(locale, 'market'), trail: t('learn.trail'), note: updated, low: true }
+  : { kicker: updated };
 ---
 <Base locale={locale} title={title} description={lead}>
   <link slot="head" rel="alternate" type="application/atom+xml" title={t('market.feed.title')} href={urls.feed} />
-  <div class="wrap market">
-    <MarketHead updated={t('market.updated', { date: date(m.updated) })} updatedIso={m.updated} title={title} lead={lead} trail={trail} />
-    <slot />
-    <Sources c={c} ids={sources} />
-    <NextStep kicker={t('nextStep')} title={next.title} body={next.body} href={next.href} cta={next.cta} />
-  </div>
+  <PhotoHead src={plateau} position="50% 60%" title={title} lead={lead} {...head} />
+  <slot />
+  <div class="wrap refs"><slot name="refs" /><Sources c={c} ids={sources} /></div>
+  {next && <NextStep kicker={t('nextStep')} title={next.title} body={next.body} href={next.href} cta={next.cta} />}
 </Base>
 <style>
-  .wrap.market { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
-  @media (min-width: 1800px) { .wrap.market { max-width: 2000px; padding-inline: 80px; } }
-  .market > :global(* + *) { margin-top: var(--s-8); }
-  .market > :global(.m-head), .market > :global(.m-head + *) { margin-top: 0; }
-  .market > :global(.srcs) { margin-top: var(--s-9); }
-  .market > :global(.next-step) { margin-top: 0; border-top: 0; }
-  @media (max-width: 700px) { .market > :global(* + *) { margin-top: var(--s-7); } }
+  .refs { padding-bottom: var(--band); }
+  .refs > :global(.acc:first-child) { border-top: 1px solid var(--line); }
 </style>

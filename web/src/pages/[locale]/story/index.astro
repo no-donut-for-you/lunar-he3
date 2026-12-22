@@ -1,7 +1,8 @@
 ---
 import Base from '@/layouts/Base.astro';
 import NextStep from '@/components/ui/NextStep.astro';
-import ChapterList from '@/story/ChapterList.astro';
+import NumberedRows from '@/components/ui/NumberedRows.astro';
+import PageHead from '@/components/ui/PageHead.astro';
 import { chapterHref, minutes } from '@/story/page';
 import { loadStory } from '@/story/load';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
@@ -14,22 +15,21 @@ const t = translator(locale);
 const { chapters } = await loadStory(locale, t);
 const totalMin = minutes(chapters.reduce((s, c) => s + c.secs, 0));
 const first = chapterHref(locale, 1);
+const rows = chapters.map((c) => ({ href: chapterHref(locale, c.n), title: c.title, body: c.claim, meta: t('story.minShort', { n: minutes(c.secs) }) }));
 ---
 <Base locale={locale} title={t('nav.home')} description={t('nav.desc.story')}>
-  <div class="wrap wide sx">
-    <header class="sx-head" data-story-index data-total={chapters.length}>
-      <p class="sx-kicker">{t('home.storyKicker')}</p>
-      <h1 class="display sx-title">{t('story.index.title', { min: totalMin })}</h1>
-      <p class="sx-lead">{t('story.index.lead')}<br /><span data-on data-tpl={t('story.index.on', { n: '{n}' })}></span></p>
-      <div class="sx-cta">
+  <div class="wrap si">
+    <PageHead kicker={t('home.storyKicker')} title={t('story.index.title', { min: totalMin })}>
+      <p class="lead">{t('story.index.lead')} <span data-on data-tpl={t('story.index.on', { n: '{n}' })}></span></p>
+      <div class="cta">
         <a class="btn btn-primary btn-arrow" href={first} data-start>{t('home.start')}</a>
-        <a class="btn btn-accent btn-arrow" href={first} data-continue data-tpl={t('story.index.continue', { n: '{n}' })} data-href={`${href(locale, 'story')}{n}/`} hidden></a>
+        <a class="btn btn-primary btn-arrow" href={first} data-continue data-tpl={t('story.index.continue', { n: '{n}' })} data-href={`${href(locale, 'story')}{n}/`} hidden></a>
         <a class="btn" href={first} data-over hidden>{t('story.index.startOver')}</a>
       </div>
-    </header>
-    <ChapterList t={t} locale={locale} chapters={chapters} />
-    <NextStep kicker={t('story.index.nextKicker')} title={t('home.openAtlas')} body={t('home.next.body')} href={href(locale, 'atlas')} cta={t('home.openAtlas')} />
+    </PageHead>
+    <NumberedRows rows={rows} states={{ read: t('story.state.read'), current: t('story.state.continue') }} />
   </div>
+  <NextStep kicker={t('story.index.nextKicker')} title={t('home.openAtlas')} body={t('home.next.body')} href={href(locale, 'atlas')} cta={t('home.openAtlas')} />
 </Base>
 <script is:inline>
   // Old links to /story/#chapter-N land on the chapter's own page.
@@ -52,12 +52,8 @@ const first = chapterHref(locale, 1);
   }
 </script>
 <style>
-  .wrap.sx { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
-  .sx-head { padding-block: clamp(48px, 5.5vw, 80px) var(--s-7); }
-  .sx-kicker { font-size: var(--fs-small); color: var(--text-2); margin: 0 0 var(--s-3); }
-  .sx-title { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem); margin: 0 0 var(--s-5); }
-  .sx-lead { color: var(--text-2); font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); max-width: 60ch; margin: 0; }
-  .sx-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-6); }
-  .sx-cta [hidden] { display: none; }
-  @media (min-width: 1800px) { .wrap.sx { max-width: 2000px; padding-inline: 80px; } }
+  .si { padding-bottom: var(--band); }
+  .si .lead { max-width: 34.5em; margin: 0; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 2rem; }
+  .cta [hidden] { display: none; }
 </style>

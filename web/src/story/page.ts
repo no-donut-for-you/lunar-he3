@@ -15,9 +15,6 @@ export interface StoryChapter {
 
 const LAYER: Record<string, string> = { 'he3-concentration': 'he3', 'he3-inventory': 'he3', maturity: 'tio2', uncertainty: 'illumination' };
 
-/** The chapter whose view the home hero shows (the coloured helium-3 globe of "Where the best spots are"). */
-export const HERO_CHAPTER = 'best-spots';
-
 /** A globe on one view: the view (layer resolved to an existing image), the textures it needs and its legend. */
 export function globeFor(v: StoryView | undefined, t: T, locale: Locale) {
   const k = LAYER[v?.layer ?? ''] ?? v?.layer ?? 'basemap';
@@ -52,9 +49,3 @@ export function storyChapters(chapters: ChapterIn[], t: T, locale: Locale): Stor
 export const chapterHref = (locale: Locale, n: number) => href(locale, `story/${n}`);
 export const minutes = (secs: number) => Math.max(1, Math.round(secs / 60));
 export const pad2 = (n: number) => String(n).padStart(2, '0');
-
-/** Split a title around its emphasis phrase, so the phrase can sit in <em>. */
-export function splitEm(title: string, em: string): [string, string, string] {
-  const at = em ? title.indexOf(em) : -1;
-  return at < 0 ? [title, '', ''] : [title.slice(0, at), em, title.slice(at + em.length)];
-}

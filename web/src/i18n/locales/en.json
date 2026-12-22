@@ -17,22 +17,20 @@
       "story": "Understand helium-3 in 9 chapters",
       "atlas": "Explore the map, tap any place",
       "market": "Price, deals and dates to watch",
-      "learn": "How sure we are, data and method"
+      "learn": "How sure we are, data and method",
+      "data": "Free downloads, checksums and how to cite"
     },
-    "done": "(done)",
-    "modelHint": "Model version and release date. Open the data and downloads.",
     "menu": "Menu",
     "close": "Close menu",
     "links": {
       "faq": "Questions",
-      "data": "Data and downloads",
       "about": "About and credits"
     },
-    "data": "Data {version}"
+    "dataShort": "Data"
   },
   "home": {
     "kicker": "The helium-3 atlas of the Moon",
-    "title": "Buyers have already signed for a gas nobody has collected.",
+    "title": "Buyers have signed for a gas nobody has collected",
     "start": "Start the story",
     "legend": {
       "he3": "Helium-3, ppb",
@@ -46,31 +44,69 @@
     "ogTitle": "Where the Moon keeps its helium-3",
     "sources": "Sources",
     "inMethod": "Also in the method sources",
-    "titleEm": "nobody has collected",
     "three": {
-      "title": "In three numbers",
-      "he3Value": "About {n} t",
-      "he3Label": "helium-3 in the top 3 m of the Moon, below 70° latitude",
-      "he3Range": "Range {low} to {high} t",
-      "ppbValue": "{low} to {high} ppb",
-      "ppbLabel": "on the richest dark plains, median of our estimate",
-      "ppbRange": "Off by about {n} ppb at landing sites left out of the fit, {{e.ce6}} ppb at Chang'e-6",
-      "priceLabel": "per liter of gas on Earth today, industry reports",
-      "priceNote": "No official price is published"
+      "ppbValue": "{low} to {high} ppb"
     },
     "openAtlas": "Open the atlas",
     "leadShort": "Helium-3 cools quantum computers and might one day fuel fusion. On the Moon it sits in the dust, spread thin. Helunar maps where, and how sure we are.",
-    "readStory": "Read the story · {min} min",
+    "readStory": "Read the story, {min} min",
     "storyKicker": "The story",
-    "storyTitle": "{n} short chapters, one idea each",
+    "storyTitle": "Nine short chapters, one idea each",
     "next": {
-      "kicker": "Start here",
       "body": "Tap anywhere on the Moon to see the estimate and its range."
+    },
+    "heroNote": "Free and open · {n} languages · Every number with its source",
+    "heroCredit": "Copernicus crater, drawn from NASA LRO data",
+    "atlas": {
+      "kicker": "The atlas",
+      "title": "The same plain, seen two ways",
+      "body": "To the camera, the Sea of Tranquility is just a dark plain. Its soil is rich in titanium, the clue we use to find helium. Tap any place to see the estimate, its range and what was measured nearby.",
+      "short": "Tap any place to see the estimate, its range and what was measured nearby.",
+      "check1": "Low, central and high estimate at every point",
+      "check2": "Tested against real soil from {n} landing sites",
+      "check3": "Slope, sunlight and rocks, for landing and digging",
+      "camera": "What the camera sees",
+      "estimate": "What we estimate",
+      "cameraShort": "The camera",
+      "estimateShort": "Our estimate",
+      "altCamera": "The Sea of Tranquility as the camera sees it: a dark gray plain",
+      "altEstimate": "The same plain with our helium-3 estimate on top: most of it turns yellow",
+      "caption": "Sea of Tranquility, {km} km up. Photo and heights: NASA LRO.",
+      "scale": "0 to {n}+ ppb"
+    },
+    "numbers": {
+      "kicker": "The numbers",
+      "title": "A lot of gas, spread very thin",
+      "lead": "Every number says where it comes from: a lab measured it, our map estimated it, or a company claimed it.",
+      "tonnes": "helium-3 in the top 3 m of the Moon, below 70° latitude. Range {low} to {high} t",
+      "ppb": "on the richest dark plains, the median of our estimate",
+      "gram": "of soil to dig for a single gram",
+      "sitesValue": "{n} sites",
+      "sites": "with measured soil that the map is tuned to, all on the near side"
+    },
+    "storyTitleShort": "Nine short chapters",
+    "storyStart": "Start with chapter 1",
+    "storyAll": "All {n} chapters",
+    "market": {
+      "kicker": "The market",
+      "title": "{price} for one liter of gas",
+      "body": "That is what industry reports say it costs on Earth today. No official price is published. One buyer has signed for up to {n} liters a year from the Moon, starting in {year}.",
+      "today": "{dates} dates tracked, {deals} deals signed",
+      "cta": "See prices, deals and dates"
+    },
+    "faq": {
+      "kicker": "FAQ",
+      "title": "Questions",
+      "lead": "Fifteen questions people ask most, each with one short answer.",
+      "all": "See all questions"
+    },
+    "final": {
+      "title": "Pick a place on the Moon",
+      "body": "See how much helium-3 we estimate there, and how sure we are."
     }
   },
   "atlas": {
     "title": "Atlas",
-    "layers": "Map",
     "tapHint": "Tap anywhere on the Moon",
     "search": "Find a place",
     "missions": "Missions",
@@ -87,7 +123,7 @@
       "workable10": "Flat ground, 10° or less",
       "workable5": "Flat ground, 5° or less",
       "slope_median": "Median slope",
-      "rocks": "Rock cover",
+      "rocks": "Rocks",
       "regolith": "Soil depth"
     },
     "layerHint": {
@@ -114,22 +150,7 @@
     "heading": "Helium-3 atlas of the Moon",
     "metaDescription": "Explore an open map of helium-3 on the Moon: estimated concentration, titanium, slope, sunlight and landing sites, with the source of every number.",
     "noscript": "The interactive globe needs JavaScript. The maps can also be downloaded from the Data page.",
-    "whatToSee": "What to see",
-    "layerWhy": {
-      "he3": "Our estimate, in parts per billion",
-      "tio2": "The main clue: ilmenite holds helium best",
-      "omat": "Older soil collected more solar wind",
-      "elevation": "Height from the LOLA laser",
-      "slope": "Flat ground is easier to dig",
-      "illumination": "Power for machines, poles only",
-      "basemap": "LRO camera mosaic",
-      "workable10": "Where a digger could work",
-      "workable5": "Where a lander could set down",
-      "slope_median": "Typical steepness in each cell",
-      "rocks": "Boulders stop diggers and tip landers",
-      "regolith": "Modeled from 67 points: context only"
-    },
-    "missionsWhy": "Landing sites, with the year",
+    "whatToSee": "Show on the Moon",
     "views": "Side of the Moon",
     "view": {
       "near": "Near side",
@@ -139,9 +160,7 @@
     },
     "searchPh": "Search a place, a mission or coordinates",
     "goTo": "Go to these coordinates",
-    "hover": "Under your cursor",
     "hoverPolar": "No estimate above 70° latitude",
-    "clickReport": "click for the report",
     "medianSoil": "{v} map median, Moon below 70°",
     "poleNote": "Above {lat}° latitude: no estimate.",
     "nogl": {
@@ -149,14 +168,10 @@
       "body": "WebGL is turned off. You still get a still map, every place report and the data.",
       "how": "How to turn it on",
       "alt": "Still map of the Moon's near side with our helium-3 estimate over the photo mosaic",
-      "caption": "Still image · near side",
-      "kicker": "Places, richest first",
-      "listTitle": "Open any place for its full report",
       "download": "Download the grids",
       "downloadSize": "Download the grids ({size})"
     },
     "lowBand": "Below {v} ppb: plain grey, a touch darker than the Moon. Very low, not missing.",
-    "hoverLow": "Below {v} ppb: very low, not missing.",
     "layerNote": {
       "workable10": "Measured from orbit over a 474 m baseline, which hides boulders and small craters: real ground is rougher. A screening aid, not a landing-site check.",
       "workable5": "Measured from orbit over a 474 m baseline, which hides boulders and small craters: real ground is rougher. A screening aid, not a landing-site check.",
@@ -164,23 +179,24 @@
       "rocks": "Measured from orbit by the Diviner instrument. Rocks smaller than about 1 m are not counted. No data above 80° latitude.",
       "regolith": "Modeled: Rajšić et al. (2026) spread 67 point estimates (radar, seismic, craters) over the whole Moon. At least 2.5 m everywhere, so it cannot tell places apart and has no weight in the prospect score."
     },
-    "groundHeading": "Ground for landing and digging",
     "fineNote": "Finer detail (about {m} m) on the near side when you zoom in; same model, same uncertainty.",
     "first": {
-      "lead": "to see how much helium-3 we estimate there, and how sure we are. Or start with the richest places:"
+      "lead": "See how much helium-3 we estimate there, and how sure we are. Or start with the richest places:"
     },
     "span": "{min} to {max} {unit}",
     "p": {
-      "tickIn": "White tick: {name} soil, {v} ppb measured here.",
-      "tickNear": "White tick: {name} soil, {v} ppb measured {km} km away.",
       "top": "Among the richest {p}% of the Moon.",
       "richer": "Richer than {p}% of the Moon.",
       "compare": "Compare",
       "nextLead": "Next richest:",
       "next": "{name}, {v} ppb",
-      "back": "Back to the summary"
+      "back": "Back to the summary",
+      "range": "Range {low} to {high}",
+      "line": "White line: {name} soil, {v}",
+      "lineShort": "{name} soil: {v}"
     },
-    "loadingDetail": "Loading finer detail"
+    "loadingDetail": "Loading finer detail",
+    "more": "More"
   },
   "inspect": {
     "here": "Selected point",
@@ -193,7 +209,6 @@
     "highlands": "Bright highlands",
     "noData": "No data here",
     "range": "{low} to {high}",
-    "polarNote": "Near the poles our model has no sample to check against. Some scientists think the cold keeps more helium-3 here; nobody has measured it.",
     "landingSite": "Landing site",
     "dayNight": "Day / night",
     "dayNightValue": "{day} / {night}",
@@ -242,19 +257,6 @@
     "copyLink": "Copy link",
     "more": "Full report",
     "amounts": "Amounts over an area",
-    "mini": {
-      "km2": "per km², top 3 m",
-      "gram": "soil for 1 gram",
-      "slope": {
-        "flat": "slope, flat",
-        "gentle": "slope, gentle",
-        "steep": "slope, steep"
-      },
-      "near": "Near",
-      "far": "Far",
-      "nearSub": "faces Earth",
-      "farSub": "never faces Earth"
-    },
     "tl": {
       "title": "This place over time",
       "landed": "{name} lands here",
@@ -274,12 +276,22 @@
       "one": "{name}, one sample, inside this place: {v} ppb",
       "two": "{name}, two studies, inside this place: {v} ppb"
     },
-    "sampleOut": {
-      "above": "The measured value is above this range. The range is the map's estimate here; a sample is one spot of soil, and the map can be wrong.",
-      "below": "The measured value is below this range. The range is the map's estimate here; a sample is one spot of soil, and the map can be wrong."
-    },
     "ground": "Ground",
-    "placePage": "Page for this place"
+    "placePage": "Page for this place",
+    "row": {
+      "km2": "Helium-3 per km², top 3 m",
+      "gram": "Soil to dig for 1 gram",
+      "side": "Side"
+    },
+    "slope": {
+      "flat": "{v}, flat",
+      "gentle": "{v}, gentle",
+      "steep": "{v}, steep"
+    },
+    "side": {
+      "near": "Faces Earth",
+      "far": "Never faces Earth"
+    }
   },
   "compare": {
     "title": "Compare places",
@@ -288,7 +300,6 @@
     "clear": "Clear",
     "open": "Compare ({n})",
     "emptyOne": "Add up to 3 places from their panel to compare them.",
-    "step": "Step 3 · Compare",
     "side": "{n} places side by side",
     "overlap": "The ranges of {a} and {b} overlap, so which one is richer is not certain.",
     "highest": "Highest central",
@@ -323,12 +334,6 @@
       "down": "Shrinking",
       "flat": "Steady"
     },
-    "deal": {
-      "buyer": "Buyer",
-      "seller": "Seller",
-      "what": "What",
-      "signed": "Signed"
-    },
     "external": "opens another site",
     "more": "More",
     "today": "Today",
@@ -355,16 +360,17 @@
     },
     "stat": {
       "liters": "{n} L",
-      "supplyNote": "a year from US tritium decay ({year} estimate)",
+      "supplyNote": "a year from US tritium decay, {year} estimate",
       "upTo": "Up to {n} L",
-      "demandNote": "a year from {year}, one buyer ({buyer}), signed {date}"
+      "demandNote": "a year from {year}, one buyer: {buyer}"
     },
     "tl": {
       "happened": "What happened",
       "watch": "What to watch",
       "calendar": "Add to calendar",
       "feed": "Follow (RSS)",
-      "eventCal": "Add to calendar: {title}"
+      "eventCal": "Add to calendar: {title}",
+      "tracked": "{n} dates tracked"
     },
     "flows": {
       "title": "Liters of helium-3 a year, where a figure exists",
@@ -436,7 +442,7 @@
     "dates": {
       "kicker": "What happens next",
       "title": "Three dates to watch",
-      "remind": "Get a reminder a week before each date",
+      "remind": "Remind me a week before",
       "all": "All dates"
     },
     "buy": {
@@ -449,7 +455,7 @@
       "label": "More on the market",
       "prices": {
         "title": "Price history",
-        "body": "Up more than {n} times since {year}, on a log scale.",
+        "body": "Up more than {n} times since {year}.",
         "cta": "See the chart"
       },
       "supply": {
@@ -469,7 +475,6 @@
     "method": "How the map works",
     "glossary": "Glossary",
     "faq": "Questions",
-    "about": "About and credits",
     "forScientists": "For scientists",
     "sources": "Sources",
     "methodLead": "What goes into the map, the formula, and how sure we are.",
@@ -494,27 +499,24 @@
     },
     "az": "Jump to letter",
     "linkTo": "Link to {term}",
-    "heading": "How we know, and how sure we are.",
+    "heading": "How we know, and how sure we are",
     "intro": "Nobody has measured helium-3 across the whole Moon. These pages show how the map is estimated, so you can judge it yourself.",
     "dataPage": "Data and downloads",
     "stepsLabel": "Learn, step by step",
     "trail": "You are here",
     "cards": {
       "faqTitle": "Plain answers",
-      "faq": "The {n} questions people ask most",
+      "faq": "The {n} questions people ask most, one short answer each.",
       "methodTitle": "How the map works",
-      "method": "Short version first, then the formula",
+      "method": "The short version first, then the formula.",
       "dataTitle": "Data and downloads",
-      "data": "{n} grids, checksums, how to cite",
+      "data": "{n} grids, checksums and how to cite. Free under CC BY 4.0.",
       "aboutTitle": "About and credits",
-      "about": "Who makes Helunar and whose data it uses"
-    },
-    "time": {
-      "method": "{short} min short · {full} min full"
+      "about": "Who makes Helunar and whose data it uses."
     },
     "chart": {
       "kicker": "How sure, in one picture",
-      "title": "The map against every soil ever measured",
+      "title": "We hid the answer, and the map came close",
       "unit": "Helium-3 in ppb (parts per billion by mass)",
       "check": "check",
       "apollo": "Apollo {n}",
@@ -522,12 +524,10 @@
       "change5": "Chang'e-5",
       "change6": "Chang'e-6",
       "legend": {
-        "measured": "Measured soil",
-        "central": "Map, central",
-        "range": "Map range",
-        "independent": "Independent check, not in the fit"
+        "measured": "Soil measured in a lab",
+        "map": "What the map says"
       },
-      "table": "See the numbers",
+      "table": "See ranges and numbers",
       "col": {
         "site": "Site",
         "measured": "Measured (ppb)",
@@ -540,7 +540,15 @@
       "two": "{a} ({sa}) and {b} ({sb})",
       "plainLabel": "In plain words:",
       "plain": "left out of the fit in turn, the landing sites are off by about {loo} ppb, and the range held all {{cov.calN}} of them, though nine sites cannot show how often a range holds. At Chang'e-6, the one new site we can score, the map reads about {ratio} times the measured value. Chang'e-5 is not scored while its two studies disagree.",
-      "short": "Left out of the fit in turn, the landing sites are off by about {loo} ppb. The range held all {{cov.calN}} of them, but nine sites cannot show how often a range holds."
+      "short": "Each time we take one landing site out, redraw the map without it, and compare with the soil brought home. On average the map misses by about {loo} ppb.",
+      "phone": "On average the map misses by about {loo} ppb at a site it has not seen.",
+      "unitShort": "Helium-3, parts per billion",
+      "noteAll": "All ten soils fell inside the map's range.",
+      "noteSome": "{k} of {n} soils fell inside the map's range.",
+      "noteFew": "Ten sites are too few to prove it always will.",
+      "noteChange": "Chang'e-6 was never used to tune the map. Chang'e-5 is left out: its two published values disagree.",
+      "tip": "{name}: {m} ppb in the lab, {c} ppb on the map, range {low} to {high}",
+      "alt": "Pairs of columns for {n} landing sites, from the richest soil to the poorest: the value measured in a lab beside the value of a map made without that site. {a} is the richest, {am} ppb measured and {ac} on the map. {b} is the largest miss, {bm} ppb measured and {bc} on the map."
     },
     "next": {
       "method": {
@@ -564,18 +572,20 @@
   "footer": {
     "mission": "An open atlas of helium-3 on the Moon: where it may be, how much, and what it would take to get it.",
     "explore": "Explore",
-    "sources": "Data and credits",
     "license": "Data CC BY 4.0 · Model {{model}}",
-    "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO and published research.",
     "analytics": "We use Google Analytics to count visits and see which pages people use.",
-    "madeBy": "Made by {name}"
+    "madeBy": "Made by {name}",
+    "aboutCol": "About",
+    "who": "Who makes Helunar",
+    "creditsLink": "Credits",
+    "contact": "Contact",
+    "projects": "Other projects",
+    "images": "Images drawn from NASA LRO camera and laser data. Titanium from JAXA Kaguya."
   },
   "units": {
     "ppb": "ppb",
     "wtPct": "wt%",
     "m": "m",
-    "km": "km",
-    "kg": "kg",
     "t": "t",
     "celsius": "°C",
     "pct": "%"
@@ -740,13 +750,13 @@
       "body": "Helunar is an independent project by someone who is not a scientist. It is built only from public data and published research, and it is open to correction.",
       "repo": "Code and data on GitHub"
     },
-    "whyTitle": "Why it exists"
+    "whyTitle": "Why it exists",
+    "creditsImages": "The pictures of the Moon on these pages are renders we drew from NASA LRO data (its camera mosaic and its laser relief). They are not photographs. The yellow on them is our helium-3 estimate."
   },
   "pro": {
     "title": "For professionals",
     "lead": "A ranking under stated assumptions, and a mining scenario. Not a resource estimate: nobody has sampled these places yet.",
     "score": "Prospect score",
-    "scoreOf": "{n} of 100",
     "blocked": "Fails a hard limit",
     "preset": "Weights",
     "presets": {
@@ -788,7 +798,6 @@
       "heat": "Heat needed per year",
       "power": "Heater power while running",
       "electric": "Electricity per year",
-      "value": "Value per year at today's price",
       "byproducts": "Also released per year",
       "for1kg": "Machines for 1 kg a year",
       "eff": "Overall recovery"
@@ -907,15 +916,11 @@
     "orbit": "Measured from orbit"
   },
   "range": {
-    "meaning": "In a fair test the range held all {{cov.calN}} measured landing sites, but nine sites cannot show how often a range holds: read it as a likely span, not a certainty.",
-    "lowV": "{v} low",
-    "highV": "{v} high"
+    "meaning": "In a fair test the range held all {{cov.calN}} measured landing sites, but nine sites cannot show how often a range holds: read it as a likely span, not a certainty."
   },
   "nextStep": "Next step",
   "story": {
     "chapterOf": "Chapter {n} of {total}",
-    "minRead": "{n} min read",
-    "minLeft": "{n} min left",
     "rangeTitle": "Our range, and what others published",
     "legend": {
       "central": "Central",
@@ -933,12 +938,8 @@
       "whole": "See it in the atlas"
     },
     "prevChapter": "Previous chapter",
-    "end": {
-      "step": "Step {n}",
-      "marketTitle": "Follow the market"
-    },
     "index": {
-      "title": "Helium-3 on the Moon, in {min} minutes.",
+      "title": "Helium-3 on the Moon, in {min} minutes",
       "lead": "One idea per chapter, with the number behind it and how sure we are.",
       "on": "You are on chapter {n}.",
       "continue": "Continue chapter {n}",
@@ -954,7 +955,10 @@
       "more": "Read the whole chapter"
     },
     "next": "Next: {title}",
-    "nOf": "{n} of {total}"
+    "photo": {
+      "alt": "The Sea of Tranquility seen from orbit, with our helium-3 estimate in yellow over the dark plain",
+      "credit": "Sea of Tranquility from {km} km up"
+    }
   },
   "method": {
     "model": "Model {model}",
@@ -973,9 +977,6 @@
       "errorBody": "typical error at a landing site left out of the fit ({{e.ce6}} ppb at Chang'e-6, the one new site). No claim above {lat}° latitude",
       "clue1": "1 clue"
     },
-    "chart": {
-      "fit": "Leave-one-site-out error {loo} ppb"
-    },
     "toTechnical": "Read the technical description",
     "sectionNav": "Previous and next section",
     "prev": "Previous section",
@@ -993,7 +994,6 @@
   "screen": {
     "kicker": "Screen sites",
     "open": "Screen sites",
-    "why": "Find places that pass your limits",
     "title": "Places that pass your limits",
     "slope": "Ground at most",
     "slopeValue": "{deg}°",
@@ -1130,6 +1130,7 @@
     "pointNote": "The test uses the map over the stations where the soil was collected (at the lander for Luna and Chang'e), as every site on the scoreboard does, not the area mean shown in the first card.",
     "data": "Data for this place",
     "scientists": "For scientists",
-    "mapCaption": "Helium-3 estimate around {name}"
+    "mapCaption": "Helium-3 estimate around {name}",
+    "mapCaptionNone": "Photo from orbit around {name}"
   }
 }

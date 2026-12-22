@@ -77,7 +77,7 @@ chapters:
   - id: best-spots
     title: "Where the best spots are"
     claim: "The richest plains hold about {{med.proc0}} to {{med.tranq0}} parts per billion."
-    lead: "Two dark, titanium-rich plains on the near side stand out: Mare Tranquillitatis and Oceanus Procellarum. These are our estimates, and the range at each point is wider."
+    lead: "Two dark, titanium-rich plains on the near side stand out: the Sea of Tranquility and the Ocean of Storms. These are our estimates, and the range at each point is wider."
     keyLabel: "Median on the richest plains"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
@@ -86,6 +86,7 @@ chapters:
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
       short: "{{med.proc0}} to {{med.tranq0}} ppb"
+      note: "The middle of our estimate on the richest plains. The range at each point is wider."
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -109,7 +110,7 @@ chapters:
   - id: how-much
     title: "How much is there"
     claim: "About {{t.central}} tonnes, spread very thin."
-    lead: "That is our central estimate for the top 3 meters of the Moon. Even in the richest places, a square kilometer dug 3 meters deep holds only about {{kg.tranq}} to 100 kilograms."
+    lead: "This is our central estimate for the helium-3 in the top 3 meters of the Moon. Even in the richest places, a square kilometer dug 3 meters deep holds only about {{kg.tranq}} to 100 kilograms."
     keyLabel: "Helium-3, whole Moon below 70°"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:

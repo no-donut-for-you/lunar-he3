@@ -84,6 +84,7 @@ chapters:
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
       short: "{{med.proc0}}에서 {{med.tranq0}} ppb"
+      note: "가장 풍부한 평원에서 우리 추정치의 중간값입니다. 각 지점의 범위는 더 넓습니다."
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -105,7 +106,7 @@ chapters:
   - id: how-much
     title: "얼마나 있을까"
     claim: "약 {{t.central}}톤, 아주 얇게 퍼져 있습니다."
-    lead: "달 표면 3미터 깊이까지에 대한 우리의 중심 추정치입니다. 가장 풍부한 곳에서도 1제곱킬로미터를 3미터 깊이로 파면 약 {{kg.tranq}}에서 100킬로그램뿐입니다."
+    lead: "달 표면에서 3미터 깊이까지 있는 헬륨-3에 대한 우리의 중심 추정치입니다. 가장 풍부한 곳에서도 1제곱킬로미터를 3미터 깊이로 파면 약 {{kg.tranq}}에서 100킬로그램뿐입니다."
     keyLabel: "헬륨-3, 위도 70° 아래 달 전체"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:

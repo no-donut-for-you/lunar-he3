@@ -10,11 +10,11 @@ import { href } from '@/i18n/paths';
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const c = marketCtx(locale);
-const { t, m, date, cite } = c;
+const { t, m } = c;
 const self = linkText(c, 'companies');
 const next = { title: t('market.next.title'), body: t('market.next.body', { n: fitSites() }), href: href(locale, 'learn/method'), cta: t('market.next.cta') };
 ---
-<MarketPage locale={locale} c={c} title={self.title} crumb={self.title} lead={self.body} sources={citedIds(m.companies, m.contracts)} next={next}>
-  <Companies t={t} items={m.companies} cite={cite} />
-  <Deals t={t} items={m.contracts} date={date} cite={cite} />
+<MarketPage locale={locale} c={c} title={self.title} lead={self.body} sources={citedIds(m.companies, m.contracts)} next={next}>
+  <Companies c={c} />
+  <Deals c={c} />
 </MarketPage>

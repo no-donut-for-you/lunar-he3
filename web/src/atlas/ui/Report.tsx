@@ -18,7 +18,7 @@ function Slider(p: { label: string; value: number; min: number; max: number; ste
   const pct = ((p.value - p.min) / (p.max - p.min)) * 100;
   return (
     <label class="slider">
-      <span class="slider-head"><span>{p.label}</span><span class="chip num">{p.shown}</span></span>
+      <span class="slider-head"><span>{p.label}</span><span class="slider-v num">{p.shown}</span></span>
       <input type="range" min={p.min} max={p.max} step={p.step} value={p.value} style={{ '--p': `${pct}%` }}
         onInput={(e) => p.onChange(Number((e.target as HTMLInputElement).value))} />
     </label>
@@ -65,10 +65,10 @@ export function ReportMore(p: Props) {
               <dd class="num">{t('report.priceValue', { low: f.int(p.price.low), high: f.int(p.price.high), lowKg: f.sig((p.price.low * LITERS_PER_KG) / 1e6), highKg: f.sig((p.price.high * LITERS_PER_KG) / 1e6) })}</dd>
             </div>
           </dl>
-          <p class="note muted">{t('report.valueNote')} {t('report.uncertainty')}</p>
+          <p class="note">{t('report.valueNote')} {t('report.uncertainty')}</p>
         </>
       ) : (
-        <p class="muted">{t('inspect.noData')}</p>
+        <p class="note">{t('inspect.noData')}</p>
       )}
       <h3>{t('report.conditions')}</h3>
       <Facts t={t} f={f} v={means} />
@@ -83,7 +83,7 @@ export function ReportMore(p: Props) {
         </>
       )}
       {p.children}
-      <p class="provenance"><button type="button" class="link" onClick={p.onDownload}>{t('report.download')}</button> · <a href={p.methodHref}>{t('report.method')}</a></p>
+      <p class="provenance"><button type="button" class="link" onClick={p.onDownload}>{t('report.download')}</button> <a class="link" href={p.methodHref}>{t('report.method')}</a></p>
     </div>
   );
 }

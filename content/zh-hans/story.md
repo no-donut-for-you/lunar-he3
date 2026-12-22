@@ -72,6 +72,7 @@ chapters:
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
       short: "{{med.proc0}}至{{med.tranq0}} ppb"
+      note: "最富集平原上我们估算值的中间数。每个点的范围更宽。"
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -84,7 +85,7 @@ chapters:
   - id: how-much
     title: "总量有多少"
     claim: "约{{t.central}}吨，分布得非常稀薄。"
-    lead: "这是我们对月球表层3米的中心估算。即使在最富集的地方，挖1平方千米、深3米，也只有约{{kg.tranq}}至100千克。"
+    lead: "这是我们对月球表层3米内氦-3总量的中心估算。即使在最富集的地方，挖1平方千米、深3米，也只有约{{kg.tranq}}至100千克。"
     keyLabel: "氦-3，纬度70°以内的整个月球"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:

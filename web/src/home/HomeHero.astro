@@ -1,53 +1,63 @@
 ---
-import StoryGlobe from '@/story/StoryGlobe';
-import type { Locale } from '@/i18n/config';
+import { getImage } from 'astro:assets';
+import Scene from '@/components/ui/Scene.astro';
+import hero from '@/assets/scenes/hero-copernicus.webp';
+import phone from '@/assets/scenes/hero-copernicus-phone.webp';
+import { LOCALES, type Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
 import { href } from '@/i18n/paths';
-import { splitEm } from '@/story/page';
-import { splitAnswer } from '@/components/learn/answer';
-import type { StoryView } from '@/story/StoryGlobe';
-import type { LegendSpec } from '@/story/Legend';
-/** Home hero (design v2): title with the orange end, one line, the atlas button and the story link; the whole Moon on the right with its legend under it. */
-interface Props { t: T; locale: Locale; minutes: number; view: StoryView; images: Record<string, string>; legend?: LegendSpec }
-const { t, locale, minutes, view, images, legend } = Astro.props;
-const [pre, em, post] = splitEm(t('home.title'), t('home.titleEm'));
-// Phones keep the lead to its last sentences (screen 12): the first one waits for wider screens.
-const [first, rest] = splitAnswer(t('home.leadShort'));
+import { sentences } from '@/components/learn/answer';
+/** Home hero (design v3): the Copernicus crater fills the screen under the site bar, the text on the left (at the bottom on phones). */
+interface Props { t: T; locale: Locale; minutes: number }
+const { t, locale, minutes } = Astro.props;
+// Phones keep the lead to its last sentences: the first one waits for wider screens.
+const [first, ...rest] = sentences(t('home.leadShort'), locale.code);
+// Phones get their own crop, framed as in the design, so a tall screen does not download the wide picture.
+const small = await Promise.all([640, 828, 1080].map((width) => getImage({ src: phone, width, quality: 45, format: 'webp' })));
 ---
-<section class="home-hero">
-  <div class="hh-text">
-    <p class="hh-kicker">{t('home.kicker')}</p>
-    <h1 class="display hh-title">{pre}{em && <em>{em}</em>}{post}</h1>
-    <p class="hh-lead">{rest ? <><span class="hh-first">{first} </span>{rest}</> : first}</p>
-    <div class="hh-cta">
+<section class="hero">
+  <picture>
+    <source media="(max-width: 639px)" srcset={small.map((s, i) => `${s.src} ${[640, 828, 1080][i]}w`).join(', ')} sizes="100vw" />
+    <Scene src={hero} priority widths={[960, 1440, 1920, 2560, 3840]} sizes="(max-width: 1023px) 160vw, 100vw" quality={55} />
+  </picture>
+  <div class="wrap hero-in">
+    <p class="kicker">{t('home.kicker')}</p>
+    <h1>{t('home.title')}</h1>
+    <p class="lead">{rest.length ? <><span class="wide-only">{first} </span>{rest.join(' ')}</> : first}</p>
+    <div class="cta">
       <a class="btn btn-primary btn-arrow" href={href(locale, 'atlas')}>{t('home.openAtlas')}</a>
-      <a class="btn" href={href(locale, 'story')}>{t('home.readStory', { min: minutes })}</a>
+      <a class="btn btn-outline" href={href(locale, 'story')}>{t('home.readStory', { min: minutes })}</a>
     </div>
+    <p class="note wide-only">{t('home.heroNote', { n: LOCALES.length })}</p>
   </div>
-  <div class="hh-globe">
-    <StoryGlobe client:idle view={view} images={images} label={t('meta.tagline')} legend={legend} />
-  </div>
+  <p class="wrap credit wide-only">{t('home.heroCredit')}</p>
 </section>
 <style>
-  .home-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 580px); align-items: center; gap: clamp(32px, 5vw, 96px); padding-block: clamp(48px, 7vw, 112px); }
-  .hh-kicker { font-size: var(--fs-small); color: var(--text-2); margin: 0 0 var(--s-5); }
-  .hh-title { font-size: clamp(2.5rem, 1.2rem + 4vw, 4.75rem); margin: 0 0 var(--s-6); max-width: 12ch; }
-  .hh-lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); color: var(--text-2); max-width: 46ch; margin: 0; }
-  .hh-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-6); }
-  .hh-cta .btn-primary { min-height: 52px; padding-inline: 1.6em; }
-  .hh-globe :global(.sg-stage) { width: min(580px, 100%); margin-inline: auto; }
-  :lang(ja) .hh-title, :lang(ko) .hh-title, :lang(zh-Hans) .hh-title { max-width: 16em; }
-  @media (max-width: 860px) {
-    .home-hero { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); padding-block: var(--s-6) var(--s-7); }
-    .hh-kicker { margin-bottom: calc(-1 * var(--s-3)); }
-    .hh-title { max-width: none; margin-bottom: calc(-1 * var(--s-2)); font-size: clamp(2.375rem, 1.6rem + 3vw, 3rem); }
-    .hh-first { display: none; }
-    .hh-globe :global(.sg-legend) { display: none; }
-    .hh-globe { order: 1; }
-    .hh-text { display: contents; }
-    .hh-kicker, .hh-title, .hh-lead { order: 0; }
-    .hh-cta { order: 2; flex-direction: column; align-items: stretch; gap: var(--s-4); margin-top: var(--s-2); text-align: center; }
-    .hh-cta .btn:not(.btn-primary) { align-self: center; }
-    .hh-globe :global(.sg-stage) { width: min(290px, 78vw); }
+  .hero { position: relative; isolation: isolate; margin-top: calc(-1 * var(--header-h)); min-height: 100svh; display: grid; align-items: end; overflow: hidden; }
+  picture { position: absolute; inset: 0; z-index: -2; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 10, 10, 0.36) 0%, rgba(10, 10, 10, 0.52) 30%, rgba(10, 10, 10, 0.59) 40%, var(--bg) 92%); }
+  .hero-in { padding-block: calc(var(--header-h) + 3rem) 1.8rem; }
+  .kicker { margin-bottom: 1rem; }
+  h1 { max-width: 13em; margin-bottom: 0.9rem; }
+  .lead { max-width: 34em; margin: 0; color: rgba(255, 255, 255, 0.8); }
+  .cta { display: grid; gap: 10px; margin-top: 1.5rem; }
+  .cta .btn-outline { background: rgba(10, 10, 10, 0.35); }
+  .note { margin: 1.2rem 0 0; font-size: 0.89rem; color: rgba(255, 255, 255, 0.72); }
+  .credit { position: absolute; inset-inline: 0; bottom: 1.1rem; margin-block: 0; text-align: end; font-size: 0.78rem; color: rgba(255, 255, 255, 0.66); }
+  @media (max-width: 639px) { .wide-only { display: none; } }
+  @media (min-width: 640px) {
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 2.1rem; }
+    .kicker { margin-bottom: 1.5rem; }
+    h1 { margin-bottom: 1.6rem; }
+    .hero-in { padding-bottom: 5rem; }
+  }
+  /* Beside the picture: text on the left half, centred on the screen, the crater clear on the right. */
+  @media (min-width: 1024px) {
+    .hero { align-items: center; min-height: max(100svh, 40rem); }
+    .hero-in { padding-block: calc(var(--header-h) + 1rem); }
+    h1 { max-width: min(9.6em, 60vw); }
+    .lead { max-width: 34.5em; }
+    .hero::after { background: linear-gradient(180deg, transparent 76%, var(--bg) 100%), linear-gradient(90deg, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.75) 40%, rgba(10, 10, 10, 0.12) 78%); }
+    :lang(ja) h1, :lang(ko) h1, :lang(zh-Hans) h1 { max-width: 12em; }
   }
 </style>

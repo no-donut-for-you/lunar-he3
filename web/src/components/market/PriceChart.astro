@@ -1,0 +1,82 @@
+---
+/** Prices on a log scale: one range bar per period, its kind told apart by fill, the years with no price hatched. Hover, tap or focus shows the note. */
+import ChartSvg from './ChartSvg.astro';
+import { gapYears, yearOf, type Kind, type PriceRow } from './chartGeom';
+export interface ChartLabels { official: string; reported: string; estimate: string; axis: string; title: string; today: string; gap: (from: number, to: number) => string }
+interface Props { rows: PriceRow[]; current: PriceRow; today: string; fmt: (n: number) => string; range: (a: string, b: string) => string; labels: ChartLabels }
+const { rows, current, today, fmt, range, labels: L } = Astro.props;
+const price = (r: PriceRow) => (r.low === r.high ? fmt(r.low) : range(fmt(r.low), fmt(r.high)));
+const describe = (r: PriceRow) => `${r.period}: ${price(r)}${r.note ? `. ${r.note}` : ''}`;
+// One drawing per screen size, each close to its real width, so 14 px chart text stays about 14 px.
+const YEARS = [2000, 2005, 2010, 2015, 2020, 2025];
+const sizes = [
+  { cls: 'wide', frame: { W: 1240, H: 440, left: 64, right: 0, top: 24, bottom: 32 }, xTicks: YEARS },
+  { cls: 'mid', frame: { W: 780, H: 380, left: 60, right: 0, top: 24, bottom: 32 }, xTicks: YEARS },
+  { cls: 'narrow', frame: { W: 358, H: 300, left: 56, right: 0, top: 24, bottom: 32 }, xTicks: [2000, 2010, 2020] },
+];
+const name: Record<Kind, string> = { official: L.official, reported: L.reported, estimate: L.estimate };
+const gap = gapYears(rows);
+const props = { rows, current, fmt, describe, label: L.title, today: yearOf(today), todayLabel: L.today, gap };
+---
+<figure class="price-chart">
+  <div class="stage" data-chart>
+    {sizes.map((z) => <ChartSvg {...z} {...props} />)}
+    <div class="tip" role="tooltip" hidden></div>
+  </div>
+  <ul class="legend" aria-label={L.title}>
+    {(Object.keys(name) as Kind[]).map((k) => <li><i class={`sw ${k}`} />{name[k]}</li>)}
+    <li><i class="sw today" />{L.today}</li>
+  </ul>
+  <figcaption>{gap && <em class="gap-note">{L.gap(gap[0], gap[1])}. </em>}{L.axis}</figcaption>
+</figure>
+<script>
+  for (const stage of document.querySelectorAll<HTMLElement>('[data-chart]')) {
+    const tip = stage.querySelector<HTMLElement>('.tip')!;
+    const show = (g: Element) => {
+      const r = g.querySelector('.bar')!.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      tip.textContent = g.getAttribute('data-tip');
+      tip.hidden = false;
+      const half = Math.min(120, s.width / 2);
+      tip.style.left = `${Math.min(Math.max(r.left + r.width / 2 - s.left, half), s.width - half)}px`;
+      tip.style.top = `${r.top - s.top}px`;
+    };
+    stage.querySelectorAll('.mark').forEach((g) => {
+      g.addEventListener('pointerenter', () => show(g));
+      g.addEventListener('focus', () => show(g));
+      g.addEventListener('pointerleave', () => (tip.hidden = true));
+      g.addEventListener('blur', () => (tip.hidden = true));
+    });
+  }
+</script>
+<style>
+  .price-chart { margin: 0; }
+  .legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.5rem 0 0; font-size: 0.9375rem; color: var(--text); }
+  .legend li { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; box-sizing: border-box; }
+  .sw.official { background: var(--text); } .sw.reported { background: #A3A3A3; }
+  .sw.estimate { border: 1.5px dashed var(--text-2); }
+  .sw.today { width: 2px; border-radius: 0; background: var(--accent); }
+  .stage { position: relative; }
+  .stage :global(svg) { display: none; width: 100%; height: auto; font-family: var(--font); overflow: visible; }
+  .stage :global(.narrow) { display: block; }
+  @media (min-width: 600px) { .stage :global(.narrow) { display: none; } .stage :global(.mid) { display: block; } }
+  @media (min-width: 1024px) { .stage :global(.mid) { display: none; } .stage :global(.wide) { display: block; } }
+  .stage :global(.grid line) { stroke: var(--line); stroke-width: 1; }
+  .stage :global(.grid .base) { stroke: var(--line-2); }
+  .stage :global(.grid text) { fill: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stage :global(.hatch) { stroke: rgba(255, 255, 255, 0.06); stroke-width: 2; }
+  .stage :global(.grid .today) { stroke: var(--accent); stroke-dasharray: 3 3; }
+  .stage :global(.grid .today-t) { fill: var(--accent); }
+  .stage :global(.hit) { fill: transparent; }
+  .stage :global(.official .bar) { fill: var(--text); }
+  .stage :global(.reported .bar) { fill: #A3A3A3; }
+  .stage :global(.span .bar) { fill-opacity: 0.3; stroke-width: 1.5; }
+  .stage :global(.official.span .bar) { stroke: var(--text); }
+  .stage :global(.reported.span .bar) { stroke: #A3A3A3; }
+  .stage :global(.estimate .bar) { fill: rgba(255, 255, 255, 0.06); stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .stage :global(.mark) { outline: none; cursor: default; }
+  .stage :global(.mark:is(:hover, :focus-visible) .bar) { stroke: var(--accent); stroke-width: 2; }
+  .tip { position: absolute; transform: translate(-50%, calc(-100% - 10px)); max-width: 240px; padding: 0.4rem 0.6rem; background: var(--bg); font-size: var(--fs-small); color: var(--text); pointer-events: none; z-index: 2; }
+  figcaption { margin: 0.75rem 0 0; font-size: var(--fs-small); color: var(--muted); }
+  .gap-note { font-style: normal; color: var(--text-2); }
+</style>

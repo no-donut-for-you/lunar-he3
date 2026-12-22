@@ -20,7 +20,7 @@ if (fine?.title && wac) seen.get(wac)?.layers.push(fine.title);
 const rows = [...seen.values()];
 const doi = (c = '') => c.match(/doi:\s*(\S+)/i)?.[1]?.replace(/[.,;]$/, '');
 ---
-<section class="data card" aria-labelledby="data-title">
+<section class="data" aria-labelledby="data-title">
   <div class="head">
     <h4 id="data-title">{t('learn.data.title')}</h4>
     <p>{t('learn.data.lead', { model: m.model ?? '', date: m.generated ?? '' })}</p>
@@ -40,16 +40,16 @@ const doi = (c = '') => c.match(/doi:\s*(\S+)/i)?.[1]?.replace(/[.,;]$/, '');
   </ol>
 </section>
 <style>
-  .data { margin: var(--s-5) 0 var(--s-6); overflow: hidden; font-size: var(--fs-small); border-color: var(--line-2); }
-  .head { padding: var(--s-5) var(--s-5) var(--s-3); }
-  h4 { margin: 0 0 var(--s-1); font-size: var(--fs-h3); font-weight: 600; }
-  .head p { margin: 0; color: var(--text-2); }
+  .data { max-width: 56rem; margin: 1.5rem 0 2.5rem; font-size: var(--fs-small); }
+  h4 { margin: 0 0 0.25rem; font-family: var(--display); font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.01em; }
+  .head p { margin: 0 0 1rem; color: var(--text-2); }
   .rows { list-style: none; margin: 0; padding: 0; }
-  .rows li { padding: var(--s-4) var(--s-5); border-top: 1px solid var(--line); margin: 0; }
-  .name { color: var(--text); font-weight: 600; font-size: var(--fs-ui); }
+  .rows li { max-width: none; margin: 0; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+  .name { color: var(--text); font-weight: 600; font-size: 1rem; }
   .name span { display: block; font-weight: 400; color: var(--muted); font-size: var(--fs-small); }
-  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-5); margin: var(--s-3) 0 0; }
-  dt { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
-  dd { margin: 2px 0 0; color: var(--text-2); overflow-wrap: anywhere; }
-  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } }
+  dl { display: grid; gap: 0.6rem 2rem; margin: 0.75rem 0 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; color: var(--text-2); overflow-wrap: anywhere; }
+  @media (min-width: 640px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { dl { grid-template-columns: 1fr 1fr 1fr 1.4fr; } }
 </style>

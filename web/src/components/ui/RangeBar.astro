@@ -10,7 +10,7 @@ const g = rangeGeometry(p);
 ---
 <div class:list={['rangebar', { compact: p.compact }]} role="img" aria-label={p.label}>
   <div class="track">
-    <span class="band" style={`inset-inline-start:${g.band.left}%;width:${g.band.width}%`}></span>
+    <span class="span" style={`inset-inline-start:${g.band.left}%;width:${g.band.width}%`}></span>
     {g.marks.map((m) => <span class={`mark ${m.kind}`} style={`inset-inline-start:${m.at}%`} title={m.label}></span>)}
     <span class="central" style={`inset-inline-start:${g.central}%`}></span>
   </div>

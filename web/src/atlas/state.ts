@@ -41,7 +41,7 @@ export function writeState(s: ViewState): string {
   const q = new URLSearchParams();
   if (s.layer !== DEFAULT_STATE.layer) q.set('layer', s.layer);
   if (s.pick) q.set('at', fmt(s.pick));
-  if (s.radiusKm !== DEFAULT_STATE.radiusKm) q.set('r', String(s.radiusKm));
+  if (s.pick && s.radiusKm !== DEFAULT_STATE.radiusKm) q.set('r', String(s.radiusKm)); // the circle belongs to the picked place
   if (s.compare.length) q.set('cmp', s.compare.map(fmt).join(';'));
   if (s.site) q.set('site', s.site);
   if (!s.missions) q.set('missions', '0');

@@ -30,29 +30,30 @@ const tpl = t('method.minLeft');
 </aside>
 <script is:inline>
   // Open the index on wide screens before the first paint, so nothing moves.
-  if (matchMedia('(min-width: 1100px)').matches) document.querySelector('[data-m-toc]')?.setAttribute('open', '');
+  if (matchMedia('(min-width: 1024px)').matches) document.querySelector('[data-m-toc]')?.setAttribute('open', '');
 </script>
 <style>
-  .side { display: grid; gap: var(--s-4); align-content: start; font-size: var(--fs-ui); }
+  .side { display: grid; gap: 1rem; align-content: start; font-size: var(--fs-ui); }
   .reading { display: none; margin: 0; color: var(--muted); font-size: var(--fs-small); }
-  .track { display: block; width: 120px; height: 2px; margin-bottom: var(--s-2); background: var(--line-2); overflow: hidden; }
-  .fill { display: block; height: 100%; background: var(--text); transform-origin: left; transform: scaleX(0); }
+  .track { display: block; width: 120px; height: 2px; margin-bottom: 0.5rem; background: var(--line-2); overflow: hidden; }
+  .fill { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
   [dir='rtl'] .fill { transform-origin: right; }
-  .mode { display: none; gap: var(--s-5); }
+  .mode { display: none; gap: 1.5rem; }
   :global(html[data-method-mode]) .mode { display: flex; }
-  .mode button { min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-2); font: inherit; font-size: var(--fs-small); cursor: pointer; }
+  .mode button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-2); font-size: var(--fs-ui); cursor: pointer; }
   .mode button:hover { color: var(--text); }
-  .mode button[aria-pressed='true'] { color: var(--text); border-bottom-color: var(--text); }
+  .mode button[aria-pressed='true'] { color: var(--accent); font-weight: 600; }
   .toc { border-block: 1px solid var(--line); }
-  .toc summary { min-height: 48px; font-weight: 500; color: var(--text); }
-  ol { list-style: none; margin: 0 0 var(--s-3); padding: 0; border-inline-start: 1px solid var(--line-2); }
-  li a { display: flex; align-items: center; min-height: 38px; padding: 4px var(--s-4); margin-inline-start: -1px; border-inline-start: 2px solid transparent; color: var(--muted); text-decoration: none; line-height: 1.3; }
+  .toc summary { min-height: 56px; font-weight: 600; color: var(--text); }
+  ol { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+  li { margin: 0; }
+  li a { display: flex; align-items: center; min-height: 38px; padding-block: 4px; color: var(--muted); text-decoration: none; line-height: 1.3; }
   li a:hover { color: var(--text); }
   .mk { display: none; }
   li[data-state='done'] a { color: var(--text-2); }
-  li[data-state='current'] a { color: var(--text); border-inline-start-color: var(--text); }
-  @media (min-width: 1100px) {
-    .side { position: sticky; top: calc(var(--header-h) + var(--s-5)); max-height: calc(100dvh - var(--header-h) - var(--s-7)); overflow-y: auto; }
+  li[data-state='current'] a { color: var(--text); font-weight: 600; }
+  @media (min-width: 1024px) {
+    .side { position: sticky; top: calc(var(--header-h) + 1.5rem); max-height: calc(100dvh - var(--header-h) - 3rem); overflow-y: auto; }
     .reading { display: block; }
     .mode { order: 3; }
     .toc { border: 0; }

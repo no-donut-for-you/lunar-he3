@@ -1,16 +1,17 @@
-/* Range bar (design v2): dark track, thin orange band low to high, orange dot at the central value.
-   Other values are ticks told apart by tone, never by a new colour: measured soil white, published studies grey. */
-.rangebar { --h: 6px; display: grid; gap: 8px; }
-.rangebar .track { position: relative; height: var(--h); border-radius: var(--r-pill); background: var(--bg-3); }
-.rangebar .band { position: absolute; top: 0; bottom: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--accent) 38%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent); }
-.rangebar .central { position: absolute; top: 50%; width: 16px; height: 16px; margin-block-start: -8px; margin-inline-start: -8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }
-.rangebar .mark { position: absolute; top: -6px; bottom: -6px; width: 1.5px; margin-inline-start: -0.75px; }
-.rangebar .mark.measured { width: 2px; background: var(--text); }
+/* Range bar (design v3): thin grey track, dim yellow span low to high, yellow dot at the central value. Other values are
+   lines told apart by tone, never by a new colour: measured soil white, published studies grey. */
+.rangebar { display: grid; gap: 1rem; }
+.rangebar .track { position: relative; height: 4px; border-radius: 2px; background: var(--line-2); }
+.rangebar .span { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: color-mix(in srgb, var(--accent) 55%, transparent); }
+.rangebar .central { position: absolute; top: 50%; width: 16px; height: 16px; margin-block-start: -8px; margin-inline-start: -8px; border-radius: 50%; background: var(--accent); }
+.rangebar .mark { position: absolute; top: -10px; bottom: -10px; width: 2px; margin-inline-start: -1px; }
+.rangebar .mark.measured { width: 3px; margin-inline-start: -1.5px; background: #fff; }
 .rangebar .mark.published { background: var(--text-2); }
 .rangebar .mark.mean { background: var(--muted); }
-.rangebar .ends { display: flex; justify-content: space-between; gap: var(--s-3); font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); font-variant-numeric: tabular-nums; }
-.rangebar .ends .c { color: var(--accent-2); }
-.rangebar .marks-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-family: var(--mono); font-size: var(--fs-label); color: var(--text-2); }
+.rangebar .ends { display: flex; justify-content: space-between; gap: var(--s-3); font-size: var(--fs-small); line-height: 1.4; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.rangebar .ends .c { color: var(--accent); }
+.rangebar .marks-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--fs-small); color: var(--text-2); }
 .rangebar .marks-legend .measured { color: var(--text); }
-.rangebar.compact { --h: 4px; gap: 6px; }
-.rangebar.compact .central { width: 10px; height: 10px; margin-block-start: -5px; margin-inline-start: -5px; box-shadow: 0 0 0 2px var(--bg); }
+.rangebar.compact { gap: 0.5rem; }
+.rangebar.compact .central { width: 10px; height: 10px; margin-block-start: -5px; margin-inline-start: -5px; }
+.rangebar.compact .mark { top: -6px; bottom: -6px; }

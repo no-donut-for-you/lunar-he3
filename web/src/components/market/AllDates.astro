@@ -1,0 +1,53 @@
+---
+import Accordion from '@/components/ui/Accordion.astro';
+import Cite from '@/components/Cite.astro';
+import Confidence from '@/components/Confidence.astro';
+import { allDates } from './timeline';
+import { withSlugs } from './subscribe';
+import type { MarketCtx } from './ctx';
+/** Every date of the tracker, closed at the end of the page: what comes next, then what happened, each with its sources. */
+interface Props { c: MarketCtx; predictions: string }
+const { c, predictions } = Astro.props;
+const { t, m, date, cite, today, urls } = c;
+const all = allDates(withSlugs(m.timeline), today);
+const groups = [{ id: 'f', head: t('market.tl.watch'), list: all.future }, { id: 'p', head: t('market.tl.happened'), list: all.past }];
+---
+<Accordion id="td-all" title={t('market.dates.all')} count={m.timeline.length}>
+  <p><a class="link" href={urls.feed} type="application/atom+xml" data-track="market_feed">{t('market.tl.feed')}</a></p>
+  {groups.map((g) => (
+    <>
+      <h3>{g.head}</h3>
+      <ol>
+        {g.list.map((e) => (
+          <li>
+            <time datetime={e.date}>{date(e.date)}</time>
+            <div>
+              <p class="t">{e.title}<Cite refs={cite(e.sources)} /></p>
+              <p>{e.detail}</p>
+              <p class="meta">
+                <Confidence t={t} level={e.confidence} />
+                {e.predict && <a class="link" href={`${predictions}#${e.predict}`}>{t('predict.marketLink')}</a>}
+                {g.id === 'f' && <a class="link" href={urls.event(e.slug)} download data-track="market_calendar" data-scope={e.date} aria-label={t('market.tl.eventCal', { title: e.title })}>{t('market.tl.calendar')}</a>}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </>
+  ))}
+</Accordion>
+<script>
+  import { track } from '@/lib/track';
+  document.querySelectorAll<HTMLAnchorElement>('[data-track^="market_"]').forEach((a) => a.addEventListener('click', () => track(a.dataset.track ?? '', { scope: a.dataset.scope })));
+</script>
+<style>
+  h3 { margin: 1.5rem 0 0.75rem; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 9.3rem minmax(0, 1fr); gap: 0.25rem 1.5rem; margin: 0; padding-block: 1rem; border-top: 1px solid var(--line); }
+  time { font-size: var(--fs-small); line-height: 1.9; color: var(--text-2); }
+  p { margin: 0; max-width: 68ch; font-size: var(--fs-small); }
+  .t { margin-bottom: 0.15rem; font-size: 1rem; font-weight: 600; color: var(--text); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin-top: 0.4rem; }
+  .meta .link { display: inline-flex; min-height: 28px; align-items: center; font-size: var(--fs-small); }
+  @media (max-width: 639px) { li { grid-template-columns: minmax(0, 1fr); } }
+</style>

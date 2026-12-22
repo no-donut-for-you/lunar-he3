@@ -17,22 +17,20 @@
       "story": "Helium-3 in 9 Kapiteln verstehen",
       "atlas": "Karte erkunden, beliebigen Ort antippen",
       "market": "Preis, Abschlüsse und wichtige Termine",
-      "learn": "Wie sicher wir sind, Daten und Methode"
+      "learn": "Wie sicher wir sind, Daten und Methode",
+      "data": "Kostenlose Downloads, Prüfsummen und Zitierhinweise"
     },
-    "done": "(erledigt)",
-    "modelHint": "Modellversion und Veröffentlichungsdatum. Daten und Downloads öffnen.",
     "menu": "Menü",
     "close": "Menü schließen",
     "links": {
       "faq": "Fragen",
-      "data": "Daten und Downloads",
       "about": "Über uns und Quellen"
     },
-    "data": "Daten {version}"
+    "dataShort": "Daten"
   },
   "home": {
     "kicker": "Der Helium-3-Atlas des Mondes",
-    "title": "Käufer haben schon für ein Gas unterschrieben, das noch niemand gesammelt hat.",
+    "title": "Käufer haben für ein Gas unterschrieben, das noch niemand gesammelt hat",
     "start": "Geschichte starten",
     "legend": {
       "he3": "Helium-3, ppb",
@@ -46,31 +44,69 @@
     "ogTitle": "Wo der Mond sein Helium-3 aufbewahrt",
     "sources": "Quellen",
     "inMethod": "Auch in den Quellen der Methode",
-    "titleEm": "noch niemand gesammelt hat",
     "three": {
-      "title": "In drei Zahlen",
-      "he3Value": "Etwa {n} t",
-      "he3Label": "Helium-3 in den obersten 3 m des Mondes, unterhalb von 70° Breite",
-      "he3Range": "Spanne {low} bis {high} t",
-      "ppbValue": "{low} bis {high} ppb",
-      "ppbLabel": "auf den reichsten dunklen Ebenen, Median unserer Schätzung",
-      "ppbRange": "An Landestellen, die aus der Anpassung herausgenommen wurden, etwa {n} ppb daneben, bei Chang'e-6 {{e.ce6}} ppb",
-      "priceLabel": "pro Liter Gas auf der Erde heute, laut Branchenberichten",
-      "priceNote": "Ein offizieller Preis wird nicht veröffentlicht"
+      "ppbValue": "{low} bis {high} ppb"
     },
     "openAtlas": "Atlas öffnen",
     "leadShort": "Helium-3 kühlt Quantencomputer und könnte eines Tages die Fusion antreiben. Auf dem Mond steckt es im Staub, sehr dünn verteilt. Helunar zeigt, wo es liegt und wie sicher wir sind.",
-    "readStory": "Die Geschichte lesen · {min} Min.",
+    "readStory": "Die Geschichte lesen, {min} Min.",
     "storyKicker": "Die Geschichte",
-    "storyTitle": "{n} kurze Kapitel, je eine Idee",
+    "storyTitle": "Neun kurze Kapitel, je eine Idee",
     "next": {
-      "kicker": "Hier beginnen",
       "body": "Tippen Sie auf eine beliebige Stelle des Mondes, um die Schätzung und ihren Bereich zu sehen."
+    },
+    "heroNote": "Kostenlos und offen · {n} Sprachen · Jede Zahl mit Quelle",
+    "heroCredit": "Krater Copernicus, gezeichnet aus Daten der NASA LRO",
+    "atlas": {
+      "kicker": "Der Atlas",
+      "title": "Dieselbe Ebene, zweimal gesehen",
+      "body": "Für die Kamera ist das Meer der Ruhe nur eine dunkle Ebene. Sein Boden ist reich an Titan, unserem Hinweis auf Helium. Tippen Sie auf einen beliebigen Ort, um die Schätzung, ihren Bereich und Messungen in der Nähe zu sehen.",
+      "short": "Tippen Sie auf einen beliebigen Ort, um die Schätzung, ihren Bereich und Messungen in der Nähe zu sehen.",
+      "check1": "Niedrige, zentrale und hohe Schätzung an jedem Punkt",
+      "check2": "Geprüft an echtem Boden von {n} Landestellen",
+      "check3": "Hangneigung, Sonnenlicht und Felsen, für Landung und Abbau",
+      "camera": "Was die Kamera sieht",
+      "estimate": "Was wir schätzen",
+      "cameraShort": "Die Kamera",
+      "estimateShort": "Unsere Schätzung",
+      "altCamera": "Das Meer der Ruhe, wie die Kamera es sieht: eine dunkelgraue Ebene",
+      "altEstimate": "Dieselbe Ebene mit unserer Helium-3-Schätzung darüber: Der größte Teil wird gelb",
+      "caption": "Meer der Ruhe aus {km} km Höhe. Foto und Höhen: NASA LRO.",
+      "scale": "0 bis {n}+ ppb"
+    },
+    "numbers": {
+      "kicker": "Die Zahlen",
+      "title": "Viel Gas, sehr dünn verteilt",
+      "lead": "Jede Zahl sagt, woher sie kommt: Ein Labor hat sie gemessen, unsere Karte hat sie geschätzt oder ein Unternehmen hat sie behauptet.",
+      "tonnes": "Helium-3 in den oberen 3 m des Mondes, unterhalb von 70° Breite. Bereich {low} bis {high} t",
+      "ppb": "auf den reichsten dunklen Ebenen, der Median unserer Schätzung",
+      "gram": "Boden für ein einziges Gramm",
+      "sitesValue": "{n} Orte",
+      "sites": "mit gemessenem Boden, an denen die Karte angepasst ist, alle auf der Vorderseite"
+    },
+    "storyTitleShort": "Neun kurze Kapitel",
+    "storyStart": "Mit Kapitel 1 beginnen",
+    "storyAll": "Alle {n} Kapitel",
+    "market": {
+      "kicker": "Der Markt",
+      "title": "{price} für einen Liter Gas",
+      "body": "So viel kostet es laut Branchenberichten heute auf der Erde. Ein offizieller Preis wird nicht veröffentlicht. Ein Käufer hat für bis zu {n} Liter pro Jahr vom Mond unterschrieben, ab {year}.",
+      "today": "{dates} Termine verfolgt, {deals} Verträge unterzeichnet",
+      "cta": "Preise, Verträge und Termine ansehen"
+    },
+    "faq": {
+      "kicker": "Häufige Fragen",
+      "title": "Fragen",
+      "lead": "Die fünfzehn häufigsten Fragen, jede mit einer kurzen Antwort.",
+      "all": "Alle Fragen ansehen"
+    },
+    "final": {
+      "title": "Wählen Sie einen Ort auf dem Mond",
+      "body": "Sehen Sie, wie viel Helium-3 wir dort schätzen und wie sicher wir sind."
     }
   },
   "atlas": {
     "title": "Atlas",
-    "layers": "Karte",
     "tapHint": "Tippen Sie auf den Mond",
     "search": "Ort suchen",
     "missions": "Missionen",
@@ -87,7 +123,7 @@
       "workable10": "Ebener Boden, höchstens 10°",
       "workable5": "Ebener Boden, höchstens 5°",
       "slope_median": "Median der Hangneigung",
-      "rocks": "Gesteinsbedeckung",
+      "rocks": "Felsblöcke",
       "regolith": "Bodentiefe"
     },
     "layerHint": {
@@ -114,22 +150,7 @@
     "metaDescription": "Erkunden Sie eine offene Karte von Helium-3 auf dem Mond: geschätzte Konzentration, Titan, Hangneigung, Sonnenlicht und Landestellen, mit der Quelle jeder Zahl.",
     "noscript": "Der interaktive Globus benötigt JavaScript. Die Karten können auch auf der Datenseite heruntergeladen werden.",
     "loadingData": "Kartenwerte werden geladen",
-    "whatToSee": "Was Sie sehen",
-    "layerWhy": {
-      "he3": "Unsere Schätzung, in Teilen pro Milliarde",
-      "tio2": "Der wichtigste Hinweis: Ilmenit hält Helium am besten",
-      "omat": "Älterer Boden hat mehr Sonnenwind gesammelt",
-      "elevation": "Höhe aus dem LOLA-Laser",
-      "slope": "Auf flachem Boden lässt sich leichter graben",
-      "illumination": "Strom für Maschinen, nur an den Polen",
-      "basemap": "Mosaik der LRO-Kamera",
-      "workable10": "Wo ein Bagger arbeiten könnte",
-      "workable5": "Wo ein Lander aufsetzen könnte",
-      "slope_median": "Typische Steilheit je Zelle",
-      "rocks": "Blöcke stoppen Bagger und kippen Lander",
-      "regolith": "Aus 67 Punkten modelliert: nur zur Einordnung"
-    },
-    "missionsWhy": "Landestellen mit Jahr",
+    "whatToSee": "Auf dem Mond anzeigen",
     "views": "Seite des Mondes",
     "view": {
       "near": "Vorderseite",
@@ -139,9 +160,7 @@
     },
     "searchPh": "Ort, Mission oder Koordinaten suchen",
     "goTo": "Zu diesen Koordinaten",
-    "hover": "Unter dem Mauszeiger",
     "hoverPolar": "Keine Schätzung über 70° Breite",
-    "clickReport": "klicken für den Bericht",
     "medianSoil": "{v} Kartenmedian, Mond unterhalb von 70°",
     "poleNote": "Über {lat}° Breite: keine Schätzung.",
     "nogl": {
@@ -149,14 +168,10 @@
       "body": "WebGL ist ausgeschaltet. Sie bekommen trotzdem eine feste Karte, jeden Ortsbericht und die Daten.",
       "how": "So schalten Sie es ein",
       "alt": "Feste Karte der Vorderseite des Mondes mit unserer Helium-3-Schätzung über dem Fotomosaik",
-      "caption": "Festes Bild · Vorderseite",
-      "kicker": "Orte, die reichsten zuerst",
-      "listTitle": "Öffnen Sie einen Ort für den vollen Bericht",
       "download": "Die Grids herunterladen",
       "downloadSize": "Die Grids herunterladen ({size})"
     },
     "lowBand": "Unter {v} ppb: schlichtes Grau, etwas dunkler als der Mond. Sehr wenig, keine fehlenden Daten.",
-    "hoverLow": "Unter {v} ppb: sehr wenig, keine fehlenden Daten.",
     "layerNote": {
       "workable10": "Aus der Umlaufbahn über eine Basis von 474 m gemessen, die Blöcke und kleine Krater verbirgt: Das Gelände ist rauer. Eine Hilfe zur Vorauswahl, keine Prüfung eines Landeplatzes.",
       "workable5": "Aus der Umlaufbahn über eine Basis von 474 m gemessen, die Blöcke und kleine Krater verbirgt: Das Gelände ist rauer. Eine Hilfe zur Vorauswahl, keine Prüfung eines Landeplatzes.",
@@ -164,23 +179,24 @@
       "rocks": "Aus der Umlaufbahn mit dem Instrument Diviner gemessen. Gestein unter etwa 1 m zählt nicht. Keine Daten oberhalb von 80° Breite.",
       "regolith": "Modelliert: Rajšić et al. (2026) haben 67 Punktschätzungen (Radar, Seismik, Krater) auf den ganzen Mond übertragen. Überall mindestens 2,5 m, daher unterscheidet sie keine Orte und hat im Prospektionswert kein Gewicht."
     },
-    "groundHeading": "Boden für Landung und Abbau",
     "fineNote": "Feinere Details (etwa {m} m) auf der Vorderseite, wenn Sie hineinzoomen; gleiches Modell, gleiche Unsicherheit.",
     "first": {
-      "lead": "um zu sehen, wie viel Helium-3 wir dort schätzen und wie sicher wir sind. Oder beginnen Sie mit den reichsten Orten:"
+      "lead": "Sie sehen, wie viel Helium-3 wir dort schätzen und wie sicher wir sind. Oder beginnen Sie mit den reichsten Orten:"
     },
     "span": "{min} bis {max} {unit}",
     "p": {
-      "tickIn": "Weißer Strich: Boden von {name}, hier {v} ppb gemessen.",
-      "tickNear": "Weißer Strich: Boden von {name}, {v} ppb gemessen, {km} km entfernt.",
       "top": "Unter den reichsten {p} % des Mondes.",
       "richer": "Reicher als {p} % des Mondes.",
       "compare": "Vergleichen",
       "nextLead": "Nächstreicher Ort:",
       "next": "{name}, {v} ppb",
-      "back": "Zurück zur Übersicht"
+      "back": "Zurück zur Übersicht",
+      "range": "Spanne {low} bis {high}",
+      "line": "Weiße Linie: Boden von {name}, {v}",
+      "lineShort": "Boden von {name}: {v}"
     },
-    "loadingDetail": "Feinere Details werden geladen"
+    "loadingDetail": "Feinere Details werden geladen",
+    "more": "Mehr"
   },
   "inspect": {
     "here": "Gewählter Punkt",
@@ -193,7 +209,6 @@
     "highlands": "Helles Hochland",
     "noData": "Hier keine Daten",
     "range": "{low} bis {high}",
-    "polarNote": "In Polnähe hat unser Modell keine Probe zum Abgleich. Manche Fachleute vermuten, dass die Kälte hier mehr Helium-3 hält; gemessen hat das niemand.",
     "landingSite": "Landestelle",
     "dayNight": "Tag / Nacht",
     "dayNightValue": "{day} / {night}",
@@ -242,19 +257,6 @@
     "copyLink": "Link kopieren",
     "more": "Voller Bericht",
     "amounts": "Mengen in einem Gebiet",
-    "mini": {
-      "km2": "pro km², obere 3 m",
-      "gram": "Boden für 1 Gramm",
-      "slope": {
-        "flat": "Neigung, flach",
-        "gentle": "Neigung, sanft",
-        "steep": "Neigung, steil"
-      },
-      "near": "Vorne",
-      "far": "Hinten",
-      "nearSub": "der Erde zugewandt",
-      "farSub": "nie der Erde zugewandt"
-    },
     "tl": {
       "title": "Dieser Ort im Lauf der Zeit",
       "landed": "{name} landet hier",
@@ -274,12 +276,22 @@
       "one": "{name}, eine Probe, in diesem Ort: {v} ppb",
       "two": "{name}, zwei Studien, in diesem Ort: {v} ppb"
     },
-    "sampleOut": {
-      "above": "Der Messwert liegt über diesem Bereich. Der Bereich ist die Schätzung der Karte hier; eine Probe ist nur eine Stelle Boden, und die Karte kann sich irren.",
-      "below": "Der Messwert liegt unter diesem Bereich. Der Bereich ist die Schätzung der Karte hier; eine Probe ist nur eine Stelle Boden, und die Karte kann sich irren."
-    },
     "ground": "Boden",
-    "placePage": "Seite zu diesem Ort"
+    "placePage": "Seite zu diesem Ort",
+    "row": {
+      "km2": "Helium-3 pro km², obere 3 m",
+      "gram": "Aushub für 1 Gramm",
+      "side": "Seite"
+    },
+    "slope": {
+      "flat": "{v}, flach",
+      "gentle": "{v}, sanft",
+      "steep": "{v}, steil"
+    },
+    "side": {
+      "near": "Der Erde zugewandt",
+      "far": "Nie der Erde zugewandt"
+    }
   },
   "compare": {
     "title": "Orte vergleichen",
@@ -288,7 +300,6 @@
     "clear": "Leeren",
     "open": "Vergleich ({n})",
     "emptyOne": "Fügen Sie bis zu 3 Orte über ihr Infofeld hinzu, um sie zu vergleichen.",
-    "step": "Schritt 3 · Vergleichen",
     "side": "{n} Orte nebeneinander",
     "overlap": "Die Spannen von {a} und {b} überschneiden sich. Welcher Ort reicher ist, ist daher nicht sicher.",
     "highest": "Höchster Zentralwert",
@@ -323,12 +334,6 @@
       "down": "Sinkend",
       "flat": "Stabil"
     },
-    "deal": {
-      "buyer": "Käufer",
-      "seller": "Verkäufer",
-      "what": "Was",
-      "signed": "Unterzeichnet"
-    },
     "external": "öffnet eine andere Website",
     "more": "Mehr",
     "today": "Heute",
@@ -355,16 +360,17 @@
     },
     "stat": {
       "liters": "{n} L",
-      "supplyNote": "pro Jahr aus dem Zerfall von US-Tritium (Schätzung von {year})",
+      "supplyNote": "pro Jahr aus dem Zerfall von US-Tritium, Schätzung von {year}",
       "upTo": "Bis zu {n} L",
-      "demandNote": "pro Jahr ab {year}, ein Käufer ({buyer}), unterzeichnet am {date}"
+      "demandNote": "pro Jahr ab {year}, ein Käufer: {buyer}"
     },
     "tl": {
       "happened": "Was geschah",
       "watch": "Was kommt",
       "calendar": "Zum Kalender hinzufügen",
       "feed": "Folgen (RSS)",
-      "eventCal": "Zum Kalender hinzufügen: {title}"
+      "eventCal": "Zum Kalender hinzufügen: {title}",
+      "tracked": "{n} Termine verfolgt"
     },
     "flows": {
       "title": "Liter Helium-3 pro Jahr, wo es eine Zahl gibt",
@@ -436,7 +442,7 @@
     "dates": {
       "kicker": "Was als Nächstes passiert",
       "title": "Drei Termine im Blick",
-      "remind": "Erinnerung eine Woche vor jedem Termin",
+      "remind": "Eine Woche vorher erinnern",
       "all": "Alle Termine"
     },
     "buy": {
@@ -449,7 +455,7 @@
       "label": "Mehr zum Markt",
       "prices": {
         "title": "Preisverlauf",
-        "body": "Seit {year} mehr als {n}-mal so teuer, auf logarithmischer Skala.",
+        "body": "Seit {year} mehr als {n}-mal so teuer.",
         "cta": "Zur Grafik"
       },
       "supply": {
@@ -469,7 +475,6 @@
     "method": "So funktioniert die Karte",
     "glossary": "Glossar",
     "faq": "Fragen",
-    "about": "Über uns und Nachweise",
     "forScientists": "Für Fachleute",
     "sources": "Quellen",
     "methodLead": "Was in die Karte eingeht, die Formel und wie sicher wir sind.",
@@ -494,27 +499,24 @@
     },
     "az": "Buchstabe wählen",
     "linkTo": "Link zu {term}",
-    "heading": "Woher wir es wissen und wie sicher wir sind.",
+    "heading": "Woher wir es wissen und wie sicher wir sind",
     "intro": "Niemand hat Helium-3 auf dem ganzen Mond gemessen. Diese Seiten zeigen, wie die Karte geschätzt wird, damit Sie selbst urteilen können.",
     "dataPage": "Daten und Downloads",
     "stepsLabel": "Lernen, Schritt für Schritt",
     "trail": "Sie sind hier",
     "cards": {
       "faqTitle": "Klare Antworten",
-      "faq": "Die {n} häufigsten Fragen",
+      "faq": "Die {n} häufigsten Fragen, je eine kurze Antwort.",
       "methodTitle": "So funktioniert die Karte",
-      "method": "Erst die Kurzfassung, dann die Formel",
+      "method": "Erst die Kurzfassung, dann die Formel.",
       "dataTitle": "Daten und Downloads",
-      "data": "{n} Raster, Prüfsummen, Zitierweise",
+      "data": "{n} Raster, Prüfsummen und Zitierweise. Frei unter CC BY 4.0.",
       "aboutTitle": "Über uns und Nachweise",
-      "about": "Wer Helunar macht und wessen Daten es nutzt"
-    },
-    "time": {
-      "method": "{short} Min. kurz · {full} Min. komplett"
+      "about": "Wer Helunar macht und wessen Daten es nutzt."
     },
     "chart": {
       "kicker": "Wie sicher, in einem Bild",
-      "title": "Die Karte im Vergleich mit jedem je gemessenen Boden",
+      "title": "Wir haben die Antwort versteckt, und die Karte kam nah heran",
       "unit": "Helium-3 in ppb (Milliardstel, nach Masse)",
       "check": "Prüfung",
       "apollo": "Apollo {n}",
@@ -522,12 +524,10 @@
       "change5": "Chang'e-5",
       "change6": "Chang'e-6",
       "legend": {
-        "measured": "Gemessener Boden",
-        "central": "Karte, zentral",
-        "range": "Spanne der Karte",
-        "independent": "Unabhängige Prüfung, nicht in der Anpassung"
+        "measured": "Im Labor gemessener Boden",
+        "map": "Was die Karte sagt"
       },
-      "table": "Die Zahlen ansehen",
+      "table": "Spannen und Zahlen ansehen",
       "col": {
         "site": "Ort",
         "measured": "Gemessen (ppb)",
@@ -540,7 +540,15 @@
       "two": "{a} ({sa}) und {b} ({sb})",
       "plainLabel": "Einfach gesagt:",
       "plain": "Der Reihe nach aus der Anpassung herausgenommen, liegt die Karte an den Landestellen um etwa {loo} ppb daneben, und die Spanne enthielt alle {{cov.calN}}, doch neun Stellen können nicht zeigen, wie oft eine Spanne zutrifft. Bei Chang'e-6, dem einzigen neuen Ort, den wir bewerten können, zeigt die Karte etwa das {ratio}-Fache des Messwerts. Chang'e-5 wird nicht bewertet, solange sich seine beiden Studien widersprechen.",
-      "short": "Lässt man jede Landestelle einmal aus der Anpassung weg, liegt die Karte dort um etwa {loo} ppb daneben. Die Spanne enthielt alle {{cov.calN}}, aber neun Stellen können nicht zeigen, wie oft eine Spanne zutrifft."
+      "short": "Jedes Mal nehmen wir eine Landestelle heraus, zeichnen die Karte ohne sie neu und vergleichen mit dem zurückgebrachten Boden. Im Schnitt liegt die Karte um etwa {loo} ppb daneben.",
+      "phone": "Im Schnitt liegt die Karte an einer unbekannten Stelle um etwa {loo} ppb daneben.",
+      "unitShort": "Helium-3, Teile pro Milliarde",
+      "noteAll": "Alle zehn Böden lagen innerhalb der Spanne der Karte.",
+      "noteSome": "{k} von {n} Böden lagen innerhalb der Spanne der Karte.",
+      "noteFew": "Zehn Stellen sind zu wenige, um zu beweisen, dass das immer so ist.",
+      "noteChange": "Chang'e-6 wurde nie zum Anpassen der Karte benutzt. Chang'e-5 fehlt, weil sich seine beiden veröffentlichten Werte widersprechen.",
+      "tip": "{name}: {m} ppb im Labor, {c} ppb auf der Karte, Spanne {low} bis {high}",
+      "alt": "Säulenpaare für {n} Landestellen, vom reichsten zum ärmsten Boden: der Laborwert neben dem Wert einer Karte, die ohne diese Stelle entstand. {a} ist am reichsten, {am} ppb gemessen und {ac} auf der Karte. {b} zeigt die größte Abweichung, {bm} ppb gemessen und {bc} auf der Karte."
     },
     "next": {
       "method": {
@@ -564,18 +572,20 @@
   "footer": {
     "mission": "Ein offener Atlas des Helium-3 auf dem Mond: wo es liegen könnte, wie viel und was nötig wäre, um es zu gewinnen.",
     "explore": "Erkunden",
-    "sources": "Daten und Nachweise",
     "license": "Daten CC BY 4.0 · Modell {{model}}",
-    "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO und veröffentlichte Forschung.",
     "analytics": "Wir verwenden Google Analytics, um Besuche zu zählen und zu sehen, welche Seiten genutzt werden.",
-    "madeBy": "Gemacht von {name}"
+    "madeBy": "Gemacht von {name}",
+    "aboutCol": "Über",
+    "who": "Wer Helunar macht",
+    "creditsLink": "Nachweise",
+    "contact": "Kontakt",
+    "projects": "Weitere Projekte",
+    "images": "Bilder gezeichnet aus Kamera- und Laserdaten der NASA LRO. Titan von JAXA Kaguya."
   },
   "units": {
     "ppb": "ppb",
     "wtPct": "Gew.-%",
     "m": "m",
-    "km": "km",
-    "kg": "kg",
     "t": "t",
     "celsius": "°C",
     "pct": "%"
@@ -740,13 +750,13 @@
       "body": "Helunar ist ein unabhängiges Projekt von jemandem, der kein Wissenschaftler ist. Es beruht nur auf öffentlichen Daten und veröffentlichter Forschung und ist offen für Korrekturen.",
       "repo": "Code und Daten auf GitHub"
     },
-    "whyTitle": "Warum es Helunar gibt"
+    "whyTitle": "Warum es Helunar gibt",
+    "creditsImages": "Die Mondbilder auf diesen Seiten sind Renderings, die wir aus Daten der NASA-Sonde LRO gezeichnet haben (Kameramosaik und Laserrelief). Sie sind keine Fotografien. Das Gelb darauf ist unsere Helium-3-Schätzung."
   },
   "pro": {
     "title": "Für Fachleute",
     "lead": "Eine Rangfolge unter genannten Annahmen und ein Abbauszenario. Keine Ressourcenschätzung: An diesen Orten hat noch niemand Proben genommen.",
     "score": "Prospektionswert",
-    "scoreOf": "{n} von 100",
     "blocked": "Verfehlt eine harte Grenze",
     "preset": "Gewichtung",
     "presets": {
@@ -788,7 +798,6 @@
       "heat": "Wärmebedarf pro Jahr",
       "power": "Heizleistung im Betrieb",
       "electric": "Strom pro Jahr",
-      "value": "Wert pro Jahr zum heutigen Preis",
       "byproducts": "Außerdem pro Jahr freigesetzt",
       "for1kg": "Maschinen für 1 kg pro Jahr",
       "eff": "Gesamtausbeute"
@@ -907,15 +916,11 @@
     "orbit": "Aus der Umlaufbahn gemessen"
   },
   "range": {
-    "meaning": "In einem fairen Test enthielt die Spanne alle {{cov.calN}} gemessenen Landestellen, doch neun Stellen können nicht zeigen, wie oft eine Spanne zutrifft: Lesen Sie sie als wahrscheinlichen Bereich, nicht als Gewissheit.",
-    "lowV": "{v} niedrig",
-    "highV": "{v} hoch"
+    "meaning": "In einem fairen Test enthielt die Spanne alle {{cov.calN}} gemessenen Landestellen, doch neun Stellen können nicht zeigen, wie oft eine Spanne zutrifft: Lesen Sie sie als wahrscheinlichen Bereich, nicht als Gewissheit."
   },
   "nextStep": "Nächster Schritt",
   "story": {
     "chapterOf": "Kapitel {n} von {total}",
-    "minRead": "{n} Min. Lesezeit",
-    "minLeft": "noch {n} Min.",
     "rangeTitle": "Unsere Spanne und was andere veröffentlicht haben",
     "legend": {
       "central": "Zentral",
@@ -933,12 +938,8 @@
       "whole": "Im Atlas ansehen"
     },
     "prevChapter": "Vorheriges Kapitel",
-    "end": {
-      "step": "Schritt {n}",
-      "marketTitle": "Dem Markt folgen"
-    },
     "index": {
-      "title": "Helium-3 auf dem Mond, in {min} Minuten.",
+      "title": "Helium-3 auf dem Mond, in {min} Minuten",
       "lead": "Ein Gedanke pro Kapitel, mit der Zahl dahinter und wie sicher wir sind.",
       "on": "Sie sind bei Kapitel {n}.",
       "continue": "Weiter mit Kapitel {n}",
@@ -954,7 +955,10 @@
       "more": "Das ganze Kapitel lesen"
     },
     "next": "Weiter: {title}",
-    "nOf": "{n} von {total}"
+    "photo": {
+      "alt": "Das Meer der Ruhe aus der Umlaufbahn, mit unserer Helium-3-Schätzung in Gelb über der dunklen Ebene",
+      "credit": "Meer der Ruhe aus {km} km Höhe"
+    }
   },
   "method": {
     "model": "Modell {model}",
@@ -973,9 +977,6 @@
       "errorBody": "typischer Fehler an einer Landestelle, die aus der Anpassung herausgenommen wurde ({{e.ce6}} ppb bei Chang'e-6, dem einzigen neuen Ort). Keine Aussage oberhalb von {lat}° Breite",
       "clue1": "1 Hinweis"
     },
-    "chart": {
-      "fit": "Fehler, jeweils eine Stelle weggelassen: {loo} ppb"
-    },
     "toTechnical": "Zur technischen Beschreibung",
     "sectionNav": "Vorheriger und nächster Abschnitt",
     "prev": "Vorheriger Abschnitt",
@@ -993,7 +994,6 @@
   "screen": {
     "kicker": "Orte vorauswählen",
     "open": "Orte vorauswählen",
-    "why": "Finden Sie Orte innerhalb Ihrer Grenzen",
     "title": "Orte innerhalb Ihrer Grenzen",
     "slope": "Boden mit höchstens",
     "slopeValue": "{deg}°",
@@ -1130,6 +1130,7 @@
     "pointNote": "Der Test nutzt die Karte über den Stationen, an denen der Boden gesammelt wurde (bei Luna und Chang'e am Lander), wie bei jedem Ort auf der Anzeigetafel, nicht das Flächenmittel aus dem ersten Kasten.",
     "data": "Daten zu diesem Ort",
     "scientists": "Für Forschende",
-    "mapCaption": "Helium-3-Schätzung rund um {name}"
+    "mapCaption": "Helium-3-Schätzung rund um {name}",
+    "mapCaptionNone": "Foto aus der Umlaufbahn rund um {name}"
   }
 }

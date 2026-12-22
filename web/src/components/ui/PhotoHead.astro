@@ -1,0 +1,32 @@
+---
+import type { ImageMetadata } from 'astro';
+import Scene from './Scene.astro';
+/** Page head over a Moon scene (Market, Learn): kicker, title and one line on the dark side, the picture behind, running
+ * under the site bar. `position`: which part of the picture shows. `low`: a shorter head for sub pages, whose kicker links back. */
+interface Props { src: ImageMetadata; position?: string; kicker: string; href?: string; trail?: string; title: string; lead: string; note?: string; low?: boolean }
+const { src, position = '50% 60%', kicker, href, trail, title, lead, note, low } = Astro.props;
+---
+<header class:list={['ph', { low }]}>
+  <div class="ph-pic" style={`--pos:${position}`}><Scene src={src} priority widths={[828, 1280, 1920, 2560]} sizes="(max-width: 639px) 200vw, 100vw" quality={55} /></div>
+  <div class="wrap">
+    {href ? <nav class="kicker" aria-label={trail}><a href={href}>{kicker}</a></nav> : <p class="kicker">{kicker}</p>}
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+    {note && <p class="note">{note}</p>}
+  </div>
+</header>
+<style>
+  .ph { position: relative; isolation: isolate; margin-top: calc(-1 * var(--header-h)); padding-block: calc(var(--header-h) + 3rem) 3rem; }
+  .ph-pic { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .ph-pic :global(.scene) { object-position: var(--pos); }
+  .ph-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 10, 0.5) 0%, rgba(10, 10, 10, 0.72) 55%, var(--bg) 100%); }
+  h1 { max-width: 14em; margin-bottom: 1.1rem; }
+  .lead { max-width: 34.5em; margin: 0; color: rgba(255, 255, 255, 0.78); }
+  .note { margin: 1rem 0 0; font-size: var(--fs-small); color: var(--text-2); }
+  @media (min-width: 640px) {
+    .ph { min-height: 34.44rem; padding-block: calc(var(--header-h) + 5.17rem) 6rem; }
+    .ph.low { min-height: 27rem; padding-bottom: 4rem; }
+    h1 { max-width: 9.6em; margin-bottom: 1.45rem; }
+    .ph-pic::after { background: linear-gradient(180deg, transparent 64%, var(--bg) 100%), linear-gradient(90deg, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.75) 40%, rgba(10, 10, 10, 0.08) 80%); }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+/** Head of a page without a photo (design v3). The yellow kicker names the section and, with `href`, leads back to it;
+ * then the title, one line and a small grey note (model version, date). The slot holds buttons. */
+interface Props { kicker: string; href?: string; trail?: string; title: string; lead?: string; note?: string }
+const { kicker, href, trail, title, lead, note } = Astro.props;
+---
+<header class="page-head">
+  {href ? <nav class="kicker" aria-label={trail}><a href={href}>{kicker}</a></nav> : <p class="kicker">{kicker}</p>}
+  <h1>{title}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  {note && <p class="note">{note}</p>}
+  <slot />
+</header>
+<style>
+  .page-head { padding-block: 3rem 2.5rem; }
+  h1 { max-width: 15em; margin-bottom: 1.1rem; }
+  .lead { max-width: 34.5em; margin: 0; }
+  .note { margin: 1rem 0 0; font-size: var(--fs-small); color: var(--muted); }
+  @media (min-width: 640px) {
+    .page-head { padding-block: 5.17rem 4rem; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1.45rem; }
+  }
+</style>

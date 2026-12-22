@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import camera from '@/assets/scenes/mare-foto.webp';
+import estimate from '@/assets/scenes/mare-he3.webp';
+import NumberKind from '@/components/ui/NumberKind.astro';
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import { fitSites } from '@/story/data';
+import { storyLegends } from '@/story/legends';
+/** "The same plain, seen two ways": the camera's photo beside the same view with our estimate, one legend under both. */
+interface Props { t: T; locale: Locale }
+const { t, locale } = Astro.props;
+const num = new Intl.NumberFormat(locale.code);
+const legend = storyLegends(t, (n) => num.format(n)).he3;
+const checks = [t('home.atlas.check1'), t('home.atlas.check2', { n: fitSites() }), t('home.atlas.check3')];
+const pics = [
+  { src: camera, alt: t('home.atlas.altCamera'), long: t('home.atlas.camera'), short: t('home.atlas.cameraShort') },
+  { src: estimate, alt: t('home.atlas.altEstimate'), long: t('home.atlas.estimate'), short: t('home.atlas.estimateShort') },
+];
+---
+<section class="band ha" aria-labelledby="ha-title">
+  <div class="wrap split ha-in">
+    <div class="ha-text">
+      <p class="kicker">{t('home.atlas.kicker')}</p>
+      <h2 id="ha-title">{t('home.atlas.title')}</h2>
+      <p class="lead body">{t('home.atlas.body')}</p>
+      <ul class="checks">{checks.map((c) => <li>{c}</li>)}</ul>
+      <a class="btn btn-arrow" href={href(locale, 'atlas')}>{t('home.openAtlas')}</a>
+    </div>
+    <div class="ha-pics">
+      <div class="pair">
+        {pics.map((p) => (
+          <figure>
+            <figcaption><span class="long">{p.long}</span><span class="short">{p.short}</span></figcaption>
+            <Image src={p.src} alt={p.alt} widths={[360, 640, 960]} sizes="(max-width: 1023px) 48vw, 320px" quality={60} format="webp" loading="lazy" />
+          </figure>
+        ))}
+      </div>
+      <div class="legend">
+        <span>{t('atlas.layer.he3')}</span><span class="ramp" aria-hidden="true"></span><span class="scale">{t('home.atlas.scale', { n: legend.max.replace('+', '') })}</span>
+        <NumberKind t={t} kind="modelled" />
+      </div>
+      <p class="cap">{t('home.atlas.caption', { km: num.format(1300) })}</p>
+    </div>
+    <p class="lead short-body">{t('home.atlas.short')}</p>
+  </div>
+</section>
+<style>
+  .ha-in { align-items: center; }
+  h2 { max-width: 12em; margin-bottom: 1.1rem; }
+  .body { margin: 0; }
+  .checks { list-style: none; margin: 1.9rem 0 1.4rem; padding: 0; display: grid; gap: 0.75rem; }
+  .checks li { display: flex; gap: 1rem; align-items: baseline; }
+  .checks li::before { content: ""; flex: none; width: 17px; height: 12px; background: var(--accent); -webkit-mask: var(--check) center / contain no-repeat; mask: var(--check) center / contain no-repeat; --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 6.5 5.5 10.5 14.5 1.5'/%3E%3C/svg%3E"); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  figure { margin: 0; }
+  figcaption { font-size: var(--fs-small); font-weight: 600; color: #C4C4C4; margin-bottom: 0.5rem; }
+  figure + figure figcaption { color: var(--accent); }
+  figure :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 320 / 470; object-fit: cover; border-radius: 6px; }
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; margin-top: 0.9rem; font-size: var(--fs-small); color: var(--text-2); }
+  .ramp { width: 150px; height: 6px; border-radius: 3px; background: var(--helio); }
+  .scale { color: var(--muted); }
+  .legend :global(.kind) { margin-inline-start: auto; }
+  .cap { margin: 0.5rem 0 0; font-size: var(--fs-small); color: var(--muted); }
+  .short, .short-body { display: none; }
+  /* Phones: title, the two pictures with their short names, one line. */
+  @media (max-width: 639px) {
+    .ha-in { gap: 1.6rem; }
+    .body, .checks, .long, .legend, .cap, .ha-text .btn { display: none; }
+    .short { display: inline; }
+    .short-body { display: block; margin: -0.25rem 0 0; }
+    h2 { margin: 0; }
+    .pair { gap: 10px; }
+    figure :global(img) { aspect-ratio: 174 / 240; }
+  }
+</style>

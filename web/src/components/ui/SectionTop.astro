@@ -1,0 +1,22 @@
+---
+/** Head of a band (design v3): yellow kicker, title, one optional line, and an optional link (or the slot) at the end of the title line. */
+interface Props { kicker?: string; title: string; lead?: string; id?: string; link?: { href: string; label: string; download?: boolean; attrs?: Record<string, string> } }
+const { kicker, title, lead, id, link } = Astro.props;
+---
+<div class="st">
+  <div class="st-text">
+    {kicker && <p class="kicker">{kicker}</p>}
+    <h2 id={id}>{title}</h2>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  {link && <a class="btn btn-arrow st-link" href={link.href} download={link.download} {...link.attrs}>{link.label}</a>}
+  <slot />
+</div>
+<style>
+  .st { display: grid; gap: 0.5rem 2rem; margin-bottom: 2.5rem; }
+  h2 { margin: 0; }
+  .lead { margin: 1rem 0 0; max-width: 50rem; }
+  .st-link { justify-self: start; text-align: start; }
+  /* the end of the title line, or the next line when both do not fit */
+  @media (min-width: 640px) { .st { display: flex; flex-wrap: wrap; align-items: end; margin-bottom: 4rem; } .st-text { flex: 1 1 24rem; min-width: 0; } .st-link { min-height: 24px; } }
+</style>

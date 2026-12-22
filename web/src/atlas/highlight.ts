@@ -1,7 +1,7 @@
 import type { ScreenResult } from './screen';
 
-/** Teal, far from every colour ramp of the atlas, so passing cells read over any layer. */
-const COLOR = [92, 242, 214, 235];
+/** White, brighter than anything on the map, so passing cells read as lit over any layer. */
+const COLOR = [255, 255, 255, 235];
 
 /** The passing cells as a whole-globe equirectangular PNG (one pixel per 0.25 degree cell, clear elsewhere). */
 export function highlightUrl(r: ScreenResult): string | null {

@@ -1,0 +1,63 @@
+---
+import Accordion from '@/components/ui/Accordion.astro';
+import KeyFigure from './KeyFigure.astro';
+import { sentences } from '@/components/learn/answer';
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import { chapterHref, type StoryChapter } from './page';
+/** Under the first screen: the whole text on the left; on the right the number with its range, why it is uncertain and the sources. */
+interface Props { t: T; locale: Locale; c: StoryChapter; prev?: StoryChapter; next?: StoryChapter; sources: Map<string, string> }
+const { t, locale, c, prev, next, sources } = Astro.props;
+const rest = sentences(c.lead, locale.code).slice(1).join(' ');
+const src = c.sources.filter((id) => sources.has(id));
+---
+<section class="band" id="whole" aria-labelledby="whole-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="whole-title">{c.claim}</h2>
+      {rest && <p class="lead">{rest}</p>}
+      <p class="body">{c.body}</p>
+      <a class="btn btn-arrow" href={c.map.href}>{c.map.text}</a>
+    </div>
+    <div>
+      {c.key && <KeyFigure t={t} kf={c.key} figure={c.figure} />}
+      <div class="acc-list">
+        {c.key?.kind === 'modelled' && (
+          <Accordion id="ch-why" title={t('story.why.title')}>
+            <p>{t('story.why.body')}</p>
+            <a class="btn btn-arrow" href={`${href(locale, 'learn/method')}#uncertainty`}>{t('learn.method')}</a>
+          </Accordion>
+        )}
+        {src.length > 0 && (
+          <Accordion id="ch-sources" title={t('home.sources')} count={src.length}>
+            <ul>{src.map((id) => <li><strong>{id}</strong> <Fragment set:html={sources.get(id)} /></li>)}</ul>
+          </Accordion>
+        )}
+      </div>
+    </div>
+  </div>
+  <nav class="wrap foot" aria-label={t('home.progress')}>
+    {prev
+      ? <a class="back" href={chapterHref(locale, prev.n)} rel="prev"><span class="arrow" aria-hidden="true"></span><span class="sr-only">{t('story.prevChapter')}: </span>{prev.title}</a>
+      : <a class="back" href={href(locale, 'story')}><span class="arrow" aria-hidden="true"></span>{t('home.storyKicker')}</a>}
+    <a class="btn btn-primary btn-arrow" href={next ? chapterHref(locale, next.n) : href(locale, 'atlas')} rel={next && 'next'}>{t('story.next', { title: next?.title ?? t('home.openAtlas') })}</a>
+  </nav>
+</section>
+<style>
+  .band { scroll-margin-top: var(--header-h); }
+  h2 { max-width: 14em; margin-bottom: 1.1rem; }
+  .lead { max-width: 34em; margin: 0 0 1.1rem; }
+  .body { max-width: 68ch; margin: 0 0 1rem; color: var(--text-2); }
+  .acc-list { margin-top: 2rem; border-top: 1px solid var(--line); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; font-size: var(--fs-small); overflow-wrap: anywhere; }
+  li strong { color: var(--text); font-weight: 600; margin-inline-end: 4px; }
+  li :global(a) { color: var(--text-2); }
+  li :global(.in-method) { white-space: nowrap; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-top: 4rem; }
+  .back { display: inline-flex; align-items: center; gap: 0.7em; min-height: 48px; color: var(--text-2); text-decoration: none; }
+  .back:hover { color: var(--text); }
+  .back .arrow { transform: scaleX(-1); }
+  :dir(rtl) .back .arrow { transform: none; }
+  @media (max-width: 639px) { .foot { display: grid; } .foot .btn-primary { order: -1; } }
+</style>

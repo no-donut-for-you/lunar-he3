@@ -1,0 +1,25 @@
+---
+/** Every number of the Learn chart with its range, and Chang'e-5 with its two published values, which the chart leaves out. */
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { tableRows } from './calibration';
+interface Props { t: T; locale: Locale }
+const { t, locale } = Astro.props;
+const rows = tableRows(t);
+const n1 = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const measured = (r: (typeof rows)[number]) => r.measured2 == null ? n1.format(r.measured)
+  : t('learn.chart.two', { a: n1.format(r.measured), sa: r.source ?? '', b: n1.format(r.measured2), sb: r.source2 ?? '' });
+---
+<div class="scroll" tabindex="0" role="region" aria-label={t('learn.chart.table')}>
+  <table>
+    <thead><tr>{['site', 'measured', 'central', 'range', 'used'].map((k) => <th scope="col">{t(`learn.chart.col.${k}`)}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{r.name}</th><td>{measured(r)}</td><td>{n1.format(r.central)}</td>
+          <td>{t('inspect.range', { low: n1.format(r.low), high: n1.format(r.high) })}</td><td>{t(r.test === 'loo' ? 'learn.chart.yes' : 'learn.chart.no')}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

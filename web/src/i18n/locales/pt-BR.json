@@ -17,22 +17,20 @@
       "story": "Entenda o hélio-3 em 9 capítulos",
       "atlas": "Explore o mapa, toque em qualquer lugar",
       "market": "Preço, acordos e datas para acompanhar",
-      "learn": "Quanta certeza temos, dados e método"
+      "learn": "Quanta certeza temos, dados e método",
+      "data": "Downloads gratuitos, checksums e como citar"
     },
-    "done": "(concluído)",
-    "modelHint": "Versão do modelo e data de publicação. Abrir dados e downloads.",
     "menu": "Menu",
     "close": "Fechar menu",
     "links": {
       "faq": "Perguntas",
-      "data": "Dados e downloads",
       "about": "Sobre e créditos"
     },
-    "data": "Dados {version}"
+    "dataShort": "Dados"
   },
   "home": {
     "kicker": "O atlas do hélio-3 da Lua",
-    "title": "Já tem comprador para um gás que ninguém coletou.",
+    "title": "Já há compradores para um gás que ninguém coletou",
     "start": "Começar a história",
     "legend": {
       "he3": "Hélio-3, ppb",
@@ -46,31 +44,69 @@
     "ogTitle": "Onde a Lua guarda seu hélio-3",
     "sources": "Fontes",
     "inMethod": "Também nas fontes do método",
-    "titleEm": "ninguém coletou",
     "three": {
-      "title": "Em três números",
-      "he3Value": "Cerca de {n} t",
-      "he3Label": "de hélio-3 nos 3 m superiores da Lua, abaixo de 70° de latitude",
-      "he3Range": "Faixa de {low} a {high} t",
-      "ppbValue": "{low} a {high} ppb",
-      "ppbLabel": "nas planícies escuras mais ricas, mediana da nossa estimativa",
-      "ppbRange": "Erro de cerca de {n} ppb em locais de pouso deixados fora do ajuste, {{e.ce6}} ppb na Chang'e-6",
-      "priceLabel": "por litro de gás na Terra hoje, segundo a indústria",
-      "priceNote": "Nenhum preço oficial é publicado"
+      "ppbValue": "{low} a {high} ppb"
     },
     "openAtlas": "Abrir o atlas",
     "leadShort": "O hélio-3 resfria computadores quânticos e um dia pode alimentar a fusão. Na Lua, ele fica na poeira, muito espalhado. O Helunar mostra onde ele está e quanta certeza temos.",
-    "readStory": "Ler a história · {min} min",
+    "readStory": "Ler a história, {min} min",
     "storyKicker": "A história",
-    "storyTitle": "{n} capítulos curtos, uma ideia em cada",
+    "storyTitle": "Nove capítulos curtos, uma ideia em cada",
     "next": {
-      "kicker": "Comece aqui",
       "body": "Toque em qualquer ponto da Lua para ver a estimativa e a faixa dela."
+    },
+    "heroNote": "Gratuito e aberto · {n} idiomas · Cada número com sua fonte",
+    "heroCredit": "Cratera Copérnico, desenhada com dados da NASA LRO",
+    "atlas": {
+      "kicker": "O atlas",
+      "title": "A mesma planície, vista de dois jeitos",
+      "body": "Para a câmera, o Mar da Tranquilidade é só uma planície escura. O solo dele é rico em titânio, a pista que usamos para achar hélio. Toque em qualquer lugar para ver a estimativa, a faixa dela e o que foi medido por perto.",
+      "short": "Toque em qualquer lugar para ver a estimativa, a faixa dela e o que foi medido por perto.",
+      "check1": "Estimativa baixa, central e alta em cada ponto",
+      "check2": "Testado com solo real de {n} locais de pouso",
+      "check3": "Inclinação, luz do Sol e rochas, para pousar e escavar",
+      "camera": "O que a câmera vê",
+      "estimate": "O que estimamos",
+      "cameraShort": "A câmera",
+      "estimateShort": "Nossa estimativa",
+      "altCamera": "O Mar da Tranquilidade como a câmera o vê: uma planície cinza-escura",
+      "altEstimate": "A mesma planície com a nossa estimativa de hélio-3 por cima: quase toda fica amarela",
+      "caption": "Mar da Tranquilidade, a {km} km de altura. Foto e relevo: NASA LRO.",
+      "scale": "0 a {n}+ ppb"
+    },
+    "numbers": {
+      "kicker": "Os números",
+      "title": "Muito gás, muito espalhado",
+      "lead": "Cada número diz de onde vem: um laboratório mediu, nosso mapa estimou ou uma empresa declarou.",
+      "tonnes": "de hélio-3 nos 3 m de cima da Lua, abaixo de 70° de latitude. Faixa de {low} a {high} t",
+      "ppb": "nas planícies escuras mais ricas, a mediana da nossa estimativa",
+      "gram": "de solo para escavar por um único grama",
+      "sitesValue": "{n} locais",
+      "sites": "com solo medido que ajustam o mapa, todos no lado visível"
+    },
+    "storyTitleShort": "Nove capítulos curtos",
+    "storyStart": "Começar pelo capítulo 1",
+    "storyAll": "Todos os {n} capítulos",
+    "market": {
+      "kicker": "O mercado",
+      "title": "{price} por um litro de gás",
+      "body": "É quanto relatórios do setor dizem que ele custa na Terra hoje. Nenhum preço oficial é publicado. Um comprador assinou por até {n} litros por ano vindos da Lua, a partir de {year}.",
+      "today": "{dates} datas acompanhadas, {deals} acordos assinados",
+      "cta": "Ver preços, acordos e datas"
+    },
+    "faq": {
+      "kicker": "Perguntas frequentes",
+      "title": "Perguntas",
+      "lead": "As quinze perguntas mais comuns, cada uma com uma resposta curta.",
+      "all": "Ver todas as perguntas"
+    },
+    "final": {
+      "title": "Escolha um lugar na Lua",
+      "body": "Veja quanto hélio-3 estimamos ali e o quanto temos certeza."
     }
   },
   "atlas": {
     "title": "Atlas",
-    "layers": "Mapa",
     "tapHint": "Toque em qualquer ponto da Lua",
     "search": "Buscar um lugar",
     "missions": "Missões",
@@ -87,7 +123,7 @@
       "workable10": "Chão plano, até 10°",
       "workable5": "Chão plano, até 5°",
       "slope_median": "Declive mediano",
-      "rocks": "Cobertura de rochas",
+      "rocks": "Rochas",
       "regolith": "Profundidade do solo"
     },
     "layerHint": {
@@ -114,22 +150,7 @@
     "metaDescription": "Explore um mapa aberto do hélio-3 na Lua: concentração estimada, titânio, inclinação, luz do sol e locais de pouso, com a fonte de cada número.",
     "noscript": "O globo interativo precisa de JavaScript. Os mapas também podem ser baixados na página de dados.",
     "loadingData": "Carregando os valores do mapa",
-    "whatToSee": "O que ver",
-    "layerWhy": {
-      "he3": "Nossa estimativa, em partes por bilhão",
-      "tio2": "A pista principal: a ilmenita retém melhor o hélio",
-      "omat": "Solo mais antigo acumulou mais vento solar",
-      "elevation": "Altitude medida pelo laser LOLA",
-      "slope": "Terreno plano é mais fácil de escavar",
-      "illumination": "Energia para as máquinas, só nos polos",
-      "basemap": "Mosaico da câmera do LRO",
-      "workable10": "Onde uma escavadeira poderia trabalhar",
-      "workable5": "Onde um módulo poderia pousar",
-      "slope_median": "Inclinação típica em cada célula",
-      "rocks": "Blocos travam escavadeiras e tombam módulos",
-      "regolith": "Modelado a partir de 67 pontos: só contexto"
-    },
-    "missionsWhy": "Locais de pouso, com o ano",
+    "whatToSee": "Mostrar na Lua",
     "views": "Lado da Lua",
     "view": {
       "near": "Lado visível",
@@ -139,9 +160,7 @@
     },
     "searchPh": "Busque um lugar, uma missão ou coordenadas",
     "goTo": "Ir para estas coordenadas",
-    "hover": "Sob o cursor",
     "hoverPolar": "Sem estimativa acima de 70° de latitude",
-    "clickReport": "clique para ver o relatório",
     "medianSoil": "{v} mediana do mapa, Lua abaixo de 70°",
     "poleNote": "Acima de {lat}° de latitude: sem estimativa.",
     "nogl": {
@@ -149,14 +168,10 @@
       "body": "O WebGL está desativado. Você ainda tem um mapa fixo, o relatório de cada lugar e os dados.",
       "how": "Como ativar",
       "alt": "Mapa fixo do lado visível da Lua com nossa estimativa de hélio-3 sobre o mosaico de fotos",
-      "caption": "Imagem fixa · lado visível",
-      "kicker": "Lugares, do mais rico ao menos rico",
-      "listTitle": "Abra qualquer lugar para ver o relatório completo",
       "download": "Baixar as grades",
       "downloadSize": "Baixar as grades ({size})"
     },
     "lowBand": "Abaixo de {v} ppb: cinza liso, um pouco mais escuro que a Lua. Muito baixo, não falta de dados.",
-    "hoverLow": "Abaixo de {v} ppb: muito baixo, não falta de dados.",
     "layerNote": {
       "workable10": "Medido da órbita numa base de 474 m, que esconde blocos e crateras pequenas: o chão real é mais acidentado. Serve para triagem, não para aprovar um local de pouso.",
       "workable5": "Medido da órbita numa base de 474 m, que esconde blocos e crateras pequenas: o chão real é mais acidentado. Serve para triagem, não para aprovar um local de pouso.",
@@ -164,23 +179,24 @@
       "rocks": "Medido da órbita pelo instrumento Diviner. Rochas menores que cerca de 1 m não entram. Sem dados acima de 80° de latitude.",
       "regolith": "Modelado: Rajšić et al. (2026) estenderam 67 estimativas pontuais (radar, sismologia, crateras) para a Lua inteira. Tem pelo menos 2,5 m em toda parte, então não distingue lugares e não pesa na pontuação de prospecção."
     },
-    "groundHeading": "Chão para pousar e escavar",
     "fineNote": "Mais detalhe (cerca de {m} m) no lado visível quando você aproxima o mapa. Mesmo modelo, mesma incerteza.",
     "first": {
-      "lead": "para ver quanto hélio-3 estimamos ali e com que certeza. Ou comece pelos lugares mais ricos:"
+      "lead": "Veja quanto hélio-3 estimamos ali e com que certeza. Ou comece pelos lugares mais ricos:"
     },
     "span": "{min} a {max} {unit}",
     "p": {
-      "tickIn": "Marca branca: solo de {name}, {v} ppb medidos aqui.",
-      "tickNear": "Marca branca: solo de {name}, {v} ppb medidos a {km} km.",
       "top": "Entre os {p}% mais ricos da Lua.",
       "richer": "Mais rico que {p}% da Lua.",
       "compare": "Comparar",
       "nextLead": "Próximo mais rico:",
       "next": "{name}, {v} ppb",
-      "back": "Voltar ao resumo"
+      "back": "Voltar ao resumo",
+      "range": "Faixa de {low} a {high}",
+      "line": "Linha branca: solo de {name}, {v}",
+      "lineShort": "Solo de {name}: {v}"
     },
-    "loadingDetail": "Carregando mais detalhes"
+    "loadingDetail": "Carregando mais detalhes",
+    "more": "Mais"
   },
   "inspect": {
     "here": "Ponto escolhido",
@@ -193,7 +209,6 @@
     "highlands": "Terras altas claras",
     "noData": "Sem dados aqui",
     "range": "{low} a {high}",
-    "polarNote": "Perto dos polos, nosso modelo não tem amostra para conferir. Alguns cientistas acham que o frio retém mais hélio-3 ali; ninguém mediu.",
     "landingSite": "Local de pouso",
     "dayNight": "Dia / noite",
     "dayNightValue": "{day} / {night}",
@@ -242,19 +257,6 @@
     "copyLink": "Copiar link",
     "more": "Relatório completo",
     "amounts": "Quantidades numa área",
-    "mini": {
-      "km2": "por km², primeiros 3 m",
-      "gram": "de solo para 1 grama",
-      "slope": {
-        "flat": "declive, plano",
-        "gentle": "declive, suave",
-        "steep": "declive, íngreme"
-      },
-      "near": "Visível",
-      "far": "Oculto",
-      "nearSub": "voltado para a Terra",
-      "farSub": "nunca voltado para a Terra"
-    },
     "tl": {
       "title": "Este lugar ao longo do tempo",
       "landed": "{name} pousa aqui",
@@ -274,12 +276,22 @@
       "one": "{name}, uma amostra, dentro deste lugar: {v} ppb",
       "two": "{name}, dois estudos, dentro deste lugar: {v} ppb"
     },
-    "sampleOut": {
-      "above": "O valor medido fica acima desta faixa. A faixa é a estimativa do mapa aqui; uma amostra é um único ponto de solo, e o mapa pode errar.",
-      "below": "O valor medido fica abaixo desta faixa. A faixa é a estimativa do mapa aqui; uma amostra é um único ponto de solo, e o mapa pode errar."
-    },
     "ground": "Chão",
-    "placePage": "Página deste lugar"
+    "placePage": "Página deste lugar",
+    "row": {
+      "km2": "Hélio-3 por km², primeiros 3 m",
+      "gram": "Solo a cavar para 1 grama",
+      "side": "Lado"
+    },
+    "slope": {
+      "flat": "{v}, plano",
+      "gentle": "{v}, suave",
+      "steep": "{v}, íngreme"
+    },
+    "side": {
+      "near": "Voltado para a Terra",
+      "far": "Nunca voltado para a Terra"
+    }
   },
   "compare": {
     "title": "Comparar lugares",
@@ -288,7 +300,6 @@
     "clear": "Limpar",
     "open": "Comparar ({n})",
     "emptyOne": "Adicione até 3 lugares pelo painel de cada um para compará-los.",
-    "step": "Passo 3 · Comparar",
     "side": "{n} lugares lado a lado",
     "overlap": "As faixas de {a} e {b} se sobrepõem, então não é certo qual é mais rico.",
     "highest": "Maior valor central",
@@ -323,12 +334,6 @@
       "down": "Em queda",
       "flat": "Estável"
     },
-    "deal": {
-      "buyer": "Comprador",
-      "seller": "Vendedor",
-      "what": "O quê",
-      "signed": "Assinado"
-    },
     "external": "abre outro site",
     "more": "Mais",
     "today": "Hoje",
@@ -355,16 +360,17 @@
     },
     "stat": {
       "liters": "{n} L",
-      "supplyNote": "por ano, do decaimento do trítio dos EUA (estimativa de {year})",
+      "supplyNote": "por ano, do decaimento do trítio dos EUA, estimativa de {year}",
       "upTo": "Até {n} L",
-      "demandNote": "por ano a partir de {year}, um comprador ({buyer}), assinado em {date}"
+      "demandNote": "por ano a partir de {year}, um comprador: {buyer}"
     },
     "tl": {
       "happened": "O que aconteceu",
       "watch": "O que acompanhar",
       "calendar": "Adicionar à agenda",
       "feed": "Seguir (RSS)",
-      "eventCal": "Adicionar à agenda: {title}"
+      "eventCal": "Adicionar à agenda: {title}",
+      "tracked": "{n} datas acompanhadas"
     },
     "flows": {
       "title": "Litros de hélio-3 por ano, onde há um número",
@@ -436,7 +442,7 @@
     "dates": {
       "kicker": "O que vem depois",
       "title": "Três datas para acompanhar",
-      "remind": "Receba um lembrete uma semana antes de cada data",
+      "remind": "Avise-me uma semana antes",
       "all": "Todas as datas"
     },
     "buy": {
@@ -449,7 +455,7 @@
       "label": "Mais sobre o mercado",
       "prices": {
         "title": "Histórico de preços",
-        "body": "Mais de {n} vezes mais caro desde {year}, em escala logarítmica.",
+        "body": "Mais de {n} vezes mais caro desde {year}.",
         "cta": "Ver o gráfico"
       },
       "supply": {
@@ -469,7 +475,6 @@
     "method": "Como o mapa funciona",
     "glossary": "Glossário",
     "faq": "Perguntas",
-    "about": "Sobre e créditos",
     "forScientists": "Para cientistas",
     "sources": "Fontes",
     "methodLead": "O que entra no mapa, a fórmula e o grau de certeza.",
@@ -494,27 +499,24 @@
     },
     "az": "Ir para a letra",
     "linkTo": "Link para {term}",
-    "heading": "Como sabemos e qual o grau de certeza.",
+    "heading": "Como sabemos e qual o grau de certeza",
     "intro": "Ninguém mediu o hélio-3 na Lua inteira. Estas páginas mostram como o mapa é estimado, para que você mesmo possa julgar.",
     "dataPage": "Dados e downloads",
     "stepsLabel": "Aprenda, passo a passo",
     "trail": "Você está aqui",
     "cards": {
       "faqTitle": "Respostas diretas",
-      "faq": "As {n} perguntas mais comuns",
+      "faq": "As {n} perguntas mais comuns, cada uma com uma resposta curta.",
       "methodTitle": "Como o mapa funciona",
-      "method": "Primeiro a versão curta, depois a fórmula",
+      "method": "Primeiro a versão curta, depois a fórmula.",
       "dataTitle": "Dados e downloads",
-      "data": "{n} grades, somas de verificação, como citar",
+      "data": "{n} grades, somas de verificação e como citar. Grátis sob CC BY 4.0.",
       "aboutTitle": "Sobre e créditos",
-      "about": "Quem faz o Helunar e de quem são os dados que ele usa"
-    },
-    "time": {
-      "method": "{short} min a curta · {full} min completa"
+      "about": "Quem faz o Helunar e de quem são os dados que ele usa."
     },
     "chart": {
       "kicker": "Qual a certeza, em uma imagem",
-      "title": "O mapa diante de cada solo já medido",
+      "title": "Escondemos a resposta, e o mapa chegou perto",
       "unit": "Hélio-3 em ppb (partes por bilhão, em massa)",
       "check": "checagem",
       "apollo": "Apollo {n}",
@@ -522,12 +524,10 @@
       "change5": "Chang'e-5",
       "change6": "Chang'e-6",
       "legend": {
-        "measured": "Solo medido",
-        "central": "Mapa, valor central",
-        "range": "Faixa do mapa",
-        "independent": "Checagem independente, fora do ajuste"
+        "measured": "Solo medido em laboratório",
+        "map": "O que o mapa diz"
       },
-      "table": "Ver os números",
+      "table": "Ver faixas e números",
       "col": {
         "site": "Local",
         "measured": "Medido (ppb)",
@@ -540,7 +540,15 @@
       "two": "{a} ({sa}) e {b} ({sb})",
       "plainLabel": "Em poucas palavras:",
       "plain": "deixando cada um fora do ajuste por vez, o mapa erra em cerca de {loo} ppb nos locais de pouso, e a faixa incluiu todos os {{cov.calN}}, embora nove locais não mostrem com que frequência uma faixa acerta. Em Chang'e-6, o único local novo que podemos avaliar, o mapa marca cerca de {ratio} vezes o valor medido. Chang'e-5 não é avaliada enquanto seus dois estudos discordam.",
-      "short": "Deixando cada local de pouso de fora do ajuste, um de cada vez, o mapa erra ali por cerca de {loo} ppb. A faixa acertou todos os {{cov.calN}}, mas nove locais não mostram com que frequência uma faixa acerta."
+      "short": "A cada vez, tiramos um local de pouso, refazemos o mapa sem ele e comparamos com o solo trazido de lá. Em média, o mapa erra por cerca de {loo} ppb.",
+      "phone": "Em média, o mapa erra por cerca de {loo} ppb em um local que ele não viu.",
+      "unitShort": "Hélio-3, partes por bilhão",
+      "noteAll": "Os dez solos ficaram dentro da faixa do mapa.",
+      "noteSome": "{k} de {n} solos ficaram dentro da faixa do mapa.",
+      "noteFew": "Dez locais são poucos para provar que será sempre assim.",
+      "noteChange": "A Chang'e-6 nunca foi usada para ajustar o mapa. A Chang'e-5 ficou de fora porque seus dois valores publicados discordam.",
+      "tip": "{name}: {m} ppb no laboratório, {c} ppb no mapa, faixa de {low} a {high}",
+      "alt": "Pares de colunas para {n} locais de pouso, do solo mais rico ao mais pobre: o valor medido em laboratório ao lado do valor de um mapa feito sem aquele local. {a} é o mais rico, com {am} ppb medidos e {ac} no mapa. {b} é o maior erro, com {bm} ppb medidos e {bc} no mapa."
     },
     "next": {
       "method": {
@@ -564,18 +572,20 @@
   "footer": {
     "mission": "Um atlas aberto do hélio-3 na Lua: onde pode estar, quanto há e o que seria preciso para obtê-lo.",
     "explore": "Explorar",
-    "sources": "Dados e créditos",
     "license": "Dados CC BY 4.0 · Modelo {{model}}",
-    "credits": "NASA LRO, USGS, JAXA Kaguya, ISRO e pesquisas publicadas.",
     "analytics": "Usamos o Google Analytics para contar visitas e ver quais páginas as pessoas usam.",
-    "madeBy": "Feito por {name}"
+    "madeBy": "Feito por {name}",
+    "aboutCol": "Sobre",
+    "who": "Quem faz o Helunar",
+    "creditsLink": "Créditos",
+    "contact": "Contato",
+    "projects": "Outros projetos",
+    "images": "Imagens desenhadas com dados da câmera e do laser da NASA LRO. Titânio da JAXA Kaguya."
   },
   "units": {
     "ppb": "ppb",
     "wtPct": "% em massa",
     "m": "m",
-    "km": "km",
-    "kg": "kg",
     "t": "t",
     "celsius": "°C",
     "pct": "%"
@@ -740,13 +750,13 @@
       "body": "O Helunar é um projeto independente de alguém que não é cientista. É feito só com dados públicos e pesquisas publicadas, e está aberto a correções.",
       "repo": "Código e dados no GitHub"
     },
-    "whyTitle": "Por que existe"
+    "whyTitle": "Por que existe",
+    "creditsImages": "As imagens da Lua nestas páginas são renders que desenhamos com dados da sonda LRO da NASA (o mosaico da câmera e o relevo medido a laser). Não são fotografias. O amarelo é a nossa estimativa de hélio-3."
   },
   "pro": {
     "title": "Para profissionais",
     "lead": "Uma classificação sob premissas declaradas e um cenário de mineração. Não é uma estimativa de recurso: ninguém coletou amostras nesses lugares ainda.",
     "score": "Pontuação de prospecção",
-    "scoreOf": "{n} de 100",
     "blocked": "Reprovado num limite rígido",
     "preset": "Pesos",
     "presets": {
@@ -788,7 +798,6 @@
       "heat": "Calor necessário por ano",
       "power": "Potência do aquecedor em operação",
       "electric": "Eletricidade por ano",
-      "value": "Valor por ano ao preço de hoje",
       "byproducts": "Também liberado por ano",
       "for1kg": "Máquinas para 1 kg por ano",
       "eff": "Recuperação total"
@@ -907,15 +916,11 @@
     "orbit": "Medido da órbita"
   },
   "range": {
-    "meaning": "Num teste justo, a faixa incluiu todos os {{cov.calN}} locais de pouso medidos, mas nove locais não mostram com que frequência uma faixa acerta: leia como um intervalo provável, não como uma certeza.",
-    "lowV": "{v} baixo",
-    "highV": "{v} alto"
+    "meaning": "Num teste justo, a faixa incluiu todos os {{cov.calN}} locais de pouso medidos, mas nove locais não mostram com que frequência uma faixa acerta: leia como um intervalo provável, não como uma certeza."
   },
   "nextStep": "Próximo passo",
   "story": {
     "chapterOf": "Capítulo {n} de {total}",
-    "minRead": "{n} min de leitura",
-    "minLeft": "Faltam {n} min",
     "rangeTitle": "Nossa faixa e o que outros publicaram",
     "legend": {
       "central": "Central",
@@ -933,12 +938,8 @@
       "whole": "Ver no atlas"
     },
     "prevChapter": "Capítulo anterior",
-    "end": {
-      "step": "Passo {n}",
-      "marketTitle": "Acompanhe o mercado"
-    },
     "index": {
-      "title": "Hélio-3 na Lua, em {min} minutos.",
+      "title": "Hélio-3 na Lua, em {min} minutos",
       "lead": "Uma ideia por capítulo, com o número por trás dela e o quanto temos certeza.",
       "on": "Você está no capítulo {n}.",
       "continue": "Continuar o capítulo {n}",
@@ -954,7 +955,10 @@
       "more": "Ler o capítulo inteiro"
     },
     "next": "Próximo: {title}",
-    "nOf": "{n} de {total}"
+    "photo": {
+      "alt": "O Mar da Tranquilidade visto da órbita, com a nossa estimativa de hélio-3 em amarelo sobre a planície escura",
+      "credit": "Mar da Tranquilidade a {km} km de altura"
+    }
   },
   "method": {
     "model": "Modelo {model}",
@@ -973,9 +977,6 @@
       "errorBody": "erro típico num local de pouso deixado fora do ajuste ({{e.ce6}} ppb na Chang'e-6, o único local novo). Nenhuma afirmação acima de {lat}° de latitude",
       "clue1": "1 pista"
     },
-    "chart": {
-      "fit": "Erro deixando um local de fora {loo} ppb"
-    },
     "toTechnical": "Ler a descrição técnica",
     "sectionNav": "Seção anterior e próxima",
     "prev": "Seção anterior",
@@ -993,7 +994,6 @@
   "screen": {
     "kicker": "Triagem de locais",
     "open": "Triagem de locais",
-    "why": "Encontre lugares dentro dos seus limites",
     "title": "Lugares dentro dos seus limites",
     "slope": "Chão com no máximo",
     "slopeValue": "{deg}°",
@@ -1130,6 +1130,7 @@
     "pointNote": "O teste usa o mapa sobre as estações onde o solo foi coletado (no módulo de pouso, para as Luna e as Chang'e), como em todos os locais do placar, e não a média da área mostrada no primeiro cartão.",
     "data": "Dados deste lugar",
     "scientists": "Para cientistas",
-    "mapCaption": "Estimativa de hélio-3 ao redor de {name}"
+    "mapCaption": "Estimativa de hélio-3 ao redor de {name}",
+    "mapCaptionNone": "Foto da órbita ao redor de {name}"
   }
 }

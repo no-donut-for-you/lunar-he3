@@ -1,44 +1,50 @@
 :root {
-  /* Helunar v2 (2026-12): one dark theme, no boxes. --bg-2 equals --bg on purpose, so no block gets its own background. */
+  /* Helunar v3 (2026-12): one dark theme, no boxes. --bg-2 equals --bg on purpose, so no block gets its own background. */
   /* surfaces */
-  --bg: #0B0C0F;
-  --bg-2: #0B0C0F;
-  --bg-3: #1A1C22;
+  --bg: #0A0A0A;
+  --bg-2: #0A0A0A;
+  --bg-3: #1A1A1A;
   --space: #000;
-  --panel: color-mix(in srgb, var(--bg) 92%, transparent);
+  --panel: rgba(10, 10, 10, 0.8);
   --panel-solid: var(--bg);
   /* lines */
-  --line: #24262D;
-  --line-2: #33363E;
-  /* text (contrast on --bg: text 17.2:1, text-2 7.9:1, muted 5.2:1) */
-  --text: #F1F0EC;
-  --text-2: #A2A4AB;
-  --muted: #82848C;
-  /* accent: helium orange, reserved for helium-3, the title highlight and "continue" */
-  --accent: #FF6B3D;
-  --accent-2: #FF8A5C;
-  --accent-ink: #0B0C0F;
-  --accent-soft: rgba(255, 107, 61, 0.12);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.16);
+  /* text (contrast on --bg: text 17.7:1, text-2 8.3:1, muted 5.9:1) */
+  --text: #F2F2F2;
+  --text-2: #A8A8A8;
+  --muted: #8C8C8C;
+  --lead: rgba(255, 255, 255, 0.66);
+  /* accent: helium yellow (14.7:1), for the mark, kickers, the main button, links, 01 02 03 and helium-3. Never white text on it. */
+  --accent: #FFDD33;
+  --accent-2: #FFE766;
+  --accent-ink: #141200;
+  --accent-soft: rgba(255, 221, 51, 0.12);
   /* semantic */
   --warn: #ff8a7a;
   --ok: #6FCF97;
-  --info: #8DB8F2;
-  /* He-3 signature ramp "Helio" v2, wine to peach: the same colours as the map tiles (pipeline/ramps.py) */
-  --helio: linear-gradient(90deg, #3B1B2E, #7A2E3A, #D9542A, #FF8A4C, #FFE0B8);
+  --info: var(--accent);
+  /* He-3 signature ramp "Helio" v3, brown to helium yellow to white: the same colours as the map tiles (pipeline/ramps.py) */
+  --helio: linear-gradient(90deg, #40220A 0%, #A8600A 20%, #FABE14 40%, #FFE250 60%, #FFF8CD 80%, #FFFDF0 100%);
   /* type */
   --font: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  /* display: titles and big numbers; CJK keep their sans */
-  --display: "Inter Tight Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
-  --fs-h1: clamp(2rem, 1.5rem + 2vw, 3rem);
-  --fs-h2: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  --fs-h3: 1.125rem;
-  --fs-stat: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
-  --fs-body: 1.0625rem;
+  /* display: titles only (numbers stay in --font); CJK keep their sans */
+  --display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --fs-h1: clamp(2.25rem, 10.3vw, 2.5rem);
+  --fs-h2: clamp(2rem, 4vw, 3rem);
+  --fs-h3: 1.222rem;
+  --fs-stat: clamp(1.875rem, 0.2rem + 3.1vw, 2.5rem);
+  --fs-lead: 1.125rem;
+  --fs-body: 1rem;
   --fs-ui: 0.9375rem;
-  --fs-small: 0.8125rem;
+  --fs-btn: max(17px, 0.9444rem);
+  --fs-small: max(14px, 0.7778rem);
   --fs-label: 0.75rem;
+  /* grid, the same as beangrader.com: one container for the header, every section and the footer */
+  --wrap: 83rem;
+  --gutter: 1rem;
+  --band: 4rem;
   /* space, radii, depth, motion */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
@@ -57,46 +63,63 @@
 :lang(ja) { --font: "Inter Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans CJK JP", sans-serif; }
 :lang(ko) { --font: "Inter Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif; }
 :lang(ja), :lang(ko), :lang(zh-Hans) { line-height: 1.75; word-break: auto-phrase; --display: var(--font); }
-:lang(ja) :is(h1, h2, h3), :lang(ko) :is(h1, h2, h3), :lang(zh-Hans) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.3; }
-:lang(ja) .kicker, :lang(ko) .kicker, :lang(zh-Hans) .kicker { text-transform: none; letter-spacing: 0.04em; }
+/* page titles carry their own break points (lib/typo) */
+:is(:lang(ja), :lang(zh-Hans)) :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; }
+:is(:lang(ja), :lang(zh-Hans)) astro-island :is(h1, h2, h3) { word-break: auto-phrase; }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 100%; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-body { font-feature-settings: "cv11", "ss01"; font-optical-sizing: auto; }
+/* 16, 17 and 18 px roots: the same steps as beangrader.com, so rem sizes match its grid */
+html { font-size: 16px; }
+@media (min-width: 1024px) { html { font-size: 17px; } }
+@media (min-width: 1440px) { html { font-size: 18px; } }
+@media (min-width: 640px) { :root { --gutter: 1.5rem; --band: 6rem; --header-h: 72px; --fs-lead: 1.17rem; } }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { font-size: 1rem; font-optical-sizing: auto; }
 ::selection { background: var(--accent-soft); color: var(--text); }
+.nb { white-space: nowrap; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-.prose a { color: var(--info); }
+.prose a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-h1, h2, h3 { line-height: 1.12; margin: 0 0 0.5em; font-weight: 650; text-wrap: balance; }
-h1 { font-size: var(--fs-h1); letter-spacing: -0.025em; }
-h2 { font-size: var(--fs-h2); letter-spacing: -0.02em; font-weight: 600; }
-h3 { font-size: var(--fs-h3); letter-spacing: -0.01em; font-weight: 600; }
-p { margin: 0 0 1em; text-wrap: pretty; }
-.kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--fs-label); font-weight: 600; color: var(--text-2); margin-bottom: var(--s-3); }
-.kicker.gold { color: var(--accent); }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 0.5em; text-wrap: balance; }
+h1 { font-size: var(--fs-h1); line-height: 1.07; }
+@media (min-width: 640px) { :root { --fs-h1: clamp(2.5rem, 6vw, 4.5rem); } h1 { line-height: 1.05; } }
+h2 { font-size: var(--fs-h2); line-height: 1.18; }
+@media (min-width: 1024px) { h2 { line-height: 1.075; } }
+h3 { font-size: var(--fs-h3); letter-spacing: -0.01em; font-weight: 600; line-height: 1.3; }
+.title-s { font-size: 1.444rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+p { margin: 0 0 1em; }
+.kicker { text-transform: uppercase; letter-spacing: 0.25em; font-size: 1rem; line-height: 1.5; font-weight: 500; color: var(--accent); margin: 0 0 0.9rem; }
+.kicker a { text-decoration: none; }
+.kicker a:hover { color: var(--accent-2); }
+@media (min-width: 640px) { .kicker { font-size: 1.0556rem; line-height: 1.4; margin-bottom: 1.35rem; } }
+:lang(ja) .kicker, :lang(ko) .kicker, :lang(zh-Hans) .kicker { text-transform: none; letter-spacing: 0.04em; }
+/* After the base sizes on purpose: same specificity as h1, h2, h3 inside :lang(). */
+:lang(ja) :is(h1, h2, h3), :lang(ko) :is(h1, h2, h3), :lang(zh-Hans) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.3; }
+.lead { font-size: var(--fs-lead); font-weight: 500; line-height: 1.55; color: var(--lead); }
 .muted { color: var(--muted); }
-.num, td, dd, .value, .big { font-variant-numeric: tabular-nums slashed-zero; }
+.num, td, dd, .value, .big { font-variant-numeric: tabular-nums; }
 
-/* buttons: secondary is underlined text; primary is the one light pill; accent only for "continue", at most one per screen */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; padding: 0; min-height: 44px; border: 0; border-radius: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-ui); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.35em; text-decoration-thickness: 1px; cursor: pointer; transition: text-decoration-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out); }
-.btn:hover { text-decoration-color: currentColor; }
-.btn-primary, .btn-accent { min-height: 48px; padding: 0 1.4em; border-radius: var(--r-pill); text-decoration: none; }
-.btn-primary { background: var(--text); color: var(--bg); }
-.btn-primary:hover { background: #fff; }
-.btn-accent { background: var(--accent); color: var(--accent-ink); }
-.btn-accent:hover { background: var(--accent-2); }
-.link { color: var(--text-2); font-size: var(--fs-ui); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-2); }
+/* buttons: .btn alone is a yellow action link; primary is yellow with dark text; outline is the secondary */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.7em; padding: 0; min-height: 44px; border: 0; border-radius: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-ui); font-weight: 600; text-decoration: none; cursor: pointer; transition: color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out); }
+.btn:hover { color: var(--accent-2); }
+.btn-primary, .btn-accent, .btn-outline { min-height: 54px; padding: 0.5rem 24px; line-height: 1.3; border-radius: 14px; font-size: var(--fs-btn); text-align: center; }
+.btn-primary, .btn-accent { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover, .btn-accent:hover { background: var(--accent-2); color: var(--accent-ink); }
+.btn-outline { border: 1px solid var(--line-2); color: var(--text); }
+.btn-outline:hover { border-color: var(--text-2); color: var(--text); }
+.link { color: var(--accent); font-size: var(--fs-ui); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
 /* touch screens: primary controls are at least 48 px tall */
-@media (pointer: coarse) { .btn { min-height: 48px; } }
-.link:hover { color: var(--text); text-decoration-color: currentColor; }
+@media (pointer: coarse) { .btn:not(.btn-primary, .btn-accent, .btn-outline) { min-height: 48px; } }
+.link:hover { color: var(--accent-2); text-decoration: underline; }
 
 /* form controls */
-input, select, textarea, button { font: inherit; color: inherit; accent-color: var(--accent); }
-select { appearance: none; background: var(--bg-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23a2a4ab' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0 32px 0 12px; min-height: 40px; cursor: pointer; }
-[dir="rtl"] select { background-position: left 10px center; padding: 0 12px 0 32px; }
-input[type="number"], input[type="text"], input[type="search"] { background: var(--bg-3); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0 12px; min-height: 40px; width: 100%; }
+input, select, textarea, button { font: inherit; color: inherit; accent-color: var(--text); }
+select { appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23a8a8a8' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right center; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; padding: 0 24px 0 0; min-height: 44px; cursor: pointer; }
+[dir="rtl"] select { background-position: left center; padding: 0 0 0 24px; }
+input[type="number"], input[type="text"], input[type="search"] { background: transparent; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; padding: 0; min-height: 44px; width: 100%; }
 input[type="number"] { text-align: end; font-variant-numeric: tabular-nums; }
-input:focus, select:focus { border-color: var(--line-2); }
+input:focus, select:focus { border-color: var(--text-2); }
+option { background: var(--bg); }
 input[type="range"] { --p: 50%; appearance: none; width: 100%; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--text-2) var(--p), var(--line-2) var(--p)); cursor: pointer; margin: 12px 0; }
 [dir="rtl"] input[type="range"] { background: linear-gradient(to left, var(--text-2) var(--p), var(--line-2) var(--p)); }
 input[type="range"]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12), 0 1px 4px rgba(0, 0, 0, 0.5); }
@@ -108,14 +131,21 @@ details > summary::-webkit-details-marker { display: none; }
 details > summary::after { content: ""; flex: none; width: 10px; height: 10px; border-inline-end: 1.5px solid var(--text-2); border-bottom: 1.5px solid var(--text-2); transform: translateY(-3px) rotate(45deg); transition: transform var(--t-med) var(--ease-out); }
 details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 
-/* layout */
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
-/* Market and Learn widen to the story container on wide screens; the Atlas keeps its panels as they are. */
-@media (min-width: 1800px) { .wrap.wide { max-width: 2000px; padding-inline: 80px; } }
+/* layout: a .band is a full-width section with a hairline on top; its content sits in .wrap */
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.band { border-top: 1px solid var(--line); padding-block: var(--band); }
+.split { display: grid; gap: 2.5rem; }
+.split > *, .cols3 > * { min-width: 0; }
+.cols3 { display: grid; gap: 2.5rem 3rem; }
+@media (min-width: 1024px) { .split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; } .cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.trail { font-size: var(--fs-small); color: var(--muted); margin: 0 0 var(--s-5); }
+.trail a { display: inline-flex; align-items: center; min-height: 24px; color: var(--text-2); text-decoration: none; }
+.trail a:hover { color: var(--text); }
 .prose { max-width: 68ch; font-size: var(--fs-body); }
 .prose h2 { margin-top: 2em; }
 .prose table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 1.25em 0; }
 .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 0.6em 0.7em; text-align: start; vertical-align: top; }
+.prose :is(th, td):first-child { padding-inline-start: 0; }
 .prose thead th { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
 .prose code { font-family: var(--mono); font-size: 0.88em; color: var(--text); }
 .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-lg); }
@@ -123,22 +153,26 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; inset-inline-start: 8px; top: -60px; background: var(--accent); color: var(--accent-ink); padding: 8px 12px; border-radius: 8px; z-index: 100; }
 .skip:focus { top: 8px; }
+.dots circle { fill: var(--accent); }
+.dots.wave circle { animation: dot-wave 1200ms ease-in-out infinite; animation-delay: calc(var(--i) * 100ms); }
+@keyframes dot-wave { 0%, 100% { opacity: 0.25; } 30% { opacity: 1; } 60% { opacity: 0.25; } }
+.dots { flex: none; display: block; overflow: visible; }
+.loading { display: inline-flex; align-items: center; gap: 0.6em; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-/* Redesign 2026-12: display type, mono labels, emphasis */
-.display, h1.display { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.02; }
-.display em { font-style: normal; color: var(--accent); }
-:lang(ja) .display em, :lang(ko) .display em, :lang(zh-Hans) .display em { font-style: normal; }
-.mono, .label-mono { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; }
+/* labels, big numbers, arrow */
+.label-mono { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 :lang(ja) .label-mono, :lang(ko) .label-mono, :lang(zh-Hans) .label-mono { text-transform: none; letter-spacing: 0.02em; }
-.num-big { font-family: var(--display); font-weight: 600; font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
-.btn-arrow::after { content: "→"; margin-inline-start: 0.5em; }
-:dir(rtl) .btn-arrow::after { content: "←"; }
+.num-big { font-family: var(--font); font-weight: 700; font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.03em; }
+.btn-arrow::after, .arrow { content: ""; flex: none; display: inline-block; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
+:root { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E"); }
+:dir(rtl) .btn-arrow::after, :dir(rtl) .arrow { transform: scaleX(-1); }
+@media (max-width: 1023px) { .btn-arrow::after { font-size: 1.05em; } }
 
 /* Kind of number (copy-rules §4), shared by NumberKind.astro and the atlas: an 8 px mark before the text, told apart by shape.
-   Measured: filled white dot. Modeled: orange ring. Claimed: dashed grey ring. Orbit: white ring. */
-.kind { display: inline-flex; align-items: center; gap: 7px; font-size: var(--fs-small); color: var(--text-2); white-space: nowrap; line-height: 1.4; cursor: help; }
-.kind::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; }
+   Measured: filled white dot. Modeled: yellow ring. Claimed: dashed grey ring. Orbit: white ring. */
+.kind { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-small); font-weight: 500; color: var(--text-2); white-space: nowrap; line-height: 1.4; cursor: help; }
+.kind::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; }
 .kind-measured::before { background: var(--text); }
 .kind-modelled::before { border: 1.5px solid var(--accent); }
 .kind-claimed::before { border: 1.5px dashed var(--muted); }

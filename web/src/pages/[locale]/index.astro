@@ -1,10 +1,13 @@
 ---
 import Base from '@/layouts/Base.astro';
 import HomeHero from '@/home/HomeHero.astro';
-import ThreeNumbers from '@/home/ThreeNumbers.astro';
+import HomeAtlas from '@/home/HomeAtlas.astro';
+import HomeNumbers from '@/home/HomeNumbers.astro';
 import StoryGrid from '@/home/StoryGrid.astro';
-import NextStep from '@/components/ui/NextStep.astro';
-import { globeFor, HERO_CHAPTER, minutes, storyChapters } from '@/story/page';
+import HomeMarket from '@/home/HomeMarket.astro';
+import HomeFaq from '@/home/HomeFaq.astro';
+import FinalCall from '@/home/FinalCall.astro';
+import { minutes, storyChapters } from '@/story/page';
 import type { ChapterIn } from '@/story/data';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { translator } from '@/i18n/t';
@@ -15,20 +18,19 @@ export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
 const story = await getDoc(locale, 'story');
-const raw = (story?.data.chapters ?? []) as ChapterIn[];
-const chapters = storyChapters(raw, t, locale);
-// The whole Moon, not the chapter's zoom: the hero shows the full disc.
-const hero = globeFor({ ...chapters.find((c) => c.id === HERO_CHAPTER)?.view, zoom: 1 }, t, locale);
+const chapters = storyChapters((story?.data.chapters ?? []) as ChapterIn[], t, locale);
 const totalMin = minutes(chapters.reduce((s, c) => s + c.secs, 0));
-const atlas = href(locale, 'atlas');
 ---
 <Base locale={locale}>
-  <div class="wrap wide home">
-    <HomeHero t={t} locale={locale} minutes={totalMin} view={hero.view} images={hero.images} legend={hero.legend} />
-    <ThreeNumbers t={t} locale={locale} />
+  <HomeHero t={t} locale={locale} minutes={totalMin} />
+  <div class="home">
+    <HomeAtlas t={t} locale={locale} />
+    <div class="numbers"><HomeNumbers t={t} locale={locale} /></div>
     <StoryGrid t={t} locale={locale} chapters={chapters} />
-    <NextStep kicker={t('home.next.kicker')} title={t('home.openAtlas')} body={t('home.next.body')} href={atlas} cta={t('home.openAtlas')} />
   </div>
+  <HomeMarket locale={locale} />
+  <HomeFaq t={t} locale={locale} />
+  <FinalCall t={t} locale={locale} />
 </Base>
 <script is:inline data-story={href(locale, 'story')}>
   // Each chapter has its own page: old links to /#chapter-N land on /story/N/.
@@ -36,6 +38,6 @@ const atlas = href(locale, 'atlas');
   if (m) location.replace(document.currentScript.dataset.story + m[1] + '/');
 </script>
 <style>
-  .wrap.home { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
-  @media (min-width: 1800px) { .wrap.home { max-width: 2000px; padding-inline: 80px; } }
+  /* Phones: the story comes right after the two pictures, the four numbers after it. Nothing in the numbers takes focus. */
+  @media (max-width: 639px) { .home { display: flex; flex-direction: column; } .numbers { order: 1; } }
 </style>

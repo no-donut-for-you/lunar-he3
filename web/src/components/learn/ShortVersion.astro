@@ -1,31 +1,23 @@
 ---
-/** "The short version" in three numbers in a row, between thin lines: the model's clues, the sites it is tuned on, its typical error. */
+/** "The short version" in three numbers: the model's clues, the sites it is tuned on, its typical error. */
 import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
+import Stat from '@/components/ui/Stat.astro';
 import { calibrationFacts } from './calibration';
 interface Props { t: T; locale: Locale }
 const { t, locale } = Astro.props;
 const f = calibrationFacts();
 const n1 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 });
 const items = [
-  { value: t('method.short.clue1'), body: t('method.short.cluesBody') },
-  { value: t('method.short.sites', { n: f.n }), body: t('method.short.sitesBody') },
-  { value: t('method.short.error', { n: n1.format(f.loo) }), body: t('method.short.errorBody', { lat: f.maxLat }) },
+  { value: t('method.short.clue1'), label: t('method.short.cluesBody') },
+  { value: t('method.short.sites', { n: f.n }), label: t('method.short.sitesBody') },
+  { value: t('method.short.error', { n: n1.format(f.loo) }), label: t('method.short.errorBody', { lat: f.maxLat }) },
 ];
 ---
-<ul class="short">
-  {items.map((i) => <li><span class="v">{i.value}</span><span class="b">{i.body}</span></li>)}
+<ul class="cols3 short">
+  {items.map((i) => <li><Stat t={t} {...i} /></li>)}
 </ul>
 <style>
-  .short { list-style: none; margin: var(--s-4) 0 var(--s-6) !important; padding: var(--s-5) 0 !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
-  li { display: grid; gap: var(--s-2); align-content: start; margin: 0 !important; padding-inline: var(--s-5); }
-  li:first-child { padding-inline-start: 0; }
-  li + li { border-inline-start: 1px solid var(--line); }
-  .v { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); letter-spacing: -0.03em; color: var(--text); line-height: 1.1; }
-  .b { color: var(--text-2); font-size: var(--fs-small); line-height: 1.5; }
-  @media (max-width: 720px) {
-    .short { grid-template-columns: 1fr; gap: var(--s-4); }
-    li { padding: 0; }
-    li + li { border-inline-start: 0; border-top: 1px solid var(--line); padding-top: var(--s-4); }
-  }
+  .short { list-style: none; margin: 2rem 0 2.5rem; padding: 0; }
+  li { margin: 0; }
 </style>

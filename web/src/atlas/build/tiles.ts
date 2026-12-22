@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { normalizeManifest } from '../grid';
 import { fadeOf } from '../fade';
-import { BASE_BRIGHTNESS, OVERLAY_ALPHA, lowTint, rgbOf } from '../layers';
+import { WARM, lookOf, lowTint, rgbOf, toned } from '../layers';
 
 /** Build-time reads of the map tiles (Node only), so the still images match what Cesium draws. */
 const TILE = 256;
@@ -66,13 +66,18 @@ function tint(): [number, number, number, number, number] | null {
   } catch { return null; }
 }
 let wash: ReturnType<typeof tint> | undefined;
+const warm = rgbOf(WARM.color);
+const look = lookOf('he3');
+/** Cesium's luminance weights for an imagery layer's saturation. */
+const LUMA = [0.2125, 0.7154, 0.0721];
 
-/** Basemap, low-band wash and helium-3 at one surface point, as the globe blends them, into out[0..2]. */
+/** Photo mosaic, low-band wash and helium-3 at one surface point, as the globe blends them but without its side light, into out[0..2]. */
 export function blend(base: Pyramid, he3: Pyramid, lat: number, lon: number, out: number[], b = [0, 0, 0, 0], h = [0, 0, 0, 0]) {
   wash ??= tint();
   base.sample(lat, lon, b); he3.sample(lat, lon, h);
-  for (let k = 0; k < 3; k++) b[k] *= BASE_BRIGHTNESS;
+  for (let k = 0; k < 3; k++) b[k] = toned(b[k]) * (1 - WARM.alpha) + warm[k] * WARM.alpha;
   if (wash && Math.abs(lat) <= wash[4]) for (let k = 0; k < 3; k++) b[k] += (wash[k] - b[k]) * wash[3];
-  const a = OVERLAY_ALPHA * (h[3] / 255) * fadeOf(h[0], h[1], h[2]);
-  for (let k = 0; k < 3; k++) out[k] = b[k] * (1 - a) + h[k] * a;
+  const a = look.alpha * (h[3] / 255) * fadeOf(h[0], h[1], h[2]);
+  const grey = LUMA[0] * h[0] + LUMA[1] * h[1] + LUMA[2] * h[2];
+  for (let k = 0; k < 3; k++) out[k] = Math.min(255, Math.max(0, b[k] * (1 - a) + (grey + (h[k] - grey) * look.saturation) * a));
 }

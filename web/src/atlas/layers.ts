@@ -1,31 +1,35 @@
 import type { GridLayer, LayerId, Manifest } from './types';
 import { HE3_MAX_LAT } from './reading';
 
-
-/** Layers shown in the picker, in order. `grid` is the manifest id used for values; `ground` layers are listed under their own heading. */
-export const LAYERS: Array<{ id: LayerId; grid: string | null; ground?: boolean }> = [
-  { id: 'he3', grid: 'he3' },
-  { id: 'tio2', grid: 'tio2' },
+/** Layers of the picker, in order. `grid`: the manifest id used for values; `main`: always listed, the others open with "More"; `ground`: slope, rocks and soil depth, with a note on how they are measured; `polar`: mapped only from this latitude to the poles. */
+export const LAYERS: Array<{ id: LayerId; grid: string | null; main?: boolean; ground?: boolean; polar?: number }> = [
+  { id: 'he3', grid: 'he3', main: true },
+  { id: 'tio2', grid: 'tio2', main: true },
+  { id: 'illumination', grid: 'illumination', main: true, polar: 65 },
+  { id: 'slope', grid: 'slope', main: true },
+  { id: 'rocks', grid: 'rocks', main: true, ground: true },
+  { id: 'basemap', grid: null, main: true },
   { id: 'omat', grid: 'omat' },
   { id: 'elevation', grid: 'elevation' },
-  { id: 'slope', grid: 'slope' },
-  { id: 'illumination', grid: 'illumination' },
-  { id: 'basemap', grid: null },
   { id: 'workable10', grid: 'workable10', ground: true },
   { id: 'workable5', grid: 'workable5', ground: true },
   { id: 'slope_median', grid: 'slope_median', ground: true },
-  { id: 'rocks', grid: 'rocks', ground: true },
   { id: 'regolith', grid: 'regolith', ground: true },
 ];
 
 export const LAYER_IDS: LayerId[] = LAYERS.map((l) => l.id);
+/** Top of the helium-3 scale until the manifest is in. */
+export const HE3_TOP = 18;
 export const isGround = (id: LayerId) => !!LAYERS.find((l) => l.id === id)?.ground;
+export const polarOf = (id: LayerId) => LAYERS.find((l) => l.id === id)?.polar;
+export const isMain = (id: LayerId) => !!LAYERS.find((l) => l.id === id)?.main;
 
 /** Grids of the ground layers (and the distance to the nearest regolith estimate), loaded only for a full report, compare or screening. */
 export const GROUND_GRIDS = ['workable10', 'workable5', 'slope_median', 'rocks', 'regolith', 'regolith_nearest'];
 
+/** Layers with tiles; all of them until the manifest is in. */
 export function available(manifest: Manifest | null): LayerId[] {
-  if (!manifest) return ['basemap'];
+  if (!manifest) return LAYER_IDS;
   return LAYERS.filter((l) => l.grid === null || manifest.layers[l.grid]?.tiles).map((l) => l.id);
 }
 
@@ -61,11 +65,17 @@ export function legendGradient(layer: GridLayer): string {
 /** #rrggbb as [r, g, b]. */
 export const rgbOf = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 
-/** Overlay opacity on the globe (Cesium) and in the poster, so both match. */
-export const OVERLAY_ALPHA = 0.85;
+/** How an overlay is mixed over the grey Moon. */
+export interface Look { alpha: number; saturation: number }
+/** Helium-3 lets the craters show through, with the colour made up for (as in the design's renders); other layers stay close to their legend. */
+export const lookOf = (id: string): Look => (id === 'he3' ? { alpha: 0.5, saturation: 1.5 } : { alpha: 0.85, saturation: 1 });
 
-/** The basemap drawn darker (design v2: a dark grey Moon under the helium-3 colours), on the globe and in the poster. */
-export const BASE_BRIGHTNESS = 0.9;
+/** The grey Moon, light highlands and dark plains, in the order Cesium applies it to the photo mosaic: gamma, brightness, contrast. */
+export const BASE_TONE = { gamma: 3, brightness: 0.95, contrast: 1.9 };
+/** A faint warm cast over the neutral mosaic. */
+export const WARM = { color: '#ffcd78', alpha: 0.042 };
+/** One channel of the mosaic (0 to 255) as the globe draws it. */
+export const toned = (v: number) => Math.min(1, Math.max(0, ((v / 255) ** (1 / BASE_TONE.gamma) * BASE_TONE.brightness - 0.5) * BASE_TONE.contrast + 0.5)) * 255;
 
 export interface LowTint { color: string; alpha: number; maxLat: number }
 
@@ -75,5 +85,5 @@ export interface LowTint { color: string; alpha: number; maxLat: number }
  */
 export function lowTint(layer: GridLayer | null): LowTint | null {
   if (!layer?.lowBand || !layer.stops?.length) return null;
-  return { color: '#0b0c0f', alpha: 0.18, maxLat: HE3_MAX_LAT };
+  return { color: '#0a0a0a', alpha: 0.11, maxLat: HE3_MAX_LAT };
 }

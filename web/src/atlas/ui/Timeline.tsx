@@ -17,7 +17,7 @@ export function Timeline({ t, f, events, model, he3, low, high, locale, h2 }: Pr
   const H = h2 ? 'h2' : 'h3';
   return (
     <section class="tl-wrap" aria-labelledby="tl-h">
-      <H id="tl-h" class="label-mono">{t('report.tl.title')}</H>
+      <H id="tl-h">{t('report.tl.title')}</H>
       <ol class="tl">
         {events.map((e, i) => {
           if (e.kind === 'mission') {

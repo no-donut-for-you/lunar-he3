@@ -1,0 +1,24 @@
+---
+import Accordion from '@/components/ui/Accordion.astro';
+import { kindOf, type PriceRow } from './chartGeom';
+import type { MarketCtx } from './ctx';
+/** The price chart as a table, closed at the end of the page: period, price, kind and note. */
+interface Props { c: MarketCtx }
+const { t, m, fmt, range } = Astro.props.c;
+const rows: PriceRow[] = [...m.price.history, { ...m.price.current, period: t('market.chart.today') }];
+const price = (r: PriceRow) => (r.low === r.high ? fmt(r.low) : range(fmt(r.low), fmt(r.high)));
+---
+<Accordion id="history-table" title={t('market.chart.table')}>
+  <table>
+    <thead><tr>{['period', 'price', 'note'].map((k) => <th scope="col">{t(`market.chart.${k}`)}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((r) => <tr><td>{r.period}</td><td class="num">{price(r)}</td><td>{t(`market.chart.${kindOf(r)}`)}. {r.note}</td></tr>)}
+    </tbody>
+  </table>
+</Accordion>
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+  th, td { text-align: start; padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text-2); }
+  th { font-weight: 500; color: var(--muted); }
+  .num { white-space: nowrap; color: var(--text); }
+</style>

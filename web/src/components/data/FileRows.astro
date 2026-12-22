@@ -1,7 +1,8 @@
 ---
-/** Release files as thin rows (screen 11): name in mono, what it is, unit, size and a download mark. With `show`,
+/** Release files as thin rows: name, what it is, unit, size and a download mark. With `show`,
  * only the first rows are open and "Show all N files" reveals the rest (hidden="until-found", so find-in-page reaches them). */
 import type { T } from '@/i18n/t';
+import DownIcon from './DownIcon.astro';
 import { fmtBytes, type ReleaseFile } from './release';
 interface Props { t: T; lang: string; files: ReleaseFile[]; show?: number; id: string }
 const { t, lang, files, show, id } = Astro.props;
@@ -18,15 +19,13 @@ const rest = show ? files.slice(show) : [];
         <span class="un">{f.units}</span>
         <span class="sz">{fmtBytes(f.bytes, lang)}</span>
         {f.url ? (
-          <a href={f.url} download aria-label={t('downloads.get', { name: f.name })}>
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </a>
+          <a href={f.url} download aria-label={t('downloads.get', { name: f.name })}><DownIcon /></a>
         ) : <span></span>}
       </li>
     ))}
   </ul>
 ))}
-{rest.length > 0 && <button type="button" class="link fr-all" aria-controls={`${id}-more`} aria-expanded="false" data-fr-all>{t('downloads.showAll', { n: files.length })}</button>}
+{rest.length > 0 && <button type="button" class="btn fr-all" aria-controls={`${id}-more`} aria-expanded="false" data-fr-all>{t('downloads.showAll', { n: files.length })}</button>}
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-fr-all]').forEach((b) => {
     const more = document.getElementById(b.getAttribute('aria-controls') ?? '');
@@ -38,18 +37,18 @@ const rest = show ? files.slice(show) : [];
 <style>
   .fr { list-style: none; margin: 0; padding: 0; }
   .fr:first-of-type { border-top: 1px solid var(--line); }
-  .fr li { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 6rem 5.5rem 2rem; gap: var(--s-4); align-items: center; min-height: 62px; margin: 0; border-bottom: 1px solid var(--line); font-size: var(--fs-ui); }
-  .nm { font-family: var(--mono); font-size: var(--fs-small); color: var(--text); overflow-wrap: anywhere; }
-  .wt { color: var(--text); }
-  .un { color: var(--muted); font-size: var(--fs-small); }
-  .sz { color: var(--muted); font-size: var(--fs-small); text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .fr a { display: inline-grid; place-items: center; width: 32px; height: 32px; color: var(--text-2); justify-self: end; }
-  .fr a:hover { color: var(--text); }
-  .fr-all { margin-top: var(--s-4); min-height: 32px; color: var(--text); }
-  @media (max-width: 720px) {
-    .fr li { grid-template-columns: minmax(0, 1fr) auto 2rem; gap: 2px var(--s-3); padding-block: var(--s-3); }
+  .fr li { display: grid; grid-template-columns: minmax(0, 0.32fr) minmax(0, 1fr) 6rem 5.5rem 2.5rem; gap: 1.5rem; align-items: center; min-height: 3.6rem; margin: 0; border-bottom: 1px solid var(--line); }
+  .nm { font-weight: 600; overflow-wrap: anywhere; }
+  .wt { color: var(--text-2); }
+  .un, .sz { color: var(--muted); font-size: var(--fs-small); }
+  .sz { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fr a { display: inline-grid; place-items: center; width: 40px; height: 40px; color: var(--accent); justify-self: end; }
+  .fr a:hover { color: var(--accent-2); }
+  .fr-all { margin-top: 0.75rem; }
+  @media (max-width: 1023px) {
+    .fr li { grid-template-columns: minmax(0, 1fr) auto 40px; gap: 2px 0.75rem; padding-block: 0.75rem; }
     .nm { grid-column: 1; }
-    .wt { grid-column: 1; grid-row: 2; color: var(--text-2); font-size: var(--fs-small); }
+    .wt { grid-column: 1; grid-row: 2; font-size: var(--fs-small); }
     .un { display: none; }
     .sz { grid-column: 2; grid-row: 1; }
     .fr a { grid-column: 3; grid-row: 1 / 3; }

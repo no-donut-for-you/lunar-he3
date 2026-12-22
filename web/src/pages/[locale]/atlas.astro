@@ -1,5 +1,7 @@
 ---
+import { getImage } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
+import globe from '@/assets/scenes/globo-he3.webp';
 import Atlas from '@/atlas/AtlasLoader';
 import '@/atlas/atlas.css';
 import '@/atlas/atlas-side.css';
@@ -14,26 +16,24 @@ import sites from '@/data/sites.json';
 import landings from '@/data/landings.json';
 import market from '@/data/market.json';
 import type { AtlasFacts, Mission, Site } from '@/atlas/types';
-import { POSTER_SIZES, diameterFraction } from '@/atlas/poster';
 import { modelDate, placeValues, soilMedian } from '@/atlas/build/placeStats';
 import { fineTiles } from '@/atlas/build/fineTiles';
 import { tileVersions } from '@/atlas/build/tileVersions';
 import { blockVersions } from '@/atlas/build/gridBlocks';
 import { earlyScript } from '@/atlas/light/prefetch';
-import { dataVersion, withDataVersion } from '@/atlas/build/dataVersion';
+import { dataVersion } from '@/atlas/build/dataVersion';
 import { fmtBytes, loadRelease } from '@/components/data/release';
 
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
-const full = clientDict(locale, ['atlas', 'inspect', 'report', 'compare', 'units', 'sites', 'places', 'pro', 'kind', 'range', 'ground', 'screen']);
-// The atlas names places (name and IAU name); their blurbs belong to the place pages, so they stay out of the HTML.
-const dict = { ...full, sites: Object.fromEntries(Object.entries(full.sites as Record<string, { name: string; iau: string }>).map(([id, s]) => [id, { name: s.name, iau: s.iau }])) };
+const dict = clientDict(locale, ['atlas', 'inspect', 'report', 'compare', 'units', 'sites', 'places', 'pro', 'kind', 'range', 'ground', 'screen']);
 const price = { low: market.price.current.low, high: market.price.current.high };
-const srcset = (f: string) => POSTER_SIZES.map((w) => `${withDataVersion(`/images/atlas-${f}-${w}.webp`)} ${w}w`).join(', ');
-const wide = diameterFraction('wide'), tall = diameterFraction('tall');
-// The map fills the screen width (design v2), so the poster is a fixed share of the viewport.
-const wideSizes = `${(wide * 100).toFixed(2)}vw`;
+// The opening view as one still picture. Its size on the page follows the stage (atlas.css): the height left between the
+// header and the foot of the screen, less the report on small screens.
+const still = (widths: number[]) => getImage({ src: globe, widths, format: 'webp', quality: 62 });
+const [wide, small] = await Promise.all([still([960, 1280, 1500]), still([640, 960])]);
+const wideSizes = 'min(calc(104vh - 134px), calc(104vw - 620px))', smallSizes = 'calc(104vh - 340px)';
 const zip = loadRelease().zip;
 const facts: AtlasFacts = {
   places: placeValues(sites as Site[]), median: soilMedian(), generated: modelDate(),
@@ -43,18 +43,18 @@ const gridsSize = facts.gridsBytes != null ? fmtBytes(facts.gridsBytes, locale.c
 ---
 <Base locale={locale} title={t('atlas.title')} description={t('atlas.metaDescription')} fullBleed>
   <h1 class="sr-only">{t('atlas.heading')}</h1>
-  <!-- The opening globe view as an image: it paints with the HTML (the LCP element), deep links too (the light globe flies from it to the place). -->
-  <div class="atlas-poster" aria-hidden="true" style={`--poster-wide:${wide.toFixed(4)};--poster-tall:${tall.toFixed(4)}`}>
+  <!-- The opening view as a still image: it paints with the page (the LCP element) and stays until the reader turns the Moon. -->
+  <div class="atlas-poster" aria-hidden="true">
     <picture>
-      <source media="(orientation: portrait)" srcset={srcset('tall')} sizes={`calc(${(tall * 100).toFixed(2)}vh - ${Math.round(tall * 56)}px)`} />
-      <img src={withDataVersion('/images/atlas-wide-1024.webp')} srcset={srcset('wide')} sizes={wideSizes} width="1024" height="1024" alt="" fetchpriority="high" decoding="async" />
+      <source media="(max-width: 1023px)" srcset={small.srcSet.attribute} sizes={smallSizes} />
+      <img src={wide.src} srcset={wide.srcSet.attribute} sizes={wideSizes} width={globe.width} height={globe.height} alt="" fetchpriority="high" decoding="async" />
     </picture>
   </div>
   <script is:inline set:html={earlyScript(dataVersion())} />
   <noscript>
-    <div class="wrap">
+    <div class="atlas-noscript wrap">
       <p>{t('atlas.noscript')}</p>
-      <h2>{t('place.listTitle')}</h2>
+      <h2 class="title-s">{t('place.listTitle')}</h2>
       <ul>{(sites as Site[]).map((s) => <li><a href={href(locale, `place/${s.id}`)}>{t(`sites.${s.id}.name`)}</a></li>)}</ul>
     </div>
   </noscript>

@@ -26,6 +26,14 @@ export function ext(href: string | null | undefined, extraRel?: string): ExtAttr
   return { target: '_blank', rel: ['noopener', 'noreferrer', extraRel].filter(Boolean).join(' '), 'aria-describedby': EXT_HINT_ID };
 }
 
+/** The other projects by the same maker, linked from the footer. They keep the referrer and are never nofollow. */
+export const FAMILY = [
+  { name: 'BeanGrader', href: 'https://beangrader.com/' },
+  { name: 'MeatGrader', href: 'https://meatgrader.com/' },
+  { name: 'CocoaGrader', href: 'https://cocoagrader.com/' },
+] as const;
+export const familyLink = { target: '_blank', rel: 'noopener', 'aria-describedby': EXT_HINT_ID } as const;
+
 /** The same attributes as an HTML attribute string, for code that builds anchors as text. */
 export function extHtml(href: string, extraRel?: string): string {
   return Object.entries(ext(href, extraRel)).map(([k, v]) => ` ${k}="${v}"`).join('');

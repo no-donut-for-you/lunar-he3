@@ -1,38 +1,78 @@
-/* Layer menu rows, views, toggles and the full legend (inside the menu). */
-.layers { display: grid; gap: 2px; }
-.layer { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; padding: 7px 10px; min-height: 52px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); cursor: pointer; transition: background var(--t-fast); }
-.layer:hover { background: rgba(255, 255, 255, 0.04); }
-.layer.on { background: rgba(255, 255, 255, 0.06); }
-.layer-sw { flex: none; width: 28px; height: 28px; border-radius: 7px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
-.layer-sw.sm { width: 22px; height: 22px; border-radius: 6px; }
-.layer-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-.layer-name { font-weight: 600; font-size: var(--fs-ui); }
-.layer-why { color: var(--text-2); font-size: var(--fs-small); line-height: 1.35; }
-.layer-check { flex: none; color: var(--accent); }
-.step-h { color: var(--text-2); margin: 6px 10px 6px; font-weight: 500; }
-.layers-sub { margin-top: 10px; }
-.toggle-row { border-top: 1px solid var(--line); border-radius: 0; }
-.tog { position: relative; flex: none; width: 32px; height: 18px; border-radius: 9px; background: var(--line-2); }
-.tog::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-2); transition: inset-inline-start var(--t-fast); }
-.tog.on { background: color-mix(in srgb, var(--info) 45%, transparent); }
-.tog.on::after { inset-inline-start: 16px; background: var(--text); }
-.views { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px; border-top: 1px solid var(--line); }
-.view { border: 0; background: none; color: var(--text-2); min-height: 40px; padding: 0; font: inherit; font-size: var(--fs-small); cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.35em; }
-.view:hover { color: var(--text); }
-.view.on { color: var(--text); text-decoration-color: var(--text); }
+/* Start side of the atlas. Large screens: search over a line, then the layers as plain names. Small screens: two pills over
+   the Moon and the same list as a sheet. */
+.side { position: absolute; z-index: 6; top: 0; inset-inline-start: var(--side); }
+.search { position: relative; }
+.search-box { position: relative; display: flex; align-items: center; }
+.lens { flex: none; margin-inline: 1.5px -1.5px; color: var(--text-2); }
+.search input[type="search"] { min-width: 0; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text); font-size: max(16px, 0.9444rem); text-overflow: ellipsis; }
+.search input[type="search"]:focus { outline: none; }
+.search input[type="search"]::-webkit-search-cancel-button { display: none; }
+.search input::placeholder { color: var(--text-2); opacity: 1; }
+.search-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.hit { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding-block: 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.hit-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.hit-sub { font-size: var(--fs-small); color: var(--muted); }
+.hit.on .hit-name, .hit:hover .hit-name { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--text-2); }
+.hit-val { color: var(--accent); font-weight: 600; font-size: var(--fs-small); white-space: nowrap; }
 
-.legend { border-top: 1px solid var(--line); padding: 14px 10px 4px; font-size: var(--fs-small); }
-.legend-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
-.legend-title { font-weight: 600; font-size: var(--fs-ui); }
-.legend-hint { color: var(--text-2); margin: -4px 0 10px; line-height: 1.4; }
-.legend-mark { position: relative; height: 18px; margin-bottom: 2px; }
-.legend-mark span { position: absolute; bottom: 0; inset-inline-start: min(var(--at), calc(100% - 9.5em)); padding-inline-start: 5px; border-inline-start: 1px solid var(--text-2); color: var(--text-2); font-family: var(--mono); font-size: 0.6875rem; line-height: 1.2; white-space: nowrap; }
-.legend-bar { height: 6px; border-radius: 3px; }
-.legend-scale { display: flex; justify-content: space-between; color: var(--text-2); margin-top: 6px; font-family: var(--mono); font-size: var(--fs-label); }
-.legend-low { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; color: var(--text-2); font-size: var(--fs-label); line-height: 1.45; }
-.legend-swatch { flex: none; width: 14px; height: 14px; border-radius: 3px; background: #6f6e6a; position: relative; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
-.legend-swatch::after { content: ""; position: absolute; inset: 0; background: var(--tint, transparent); opacity: var(--tint-a, 0); }
-.legend-note { margin: 10px 0 0; color: var(--text-2); font-size: var(--fs-label); line-height: 1.45; }
-.legend-source { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); color: var(--text-2); font-size: var(--fs-label); line-height: 1.45; }
-.legend-source a, .provenance a { color: var(--info); }
-@media (pointer: coarse) { .layer { min-height: 56px; } .view { min-height: 48px; } }
+.layers-h { margin: 0; font-family: var(--font); font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; line-height: 20px; color: var(--muted); }
+.layer { position: relative; display: flex; align-items: center; gap: 12px; width: max-content; max-width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 16px; line-height: 1.3; font-weight: 500; text-align: start; cursor: pointer; }
+.layer:hover { color: var(--text); }
+.layer.on { color: var(--text); font-weight: 600; }
+.layer.on.he3 { color: var(--accent); }
+.layer input[type="radio"] { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.layer:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.check-row input { width: 18px; height: 18px; margin: 0; }
+.chev { flex: none; color: var(--text-2); transition: rotate var(--t-med) var(--ease-out); }
+[aria-expanded="true"] > .chev { rotate: 180deg; }
+.layers-more { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.views { margin-top: 20px; }
+.legend-notes { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--fs-small); line-height: 1.5; color: var(--text-2); }
+.legend-notes p { margin: 0 0 0.75em; }
+.legend-notes .link { font-size: inherit; }
+.map-legend { display: flex; align-items: center; gap: 14px; width: max-content; font-size: 14px; line-height: 20px; color: var(--text-2); white-space: nowrap; }
+.map-legend .kind { font-size: inherit; margin-inline-start: 10px; }
+.atlas.close .map-legend, .atlas.close .map-legend .kind { color: var(--text); text-shadow: 0 0 2px #000, 0 1px 4px #000, 0 0 12px #000; }
+.ml-bar { flex: none; width: 180px; height: 6px; border-radius: 3px; }
+
+@media (min-width: 1024px) {
+  .side { bottom: 0; width: var(--list-w); padding-top: 31px; display: flex; flex-direction: column; }
+  .search-box { gap: 15px; border-bottom: 1px solid var(--line-2); }
+  .search-box:focus-within { border-color: var(--text); }
+  .layer-pill, .layer-x { display: none; }
+  .search-list { position: absolute; z-index: 2; top: 100%; inset-inline: 0; max-height: calc(100cqh - 100px); }
+  .side:has(.search-list) :is(.layer-box, .map-legend) { visibility: hidden; }
+  .layer-box { margin-top: 37px; padding-bottom: 24px; overflow-y: auto; scrollbar-width: none; }
+  .layers-h + .layer { margin-top: 6px; }
+  .map-legend { flex: none; margin-top: auto; padding-bottom: 32px; }
+  .atlas.more .side, .side:has(.search-list) { width: 17rem; }
+  /* the background comes forward behind the text once the Moon is under it */
+  .side::before { content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline: calc(-1 * var(--side)) -9rem; background: linear-gradient(to right, var(--bg) calc(100% - 9rem), transparent); opacity: 0; transition: opacity var(--t-med); pointer-events: none; }
+  :dir(rtl) .side::before { background: linear-gradient(to left, var(--bg) calc(100% - 9rem), transparent); }
+  .atlas:is(.close, .more) .side::before, .side:has(.search-list)::before { opacity: 1; }
+}
+
+@media (max-width: 1023px) {
+  .side { z-index: 12; inset-inline: var(--side); }
+  .side-top { display: flex; gap: 11px; padding-top: 14px; }
+  .pill { display: inline-flex; align-items: center; height: 44px; padding-inline: 18px; border: 1px solid var(--line-2); border-radius: 22px; background: rgba(20, 20, 20, 0.86); font: inherit; font-size: 15px; font-weight: 500; color: var(--text); }
+  .search { width: 151px; flex: none; transition: width var(--t-med) var(--ease-out); }
+  .search-box { gap: 11px; width: 100%; padding-inline-end: 8px; }
+  .lens { color: var(--text); }
+  .search input[type="search"] { font-size: 16px; min-height: 0; height: 40px; }
+  .search input::placeholder { color: var(--text); font-size: 15px; }
+  .layer-pill { gap: 11px; min-width: 0; cursor: pointer; }
+  .layer-pill .pill-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .layer-pill.he3 { color: var(--accent); font-weight: 600; }
+  .layer-pill .chev { color: inherit; }
+  .side:has(.search.open) .layer-pill { display: none; }
+  .search.open { width: 100%; }
+  .side:has(.search.open)::before { content: ""; position: absolute; top: 0; inset-inline: calc(-1 * var(--side)); height: 100cqh; background: var(--bg); }
+  .search-list { position: absolute; top: calc(100% + 10px); inset-inline: calc(-1 * var(--side)); height: calc(100cqh - 68px); padding-inline: var(--side); background: var(--bg); }
+  .layer-box, .side > .map-legend { display: none; }
+  .side.open > .map-legend { display: flex; position: absolute; z-index: 1; top: calc(100cqh - 58px); inset-inline: calc(-1 * var(--side)); width: auto; height: 58px; padding-inline: var(--side); background: var(--bg); }
+  .side.open .layer-box { display: block; position: absolute; top: 0; inset-inline: calc(-1 * var(--side)); height: 100cqh; padding: 22px var(--side) 72px; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); animation: sheet-up var(--t-med) var(--ease-out); }
+  .layer-box .layer { font-size: 17px; min-height: 48px; }
+  .side .ml-bar { flex: 1 1 60px; }
+  .layer-x { float: inline-end; margin-inline-end: -15px; margin-top: -12px; }
+}

@@ -1,20 +1,14 @@
 ---
-/** Helunar "Órbita" mark: the Moon with the amber crescent, the helium-3 nucleus (2 protons, 1 neutron) and a tilted satellite orbit.
- *  Below 28 px the small drawing (no nucleus, thicker orbit) is used, as in favicon.svg. No ids inside, so any number of instances is safe. */
-interface Props { size?: number; variant?: 'full' | 'small' }
-const { size = 28 } = Astro.props;
-const variant = Astro.props.variant ?? (size < 28 ? 'small' : 'full');
-const small = variant === 'small';
-const orbit = small ? { w: 3.2, back: 0.5, front: 0.9, sat: 4.2 } : { w: 1.4, back: 0.33, front: 0.6, sat: 2.7 };
+/** Helunar mark (v3): the "h" of six dots, always helium yellow. Dots in stroke order, so CSS can light them one by one.
+ *  `wave`: the loading state (opacity runs through the dots). `wordmark`: adds the name in Inter. */
+import { DOTS, MARK_BOX, MARK_R } from './mark';
+interface Props { size?: string; wave?: boolean; wordmark?: boolean }
+const { size = '23px', wave = false, wordmark = false } = Astro.props;
 ---
-<svg width={size} height={size} viewBox="0 0 64 64" overflow="visible" aria-hidden="true" class="logo">
-  <g transform="rotate(-24 32 32)"><path d="M2 32A30 11 0 0 1 62 32" fill="none" stroke="#F2B544" stroke-width={orbit.w} stroke-linecap="round" opacity={orbit.back} /></g>
-  <circle cx="32" cy="32" r="21" fill="#15181D" stroke="rgba(255,255,255,.16)" stroke-width="1.2" />
-  <path d="M32 11A21 21 0 0 1 32 53A10.5 21 0 0 0 32 11z" fill="#F2B544" />
-  {!small && <><circle cx="21.58" cy="34.62" r="3.13" fill="#EEECE6" /><circle cx="28.42" cy="34.62" r="3.13" fill="#EEECE6" /><circle cx="25" cy="29.08" r="3.13" fill="#FFD27A" /></>}
-  <g transform="rotate(-24 32 32)">
-    <path d="M2 32A30 11 0 0 0 62 32" fill="none" stroke="#F2B544" stroke-width={orbit.w} stroke-linecap="round" opacity={orbit.front} />
-    <circle class="sat" cx="55.64" cy="38.77" r={orbit.sat} fill="#FFD27A" />
-  </g>
+<svg style={`width:${size};height:${size}`} viewBox={MARK_BOX} aria-hidden="true" class:list={['dots', { wave }]}>
+  {DOTS.map(([cx, cy], i) => <circle cx={cx} cy={cy} r={MARK_R} style={`--i:${i}`} />)}
 </svg>
-<style>.logo { flex: none; display: block; }</style>
+{wordmark && <span class="wordmark">helunar</span>}
+<style>
+  .wordmark { font-family: var(--font); font-weight: 600; font-size: 24px; line-height: 1; letter-spacing: -0.03em; }
+</style>

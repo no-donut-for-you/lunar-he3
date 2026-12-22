@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { EXT_HINT_ID, ext, extHtml, opensNewTab } from './external';
+import { EXT_HINT_ID, FAMILY, ext, extHtml, familyLink, opensNewTab } from './external';
 import { externalProps } from './externalLinks';
 
 describe('external links', () => {
@@ -21,6 +21,13 @@ describe('external links', () => {
     expect(ext('https://a.org/', 'nofollow')).toEqual({ target: '_blank', rel: 'noopener noreferrer nofollow', 'aria-describedby': EXT_HINT_ID });
     expect(ext('/en/', 'nofollow')).toEqual({ rel: 'nofollow' });
     expect(extHtml('https://a.org/')).toBe(` target="_blank" rel="noopener noreferrer" aria-describedby="${EXT_HINT_ID}"`);
+  });
+
+  it('links our other projects in a new tab, with the referrer and without nofollow', () => {
+    expect(FAMILY.map((f) => f.href)).toEqual(['https://beangrader.com/', 'https://meatgrader.com/', 'https://cocoagrader.com/']);
+    expect(FAMILY.every((f) => opensNewTab(f.href))).toBe(true);
+    expect(familyLink.target).toBe('_blank');
+    expect(familyLink.rel).toBe('noopener');
   });
 
   it('marks external links in markdown', () => {

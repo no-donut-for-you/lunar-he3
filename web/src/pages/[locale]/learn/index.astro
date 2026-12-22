@@ -1,55 +1,25 @@
 ---
 import Base from '@/layouts/Base.astro';
-import HubRows from '@/components/learn/HubRows.astro';
+import PhotoHead from '@/components/ui/PhotoHead.astro';
+import NumberedRows from '@/components/ui/NumberedRows.astro';
 import CalibrationChart from '@/components/learn/CalibrationChart.astro';
-import NextStep from '@/components/ui/NextStep.astro';
-import { hubCards } from '@/components/learn/hub';
-import { calibrationFacts } from '@/components/learn/calibration';
+import mountains from '@/assets/scenes/apeninos.webp';
+import { hubRows } from '@/components/learn/hub';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { translator } from '@/i18n/t';
-import { href } from '@/i18n/paths';
 export const getStaticPaths = localeStaticPaths;
 const locale = localeByPath(Astro.params.locale as string);
 const t = translator(locale);
-const cards = await hubCards(t, locale);
-const f = calibrationFacts();
-const n1 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 });
-const more = [
-  { href: href(locale, 'learn/predictions'), title: t('predict.title'), body: t('predict.hubLead') },
-  { href: href(locale, 'learn/glossary'), title: t('learn.glossary'), body: t('learn.glossaryLead') },
-];
+const rows = await hubRows(t, locale);
 ---
 <Base locale={locale} title={t('learn.title')} description={t('learn.intro')}>
-  <div class="wrap hub">
-    <header class="head">
-      <p class="kick">{t('learn.title')}</p>
-      <h1 class="display">{t('learn.heading')}</h1>
-      <p class="lead">{t('learn.intro')}</p>
-    </header>
-    <HubRows cards={cards} label={t('learn.stepsLabel')} />
-    <ul class="more">
-      {more.map((m) => <li><a class="link" href={m.href}>{m.title}</a> <span>{m.body}</span></li>)}
-    </ul>
-    <div class="chart">
-      <CalibrationChart t={t} locale={locale} id="cal" title={t('learn.chart.title')} split>
-        <p slot="text">{t('learn.chart.short', { loo: n1.format(f.loo) })}</p>
-        <p class="plain">{t('learn.chart.plain', { loo: n1.format(f.loo), ratio: n1.format(f.ratio) })}</p>
-      </CalibrationChart>
-    </div>
-    <NextStep kicker={t('nextStep')} title={t('learn.next.atlas.title')} body={t('learn.next.atlas.body')} href={href(locale, 'atlas')} cta={t('learn.next.atlas.cta')} />
-  </div>
+  <PhotoHead src={mountains} position="50% 58%" kicker={t('learn.title')} title={t('learn.heading')} lead={t('learn.intro')} />
+  <div class="wrap rows"><NumberedRows rows={rows} label={t('learn.stepsLabel')} /></div>
+  <section class="band" aria-labelledby="cal-title">
+    <div class="wrap"><CalibrationChart t={t} locale={locale} id="cal" kicker={t('learn.chart.kicker')} /></div>
+  </section>
 </Base>
 <style>
-  .wrap.hub { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
-  @media (min-width: 1800px) { .wrap.hub { max-width: 2000px; padding-inline: 80px; } }
-  .head { padding-block: var(--s-8) var(--s-7); max-width: 64rem; }
-  .kick { margin: 0 0 var(--s-3); color: var(--text-2); font-size: var(--fs-small); }
-  h1 { font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.5rem); letter-spacing: -0.04em; margin: 0; }
-  .lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); color: var(--text-2); margin: var(--s-5) 0 0; max-width: 52ch; }
-  .more { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; gap: var(--s-2); }
-  .more li { color: var(--text-2); font-size: var(--fs-ui); }
-  .more .link { color: var(--text); font-size: var(--fs-ui); display: inline-flex; min-height: 32px; align-items: center; margin-inline-end: var(--s-2); }
-  .chart { margin-block: var(--s-9) var(--s-8); }
-  .plain { margin-bottom: var(--s-4) !important; max-width: 72ch; }
-  @media (max-width: 560px) { .head { padding-block: var(--s-6) var(--s-5); } .chart { margin-block: var(--s-7); } }
+  .rows { padding-bottom: var(--band); }
+  @media (min-width: 640px) { .rows { padding-top: 1.1rem; } }
 </style>

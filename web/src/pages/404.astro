@@ -1,13 +1,17 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/ui/PageHead.astro';
 import { DEFAULT_LOCALE } from '@/i18n/config';
 import { href } from '@/i18n/paths';
 ---
 <Base locale={DEFAULT_LOCALE} title="Not found" noindex>
-  <section class="wrap" style="padding-block: 18vh; text-align: center">
-    <div class="kicker">404</div>
-    <h1>This crater is empty.</h1>
-    <p class="muted">The page you are looking for is not on this map.</p>
-    <a class="btn btn-primary" href={href(DEFAULT_LOCALE, '')}>Back to Helunar</a>
-  </section>
+  <div class="wrap lost">
+    <PageHead kicker="404" title="This crater is empty." lead="The page you are looking for is not on this map.">
+      <a class="btn btn-primary btn-arrow" href={href(DEFAULT_LOCALE, '')}>Back to Helunar</a>
+    </PageHead>
+  </div>
 </Base>
+<style>
+  .lost { min-height: 60vh; }
+  .btn { margin-top: 2rem; }
+</style>

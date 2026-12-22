@@ -20,7 +20,7 @@ const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const science = (s?: string) => (s && !s.includes('TODO') ? s : '');
 ---
 <Base locale={locale} title={doc?.data.title ?? t('learn.glossary')} description={t('learn.glossaryLead')}>
-  <div class="wrap gl">
+  <div class="wrap">
     <LearnHead locale={locale} t={t} title={doc?.data.title ?? t('learn.glossary')} lead={t('learn.glossaryLead')} />
     {alphabetic && (
       <nav class="az" aria-label={t('learn.az')}>
@@ -29,7 +29,7 @@ const science = (s?: string) => (s && !s.includes('TODO') ? s : '');
     )}
     <div class="glossary">
       {[...groups].map(([letter, items]) => (
-        <section aria-labelledby={letter ? `letter-${letter}` : undefined}>
+        <section aria-labelledby={letter ? `letter-${letter}` : undefined} class:list={{ lettered: letter }}>
           {letter && <h2 id={`letter-${letter}`} class="letter">{letter}</h2>}
           <dl>
             {items.map((x) => (
@@ -45,32 +45,33 @@ const science = (s?: string) => (s && !s.includes('TODO') ? s : '');
         </section>
       ))}
     </div>
-    <div class="end"><NextStep kicker={t('nextStep')} title={t('learn.next.atlas.title')} body={t('learn.next.atlas.body')} href={href(locale, 'atlas')} cta={t('learn.next.atlas.cta')} /></div>
   </div>
+  <NextStep kicker={t('nextStep')} title={t('learn.next.atlas.title')} body={t('learn.next.atlas.body')} href={href(locale, 'atlas')} cta={t('learn.next.atlas.cta')} />
 </Base>
 <style>
-  .az { position: sticky; top: var(--header-h); z-index: 5; display: flex; flex-wrap: wrap; gap: 2px; padding-block: var(--s-3); background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: var(--s-5); }
-  .az a, .az span { min-width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: var(--r-sm); font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
-  .az a { color: var(--text); } .az a:hover { text-decoration: underline; }
-  .az span { color: var(--line-2); }
-  .wrap.gl { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
-  .glossary { max-width: 72ch; }
-  .end { max-width: 72ch; margin: var(--s-8) 0 var(--s-9); }
-  section { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-4); border-top: 1px solid var(--line); padding-top: var(--s-4); margin-top: var(--s-5); scroll-margin-top: calc(var(--header-h) + 64px); }
-  .letter { font-family: var(--display); font-weight: 600; font-size: 2.5rem; line-height: 1; color: var(--text); margin: 0; }
-  dl { margin: 0; }
-  .term { padding-block: var(--s-3) var(--s-4); scroll-margin-top: calc(var(--header-h) + 72px); border-radius: var(--r-sm); }
-  .term + .term { border-top: 1px solid var(--line); }
-  .term:target dfn { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-  dt { display: flex; align-items: baseline; gap: var(--s-2); font-weight: 600; font-size: var(--fs-h3); }
+  .az { position: sticky; top: var(--header-h); z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; padding-block: 0.6rem; background: var(--bg); border-block: 1px solid var(--line); }
+  .az :is(a, span) { display: inline-grid; place-items: center; min-width: 32px; height: 32px; font-size: var(--fs-ui); font-weight: 600; text-decoration: none; }
+  .az a:hover { color: var(--accent); }
+  .az span { color: rgba(255, 255, 255, 0.22); }
+  .glossary { margin-bottom: var(--band); }
+  section { display: grid; gap: 0.5rem 0; padding-top: 1.75rem; }
+  section + section { border-top: 1px solid var(--line); }
+  .letter { margin: 0; font-size: 2rem; line-height: 1.2; scroll-margin-top: calc(var(--header-h) + 5rem); }
+  dl, dd, dd p { margin: 0; }
+  .term { display: grid; gap: 0.25rem 2rem; padding-block: 0 1.5rem; scroll-margin-top: calc(var(--header-h) + 5rem); }
+  .term:target dfn { color: var(--accent); }
+  dt { display: flex; align-items: baseline; gap: 0.5rem; font-family: var(--display); font-weight: 600; font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.01em; }
   dfn { font-style: normal; }
-  .self { color: var(--muted); text-decoration: none; font-weight: 400; opacity: 0; transition: opacity var(--t-fast); }
+  .self { color: var(--muted); font-weight: 400; text-decoration: none; opacity: 0; transition: opacity var(--t-fast); }
   .term:hover .self, .self:focus-visible { opacity: 1; }
-  dd { margin: var(--s-1) 0 0; }
-  dd p { margin: 0; color: var(--text-2); }
-  details { margin-top: var(--s-2); }
-  summary { justify-content: flex-start !important; font-size: var(--fs-small); color: var(--muted); width: fit-content; }
+  dd p { max-width: 34.5em; color: var(--text-2); }
+  details { margin-top: 0.5rem; }
+  summary { justify-content: flex-start !important; width: fit-content; min-height: 28px; font-size: var(--fs-small); color: var(--muted); }
   summary:hover { color: var(--text); }
-  .sci { margin-top: var(--s-2) !important; font-size: var(--fs-small); color: var(--muted) !important; }
-  @media (max-width: 560px) { section { grid-template-columns: 1fr; gap: 0; } }
+  .sci { margin-top: 0.4rem; font-size: var(--fs-small); color: var(--muted); }
+  @media (min-width: 1024px) {
+    .lettered { grid-template-columns: 5.72rem minmax(0, 1fr); }
+    .term { grid-template-columns: minmax(0, 0.838fr) minmax(0, 1.4fr); }
+  }
+  @media (max-width: 639px) { .az { gap: 0; justify-content: flex-start; } }
 </style>

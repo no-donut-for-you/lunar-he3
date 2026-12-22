@@ -2,10 +2,9 @@
 import { EXT_HINT_ID } from '@/lib/external';
 import '@fontsource-variable/inter/wght.css';
 import Analytics from '@/components/Analytics.astro';
-import '@fontsource-variable/inter-tight/wght.css';
-import displayUrl from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import '@fontsource-variable/space-grotesk/wght.css';
+import displayUrl from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import textUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import monoUrl from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
@@ -17,8 +16,8 @@ import { DEFAULT_LOCALE } from '@/i18n/config';
 
 import { LOCALES } from '@/i18n/config';
 
-interface Props { locale: Locale; title?: string; description?: string; fullBleed?: boolean; noindex?: boolean; /** Share image path (default: the locale card) and its alt text. */ ogImage?: string; ogAlt?: string; /** Phones: the words beside the menu button (default: the current section). */ context?: string }
-const { locale, title, description, fullBleed = false, noindex = false, ogImage, ogAlt, context } = Astro.props;
+interface Props { locale: Locale; title?: string; description?: string; fullBleed?: boolean; noindex?: boolean; /** Share image path (default: the locale card) and its alt text. */ ogImage?: string; ogAlt?: string }
+const { locale, title, description, fullBleed = false, noindex = false, ogImage, ogAlt } = Astro.props;
 const t = translator(locale);
 const pageTitle = title ? `${title} · ${t('meta.siteName')}` : `${t('meta.siteName')} · ${t('meta.tagline')}`;
 const desc = description ?? t('meta.description');
@@ -38,9 +37,9 @@ const siteLd = {
 <!doctype html>
 <html lang={locale.htmlLang} dir={locale.dir}>
   <head>
-    {/* Latin faces start with the HTML. The full-bleed atlas paints only its poster first, so its text and number faces wait. */}
+    {/* Latin faces start with the HTML. The full-bleed atlas paints only its poster first, so its text face waits. */}
     {!['ja', 'ko', 'zh-Hans'].includes(locale.code) && <link rel="preload" as="font" type="font/woff2" href={displayUrl} crossorigin />}
-    {!fullBleed && !['ja', 'ko', 'zh-Hans'].includes(locale.code) && <><link rel="preload" as="font" type="font/woff2" href={textUrl} crossorigin /><link rel="preload" as="font" type="font/woff2" href={monoUrl} crossorigin /></>}
+    {!fullBleed && !['ja', 'ko', 'zh-Hans'].includes(locale.code) && <link rel="preload" as="font" type="font/woff2" href={textUrl} crossorigin />}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
@@ -64,7 +63,7 @@ const siteLd = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogAlt ?? `${t('meta.siteName')} · ${t('meta.tagline')}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0B0C0F" />
+    <meta name="theme-color" content="#0A0A0A" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -76,7 +75,7 @@ const siteLd = {
   <body class={fullBleed ? 'full' : ''}>
     <a class="skip" href="#main">{t('nav.skip')}</a>
     <span id={EXT_HINT_ID} hidden>{t('nav.newTab')}</span>
-    <Header locale={locale} context={context} />
+    <Header locale={locale} />
     <main id="main"><slot /></main>
     {!fullBleed && <Footer locale={locale} />}
   </body>

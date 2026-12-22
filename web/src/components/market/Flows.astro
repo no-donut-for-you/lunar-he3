@@ -1,10 +1,10 @@
 ---
 import Cite from '@/components/Cite.astro';
 import Confidence from '@/components/Confidence.astro';
-import FlowNotes from './FlowNotes.astro';
+import SectionTop from '@/components/ui/SectionTop.astro';
 import type { MarketCtx } from './ctx';
 import { toBars, widthOf, type Bar } from './flows';
-/** Supply and demand as horizontal bars on one scale. Claims and potentials are hatched; every bar has its own label. */
+/** Supply (yellow) and demand (grey) as horizontal bars on one scale, drawn like the Learn chart. Claims and potentials are hatched. */
 interface Props { c: MarketCtx }
 const { t, m, num, cite } = Astro.props.c;
 const supply = toBars(m.supply, (s) => s.name);
@@ -13,40 +13,35 @@ const width = widthOf([...supply, ...demand]);
 const groups = [{ id: 'supply', label: t('market.flows.supply'), bars: supply }, { id: 'demand', label: t('market.flows.demand'), bars: demand }];
 const tag = (b: Bar) => t(`market.bar.${b.kind}`, { year: b.spec.year ?? '', from: b.spec.from ?? '' });
 ---
-<section id="flows" class="flows" aria-labelledby="flows-title">
-  <h2 id="flows-title">{t('market.flows.title')}</h2>
-  {groups.map((g) => (
-    <div class="group">
-      <h3 class="label-mono">{g.label}</h3>
-      <ul>
-        {g.bars.map((b) => (
-          <li class:list={['bar', g.id, { hatched: b.hatched }]}>
-            <div class="row">
-              <span class="name">{b.name}</span>
-              <span class="val">{num(b.liters)} {t('market.litersYear')}<Cite refs={cite(b.sources)} /></span>
-              <span class="tag">{tag(b)} <Confidence t={t} level={b.confidence} /></span>
-            </div>
-            <div class="track" aria-hidden="true"><span style={`width:${width(b)}`}></span></div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  ))}
-  <p class="foot">{t('market.flows.note')}</p>
-  <FlowNotes c={Astro.props.c} />
+<section id="flows" class="wrap fl" aria-labelledby="flows-title">
+  <SectionTop id="flows-title" title={t('market.flows.title')} lead={t('market.flows.note')} />
+  <div class="split">
+    {groups.map((g) => (
+      <div class={g.id}>
+        <h3>{g.label}</h3>
+        <ul>
+          {g.bars.map((b) => (
+            <li class:list={{ hatched: b.hatched }}>
+              <p class="name">{b.name}<Cite refs={cite(b.sources)} /></p>
+              <p class="row"><span class="fill" style={`--w:${parseFloat(width(b)) / 100}`}></span><span class="val">{num(b.liters)} {t('market.litersYear')}</span></p>
+              <p class="tag">{tag(b)} <Confidence t={t} level={b.confidence} /></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
 </section>
 <style>
-  h2 { font-family: var(--display); font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.02em; margin: 0 0 var(--s-6); }
-  .group + .group { margin-top: var(--s-7); }
-  h3 { color: var(--text-2); font-weight: 400; margin: 0 0 var(--s-3); padding-bottom: var(--s-2); border-bottom: 1px solid var(--line); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-4); align-items: baseline; }
-  .name { font-size: var(--fs-ui); color: var(--text); }
-  .tag { font-family: var(--mono); font-size: var(--fs-label); color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; grid-column: 1 / -1; }
-  .val { font-family: var(--mono); font-size: var(--fs-small); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 9ch; text-align: end; }
-  .track { height: 8px; border-radius: var(--r-pill); background: var(--bg-3); margin-top: 6px; }
-  .track span { display: block; height: 100%; border-radius: inherit; background: var(--text); }
-  .demand .track span { background: var(--text-2); }
-  .hatched .track span { background: repeating-linear-gradient(135deg, var(--text-2) 0 3px, transparent 3px 7px); }
-  .foot { margin: var(--s-6) 0 var(--s-4); font-size: var(--fs-small); color: var(--text-2); max-width: 70ch; }
+  .fl { padding-block: 2.3rem var(--band); }
+  .supply { --bar: var(--accent); } .demand { --bar: #A3A3A3; }
+  h3 { margin: 0 0 1.25rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+  li, p { margin: 0; }
+  .name { font-weight: 600; }
+  .row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
+  .fill { flex: none; width: calc(var(--w) * (100% - 8rem)); min-width: 2px; height: 14px; border-radius: 0 4px 4px 0; background: var(--bar); }
+  .hatched .fill { background: repeating-linear-gradient(135deg, var(--bar) 0 3px, transparent 3px 7px); }
+  .val { font-size: 0.9375rem; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tag { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; margin-top: 0.4rem; font-size: var(--fs-small); color: var(--text-2); }
 </style>

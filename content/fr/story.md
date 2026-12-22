@@ -89,6 +89,7 @@ chapters:
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
       short: "{{med.proc0}} à {{med.tranq0}} ppb"
+      note: "Le milieu de notre estimation sur les plaines les plus riches. La fourchette en chaque point est plus large."
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -114,7 +115,7 @@ chapters:
   - id: how-much
     title: "Quelle quantité"
     claim: "Environ {{t.central}} tonnes, très dispersées."
-    lead: "C’est notre estimation centrale pour les 3 premiers mètres de la Lune. Même aux meilleurs endroits, un kilomètre carré creusé sur 3 mètres n’en contient qu’environ {{kg.tranq}} à 100 kilogrammes."
+    lead: "Voici notre estimation centrale de l’hélium 3 dans les 3 premiers mètres de la Lune. Même aux meilleurs endroits, un kilomètre carré creusé sur 3 mètres n’en contient qu’environ {{kg.tranq}} à 100 kilogrammes."
     keyLabel: "Hélium 3, toute la Lune sous 70°"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:

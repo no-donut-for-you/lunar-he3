@@ -1,0 +1,81 @@
+---
+/** Dated predictions for coming missions, one thin row each: the frozen value, what the previous and current maps say there, and how it is scored. */
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import NumberKind from '@/components/ui/NumberKind.astro';
+import { ext } from '@/lib/external';
+import { href } from '@/i18n/paths';
+import { formatCoord } from '@/atlas/geo';
+import { circleValues } from '@/atlas/build/placeStats';
+import { manifest } from '@/story/legends';
+import { registered, type Prediction } from './predictions';
+interface Props { t: T; locale: Locale; model: string }
+const { t, locale, model } = Astro.props;
+const frozen = registered.model;
+const n1 = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const value = (v: { central: number; low: number; high: number }) => t('predict.valueRange', { c: n1.format(v.central), low: n1.format(v.low), high: n1.format(v.high) });
+const none = (p: Prediction) => t(p.status === 'polar' ? 'predict.noEstimate' : 'predict.notPublic');
+// The area mean of the previous live map (from its own frozen release grids) and of today's map, shown beside the frozen value and never written into it.
+const prev = String((manifest() as { previousModel?: { id?: string } }).previousModel?.id ?? '');
+const maps = [
+  ...(prev && prev !== frozen ? [{ label: t('predict.col.prev', { model: prev }), release: prev.toLowerCase() as string | undefined }] : []),
+  { label: t('predict.col.now', { model }), release: undefined },
+];
+const area = (p: Prediction, release?: string) => {
+  if (p.status !== 'estimate' || p.lat == null || p.lon == null || p.radiusKm == null) return null;
+  const v = circleValues({ lat: p.lat, lon: p.lon }, p.radiusKm, release);
+  return v?.central != null && v.low != null && v.high != null ? { central: v.central, low: v.low, high: v.high } : null;
+};
+// The exact condition each entry is scored on (data/scoring-rules.json, the same text in English at /scoring-rules.json).
+const verify = (p: Prediction) => {
+  if (p.status === 'polar') return t('predict.verify.polar');
+  if (p.status !== 'estimate' || p.lat == null || p.lon == null || p.central == null || p.low == null || p.high == null) return t('predict.verify.notPublic');
+  const v = t('predict.verify.estimate', { km: p.radiusKm ?? 0, at: formatCoord({ lat: p.lat, lon: p.lon }, 2), low: n1.format(p.low), high: n1.format(p.high), c: n1.format(p.central), frozen });
+  return p.measures === 'none' ? `${v} ${t('predict.verify.noInstrument')}` : v;
+};
+---
+<ol class="regs">
+  {registered.predictions.map((p) => (
+    <li id={p.id}>
+      <div>
+        <h3>{p.mission}</h3>
+        <p class="when">{p.operator} · {p.date}</p>
+      </div>
+      <dl>
+        <div><dt>{t('predict.col.area')}</dt><dd>{t(`predict.area.${p.id}`)}{'place' in p && p.place && <> · <a href={href(locale, `place/${p.place}`)}>{t('report.placePage')}</a></>}</dd></div>
+        <div>
+          <dt>{t('predict.col.value')}</dt>
+          <dd>
+            {p.status === 'estimate' && p.central != null && p.low != null && p.high != null
+              ? <><strong>{value({ central: p.central, low: p.low, high: p.high })}</strong> <NumberKind t={t} kind="modelled" /><span class="sub">{t('predict.areaMean', { km: p.radiusKm ?? 0 })}</span></>
+              : <strong>{none(p)}</strong>}
+          </dd>
+        </div>
+        {maps.map((x, i) => {
+          const v = area(p, x.release);
+          return <div><dt>{x.label}</dt><dd>{v ? <>{value(v)}{i === maps.length - 1 && <span class="sub">{t('predict.nowNote', { frozen })}</span>}</> : none(p)}</dd></div>;
+        })}
+        <div><dt>{t('predict.col.measures')}</dt><dd>{t(`predict.measures.${p.measures}`)}</dd></div>
+        <div><dt>{t('predict.col.score')}</dt><dd>{verify(p)}</dd></div>
+        <div class="wide"><dt>{t('predict.col.source')}</dt><dd><ul>{p.sources.map((s) => <li><a href={s.url} {...ext(s.url)}>{s.title}</a></li>)}</ul></dd></div>
+      </dl>
+    </li>
+  ))}
+</ol>
+<style>
+  .regs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .regs > li { display: grid; gap: 1rem 4rem; margin: 0; padding-block: 1.75rem; border-bottom: 1px solid var(--line); scroll-margin-top: var(--header-h); }
+  .regs > li:target h3 { color: var(--accent); }
+  h3 { margin: 0; font-size: 1.444rem; }
+  .when { margin: 0.35rem 0 0; font-size: var(--fs-small); color: var(--muted); }
+  dl { display: grid; gap: 1.1rem 2rem; margin: 0; font-size: var(--fs-ui); }
+  dt { font-size: var(--fs-small); color: var(--muted); }
+  dd { margin: 0.1rem 0 0; color: var(--text-2); }
+  dd strong { color: var(--text); font-weight: 600; }
+  dd a { color: var(--accent); overflow-wrap: anywhere; }
+  .sub { display: block; font-size: var(--fs-small); color: var(--muted); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  ul li { margin: 0; }
+  @media (min-width: 640px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wide { grid-column: 1 / -1; } }
+  @media (min-width: 1024px) { .regs > li { grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); } }
+</style>

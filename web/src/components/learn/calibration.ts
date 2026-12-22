@@ -1,17 +1,9 @@
 import type { T } from '@/i18n/t';
 import { manifest } from '@/story/legends';
 import { fitSites, looPpb } from '@/story/data';
+import { independentRows, looRows, scored, type ScoreRow } from './predictions';
 
-/** One row of the calibration chart: the map's range and central value at a site, and what the soil measured. */
-export interface CalRow {
-  name: string; low: number; central: number; high: number;
-  measured: number[]; sources: string[]; independent: boolean;
-}
-
-interface Site {
-  name: string; measured: number; measuredLow?: number; measuredHigh?: number; modelled: number; low: number; high: number;
-  independent?: boolean; authors?: string; year?: number; source?: string; measuredSource?: string; measuredHighSource?: string;
-}
+interface Site { name: string; measured: number; modelled: number; independent?: boolean }
 interface He3 { validation?: Site[]; he3UnconstrainedAboveLat?: number }
 
 const he3 = () => (manifest().layers?.he3 ?? {}) as He3;
@@ -24,23 +16,21 @@ function siteName(t: T, name: string) {
   return t(`learn.chart.${m[1].toLowerCase()}`, { n: m[2] });
 }
 
-/** "Li, Junjie; ..." and 2023 -> "Li 2023"; "Zhang, X. et al. (2024) ..." -> "Zhang 2024". */
-const shortRef = (authors = '', year?: number) => {
-  const name = authors.match(/^([^,\s]+),/)?.[1] ?? '';
-  return `${name} ${authors.match(/\((\d{4})\)/)?.[1] ?? year ?? ''}`.trim();
-};
+/** A soil in the chart: what the lab measured beside what the map says there. */
+export interface ChartRow { name: string; measured: number; map: number; low: number; high: number; inside: boolean }
 
-/** Rows for the chart, from the manifest's validation table (the same numbers as the method's section 5). */
-export function calibrationRows(t: T): CalRow[] {
-  return (he3().validation ?? []).map((s) => {
-    const two = s.measuredHigh != null && s.measuredLow != null && s.measuredHigh !== s.measuredLow;
-    return {
-      name: siteName(t, s.name), low: s.low, central: s.modelled, high: s.high, independent: !!s.independent,
-      measured: two ? [s.measuredLow!, s.measuredHigh!] : [s.measured],
-      sources: two ? [shortRef(s.authors ?? s.measuredSource ?? s.source, s.year), shortRef(s.measuredHighSource)] : [],
-    };
-  });
-}
+const byMeasured = (rows: ScoreRow[]) => [...rows].sort((a, b) => b.measured - a.measured);
+
+/** The soils with a score, richest first. Each landing site is predicted by a map made without it (looRows); Chang'e-6 was
+ * never in the fit. The same rows as the prediction scoreboard. */
+export const chartRows = (t: T): ChartRow[] =>
+  byMeasured(scored([...looRows(), ...independentRows()])).map((r) => ({ name: siteName(t, r.name), measured: r.measured, map: r.central, low: r.low, high: r.high, inside: !!r.inside }));
+
+/** Rows of the table under the chart: the same, plus the site the chart leaves out because its two published values disagree. */
+export const tableRows = (t: T) => byMeasured([...looRows(), ...independentRows()]).map((r) => ({ ...r, name: siteName(t, r.name) }));
+
+/** The row the map misses by the most (its values are written on the chart, like the richest one's). */
+export const largestMiss = (rows: ChartRow[]) => rows.reduce((a, b) => (Math.abs(b.map - b.measured) > Math.abs(a.map - a.measured) ? b : a));
 
 /** Fit numbers quoted around the chart: sites tested, leave-one-site-out error, Chang'e-6 ratio, latitude limit. */
 export function calibrationFacts() {
@@ -55,9 +45,8 @@ export function calibrationFacts() {
   };
 }
 
-/** Scale end: the next multiple of 3 above every value, with ticks every 3. */
-export function chartScale(rows: CalRow[]) {
-  const top = Math.max(3, ...rows.flatMap((r) => [r.high, ...r.measured]));
-  const max = Math.ceil(top / 3) * 3 + (top % 3 === 0 ? 3 : 0);
-  return { max, ticks: Array.from({ length: max / 3 + 1 }, (_, i) => i * 3) };
+/** Axis of the chart: 0 to the next multiple of 4 above every column, with a line every 4. */
+export function chartScale(rows: ChartRow[]) {
+  const max = Math.ceil(Math.max(4, ...rows.flatMap((r) => [r.measured, r.map])) / 4) * 4;
+  return { max, ticks: Array.from({ length: max / 4 + 1 }, (_, i) => i * 4) };
 }

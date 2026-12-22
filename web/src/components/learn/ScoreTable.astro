@@ -1,0 +1,57 @@
+---
+/** Returned soils against the map: test, predicted value and range, lab value and result, one row per site. */
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import NumberKind from '@/components/ui/NumberKind.astro';
+import { href } from '@/i18n/paths';
+import sites from '@/data/sites.json';
+import type { ScoreRow } from './predictions';
+interface Props { t: T; locale: Locale; rows: ScoreRow[]; labelledby: string }
+const { t, locale, rows, labelledby } = Astro.props;
+const n1 = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nm = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+const siteOf = (name: string) => (sites as Array<{ id: string; sample?: string }>).find((s) => s.sample === name)?.id;
+const result = (r: ScoreRow) => (r.inside === null ? { cls: 'ns', key: 'notScored' } : r.inside ? { cls: 'in', key: 'inside' } : { cls: 'out', key: 'outside' });
+---
+<div class="scroll" tabindex="0" role="region" aria-labelledby={labelledby}>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{t('predict.col.site')}</th><th scope="col">{t('predict.col.test')}</th>
+        <th scope="col">{t('predict.col.central')} <NumberKind t={t} kind="modelled" /></th><th scope="col">{t('predict.col.range')}</th>
+        <th scope="col">{t('predict.col.measured')} <NumberKind t={t} kind="measured" /></th><th scope="col">{t('predict.col.result')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => {
+        const id = siteOf(r.name);
+        const res = result(r);
+        return (
+          <tr>
+            <th scope="row">{id ? <a href={href(locale, `place/${id}`)}>{t(`sites.${id}.name`)}</a> : r.name}{r.source && <span class="src"> ({[r.source, r.source2].filter(Boolean).join('; ')})</span>}</th>
+            <td>{t(`predict.test.${r.test}`)}</td>
+            <td class="num">{n1.format(r.central)}</td>
+            <td class="num">{t('inspect.range', { low: n1.format(r.low), high: n1.format(r.high) })}</td>
+            <td class="num">{[r.measured, r.measured2].filter((m) => m != null).map((m) => nm.format(m!)).join(' · ')}</td>
+            <td class={res.cls}>{t(`predict.${res.key}`)}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+<style>
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--fs-ui); }
+  th, td { text-align: start; padding: 0.85rem 1.5rem 0.85rem 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text-2); }
+  thead th { border-top: 1px solid var(--line); font-size: var(--fs-small); font-weight: 500; white-space: nowrap; color: var(--muted); }
+  thead :global(.kind) { display: flex; margin-top: 0.2rem; }
+  tbody th { font-weight: 600; color: var(--text); }
+  tbody th a { text-decoration: none; }
+  tbody th a:hover { color: var(--accent); }
+  .src { color: var(--muted); font-weight: 400; font-size: var(--fs-small); }
+  .num { white-space: nowrap; color: var(--text); }
+  .in { color: var(--text); }
+  @media (max-width: 1023px) { td { white-space: nowrap; } tbody th { min-width: 9.5rem; } }
+  .out { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-2); }
+</style>

@@ -1,19 +1,19 @@
 ---
-import NumberKind from '@/components/ui/NumberKind.astro';
 import RangeBar from '@/components/ui/RangeBar.astro';
+import Stat from '@/components/ui/Stat.astro';
 import type { MarketCtx } from './ctx';
-import './market.css';
-/** Today's reported price: kind, the range, its unit and the range on a 0 to 4,000 dollar scale. */
+/** Today's reported price and the same range drawn on a 0 to 4,000 dollar scale. No central figure is published, so none is drawn. */
 interface Props { c: MarketCtx }
 const { t, m, fmt, range } = Astro.props.c;
 const MAX = 4000;
-const cur = m.price.current;
-const price = range(fmt(cur.low), fmt(cur.high));
+const { low, high } = m.price.current;
+const price = range(fmt(low), fmt(high));
 ---
-<NumberKind t={t} kind="claimed" label={t('market.three.priceKind')} />
-<p class="mn-value">{price}</p>
-<p class="mn-label">{t('market.three.priceUnit')}</p>
-<div class="mn-scale">
-  {/* No central figure is published, so only the reported range is drawn. */}
-  <RangeBar low={cur.low} central={(cur.low + cur.high) / 2} high={cur.high} min={0} max={MAX} lowLabel={fmt(0)} highLabel={fmt(MAX)} label={t('market.pc.scale', { range: price, max: fmt(MAX) })} />
-</div>
+<section class="wrap split now" aria-label={t('market.priceNow')}>
+  <div><Stat t={t} value={price} label={t('market.three.priceUnit')} kind="claimed" kindLabel={t('market.three.priceKind')} /></div>
+  <div class="scale"><RangeBar low={low} central={(low + high) / 2} high={high} min={0} max={MAX} lowLabel={fmt(0)} highLabel={fmt(MAX)} label={t('market.pc.scale', { range: price, max: fmt(MAX) })} /></div>
+</section>
+<style>
+  .now { align-items: end; padding-block: 2.3rem var(--band); }
+  .scale :global(.central) { display: none; }
+</style>

@@ -87,6 +87,7 @@ chapters:
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
       short: "{{med.proc0}} a {{med.tranq0}} ppb"
+      note: "O meio da nossa estimativa nas planícies mais ricas. A faixa em cada ponto é mais larga."
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -111,7 +112,7 @@ chapters:
   - id: how-much
     title: "Quanto existe"
     claim: "Cerca de {{t.central}} toneladas, muito espalhadas."
-    lead: "Essa é a nossa estimativa central para os 3 metros de cima da Lua. Mesmo nos lugares mais ricos, um quilômetro quadrado escavado a 3 metros guarda só cerca de {{kg.tranq}} a 100 quilos."
+    lead: "Esta é a nossa estimativa central de hélio-3 para os 3 metros de cima da Lua. Mesmo nos lugares mais ricos, um quilômetro quadrado escavado a 3 metros guarda só cerca de {{kg.tranq}} a 100 quilos."
     keyLabel: "Hélio-3, Lua inteira abaixo de 70°"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:

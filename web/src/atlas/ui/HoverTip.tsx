@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { ClientT } from '@/i18n/client';
 import type { Format } from '../format';
 import { formatCoord } from '../geo';
@@ -5,16 +6,22 @@ import type { Point } from '../types';
 
 export interface Hover { x: number; y: number; w: number; h: number; p: Point }
 
-/** Desktop readout under the cursor: He-3 value and range, coordinates. Visual only: the same numbers open with a click. */
-export function HoverTip({ t, f, hover, v, polar, lowBelow }: { t: ClientT; f: Format; hover: Hover; v: Record<string, number | null>; polar: boolean; lowBelow?: number }) {
+/** Desktop readout by the cursor, plain text over the map: helium-3 with its range, then the coordinates. Visual only: the same numbers open with a click. */
+export function HoverTip({ t, f, hover, v, polar }: { t: ClientT; f: Format; hover: Hover; v: Record<string, number | null>; polar: boolean }) {
+  const el = useRef<HTMLDivElement>(null);
+  // names under the readout step aside while it is there
+  useLayoutEffect(() => {
+    const r = [...el.current!.children].map((c) => c.getBoundingClientRect()), names = [...document.querySelectorAll('.names > span')];
+    names.forEach((n) => { const b = n.getBoundingClientRect(); n.classList.toggle('under', r.some((a) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)); });
+    return () => names.forEach((n) => n.classList.remove('under'));
+  });
+  const flip = hover.x > hover.w - 260, up = hover.y > hover.h - 90;
   return (
-    <div class="hover-tip" aria-hidden="true" style={{ transform: `translate(${Math.round(hover.x > hover.w - 280 ? hover.x - 268 : hover.x + 18)}px, ${Math.round(hover.y > hover.h - 120 ? hover.y - 104 : hover.y + 18)}px)` }}>
-      <span class="ht-k">{t('atlas.hover')}</span>
-      {polar ? <span class="ht-none">{t('atlas.hoverPolar')}</span> : v.he3 != null ? (
+    <div ref={el} class={`hover-tip${flip ? ' flip' : ''}`} aria-hidden="true" style={{ transform: `translate(${Math.round(hover.x + (flip ? -18 : 18))}px, ${Math.round(hover.y + (up ? -58 : 16))}px)` }}>
+      {polar ? <span>{t('atlas.hoverPolar')}</span> : v.he3 != null ? (
         <span class="ht-v num">{f.ppb(v.he3)} {t('units.ppb')}{v.he3_low != null && v.he3_high != null && <small> {t('inspect.range', { low: f.ppb(v.he3_low), high: f.ppb(v.he3_high) })}</small>}</span>
-      ) : <span class="ht-none">{t('atlas.loadingData')}</span>}
-      {!polar && v.he3 != null && lowBelow != null && v.he3 < lowBelow && <span class="ht-low">{t('atlas.hoverLow', { v: f.ppb(lowBelow) })}</span>}
-      <span class="ht-c num">{formatCoord(hover.p, 1)} · {t('atlas.clickReport')}</span>
+      ) : <span>{t('atlas.loadingData')}</span>}
+      <span class="num">{formatCoord(hover.p, 1)}</span>
     </div>
   );
 }

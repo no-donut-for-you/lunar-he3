@@ -1,16 +1,14 @@
 import { VERT } from '@/story/shader';
 import { compile } from '@/story/ortho';
-import { FADE_COLOR, FADE_CUT } from '../fade';
-import { BASE_BRIGHTNESS, OVERLAY_ALPHA, rgbOf, type LowTint } from '../layers';
+import { rgbOf, type Look, type LowTint } from '../layers';
 import { MOON_RADIUS_KM } from '../geo';
-import type { Point } from '../types';
 import { LIGHT_FRAG } from './shader';
-import { frame, project, tanHalf, unproject, type Cam } from './camera';
+import { frame, type Cam, type Lens } from './camera';
 import { imageBlob } from './prefetch';
 
 const RAD = Math.PI / 180;
-/** An overlay as the atlas draws it: `url` null for the basemap alone; `fade` for helium-3 (Cesium's cut, fade.ts); `tint`: the low-band wash. */
-export interface LightLayer { url: string | null; fade: boolean; tint: LowTint | null }
+/** An overlay as the atlas draws it: `url` null for the photo alone; `fade` for helium-3 (fade.ts); `tint`: the low-band wash. */
+export interface LightLayer { url: string | null; fade: boolean; tint: LowTint | null; look: Look }
 
 async function bitmap(url: string): Promise<ImageBitmap | HTMLImageElement> {
   const blob = await imageBlob(url);
@@ -29,17 +27,18 @@ export class LightRenderer {
   private tex = new Map<string, Promise<WebGLTexture>>();
   private base: WebGLTexture | null = null;
   private over: WebGLTexture | null = null;
-  private layer: LightLayer = { url: null, fade: false, tint: null };
-  private pick: { p: Point; radiusKm: number } | null = null;
+  private layer: LightLayer = { url: null, fade: false, tint: null, look: { alpha: 1, saturation: 1 } };
   private layerReq = 0;
   private frameId = 0;
   cam: Cam;
+  lens: Lens;
 
-  constructor(readonly canvas: HTMLCanvasElement, cam: Cam) {
+  constructor(readonly canvas: HTMLCanvasElement, cam: Cam, lens: Lens, private onPaint: () => void) {
     const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: false, alpha: true });
     if (!gl) throw new Error('webgl2');
     this.gl = gl;
     this.cam = cam;
+    this.lens = lens;
     const prog = gl.createProgram()!;
     gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
     gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, LIGHT_FRAG));
@@ -91,10 +90,9 @@ export class LightRenderer {
     this.draw();
   }
 
-  setPick(p: Point | null, radiusKm: number) { this.pick = p ? { p, radiusKm } : null; this.draw(); }
-
   /** Device pixels at up to 2x. */
-  resize() {
+  resize(lens: Lens) {
+    this.lens = lens;
     const c = this.canvas, dpr = Math.min(2, devicePixelRatio || 1);
     const w = Math.max(1, Math.round(c.clientWidth * dpr)), h = Math.max(1, Math.round(c.clientHeight * dpr));
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
@@ -108,42 +106,28 @@ export class LightRenderer {
   }
 
   private paint() {
-    const { gl, u, cam, canvas } = this;
+    const { gl, u, cam, lens } = this;
     if (!this.base) return;
-    const w = canvas.clientWidth, h = canvas.clientHeight, dpr = canvas.width / Math.max(1, w);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.base);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, this.over ?? this.base);
-    const l = this.layer, tint = l.tint;
+    const { tint, fade, look } = this.layer;
     gl.uniform1f(u('uOver'), this.over ? 1 : 0);
-    const [cr, cg, cb] = rgbOf(FADE_COLOR);
-    gl.uniform4f(u('uCut'), cr / 255, cg / 255, cb / 255, l.fade ? FADE_CUT : 0);
+    gl.uniform1f(u('uFade'), fade ? 1 : 0);
+    gl.uniform2f(u('uLook'), look.alpha, look.saturation);
     const [r, g, b] = tint ? rgbOf(tint.color) : [0, 0, 0];
     gl.uniform4f(u('uTint'), r / 255, g / 255, b / 255, tint?.alpha ?? 0);
     gl.uniform1f(u('uTintLat'), tint ? tint.maxLat * RAD : -1);
-    gl.uniform1f(u('uAlpha'), OVERLAY_ALPHA);
-    gl.uniform1f(u('uBright'), BASE_BRIGHTNESS);
     const f = frame(cam);
-    gl.uniformMatrix3fv(u('uFrame'), false, [...f.e, ...f.n, ...f.u]);
+    gl.uniformMatrix3fv(u('uFrame'), false, [...f.r, ...f.u, ...f.z]);
     gl.uniform1f(u('uD'), 1 + cam.km / MOON_RADIUS_KM);
-    const t = tanHalf(w, h);
-    gl.uniform2f(u('uTan'), t.x, t.y);
-    const pk = this.pick;
-    const at = pk && project(cam, w, h, pk.p);
-    if (pk) {
-      const la = pk.p.lat * RAD, lo = pk.p.lon * RAD;
-      gl.uniform3f(u('uPickN'), Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la));
-    }
-    gl.uniform1f(u('uPickAng'), pk ? Math.min(pk.radiusKm, MOON_RADIUS_KM) / MOON_RADIUS_KM : 0);
-    gl.uniform2f(u('uPickPx'), (at?.x ?? 0) * dpr, (h - (at?.y ?? 0)) * dpr);
-    gl.uniform1f(u('uPickDot'), at ? 5 * dpr : 0);
+    gl.uniform2f(u('uTan'), lens.w / 2 / lens.f, lens.h / 2 / lens.f);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    this.onPaint();
   }
-
-  pointAt(x: number, y: number): Point | null { return unproject(this.cam, this.canvas.clientWidth, this.canvas.clientHeight, x, y); }
 
   destroy() {
     cancelAnimationFrame(this.frameId);

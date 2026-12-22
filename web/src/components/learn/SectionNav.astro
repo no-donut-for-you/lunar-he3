@@ -8,13 +8,11 @@ const label = (s: MethodSection) => (s.num ? `${s.num.padStart(2, '0')} · ${s.t
 ---
 <nav class="sec-nav" aria-label={t('method.sectionNav')}>
   {prev ? <a class="prev" href={`#${prev.id}`}><span class="sr-only">{t('method.prev')}: </span>{label(prev)}</a> : <span></span>}
-  {next && <a class="btn btn-primary btn-arrow next" href={`#${next.id}`}><span class="sr-only">{t('method.next')}: </span>{label(next)}</a>}
+  {next && <a class="btn btn-arrow next" href={`#${next.id}`}><span class="sr-only">{t('method.next')}: </span>{label(next)}</a>}
 </nav>
 <style>
-  .sec-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-6) 0 var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); }
-  .prev { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 48px; color: var(--text-2); text-decoration: none; font-weight: 500; }
-  .prev::before { content: "‹"; font-size: 1.3em; color: var(--muted); }
-  [dir='rtl'] .prev::before { content: "›"; }
-  .prev:hover { color: var(--text); }
-  .next { min-height: 48px; text-decoration: none; color: var(--bg) !important; max-width: 100%; text-align: start; }
+  .sec-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; margin: 2.5rem 0 5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .prev { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2) !important; font-size: var(--fs-ui); text-decoration: none; }
+  .prev:hover { color: var(--text) !important; }
+  .next { max-width: 100%; text-align: start; }
 </style>

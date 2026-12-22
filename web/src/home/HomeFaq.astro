@@ -1,0 +1,34 @@
+---
+import Accordion from '@/components/ui/Accordion.astro';
+import { sentences } from '@/components/learn/answer';
+import type { Locale } from '@/i18n/config';
+import type { T } from '@/i18n/t';
+import { href } from '@/i18n/paths';
+import { getDoc } from '@/i18n/docs';
+/** Six of the fifteen questions, the first one open; each shows the start of its answer, the full one is on the questions page. */
+interface Props { t: T; locale: Locale }
+const { t, locale } = Astro.props;
+const PICK = ['what-is-it', 'how-sure', 'where-best', 'worth-mining', 'power-earth', 'legal'];
+const all = (await getDoc(locale, 'faq'))?.data.questions ?? [];
+const picked = PICK.map((id) => all.find((q) => q.id === id)).filter((q) => !!q);
+---
+<section class="band" aria-labelledby="hf-title">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">{t('home.faq.kicker')}</p>
+      <h2 id="hf-title">{t('home.faq.title')}</h2>
+      <p class="lead">{t('home.faq.lead')}</p>
+      <a class="btn btn-arrow" href={href(locale, 'learn/faq')}>{t('home.faq.all')}</a>
+    </div>
+    <div class="list">
+      {picked.map((q, i) => (
+        <Accordion id={`faq-${q.id}`} title={q.q} group="home-faq" large level={3} open={i === 0}><p>{sentences(q.a, locale.code).slice(0, 3).join(' ')}</p></Accordion>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  h2 { margin-bottom: 1rem; }
+  .lead { max-width: 26.5rem; margin: 0 0 1rem; }
+  .list { border-top: 1px solid var(--line); }
+</style>

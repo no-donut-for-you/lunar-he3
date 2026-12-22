@@ -1,5 +1,6 @@
 ---
-import PriceChart from '@/components/PriceChart.astro';
+import SectionTop from '@/components/ui/SectionTop.astro';
+import PriceChart from './PriceChart.astro';
 import type { MarketCtx } from './ctx';
 /** "Price over time": the log chart, titled with how far today's lowest price is above the oldest highest one. */
 interface Props { c: MarketCtx }
@@ -7,17 +8,12 @@ const { t, m, today, fmt, range, priceGrowth: g } = Astro.props.c;
 const title = g.times >= 10 ? t('market.history.title', { n: g.times, year: g.year }) : t('market.priceHistory');
 const labels = {
   official: t('market.chart.official'), reported: t('market.chart.reported'), estimate: t('market.chart.estimate'), axis: t('market.chart.axis'),
-  table: t('market.chart.table'), period: t('market.chart.period'), price: t('market.chart.price'), note: t('market.chart.note'), title,
-  today: t('market.chart.today'), gap: (from: number, to: number) => t('market.history.gap', { from, to }),
+  title, today: t('market.chart.today'), gap: (from: number, to: number) => t('market.history.gap', { from, to }),
 };
 ---
-<section id="history" class="history" aria-labelledby="history-title">
-  <h2 id="history-title">{title}</h2>
-  <p class="lead">{t('market.history.lead')}</p>
-  <PriceChart rows={m.price.history} current={{ ...m.price.current, period: t('market.chart.today') }} today={today} fmt={fmt} range={range} labels={labels} />
+<section id="history" class="band" aria-labelledby="history-title">
+  <div class="wrap">
+    <SectionTop id="history-title" kicker={t('market.priceHistory')} title={title} lead={t('market.history.lead')} />
+    <PriceChart rows={m.price.history} current={{ ...m.price.current, period: t('market.chart.today') }} today={today} fmt={fmt} range={range} labels={labels} />
+  </div>
 </section>
-<style>
-  .history { max-width: 920px; }
-  h2 { font-family: var(--display); font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.02em; margin: 0; }
-  .lead { margin: var(--s-2) 0 0; font-size: var(--fs-ui); color: var(--text-2); max-width: 60ch; }
-</style>

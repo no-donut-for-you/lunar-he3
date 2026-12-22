@@ -1,38 +1,71 @@
-/* Calibration chart (CalibrationChart.astro, design v2): light range band, orange dot for our estimate, white diamond for the soil. No box. */
-.cal { margin: 0; min-width: 0; display: grid; gap: var(--s-5); }
-.cal.split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: var(--s-8); align-items: start; }
-.cal-kicker { color: var(--text-2); font-size: var(--fs-small); margin: 0 0 6px; }
-.cal .cal-title { font-family: var(--display); font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; margin: 0; }
-.cal-text > p:not(.cal-kicker) { color: var(--text-2); font-size: var(--fs-body); margin: var(--s-4) 0 0; max-width: 48ch; }
-.cal-chip { font-family: var(--mono); font-size: var(--fs-small) !important; color: var(--muted) !important; }
-.cal-plot { border-top: 1px solid var(--line); padding-top: var(--s-5); min-width: 0; }
-.cal .plot { --label: clamp(6.5rem, 22vw, 8.5rem); display: grid; gap: 8px; }
-.cal .row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; min-height: 22px; gap: var(--s-3); }
-.cal .site { font-size: var(--fs-small); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cal .ind .site { color: var(--muted); }
-.cal .chk { font-size: var(--fs-label); color: var(--muted); }
-.cal .lane { position: relative; height: 22px; background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: calc(100% / var(--cols)) 100%; box-shadow: inset -1px 0 0 var(--line); }
-.cal .band { position: absolute; top: 8px; height: 6px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
-.cal .dot { position: absolute; top: 6px; width: 10px; height: 10px; margin-inline-start: -5px; border-radius: 50%; background: var(--accent); }
-.cal .dia { position: absolute; top: 6px; width: 10px; height: 10px; margin-inline-start: -5px; background: var(--text); transform: rotate(45deg); box-shadow: 0 0 0 2px var(--bg); }
-.cal .dia.ring { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--text); }
-.cal .axis .lane { background: none; box-shadow: none; height: 18px; }
-.cal .ax { position: absolute; top: 2px; transform: translateX(-50%); font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); font-variant-numeric: tabular-nums; }
-[dir='rtl'] .cal .ax { transform: translateX(50%); }
-.cal .cal-unit { margin: 2px 0 0; font-size: var(--fs-small); color: var(--muted); text-align: end; }
-.cal .legend { list-style: none; display: grid; gap: var(--s-3); margin: var(--s-5) 0 0; padding: 0; font-size: var(--fs-ui); color: var(--text-2); }
-.cal:not(.split) .legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--fs-small); }
-.cal .legend li { display: inline-flex; align-items: center; gap: var(--s-3); margin: 0; }
-.cal .k { position: relative; flex: none; }
-.cal .k.dia { top: 0; width: 9px; height: 9px; margin: 0 2px; }
-.cal .k.dot { top: 0; width: 9px; height: 9px; margin: 0; }
-.cal .k.band { top: 0; width: 18px; height: 6px; }
-.cal .k.chk { font-size: var(--fs-label); }
-.cal .acc { margin-top: var(--s-3); }
+/* Lab soil against the map (CalibrationChart.astro, design v3). The base is the narrow version, horizontal bars; from 50rem of
+   its own width the figure turns into columns. The bars sit in a role="img" layer; the buttons over them carry names and values. */
+.cal { --lab: #A3A3A3; container-type: inline-size; margin: 0; min-width: 0; }
+.cal-title { text-wrap: balance; max-width: 13em; margin: 0; }
+.cal .lead { margin: 1rem 0 0; }
+.cal .cal-long { display: none; }
+.cal-key { list-style: none; display: grid; gap: 0.5rem; margin: 1.7rem 0 0; padding: 0; font-size: 1.125rem; line-height: 1.5; color: var(--text); }
+.cal-key li { display: flex; align-items: center; gap: 0.75rem; margin: 0; }
+.cal-key span { flex: none; width: 16px; height: 16px; border-radius: 3px; }
+.cal .lab { background: var(--lab); }
+.cal .map { background: var(--accent); }
+.cal .cal-unit { margin: 0.9rem 0 1.1rem; font-size: 0.875rem; color: var(--text-2); }
+.cal-plot { position: relative; }
+.cal .cal-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 4.375rem; row-gap: 1.6875rem; }
+.cal .pair { position: relative; }
+.cal .pair > span { --w: calc(var(--v) / var(--max) * (100% - 3.6rem)); position: absolute; inset-inline-start: 0; width: var(--w); height: 14px; border-radius: 0 4px 4px 0; }
+.cal .pair .lab { top: 34px; }
+.cal .pair .map { top: 56px; }
+.cal .cal-axis { display: none; }
+.cal .cal-hits { position: absolute; inset: 0; }
+.cal .cal-hits li { margin: 0; }
+.cal .hit { position: relative; display: flex; justify-content: space-between; align-items: flex-start; width: 100%; height: 100%; padding: 0; border: 0; background: none; font: inherit; line-height: 1.5; text-align: start; color: var(--text); cursor: default; }
+.cal .hit b { position: absolute; inset-inline-start: calc(var(--v) / var(--max) * (100% - 3.6rem) + 0.5rem); background: none; font-size: 0.875rem; font-weight: 500; line-height: 22px; font-variant-numeric: tabular-nums; }
+.cal .hit b.lab { top: 30px; }
+.cal .hit b.map { top: 52px; }
+.cal .vals { display: contents; }
+.cal .name { font-weight: 600; }
+.cal .range { color: var(--text-2); font-size: var(--fs-small); opacity: 0; transition: opacity var(--t-fast); }
+.cal .hit:is(:hover, :focus, .show) .range { opacity: 1; }
+.cal-foot { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 1rem; margin-top: 1.5rem; }
+.cal .cal-foot p { margin: 0; color: var(--text-2); font-size: 0.9375rem; line-height: 1.5; }
+.cal .cal-foot .btn { font-size: var(--fs-btn); text-align: start; }
+.cal .cal-table:not([hidden]) { margin-top: 1.5rem; }
 .cal .scroll { overflow-x: auto; }
-.cal table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
-.cal th, .cal td { text-align: start; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.cal thead th { font-family: var(--mono); font-size: var(--fs-label); font-weight: 400; color: var(--muted); }
-.cal tbody th { font-weight: 500; white-space: nowrap; }
+.cal table { display: table; border-collapse: collapse; width: 100%; margin: 0; font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+.cal th, .cal td { min-width: 0; text-align: start; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cal thead th { font-size: var(--fs-small); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.cal tbody th { font-weight: 600; white-space: nowrap; }
 .cal td { color: var(--text-2); }
-@media (max-width: 1000px) { .cal.split { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+
+@container (min-width: 50rem) {
+  .cal .cal-in { --h: 18.89rem; }
+  .cal-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: end; }
+  .cal .lead { max-width: 47.8rem; margin-top: 1.15rem; line-height: 1.52; }
+  .cal .cal-long { display: block; }
+  .cal .cal-short, .cal .cal-unit { display: none; }
+  .cal-key { margin: 0 0 0.2rem; gap: 0.6rem; font-size: 1rem; }
+  .cal-plot { height: calc(var(--h) + 3.7rem); margin-top: 3.43rem; }
+  .cal .cal-axis { position: absolute; inset: 0 0 auto; height: var(--h); display: block; }
+  .cal-axis span { position: absolute; inset-inline: 0; bottom: calc(var(--v) / var(--max) * 100%); padding-bottom: 0.1rem; border-bottom: 1px solid var(--line); font-size: var(--fs-small); line-height: 1.3; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cal-axis span:first-child { border-color: var(--line-2); }
+  .cal .cal-cols { position: absolute; inset: 0 0 auto; height: var(--h); display: flex; justify-content: space-between; padding: 0 0.83rem 0 4rem; }
+  .cal .cal-hits { height: 100%; }
+  .cal :is(.pair, .cal-hits li) { flex: 0 1 5rem; min-width: 0; height: 100%; }
+  .cal .pair { display: flex; align-items: flex-end; gap: 2px; }
+  .cal .pair > span { position: static; flex: 1; width: auto; height: calc(var(--v) / var(--max) * 100%); border-radius: 4px 4px 0 0; transition: filter var(--t-fast); }
+  .cal .hit { display: block; }
+  .cal .vals { display: block; position: absolute; inset: 0 0 auto; height: var(--h); }
+  .cal .hit b { top: auto !important; bottom: calc(var(--v) / var(--max) * 100% + 0.35rem); translate: -50%; font-size: 0.889rem; font-weight: 600; line-height: 1.3; opacity: 0; transition: opacity var(--t-fast); }
+  .cal .hit b.lab { inset-inline-start: 24.5%; }
+  .cal .hit b.map { inset-inline-start: 75.5%; }
+  .cal .hit:is(:hover, :focus, .on) b { opacity: 1; }
+  .cal :is(.name, .range) { position: absolute; left: 50%; translate: -50%; white-space: nowrap; }
+  .cal .name { top: calc(var(--h) + 0.9rem); font-weight: 400; font-size: 0.889rem; color: var(--text-2); }
+  .cal .hit:is(:hover, :focus) .name { color: var(--text); }
+  .cal .range { top: calc(var(--h) + 2.2rem); }
+  .cal li:last-child .range { left: auto; right: -0.83rem; translate: none; }
+  .cal-foot { flex-direction: row; justify-content: space-between; align-items: center; gap: 3rem; margin-top: 0; }
+  .cal .cal-foot p { max-width: 42rem; font-size: 0.889rem; line-height: 1.55; }
+  .cal .cal-foot .btn { flex: none; font-size: var(--fs-ui); }
+}

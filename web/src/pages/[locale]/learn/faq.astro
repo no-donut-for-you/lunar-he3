@@ -16,12 +16,13 @@ const t = translator(locale);
 const doc = await getDoc(locale, 'faq');
 const qs = doc?.data.questions ?? [];
 const title = t('learn.cards.faqTitle');
-const notes = doc?.rendered?.html ?? '';
+// The list of sources, without its own title: the accordion says it.
+const notes = (doc?.rendered?.html ?? '').replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, '');
 const noteCount = (notes.match(/<li[ >]/g) ?? []).length;
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a.trim() } })) };
 ---
 <Base locale={locale} title={title} description={t('learn.faqLead')}>
-  <div class="wrap faq-page">
+  <div class="wrap">
     <LearnHead locale={locale} t={t} title={title} lead={t('learn.faqLead')} />
     <div class="faq">
       {qs.map((q) => {
@@ -29,7 +30,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q
         const n = FAQ_CHAPTER[q.id];
         return (
           <Accordion id={q.id} title={q.q} group="faq" large>
-            <p class="short">{rest ? `${first} ${rest}` : first}</p>
+            <p>{rest ? `${first} ${rest}` : first}</p>
             {q.sources?.length ? <p class="src">{t('learn.sources')}: {q.sources.join(', ')}</p> : null}
             {n && <a class="btn btn-arrow ch" href={href(locale, `story/${n}`)}>{t('learn.faqChapter', { n })}</a>}
           </Accordion>
@@ -38,21 +39,15 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q
       <ReadMark page="faq" />
       {notes && <Accordion id="faq-sources" title={t('learn.sources')} count={noteCount}><div class="notes prose" set:html={notes} /></Accordion>}
     </div>
-    <div class="end"><NextStep kicker={t('nextStep')} title={t('learn.next.method.title')} body={t('learn.next.method.body')} href={href(locale, 'learn/method')} cta={t('learn.next.method.cta')} /></div>
   </div>
+  <NextStep kicker={t('nextStep')} title={t('learn.next.method.title')} body={t('learn.next.method.body')} href={href(locale, 'learn/method')} cta={t('learn.next.method.cta')} />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </Base>
 <style>
-  .wrap.faq-page { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
-  .faq { max-width: 848px; border-top: 1px solid var(--line); }
-  .faq :global(.acc-p) { max-width: 66ch; }
-  .short { color: var(--text-2); }
+  .faq { margin-bottom: var(--band); border-top: 1px solid var(--line); }
   .src { font-size: var(--fs-small); color: var(--muted); }
-  .ch { font-size: var(--fs-small); min-height: 32px; text-decoration: none; }
-  .ch:hover { text-decoration: underline; }
-  .end { max-width: 848px; margin: var(--s-8) 0 var(--s-9); }
-  .end :global(.next-step) { border-top: 0; }
-  .notes { font-size: var(--fs-small); color: var(--muted); }
+  .ch { min-height: 32px; margin-bottom: 0.5rem; }
+  .notes { max-width: 56rem; font-size: var(--fs-small); color: var(--muted); }
   .notes :global(h1) { display: none; }
-  .notes :global(li) { margin-bottom: var(--s-2); overflow-wrap: anywhere; }
+  .notes :global(li) { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
 </style>

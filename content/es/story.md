@@ -79,7 +79,7 @@ chapters:
   - id: best-spots
     title: "Dónde están los mejores lugares"
     claim: "Las llanuras más ricas tienen unas {{med.proc0}} a {{med.tranq0}} partes por mil millones."
-    lead: "Dos llanuras oscuras y ricas en titanio destacan en la cara visible: Mare Tranquillitatis y Oceanus Procellarum. Son estimaciones nuestras, y el intervalo en cada punto es más amplio."
+    lead: "Dos llanuras oscuras y ricas en titanio destacan en la cara visible: el Mar de la Tranquilidad y el Océano de las Tormentas. Son estimaciones nuestras, y el intervalo en cada punto es más amplio."
     keyLabel: "Mediana en las llanuras más ricas"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
@@ -88,6 +88,7 @@ chapters:
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
       short: "{{med.proc0}} a {{med.tranq0}} ppb"
+      note: "El centro de nuestra estimación en las llanuras más ricas. El intervalo en cada punto es más amplio."
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -113,7 +114,7 @@ chapters:
   - id: how-much
     title: "Cuánto hay"
     claim: "Unas {{t.central}} toneladas, muy repartidas."
-    lead: "Es nuestra estimación central para los 3 metros superiores de la Luna. Incluso en los mejores lugares, un kilómetro cuadrado excavado a 3 metros guarda solo de unos {{kg.tranq}} a 100 kilogramos."
+    lead: "Esta es nuestra estimación central del helio-3 en los 3 metros superiores de la Luna. Incluso en los mejores lugares, un kilómetro cuadrado excavado a 3 metros guarda solo de unos {{kg.tranq}} a 100 kilogramos."
     keyLabel: "Helio-3, toda la Luna por debajo de 70°"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:

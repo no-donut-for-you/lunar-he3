@@ -6,6 +6,7 @@ import { HE3_MAX_LAT } from '../reading';
 import type { PlaceSummary } from '../summary';
 import { sampleMarks, sampleValue } from '../sure';
 import { Kind } from './Kind';
+import { Loading } from './Loading';
 
 /** "How sure: medium. Titanium seen clearly from orbit, and a measured sample sits inside this place." */
 export function sureText(t: ClientT, f: Format, sum: PlaceSummary): string {
@@ -26,40 +27,32 @@ export function sampleContext(t: ClientT, f: Format, sum: PlaceSummary): string 
   return sum.sure.where === 'inside' ? t(`report.sampleIn.${n}`, { name: s.name, v }) : t(`report.sampleNear.${n}`, { name: s.name, v, km: f.int(sum.sure.km ?? 0) });
 }
 
-/** Whether the measured value (or the whole measured span) sits above or below the map's range here. */
-export function sampleOutside(sum: PlaceSummary, low: number, high: number): 'above' | 'below' | null {
-  const s = sum.sure.sample;
-  if (!s) return null;
-  const lo = s.measuredLow ?? s.measured, hi = s.measuredHigh ?? s.measured;
-  return lo > high ? 'above' : hi < low ? 'below' : null;
+/** Where the place stands on the whole Moon: "Among the richest 3% of the Moon." */
+export function rankLine(t: ClientT, percentile: number | null): string {
+  if (percentile == null) return '';
+  return percentile >= 50 ? t('atlas.p.top', { p: Math.max(1, Math.round(100 - percentile)) }) : t('atlas.p.richer', { p: Math.round(percentile) });
 }
 
-/** "White tick: Apollo 11 soil, 15.1 ppb measured here. In the richest 3% of the Moon." (empty parts left out). */
-export function oneLine(t: ClientT, f: Format, sum: PlaceSummary, percentile: number | null): string {
-  const s = sum.sure.sample;
-  const v = s ? sampleValue(s, f.one, (a, b) => t('report.and', { a, b })) : '';
-  const tick = s ? (sum.sure.where === 'inside' ? t('atlas.p.tickIn', { name: s.name, v }) : t('atlas.p.tickNear', { name: s.name, v, km: f.int(sum.sure.km ?? 0) })) : '';
-  const rank = percentile == null ? '' : percentile >= 50 ? t('atlas.p.top', { p: Math.max(1, Math.round(100 - percentile)) }) : t('atlas.p.richer', { p: Math.round(percentile) });
-  return [tick, rank].filter(Boolean).join(' ');
-}
+interface Props { t: ClientT; f: Format; sum: PlaceSummary; loading: boolean; max: number }
 
-interface Props { t: ClientT; f: Format; sum: PlaceSummary; loading: boolean; kind?: boolean }
-
-/** The big He-3 value and its range bar with the measured soil as a white tick; for the poles and missing data, why there is none. */
-export function Value({ t, f, sum, loading, kind = true }: Props) {
-  if (Math.abs(sum.point.lat) > HE3_MAX_LAT) return <div class="pv"><p class="muted">{t('inspect.notEstimated')}</p></div>;
-  if (sum.he3 == null) return <div class="pv"><p class="muted">{loading ? t('atlas.loadingData') : t('inspect.noData')}</p></div>;
-  const marks: Mark[] = sampleMarks(sum.sure.sample, sampleContext(t, f, sum));
-  const low = sum.low ?? sum.he3, high = sum.high ?? sum.he3;
+/** The big helium-3 value, its range on the scale of the map and the measured soil as a white line; for the poles and missing data, why there is none. */
+export function Value({ t, f, sum, loading, max }: Props) {
+  if (Math.abs(sum.point.lat) > HE3_MAX_LAT) return <p class="pv-none">{t('inspect.notEstimated')}</p>;
+  if (sum.he3 == null) return loading ? <Loading class="pv-none">{t('atlas.loadingData')}</Loading> : <p class="pv-none">{t('inspect.noData')}</p>;
+  const { sample } = sum.sure;
+  const marks: Mark[] = sampleMarks(sample, sampleContext(t, f, sum));
+  const low = f.ppb(sum.low ?? sum.he3), high = f.ppb(sum.high ?? sum.he3);
+  const line = sample && { name: sample.name, v: sampleValue(sample, f.one, (a, b) => t('report.and', { a, b })) };
   return (
     <div class="pv">
-      <div class="pv-row">
-        <p class="pv-num"><span class="num-big">{f.ppb(sum.he3)}</span> <span class="pv-unit">{t('units.ppb')}</span></p>
-        {kind && <Kind t={t} kind="modelled" />}
-      </div>
-      <RangeBar low={low} central={sum.he3} high={high} min={0} marks={marks}
-        lowLabel={t('range.lowV', { v: f.ppb(low) })} highLabel={t('range.highV', { v: f.ppb(high) })}
-        label={t('report.rangeLabel', { c: f.ppb(sum.he3), low: f.ppb(low), high: f.ppb(high) })} />
+      <p class="pv-num"><span class="num-big">{f.ppb(sum.he3)}</span> <span class="pv-unit">{t('units.ppb')}</span></p>
+      <Kind t={t} kind="modelled" />
+      <RangeBar low={sum.low ?? sum.he3} central={sum.he3} high={sum.high ?? sum.he3} min={0} max={max} marks={marks} label={t('report.rangeLabel', { c: f.ppb(sum.he3), low, high })} />
+      <p class="pv-ends">
+        <span>{t('atlas.p.range', { low, high })}</span>
+        {line && <span class="pv-long">{t('atlas.p.line', line)}</span>}
+        {line && <span class="pv-short" aria-hidden="true">{t('atlas.p.lineShort', line)}</span>}
+      </p>
     </div>
   );
 }

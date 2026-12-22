@@ -14,7 +14,7 @@ export function RangeBar(p: Props) {
   return (
     <div class={`rangebar${p.compact ? ' compact' : ''}`} role="img" aria-label={p.label}>
       <div class="track">
-        <span class="band" style={{ insetInlineStart: `${g.band.left}%`, width: `${g.band.width}%` }} />
+        <span class="span" style={{ insetInlineStart: `${g.band.left}%`, width: `${g.band.width}%` }} />
         {g.marks.map((m, i) => <span key={i} class={`mark ${m.kind}`} style={{ insetInlineStart: `${m.at}%` }} title={m.label} />)}
         <span class="central" style={{ insetInlineStart: `${g.central}%` }} />
       </div>

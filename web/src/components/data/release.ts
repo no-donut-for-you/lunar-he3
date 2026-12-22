@@ -73,10 +73,10 @@ export function loadRelease(release = RELEASE): Release {
 }
 
 /** Bytes in the locale's number format, e.g. "4.1 MB". */
-export function fmtBytes(n: number | undefined, locale: string): string {
+export function fmtBytes(n: number | undefined, locale: string, digits = 1): string {
   if (n == null) return '';
   const units = ['B', 'kB', 'MB', 'GB'];
   let i = 0; let v = n;
   while (v >= 1000 && i < units.length - 1) { v /= 1000; i++; }
-  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: i ? 1 : 0 }).format(v)} ${units[i]}`;
+  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: i ? digits : 0 }).format(v)} ${units[i]}`;
 }

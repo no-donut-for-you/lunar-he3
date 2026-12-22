@@ -1,70 +1,46 @@
 ---
-import KeyFigure from './KeyFigure.astro';
-import Accordion from '@/components/ui/Accordion.astro';
+import ChapterBar from './ChapterBar.astro';
+import NumberKind from '@/components/ui/NumberKind.astro';
+import { sentences } from '@/components/learn/answer';
 import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
 import { href } from '@/i18n/paths';
-import { chapterHref, pad2, type StoryChapter } from './page';
-/** A chapter page's text column: the finding as title, two sentences, the key figure, the long text and sources one tap
- * away, then previous and next. */
-interface Props { t: T; locale: Locale; c: StoryChapter; prev?: StoryChapter; next?: StoryChapter; sources: Map<string, string> }
-const { t, locale, c, prev, next, sources } = Astro.props;
-const why = c.key?.kind === 'modelled';
-const src = c.sources.filter((id) => sources.has(id));
+import { chapterHref, type StoryChapter } from './page';
+/** First screen of a chapter (design v3): nine dashes, "Chapter 4 of 9", title, one sentence, the number and its kind, then the
+ * next chapter or the whole text, which waits below (#whole). */
+interface Props { t: T; locale: Locale; c: StoryChapter; total: number; next?: StoryChapter }
+const { t, locale, c, total, next } = Astro.props;
 ---
-<article class="ch">
-  <p class="ch-kicker">{pad2(c.n)} · {c.title}</p>
-  <h1 class="display ch-claim">{c.claim}</h1>
-  <p class="ch-lead">{c.lead}</p>
-  {c.key && <KeyFigure t={t} kf={c.key} />}
-  <div class="ch-acc">
-    <Accordion id="ch-more" title={t('story.acc.more')}>
-      <p>{c.body}</p>
-      {c.figure && <p><strong>{c.figure.value}</strong><br />{c.figure.label}</p>}
-    </Accordion>
-    {why && (
-      <Accordion id="ch-why" title={t('story.why.title')}>
-        <p>{t('story.why.body')}</p>
-        <a class="btn btn-arrow" href={`${href(locale, 'learn/method')}#uncertainty`}>{t('learn.method')}</a>
-      </Accordion>
-    )}
-    {src.length > 0 && (
-      <Accordion id="ch-sources" title={t('home.sources')} count={src.length}>
-        <ul class="ch-src">{src.map((id) => <li><strong>{id}</strong> <Fragment set:html={sources.get(id)} /></li>)}</ul>
-      </Accordion>
-    )}
-  </div>
-  <nav class="ch-foot" aria-label={t('home.progress')}>
-    {prev
-      ? <a class="ch-prev" href={chapterHref(locale, prev.n)} rel="prev"><span class="sr-only">{t('story.prevChapter')}: </span>{prev.title}</a>
-      : <a class="ch-prev" href={href(locale, 'story')}>{t('home.storyKicker')}</a>}
-    {next
-      ? <a class="btn btn-primary btn-arrow" href={chapterHref(locale, next.n)} rel="next">{t('story.next', { title: next.title })}</a>
-      : <a class="btn btn-primary btn-arrow" href={href(locale, 'atlas')}>{t('story.next', { title: t('home.openAtlas') })}</a>}
-  </nav>
-</article>
+<ChapterBar n={c.n} total={total} />
+<p class="kicker">{t('story.chapterOf', { n: c.n, total })}</p>
+<h1>{c.title}</h1>
+<p class="lead">{sentences(c.lead, locale.code)[0]}</p>
+{c.key && (
+  <>
+    <p class="big"><strong>{c.key.short}</strong><NumberKind t={t} kind={c.key.kind} /></p>
+    <p class="note">{c.key.note}</p>
+  </>
+)}
+<div class="cta">
+  <a class="btn btn-primary btn-arrow" href={next ? chapterHref(locale, next.n) : href(locale, 'atlas')} rel={next && 'next'}>{t('story.next', { title: next?.title ?? t('home.openAtlas') })}</a>
+  <a class="btn whole" href="#whole">{t('story.acc.more')}</a>
+</div>
 <style>
-  .ch { display: grid; gap: var(--s-5); min-width: 0; }
-  .ch p { margin: 0; }
-  .ch-kicker { font-size: var(--fs-small); color: var(--text-2); }
-  .ch-claim { font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem); margin: 0; line-height: 1.04; }
-  .ch-lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.6; color: var(--text-2); max-width: 54ch; margin-bottom: var(--s-4) !important; }
-  .ch-acc { margin-top: var(--s-4); border-top: 1px solid var(--line); }
-  .ch-src { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); font-size: var(--fs-small); overflow-wrap: anywhere; }
-  .ch-src strong { color: var(--text); font-family: var(--mono); font-weight: 500; margin-inline-end: 4px; }
-  .ch-src :global(a) { color: var(--text-2); }
-  .ch-src :global(.in-method) { white-space: nowrap; }
-  .ch-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); margin-top: var(--s-6); }
-  .ch-prev { display: inline-flex; align-items: center; min-height: 48px; color: var(--text-2); text-decoration: none; font-size: var(--fs-ui); }
-  .ch-prev::before { content: "‹"; margin-inline-end: var(--s-3); font-size: 1.25rem; }
-  :dir(rtl) .ch-prev::before { content: "›"; }
-  .ch-prev:hover { color: var(--text); }
-  @media (max-width: 760px) { .ch-claim { font-size: clamp(1.875rem, 1.2rem + 3vw, 2.25rem); line-height: 1.08; } .ch { gap: var(--s-4); } }
-  @media (max-width: 860px) {
-    :global(body:has(.ch-foot)) { padding-bottom: 73px; }
-    .ch-foot { position: fixed; inset-inline: 0; bottom: 0; z-index: 30; margin: 0; padding: var(--s-3) 16px calc(var(--s-3) + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
-    .ch-prev { font-size: 0; width: 48px; justify-content: center; }
-    .ch-prev::before { font-size: 1.5rem; margin: 0; }
-    .ch-foot .btn { flex: 1; justify-content: space-between; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .kicker { margin-top: 2rem; }
+  h1 { font-size: clamp(2.25rem, 10.3vw, 2.5rem); max-width: 9.2em; margin-bottom: 1rem; }
+  .lead { max-width: 32.6rem; margin: 0; line-height: 1.53; color: rgba(255, 255, 255, 0.78); }
+  .big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin: 1.6rem 0 0.35rem; }
+  strong { font-weight: 700; font-size: clamp(2.25rem, 11vw, 3rem); line-height: 1.1; letter-spacing: -0.05em; color: var(--accent); }
+  .note { max-width: 29rem; margin: 0; color: var(--text-2); font-size: 1rem; line-height: 1.53; }
+  .cta { display: grid; gap: 0.5rem; margin-top: 1.6rem; }
+  .whole { color: var(--text-2); font-size: 1rem; }
+  .whole:hover { color: var(--text); }
+  @media (min-width: 640px) {
+    .kicker { margin-top: 3.18rem; }
+    .whole { font-size: 0.889rem; }
+    .note { font-size: 0.889rem; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.055; margin-bottom: 1.42rem; }
+    .big { margin: 1.88rem 0 0.44rem; }
+    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.45rem; margin-top: 2.42rem; }
   }
 </style>

@@ -7,7 +7,6 @@ import { halfKm } from '@/components/place/placeMap';
 const RAD = Math.PI / 180;
 const MAX_LEVEL = { basemap: 6, he3: 3 };
 
-
 /** Orthographic view centred on the place: surface point under (x, y) in [-1, 1], y up. */
 function pointAt(s: Site, half: number, x: number, y: number) {
   const px = (x * half) / MOON_RADIUS_KM, py = (y * half) / MOON_RADIUS_KM;
@@ -22,7 +21,7 @@ function pointAt(s: Site, half: number, x: number, y: number) {
 /** Tile level whose pixels are about as fine as the picture's. */
 const levelFor = (kmPerPx: number, max: number) => Math.max(0, Math.min(max, Math.ceil(Math.log2((2 * Math.PI * MOON_RADIUS_KM) / 512 / kmPerPx))));
 
-/** The map cropped to a place (square WebP), the same blend as the globe and the atlas poster. */
+/** The map cropped to a place (square WebP), the same blend as the globe. */
 export async function placeWebp(s: Site, size: number): Promise<Buffer> {
   const half = halfKm(s), kmPx = (2 * half) / size;
   const base = new Pyramid('basemap', levelFor(kmPx, MAX_LEVEL.basemap)), he3 = new Pyramid('he3', levelFor(kmPx, MAX_LEVEL.he3));

@@ -26,14 +26,14 @@ export function ProSection({ t, f, point, stats: s, price, samples, workableFrac
 
   return (
     <details class="pro" open>
-      <summary><span class="kicker">{t('pro.title')}</span></summary>
-      <p class="muted note">{t('pro.lead')}</p>
-      <p class="note warn-text">{t('pro.notValidated')}</p>
-      <p class="note muted">{t('pro.inputs')}</p>
+      <summary>{t('pro.title')}</summary>
+      <p class="note">{t('pro.lead')}</p>
+      <p class="note"><strong>{t('pro.notValidated')}</strong></p>
+      <p class="note">{t('pro.inputs')}</p>
       <h3>{t('pro.score')}</h3>
       <div class="score-row">
         <div>
-          <div class="score num">{r.score != null ? r.score : '·'}<small>/100</small>{r.score != null && <span class="chip">{t(`pro.level.${level(r.score)}`)}</span>}</div>
+          <div class="score num">{r.score != null ? r.score : '·'}<small>/100</small>{r.score != null && <span class="score-level">{t(`pro.level.${level(r.score)}`)}</span>}</div>
           {r.score != null && <div class="gauge"><span style={{ width: `${r.score}%` }} /></div>}
         </div>
         <label class="preset">
@@ -54,7 +54,7 @@ export function ProSection({ t, f, point, stats: s, price, samples, workableFrac
           </li>
         ))}
       </ul>
-      {r.missing.length > 0 && <p class="note muted">{t('pro.missing', { list: r.missing.map((k) => t(`pro.factor.${k}`)).join(', ') })}</p>}
+      {r.missing.length > 0 && <p class="note">{t('pro.missing', { list: r.missing.map((k) => t(`pro.factor.${k}`)).join(', ') })}</p>}
       {ppb != null && !r.unconstrained && <Scenario t={t} f={f} ppb={ppb} pLow={m('he3_low')} pHigh={m('he3_high')} price={price} />}
     </details>
   );

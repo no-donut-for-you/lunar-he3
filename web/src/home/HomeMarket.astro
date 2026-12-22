@@ -1,0 +1,45 @@
+---
+import NumberKind from '@/components/ui/NumberKind.astro';
+import type { Locale } from '@/i18n/config';
+import { href } from '@/i18n/paths';
+import { marketCtx } from '@/components/market/ctx';
+import { threeDates } from '@/components/market/timeline';
+/** The market in one look: today's reported price on the left, the next dates on the right as a vertical line that starts today. */
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { t, m, num, fmt, range, date, today } = marketCtx(locale);
+const { low, high } = m.price.current;
+const deal = m.contracts.find((c) => c.bar?.kind === 'upTo');
+const next = threeDates(m.timeline, today).future;
+---
+<section class="band" aria-labelledby="hm-title">
+  <div class="wrap split hm">
+    <div>
+      <p class="kicker">{t('home.market.kicker')}</p>
+      <h2 id="hm-title">{t('home.market.title', { price: range(fmt(low), fmt(high)) })}</h2>
+      <p class="lead">{t('home.market.body', { n: num(deal?.bar?.liters ?? 0), year: deal?.bar?.from ?? '' })}</p>
+      <NumberKind t={t} kind="claimed" label={t('market.three.priceKind')} />
+      <a class="btn btn-arrow" href={href(locale, 'market')}>{t('home.market.cta')}</a>
+    </div>
+    <ol class="tl">
+      <li class="now"><time datetime={today}>{t('market.today')}</time><span>{t('home.market.today', { dates: m.timeline.length, deals: m.contracts.length })}</span></li>
+      {next.map((e) => <li><time datetime={e.date}>{date(e.date)}</time><span>{e.title}</span></li>)}
+    </ol>
+  </div>
+</section>
+<style>
+  h2 { max-width: 12em; margin-bottom: 1rem; }
+  .lead { margin: 0 0 0.9rem; }
+  .btn { display: flex; justify-content: flex-start; width: max-content; max-width: 100%; margin: 1.35rem 0 -0.45rem; text-align: start; }
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl li { position: relative; display: grid; grid-template-columns: 8rem minmax(0, 1fr); column-gap: 1rem; align-items: baseline; padding: 0 0 2.23rem 2.25rem; }
+  .tl li:last-child { padding-bottom: 0; }
+  .tl li::before { content: ""; position: absolute; inset-inline-start: 1px; top: 0.42rem; width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--muted); border-radius: 50%; background: var(--bg); }
+  .tl li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 7px; top: calc(0.42rem + 14px); bottom: -0.42rem; width: 2px; background: var(--line-2); }
+  .tl .now::before { background: var(--accent); border-color: var(--accent); }
+  time { font-family: var(--display); font-weight: 600; font-size: 1.17rem; line-height: 1.4; }
+  .now time { color: var(--accent); }
+  .tl span { color: var(--text-2); font-size: 0.94rem; line-height: 1.5; }
+  @media (max-width: 639px) { .tl li { grid-template-columns: minmax(0, 1fr); padding-bottom: 1.5rem; } }
+  @media (min-width: 1024px) { .hm { padding-top: 0; } .tl { padding-top: 2.82rem; } }
+</style>

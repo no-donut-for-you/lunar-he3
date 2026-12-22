@@ -2,19 +2,16 @@
 import RangeBar from '@/components/ui/RangeBar.astro';
 import NumberKind from '@/components/ui/NumberKind.astro';
 import type { T } from '@/i18n/t';
-import type { KeyFigure } from './data';
-/** A chapter's number, no box: a thin line on top, its name and kind, the big value and, when it has one, the range. */
-interface Props { t: T; kf: KeyFigure }
-const { t, kf } = Astro.props;
+import type { ChapterIn, KeyFigure } from './data';
+/** A chapter's number in full, no box: value and kind, what it is, and the range on a line when it has one. */
+interface Props { t: T; kf: KeyFigure; figure?: ChapterIn['figure'] }
+const { t, kf, figure } = Astro.props;
 const r = kf.range;
 const has = (k: string) => r?.marks.some((m) => m.kind === k);
 ---
 <div class="kf">
-  <div class="kf-head">
-    <p class="kf-label">{kf.label}</p>
-    <NumberKind t={t} kind={kf.kind} />
-  </div>
-  <p class:list={['num-big kf-value', { long: kf.value.length > 14 }]}>{kf.value}{kf.unit && <small>{kf.unit}</small>}</p>
+  <p class="kf-value"><strong>{figure?.value ?? kf.value}</strong><NumberKind t={t} kind={kf.kind} /></p>
+  <p class="kf-label">{figure?.label ?? kf.label}</p>
   {r && (
     <div class="kf-range">
       <RangeBar low={r.low} central={r.central} high={r.high} min={r.min} max={r.max} marks={r.marks} lowLabel={r.lowLabel} highLabel={r.highLabel} label={r.label} />
@@ -29,21 +26,18 @@ const has = (k: string) => r?.marks.some((m) => m.kind === k);
   )}
 </div>
 <style>
-  .kf { display: grid; gap: var(--s-3); border-top: 1px solid var(--line); padding-top: var(--s-6); }
+  .kf { display: grid; gap: 0.75rem; }
   .kf p { margin: 0; }
-  .kf-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
-  .kf-label { color: var(--text-2); font-size: var(--fs-ui); }
-  .kf-value { font-size: clamp(2.75rem, 2.2rem + 2vw, 4rem); color: var(--text); overflow-wrap: anywhere; }
-  .kf-value.long { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); line-height: 1.08; }
-  .kf-value small { font-size: 1em; margin-inline-start: 0.2em; }
-  .kf-range { display: grid; gap: var(--s-3); margin-top: var(--s-3); }
+  .kf-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; overflow-wrap: anywhere; }
+  .kf-value strong { font-size: 1.667rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+  .kf-label { color: var(--text-2); font-size: 0.9444rem; max-width: 68ch; }
+  .kf-range { display: grid; gap: 0.75rem; margin-top: 1rem; }
   .kf-rt { color: var(--text-2); font-size: var(--fs-small); }
-  .kf-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px var(--s-4); font-size: var(--fs-label); color: var(--text-2); }
+  .kf-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 1rem; font-size: var(--fs-small); color: var(--text-2); }
   .kf-legend li { display: inline-flex; align-items: center; gap: 6px; }
   .kf-legend li::before { content: ""; display: inline-block; }
   .kf-legend .c::before { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
   .kf-legend .b::before { width: 18px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--accent) 45%, transparent); }
   .kf-legend .p::before { width: 1.5px; height: 12px; background: var(--text-2); }
   .kf-legend .m::before { width: 2px; height: 12px; background: var(--text); }
-  @media (max-width: 860px) { .kf { padding-top: var(--s-5); } }
 </style>

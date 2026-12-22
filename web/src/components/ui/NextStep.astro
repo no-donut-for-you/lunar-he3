@@ -1,20 +1,21 @@
 ---
-/** The "Next" band that ends every page (design v2): thin line on top, kicker, title, one line, the light button. */
+/** The next step that ends a page (design v3): a full-width band with a line on top, kicker, title, one line and the yellow button. */
 interface Props { kicker: string; title: string; body: string; href: string; cta: string }
 const { kicker, title, body, href, cta } = Astro.props;
 ---
-<aside class="next-step">
-  <div>
-    <p class="ns-kicker">{kicker}</p>
-    <h2 class="display">{title}</h2>
-    <p class="ns-body">{body}</p>
+<aside class="band">
+  <div class="wrap ns">
+    <div>
+      <p class="kicker">{kicker}</p>
+      <h2>{title}</h2>
+      <p class="lead">{body}</p>
+    </div>
+    <a class="btn btn-primary btn-arrow" href={href}>{cta}</a>
   </div>
-  <a class="btn btn-primary btn-arrow" href={href}>{cta}</a>
 </aside>
 <style>
-  .next-step { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); padding-block: var(--s-6) var(--s-8); border-top: 1px solid var(--line); }
-  .ns-kicker { font-size: var(--fs-small); color: var(--text-2); margin: 0; }
-  .next-step h2 { font-size: var(--fs-h2); margin: 4px 0 6px; }
-  .ns-body { margin: 0; color: var(--text-2); font-size: var(--fs-ui); }
-  @media (max-width: 700px) { .next-step { flex-direction: column; align-items: stretch; } }
+  .ns { display: grid; gap: 1.75rem 3rem; }
+  h2 { margin-bottom: 0.75rem; }
+  .lead { margin: 0; max-width: 34em; }
+  @media (min-width: 640px) { .ns { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
 </style>

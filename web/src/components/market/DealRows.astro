@@ -1,0 +1,28 @@
+---
+import Cite from '@/components/Cite.astro';
+import NumberKind from '@/components/ui/NumberKind.astro';
+import { dateKey } from './format';
+import type { MarketCtx } from './ctx';
+import './market.css';
+/** Deals as thin rows, newest first: date, who buys from whom, what, and whether both sides confirmed it. `full` adds the period, the
+ * value, the note and the sources; without it only the newest five show. */
+interface Props { c: MarketCtx; full?: boolean }
+const { c, full } = Astro.props;
+const { t, m, month, cite } = c;
+const rows = [...m.contracts].sort((a, b) => dateKey(b.date).localeCompare(dateKey(a.date))).slice(0, full ? undefined : 5);
+---
+<ul class="m-rows" style="--cols: 10.03rem minmax(0, 0.78fr) minmax(0, 1fr) auto">
+  {rows.map((d) => (
+    <li>
+      <time datetime={d.date ?? undefined}>{month(d.date)}</time>
+      <p class="who"><strong>{d.buyer}</strong> <span>{t('market.buy.from', { seller: d.seller })}</span></p>
+      <div class="what">
+        <p>{d.volume}{full && <Cite refs={cite(d.sources)} />}</p>
+        {full && [[d.period, d.value].filter(Boolean).join(' · '), d.note].filter(Boolean).map((x) => <p class="more">{x}</p>)}
+      </div>
+      {d.confidence === 'verified'
+        ? <NumberKind t={t} kind="measured" label={t('market.buy.signed')} hint={t('market.confidenceHint.verified')} />
+        : <NumberKind t={t} kind="claimed" />}
+    </li>
+  ))}
+</ul>

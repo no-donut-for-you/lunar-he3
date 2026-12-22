@@ -1,51 +1,14 @@
 ---
-import Cite from '@/components/Cite.astro';
-import Confidence from '@/components/Confidence.astro';
-import SectionHead from './SectionHead.astro';
-import type { T } from '@/i18n/t';
-import { dateKey } from './format';
-interface Deal { id: string; buyer: string; seller: string; volume: string; period: string | null; value: string | null; date: string | null; note?: string; confidence?: string; sources?: string[] }
-interface Props { t: T; items: Deal[]; date: (d: string | null) => string; cite: (ids?: string[]) => Array<{ id: string; n: number }> }
-const { t, items, date, cite } = Astro.props;
-const rows = [...items].sort((a, b) => dateKey(b.date).localeCompare(dateKey(a.date)));
+import SectionTop from '@/components/ui/SectionTop.astro';
+import DealRows from './DealRows.astro';
+import type { MarketCtx } from './ctx';
+/** Every deal of the tracker, with its period, value, note and sources. */
+interface Props { c: MarketCtx }
+const { c } = Astro.props;
 ---
-<section id="deals" aria-labelledby="deals-title">
-  <SectionHead kicker={t('market.contracts')} title={t('market.deals.title', { n: items.length })} id="deals-title" />
-  <table class="deals">
-    <thead><tr><th scope="col">{t('market.deal.buyer')}</th><th scope="col">{t('market.deal.seller')}</th><th scope="col">{t('market.deal.what')}</th><th scope="col">{t('market.deal.signed')}</th></tr></thead>
-    <tbody>
-      {rows.map((c) => (
-        <tr>
-          <th scope="row" data-label={t('market.deal.buyer')}>{c.buyer}</th>
-          <td data-label={t('market.deal.seller')}>{c.seller}</td>
-          <td data-label={t('market.deal.what')} class="what">
-            <div class="vol">{c.volume}<Cite refs={cite(c.sources)} /></div>
-            {(c.period || c.value) && <div class="meta">{[c.period, c.value].filter(Boolean).join(' · ')}</div>}
-            {c.note && <div class="meta">{c.note}</div>}
-          </td>
-          <td data-label={t('market.deal.signed')} class="date"><time datetime={c.date ?? undefined}>{date(c.date)}</time> <Confidence t={t} level={c.confidence} /></td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+<section id="deals" class="band" aria-labelledby="deals-title">
+  <div class="wrap">
+    <SectionTop id="deals-title" kicker={c.t('market.contracts')} title={c.t('market.deals.title', { n: c.m.contracts.length })} />
+    <DealRows c={c} full />
+  </div>
 </section>
-<style>
-  .deals { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
-  thead th { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; text-align: start; padding: 0 var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line-2); }
-  tbody th, td { text-align: start; vertical-align: top; padding: var(--s-4) var(--s-4) var(--s-4) 0; border-bottom: 1px solid var(--line); color: var(--text-2); }
-  tbody th { color: var(--text); font-weight: 600; width: 22%; }
-  td:nth-child(2) { width: 14%; }
-  .vol { color: var(--text); font-size: var(--fs-ui); }
-  .meta { color: var(--muted); margin-top: 2px; }
-  .date { white-space: nowrap; font-variant-numeric: tabular-nums; width: 1%; }
-  @media (max-width: 640px) {
-    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    tbody tr { display: grid; grid-template-columns: 1fr auto; gap: var(--s-1) var(--s-4); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
-    tbody th, td { padding: 0; border: 0; width: auto !important; }
-    tbody th { grid-column: 1; }
-    .date { grid-column: 2; grid-row: 1; text-align: end; }
-    td:nth-child(2) { grid-column: 1 / -1; color: var(--muted); }
-    td:nth-child(2)::before { content: attr(data-label) ": "; }
-    .what { grid-column: 1 / -1; margin-top: var(--s-1); }
-  }
-</style>

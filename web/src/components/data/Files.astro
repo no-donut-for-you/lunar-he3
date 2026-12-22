@@ -22,15 +22,16 @@ const { t, lang, files } = Astro.props;
   ))}
 </ol>
 <style>
-  .files { list-style: none; margin: var(--s-4) 0 var(--s-6); padding: 0; overflow: hidden; font-size: var(--fs-small); border-top: 1px solid var(--line); }
-  .files li { padding: var(--s-4) 0; margin: 0; }
-  .files li { border-bottom: 1px solid var(--line); }
-  .name a, .name > span:first-child { font-family: var(--mono); font-weight: 600; font-size: var(--fs-ui); }
-  .what { display: block; color: var(--muted); }
-  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2) var(--s-5); margin: var(--s-3) 0 0; }
+  .files { list-style: none; margin: 1rem 0 2rem; padding: 0; font-size: var(--fs-small); border-top: 1px solid var(--line); }
+  .files li { padding-block: 1.1rem; margin: 0; border-bottom: 1px solid var(--line); }
+  .name :is(a, span:first-child) { font-weight: 600; font-size: 1rem; color: var(--text); }
+  .name a { text-decoration-color: var(--line-2); }
+  .name a:hover { color: var(--accent); }
+  .name .what { display: block; font-weight: 400; font-size: var(--fs-small); color: var(--muted); }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 2rem; margin: 0.75rem 0 0; }
   .wide { grid-column: 1 / -1; }
-  dt { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
-  dd { margin: 2px 0 0; color: var(--text-2); overflow-wrap: anywhere; }
-  .sha { font-family: var(--mono); font-size: 0.78rem; }
-  @media (max-width: 560px) { dl { grid-template-columns: 1fr 1fr; } }
+  dt { color: var(--muted); }
+  dd { margin: 0; color: var(--text-2); overflow-wrap: anywhere; }
+  .sha { font-family: var(--mono); font-size: var(--fs-label); }
+  @media (min-width: 640px) { dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

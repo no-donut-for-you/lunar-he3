@@ -1,21 +1,21 @@
 /**
  * The light globe's whole-globe images (data/images, same colours as the tiles, in lighter copies made by
- * atlas/build/lightImages.ts). Phones get the 1024 px images: the disc is under ~1100 device pixels there, so 2048
- * would only cost bytes. The page starts the opening pair and the manifest as soon as the poster (the LCP image) is
- * in (earlyScript, inline in atlas.astro), long before the atlas code has loaded.
+ * atlas/build/lightImages.ts). Phones get the 1024 px images, enough for a globe that turns until Cesium takes over; larger
+ * screens get 2048, close to the sharpness of the still image. The page starts the opening pair and the manifest as soon
+ * as the still image (the LCP element) is in (earlyScript, inline in atlas.astro), long before the atlas code has loaded.
  */
 import { dataUrl } from '../dataUrl';
 
 const blobs = new Map<string, Promise<Blob>>();
 export const MANIFEST_URL = '/grids/manifest.json';
 
-export const texSize = (): 1024 | 2048 => (Math.min(innerWidth, innerHeight) * Math.min(2, devicePixelRatio || 1) > 1100 ? 2048 : 1024);
+export const texSize = (): 1024 | 2048 => (Math.min(innerWidth, innerHeight) >= 640 ? 2048 : 1024);
 export const imageUrl = (id: string, size: number = texSize()) => `/images/light/${id}_${size}.webp`;
 /** The image URL the atlas fetches: with the data version (atlas/dataUrl.ts), as the page's earlyScript asks for it. */
 export const lightUrl = (id: string) => dataUrl(imageUrl(id));
 
 // earlyScript inlines the two functions above (their source), so the page and the atlas always agree on the URLs.
-/** Inline page script: fetches the basemap, the opening layer (?layer=, else helium-3) and the manifest once the poster is in. */
+/** Inline page script: fetches the basemap, the opening layer (?layer=, else helium-3) and the manifest once the still image is in. */
 export const earlyScript = (dataVersion: string) => `(() => {
   const img = document.querySelector('.atlas-poster img');
   const go = () => {

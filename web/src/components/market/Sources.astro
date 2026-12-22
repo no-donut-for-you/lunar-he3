@@ -10,9 +10,8 @@ const { t, m, date } = c;
 const want = new Set(ids);
 const items = m.sources.map((s, i) => ({ ...s, n: i + 1 })).filter((s) => want.has(s.id));
 ---
-<div class="srcs">
-  <Accordion id="sources" title={t('market.sources')} count={items.length}>
-    <ol class="sources">
+<Accordion id="sources" title={t('market.sources')} count={items.length}>
+  <ol class="sources">
       {items.map((s) => (
         <li id={`src-${s.id}`} value={s.n}>
           <a href={s.url} {...ext(s.url, 'nofollow')}>{s.title}</a>
@@ -21,10 +20,8 @@ const items = m.sources.map((s, i) => ({ ...s, n: i + 1 })).filter((s) => want.h
       ))}
     </ol>
     <MarketExport t={t} />
-  </Accordion>
-</div>
+</Accordion>
 <style>
-  .srcs { border-top: 1px solid var(--line); }
   .sources { margin: 0; padding-inline-start: 2.2em; font-size: var(--fs-small); color: var(--muted); columns: 2 360px; column-gap: var(--s-7); }
   li { padding: var(--s-2) 0; break-inside: avoid; scroll-margin-top: calc(var(--header-h) + var(--s-6)); }
   li::marker { font-variant-numeric: tabular-nums; color: var(--text-2); }

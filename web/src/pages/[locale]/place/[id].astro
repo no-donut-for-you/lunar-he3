@@ -4,16 +4,16 @@ import { ext } from '@/lib/external';
 import Accordion from '@/components/ui/Accordion.astro';
 import CiteBox from '@/components/learn/CiteBox.astro';
 import NumberKind from '@/components/ui/NumberKind.astro';
-import RangeBar from '@/components/ui/RangeBar.astro';
+import PageHead from '@/components/ui/PageHead.astro';
 import { GroundFacts } from '@/atlas/ui/GroundFacts';
 import { Facts } from '@/atlas/ui/Facts';
-import { Nums } from '@/atlas/ui/Nums';
+import { Rows } from '@/atlas/ui/Rows';
 import { Timeline } from '@/atlas/ui/Timeline';
-import { sampleContext, sureText } from '@/atlas/ui/Value';
-import { sampleMarks } from '@/atlas/sure';
+import { Value, sureText } from '@/atlas/ui/Value';
 import { makeFormat } from '@/atlas/format';
 import { formatCoord } from '@/atlas/geo';
 import { workableFrac } from '@/atlas/ground';
+import { HE3_TOP } from '@/atlas/layers';
 import { placeTimeline } from '@/atlas/timeline';
 import { reportCsv } from '@/atlas/csv';
 import { gridManifest, modelDate, placeSummary } from '@/atlas/build/placeStats';
@@ -32,7 +32,6 @@ import landings from '@/data/landings.json';
 import market from '@/data/market.json';
 import type { Mission } from '@/atlas/types';
 import '@/atlas/atlas-report.css';
-import '@/atlas/atlas-screen.css';
 
 export const getStaticPaths = () => placeStaticPaths(LOCALES);
 const locale = localeByPath(Astro.params.locale as string);
@@ -59,8 +58,6 @@ const title = t('place.metaTitle', { name });
 const desc = value ? t('place.metaDesc', { name, ...value }) : t('place.metaDescNone', { name });
 const result = (inside: boolean | null) => t(inside === null ? 'place.notScored' : inside ? 'place.inside' : 'place.outside');
 const measured = d.sample ? [d.sample.measured, ...(d.sample.measuredHigh != null && d.sample.measuredHigh !== d.sample.measured ? [d.sample.measuredHigh] : [])] : [];
-const max = Math.max(1, he3?.high ?? 0, ...measured) * 1.08;
-const marks = he3 ? sampleMarks(sum.sure.sample, sampleContext(t, f, sum)) : [];
 const gm = gridManifest();
 const samples = gm.layers.he3?.samples ?? [];
 const events = placeTimeline(site, site.radiusKm, landings as Mission[], samples, modelDate());
@@ -71,60 +68,52 @@ const price = { low: market.price.current.low, high: market.price.current.high }
 const proDict = clientDict(locale, ['pro', 'units', 'inspect']);
 ---
 <Base locale={locale} title={title} description={desc} ogImage={`/og/place/${locale.path}/${id}.png`} ogAlt={value ? t('place.ogTitle', { name, c: value.c }) : name}>
-  <div class="wrap pl">
-    <div class="pl-text">
-      <nav class="trail" aria-label={t('learn.trail')}>
-        <a href={href(locale, 'atlas')}>{t('atlas.title')}</a><span aria-hidden="true"> / </span><span>{t(`places.kind.${site.kind}`)}</span><span aria-hidden="true"> / </span><span aria-current="page">{name}</span>
-      </nav>
-      <h1 class="display">{name}</h1>
-      <p class="sub">{[t(`sites.${id}.iau`), formatCoord(site, 1)].join(' · ')}</p>
-
-      {value && he3?.he3 != null ? (
-        <section class="pl-value" aria-label={t('place.valueTitle', { km: site.radiusKm })}>
-          <NumberKind t={t} kind="modelled" />
-          <div class="pl-row">
-            <p class="pl-num"><span class="num-big">{value.c}</span> <span class="unit">{t('units.ppb')}</span></p>
-            <div class="pl-range">
-              <RangeBar low={he3.low ?? he3.he3} central={he3.he3} high={he3.high ?? he3.he3} min={0} max={max} marks={marks}
-                lowLabel={t('range.lowV', { v: value.low })} highLabel={t('range.highV', { v: value.high })} label={t('report.rangeLabel', value)} />
-            </div>
-          </div>
-        </section>
-      ) : <p class="pl-none">{t('inspect.notEstimated')}</p>}
-      <p class="blurb">{t(`sites.${id}.blurb`)}</p>
-      <Nums t={t} f={f} sum={sum} n={4} />
-
-      <div class="pl-tl"><Timeline t={t} f={f} events={events} model={d.model} he3={he3?.he3 ?? null} low={he3?.low ?? null} high={he3?.high ?? null} locale={locale.code} h2 /></div>
-
-      <div class="pl-actions">
+  <div class="wrap split pl">
+    <div class="pl-head">
+      <PageHead kicker={t(`places.kind.${site.kind}`)} href={atlas} trail={t('learn.trail')} title={name} note={[t(`sites.${id}.iau`), formatCoord(site, 1)].join(' · ')} />
+      <section aria-label={t('place.valueTitle', { km: site.radiusKm })}><Value t={t} f={f} sum={sum} loading={false} max={gm.layers.he3?.max ?? HE3_TOP} /></section>
+      <p class="rp-blurb">{t(`sites.${id}.blurb`)}</p>
+      <Rows t={t} f={f} sum={sum} />
+      <div class="rp-actions">
         <a class="btn btn-primary btn-arrow" href={atlas}>{t('place.open')}</a>
-        {value && <a class="btn plus" href={compare}>{t('atlas.p.compare')}</a>}
-        <a class="btn dl" href={csv} download={`helunar-${id}.csv`}>{t('place.data')}</a>
+        {value && <a class="btn btn-outline plus" href={compare}>{t('atlas.p.compare')}</a>}
       </div>
+      <p class="pl-data"><a class="link" href={csv} download={`helunar-${id}.csv`}>{t('place.data')} (CSV)</a></p>
+    </div>
 
-      <div class="pl-sci">
-        <Accordion id="sci" title={t('place.scientists')}>
-          {value && <p class="muted"><strong>{t('report.howSureLead')}</strong> {sureText(t, f, sum)}</p>}
-          {value && <p class="muted">{t('place.valueNote', { model: d.model })} {t('range.meaning')}</p>}
+    <figure class="pl-map">
+      <div class="pl-img">
+        <img src={map.src} srcset={map.srcset} sizes="(min-width: 1440px) 715px, (min-width: 1024px) 46vw, calc(100vw - 32px)" width="560" height="560" alt="" decoding="async" fetchpriority="high" />
+        <span class="pl-ring" style={`width:${map.ring.toFixed(1)}%`} aria-hidden="true"></span>
+      </div>
+      <figcaption>{t(value ? 'place.mapCaption' : 'place.mapCaptionNone', { name })}</figcaption>
+    </figure>
+
+    <div class="pl-more">
+      <Timeline t={t} f={f} events={events} model={d.model} he3={he3?.he3 ?? null} low={he3?.low ?? null} high={he3?.high ?? null} locale={locale.code} h2 />
+      <Accordion id="sci" title={t('place.scientists')} large>
+        <div class="report-more">
+          {value && <p class="note"><strong>{t('report.howSureLead')}</strong> {sureText(t, f, sum)}</p>}
+          {value && <p class="note">{t('place.valueNote', { model: d.model })} {t('range.meaning')}</p>}
           {d.sample && (
             <section aria-labelledby="m-h">
-              <div class="vh"><h3 id="m-h">{t('place.measuredTitle')}</h3><NumberKind t={t} kind="measured" /></div>
-              <p class="num">{measured.map((m) => nm(m)).join(' · ')} {t('units.ppb')}</p>
-              {measured.length > 1 && <p class="muted">{t('place.twoStudies')}</p>}
-              <ul class="tests">
+              <h3 id="m-h">{t('place.measuredTitle')} <NumberKind t={t} kind="measured" /></h3>
+              <p class="pl-soil num">{measured.map((m) => nm(m)).join(' · ')} {t('units.ppb')}</p>
+              {measured.length > 1 && <p class="note">{t('place.twoStudies')}</p>}
+              <ul class="note">
                 {d.tests.map((r) => (
                   <li>{t(r.test === 'loo' ? 'place.testLoo' : 'place.testInd', { c: n1(r.central), low: n1(r.low), high: n1(r.high), m: [r.measured, r.measured2].filter((m) => m != null).map((m) => nm(m!)).join(' · '), result: result(r.inside) })}</li>
                 ))}
               </ul>
-              {d.tests.length > 0 && he3?.he3 != null && <p class="muted">{t('place.pointNote')}</p>}
-              <p><a href={scoreHref}>{t('place.scoreLink')}</a></p>
+              {d.tests.length > 0 && he3?.he3 != null && <p class="note">{t('place.pointNote')}</p>}
+              <p><a class="link" href={scoreHref}>{t('place.scoreLink')}</a></p>
             </section>
           )}
           {d.planned.length > 0 && (
             <section aria-labelledby="p-h">
               <h3 id="p-h">{t('place.plannedTitle')}</h3>
               {d.planned.map((p) => (
-                <p>{t('place.plannedBody', { mission: p.mission, date: localDate(registered.registered, locale) })} <a href={`${scoreHref}#${p.id}`}>{t('predict.marketLink')}</a></p>
+                <p>{t('place.plannedBody', { mission: p.mission, date: localDate(registered.registered, locale) })} <a class="link" href={`${scoreHref}#${p.id}`}>{t('predict.marketLink')}</a></p>
               ))}
             </section>
           )}
@@ -136,7 +125,7 @@ const proDict = clientDict(locale, ['pro', 'units', 'inspect']);
           <h3>{t('place.samplesTitle')}</h3>
           <dl class="facts">
             {d.samples.map(({ site: s, km, v }) => (
-              <div class="fact"><dt><a href={href(locale, `place/${s.id}`)}>{t(`sites.${s.id}.name`)}</a></dt><dd class="num">{t('place.sampleRow', { v: v ? nm(v.measured) : '', km: f.int(km) })}</dd></div>
+              <div class="fact"><dt><a class="link" href={href(locale, `place/${s.id}`)}>{t(`sites.${s.id}.name`)}</a></dt><dd class="num">{t('place.sampleRow', { v: v ? nm(v.measured) : '', km: f.int(km) })}</dd></div>
             ))}
           </dl>
           <h3>{t('report.missions')}</h3>
@@ -144,70 +133,45 @@ const proDict = clientDict(locale, ['pro', 'units', 'inspect']);
             <dl class="facts">
               {d.missions.map(({ m, km }) => <div class="fact"><dt>{m.name} <span class="muted">{m.agency}, {m.year}</span></dt><dd class="num">{km < 5 ? t('inspect.landingSite') : `${f.int(km)} km`}</dd></div>)}
             </dl>
-          ) : <p class="muted">{t('place.noMissions')}</p>}
+          ) : <p class="note">{t('place.noMissions')}</p>}
           <h3>{t('place.sourcesTitle')}</h3>
-          <ul class="srcs">
-            <li><a href={`${href(locale, 'learn/method')}#data`}>{t('place.sourceModel', { model: d.model })}</a></li>
-            {d.sampleSources.map((s) => <li>{t('place.sourceSample')}: <a href={s.url} {...ext(s.url)}>{s.label}</a></li>)}
+          <ul class="note">
+            <li><a class="link" href={`${href(locale, 'learn/method')}#data`}>{t('place.sourceModel', { model: d.model })}</a></li>
+            {d.sampleSources.map((s) => <li>{t('place.sourceSample')}: <a class="link" href={s.url} {...ext(s.url)}>{s.label}</a></li>)}
             {d.credits.map((s) => <li>{s.title}. {s.citation}</li>)}
           </ul>
           <CiteBox t={t} text={cite} heading={t('place.citeTitle')} accessed={accessed} id="place-cite" />
-        </Accordion>
-      </div>
+        </div>
+      </Accordion>
     </div>
-
-    <figure class="pl-map">
-      <div class="pl-img">
-        <img src={map.src} srcset={map.srcset} sizes="(min-width: 1101px) min(520px, 36vw), calc(100vw - 32px)" width="560" height="560" alt="" decoding="async" fetchpriority="high" />
-        <span class="pl-ring" style={`width:${map.ring.toFixed(1)}%`} aria-hidden="true"></span>
-      </div>
-      <figcaption>{t('place.mapCaption', { name })}</figcaption>
-    </figure>
   </div>
 </Base>
 <style>
-  .pl { display: grid; grid-template-columns: minmax(0, 656px) minmax(0, 520px); justify-content: space-between; gap: var(--s-7); padding-block: var(--s-7) var(--s-9); }
-  .trail { font-size: var(--fs-small); color: var(--muted); margin-bottom: var(--s-5); display: flex; flex-wrap: wrap; gap: 4px; }
-  .trail a { color: var(--text-2); display: inline-flex; min-height: 24px; align-items: center; }
-  h1 { font-size: var(--fs-display); margin: 0; letter-spacing: -0.04em; }
-  .sub { color: var(--text-2); margin: var(--s-3) 0 0; font-size: 1.0625rem; }
-  .pl-value { margin-top: var(--s-7); }
-  .pl-row { display: flex; align-items: flex-end; gap: var(--s-7); margin-top: var(--s-3); }
-  .pl-num { margin: 0; white-space: nowrap; line-height: 0.85; }
-  .pl-num .num-big { font-family: var(--display); font-size: 5.5rem; font-weight: 600; letter-spacing: -0.05em; }
-  .unit { font-family: var(--display); font-weight: 400; font-size: 1.375rem; color: var(--text-2); }
-  .pl-range { flex: 1; padding-bottom: 6px; }
-  .pl-none { margin-top: var(--s-6); color: var(--text-2); }
-  .blurb { max-width: 62ch; font-size: 1.0625rem; color: var(--text-2); line-height: 1.65; margin: var(--s-6) 0 var(--s-6); }
-  .pl :global(.nums) { margin-bottom: var(--s-7); padding-block: var(--s-5); }
-  .pl :global(.nums-v) { font-size: 1.75rem; }
-  .pl-tl :global(.tl-wrap h2) { font-family: var(--display); font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.03em; color: var(--text); text-transform: none; margin: 0 0 var(--s-4); }
-  .pl-tl :global(.label-mono) { font-family: var(--display); }
-  .pl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); margin-top: var(--s-6); }
-  .plus::before { content: "+"; margin-inline-end: 0.2em; color: var(--text-2); }
-  .dl::before { content: "↓"; margin-inline-end: 0.2em; color: var(--text-2); }
-  .pl-sci { margin-top: var(--s-7); border-top: 1px solid var(--line); }
-  .pl-sci h3 { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); font-weight: 600; margin: var(--s-6) 0 var(--s-2); }
-  .vh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .vh h3 { margin: 0; }
-  .muted { color: var(--text-2); font-size: var(--fs-small); line-height: 1.55; }
-  .muted strong { color: var(--text); font-weight: 600; }
-  .tests { padding-inline-start: 1.1em; font-size: var(--fs-small); color: var(--text-2); }
-  .pl-sci a:not(.btn), .srcs a { color: var(--info); }
-  .srcs { padding-inline-start: 1.1em; font-size: var(--fs-small); color: var(--text-2); display: grid; gap: 6px; overflow-wrap: anywhere; }
-  .pl-map { margin: 0; position: sticky; top: calc(var(--header-h) + var(--s-6)); align-self: start; }
-  .pl-img { position: relative; aspect-ratio: 1; background: #0E0F13; }
+  .pl { padding-bottom: var(--band); }
+  .pl-head { max-width: 35.5rem; }
+  .pl-head :global(.page-head) { padding-block: 3rem 1.5rem; }
+  .pl-head :global(.page-head h1) { font-size: clamp(2.25rem, 4vw, 3.25rem); margin-bottom: 0; }
+  .pl-data { margin: 1rem 0 0; }
+  .pl-more .report-more { color: var(--text); }
+  .pl-more { max-width: 35.5rem; margin-top: 0.5rem; }
+  .pl-more :global(.tl-wrap h2) { font-size: 1.444rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 1rem; }
+  .pl-more :global(.tl) { margin-bottom: 2rem; }
+  .pl-more :global(.acc-lg .acc-p) { max-width: none; }
+  .pl-more :global(.kind) { font-family: var(--font); font-weight: 500; letter-spacing: 0; margin-inline-start: 0.4em; }
+  .pl-more ul.note { padding-inline-start: 1.1em; display: grid; gap: 6px; overflow-wrap: anywhere; }
+  .pl-more .note strong { color: var(--text); font-weight: 600; }
+  .pl-soil { font-size: 1.25rem; font-weight: 600; color: var(--text); }
+  .pl-map { margin: 0; }
+  .pl-img { position: relative; aspect-ratio: 1; }
   .pl-img img { width: 100%; height: 100%; display: block; }
-  .pl-ring { position: absolute; left: 50%; top: 50%; aspect-ratio: 1; translate: -50% -50%; border: 2px solid var(--text); border-radius: 50%; min-width: 28px; }
-  .pl-map figcaption { margin-top: var(--s-4); color: var(--text-2); font-size: var(--fs-small); }
-  @media (max-width: 1100px) {
-    .pl { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
-    .pl-map { position: static; order: -1; max-width: 520px; }
-  }
-  @media (max-width: 600px) {
-    .pl-row { flex-direction: column; align-items: stretch; gap: var(--s-4); }
-    .pl-num .num-big { font-size: 4rem; }
-    .pl :global(.nums) { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: var(--s-4); }
-    .pl :global(.nums > div:nth-child(3)) { padding-inline-start: 0; border-inline-start: 0; }
+  .pl-ring { position: absolute; left: 50%; top: 50%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; min-width: 34px; box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3.5px #fff, 0 0 0 1px #000; }
+  figcaption { margin-top: 0.75rem; color: var(--muted); font-size: var(--fs-small); }
+  @media (max-width: 1023px) { .pl :is(.pl-head, .pl-more, .pl-map) { max-width: 42rem; } }
+  @media (max-width: 479px) { .rp-actions { flex-direction: column; } }
+  @media (min-width: 1024px) {
+    .pl { grid-template-rows: auto 1fr; row-gap: 4rem; }
+    .pl-head :global(.page-head) { padding-block: 5.17rem 2rem; }
+    .pl-map { grid-area: 1 / 2 / span 2; align-self: start; position: sticky; top: calc(var(--header-h) + 2rem); margin-top: 5.17rem; }
+    .pl-img { max-width: calc(100vh - var(--header-h) - 7rem); }
   }
 </style>

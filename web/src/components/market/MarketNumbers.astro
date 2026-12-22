@@ -1,28 +1,18 @@
 ---
-import NumberKind from '@/components/ui/NumberKind.astro';
-import PriceNow from './PriceNow.astro';
+import Stat from '@/components/ui/Stat.astro';
 import type { MarketCtx } from './ctx';
-import './market.css';
-/** Three numbers between thin lines (screen 07): the reported price on its scale, what Earth makes a year, what is already signed. */
+/** The market in three numbers: the reported price, what the US makes a year, and the largest deal already signed. */
 interface Props { c: MarketCtx }
-const { t, m, num, date } = Astro.props.c;
+const { t, m, num, fmt, range } = Astro.props.c;
+const { low, high } = m.price.current;
 const supply = m.supply.find((s) => s.bar?.kind === 'estimate' && s.litersPerYear != null);
 const deal = m.contracts.find((c) => c.bar?.kind === 'upTo');
 ---
-<section class="mn" aria-label={t('market.three.label')}>
-  <div class="mn-item"><PriceNow c={Astro.props.c} /></div>
-  {supply && (
-    <div class="mn-item">
-      <NumberKind t={t} kind="measured" label={t('market.three.official')} hint={t('market.confidenceHint.verified')} />
-      <p class="mn-value">{t('market.stat.liters', { n: num(supply.litersPerYear ?? 0) })}</p>
-      <p class="mn-label">{t('market.stat.supplyNote', { year: supply.bar?.year ?? '' })}</p>
-    </div>
-  )}
-  {deal && (
-    <div class="mn-item">
-      <NumberKind t={t} kind="claimed" />
-      <p class="mn-value">{t('market.stat.upTo', { n: num(deal.bar?.liters ?? 0) })}</p>
-      <p class="mn-label">{t('market.stat.demandNote', { year: deal.bar?.from ?? '', buyer: deal.buyer, date: date(deal.date) })}</p>
-    </div>
-  )}
-</section>
+<ul class="wrap cols3 mn" aria-label={t('market.three.label')}>
+  <li><Stat t={t} value={range(fmt(low), fmt(high))} label={t('market.three.priceUnit')} kind="claimed" kindLabel={t('market.three.priceKind')} /></li>
+  {supply && <li><Stat t={t} value={t('market.stat.liters', { n: num(supply.litersPerYear ?? 0) })} label={t('market.stat.supplyNote', { year: supply.bar?.year ?? '' })} kind="measured" kindLabel={t('market.three.official')} hint={t('market.confidenceHint.verified')} /></li>}
+  {deal && <li><Stat t={t} value={t('market.stat.upTo', { n: num(deal.bar?.liters ?? 0) })} label={t('market.stat.demandNote', { year: deal.bar?.from ?? '', buyer: deal.buyer })} kind="claimed" /></li>}
+</ul>
+<style>
+  .mn { list-style: none; margin-block: 0; padding-block: 2.3rem calc(var(--band) - 0.11rem); }
+</style>

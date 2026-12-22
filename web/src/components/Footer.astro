@@ -4,42 +4,57 @@ import { translator } from '@/i18n/t';
 import { href } from '@/i18n/paths';
 import Logo from './Logo.astro';
 import { MAKER } from '@/lib/maker';
+import { FAMILY, familyLink } from '@/lib/external';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = translator(locale);
+const about = href(locale, 'learn/about');
+const cols = [
+  { title: t('footer.explore'), links: [[t('nav.atlas'), href(locale, 'atlas')], [t('nav.home'), href(locale, 'story')], [t('nav.market'), href(locale, 'market')]] },
+  { title: t('nav.learn'), links: [[t('learn.faq'), href(locale, 'learn/faq')], [t('learn.method'), href(locale, 'learn/method')], [t('learn.dataPage'), href(locale, 'learn/data')], [t('learn.glossary'), href(locale, 'learn/glossary')]] },
+  { title: t('footer.aboutCol'), links: [[t('footer.who'), `${about}#who`], [t('footer.creditsLink'), `${about}#credits`], [t('footer.contact'), `${about}#contact`]] },
+];
 ---
 <footer class="site-footer">
-  <div class="wrap grid">
-    <div class="about">
-      <a class="brand" href={href(locale, '')}><Logo size={32} /><span>Helunar</span></a>
-      <p>{t('footer.mission')}</p>
-      <p class="muted">{t('footer.license')}</p>
-      <p class="muted"><a href={`${href(locale, 'learn/about')}#who`}>{t('footer.madeBy', { name: MAKER.name })}</a></p>
-      <p class="muted small">{t('footer.analytics')}</p>
+  <div class="wrap">
+    <div class="grid">
+      <div class="about">
+        <a class="brand" href={href(locale, '')} aria-label={t('meta.siteName')}><Logo wordmark /></a>
+        <p>{t('footer.mission')}</p>
+      </div>
+      {cols.map((c) => (
+        <nav aria-label={c.title}>
+          <p class="col">{c.title}</p>
+          {c.links.map(([label, to]) => <a href={to}>{label}</a>)}
+        </nav>
+      ))}
+      <nav aria-label={t('footer.projects')}>
+        <p class="col">{t('footer.projects')}</p>
+        {FAMILY.map((f) => <a href={f.href} {...familyLink}>{f.name}</a>)}
+      </nav>
     </div>
-    <nav aria-label={t('footer.explore')}>
-      <div class="kicker">{t('footer.explore')}</div>
-      <a href={href(locale, 'atlas')}>{t('nav.atlas')}</a>
-      <a href={href(locale, 'market')}>{t('nav.market')}</a>
-      <a href={href(locale, 'learn')}>{t('nav.learn')}</a>
-      <a href={href(locale, 'learn/faq')}>{t('learn.faq')}</a>
-      <a href={href(locale, 'learn/data')}>{t('learn.dataPage')}</a>
-    </nav>
-    <nav aria-label={t('footer.sources')}>
-      <div class="kicker">{t('footer.sources')}</div>
-      <a href={href(locale, 'learn/method')}>{t('learn.method')}</a>
-      <a href={href(locale, 'learn/about')}>{t('learn.about')}</a>
-      <p class="muted">{t('footer.credits')}</p>
-    </nav>
+    <div class="base">
+      <p>{t('footer.images')}</p>
+      <p>{t('footer.license')} · <a href={`${about}#who`}>{t('footer.madeBy', { name: MAKER.name })}</a></p>
+      <p class="ga">{t('footer.analytics')}</p>
+    </div>
   </div>
 </footer>
 <style>
-  .site-footer { border-top: 1px solid var(--line); margin-top: var(--s-9); padding-block: var(--s-8) var(--s-9); font-size: var(--fs-small); color: var(--text-2); }
-  .grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--s-7); }
-  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 1rem; text-decoration: none; margin-bottom: var(--s-4); }
-  .about p { max-width: 42ch; }
-  nav { display: flex; flex-direction: column; gap: var(--s-2); align-items: flex-start; }
-  nav a { text-decoration: none; } nav a:hover { color: var(--text); }
-  nav p { margin-top: var(--s-2); }
-  @media (max-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+  .site-footer { border-top: 1px solid var(--line); padding-block: 4rem 2.2rem; color: var(--text-2); font-size: 0.875rem; }
+  .grid { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about { grid-column: 1 / -1; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; margin-bottom: 1.25rem; }
+  .about p { max-width: 34ch; margin: 0; }
+  nav { display: flex; flex-direction: column; align-items: flex-start; }
+  .col { margin: 0 0 0.75rem; color: rgba(255, 255, 255, 0.6); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  :lang(ja) .col, :lang(ko) .col, :lang(zh-Hans) .col { letter-spacing: 0.02em; }
+  nav a { padding-block: 0.375rem; line-height: 1.5; color: var(--lead); text-decoration: none; }
+  nav a:hover, .base a:hover { color: var(--text); }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.75rem; }
+  .base p { margin: 0; }
+  .base a { color: inherit; text-decoration: none; }
+  .ga { flex-basis: 100%; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .grid { grid-template-columns: 1.72fr 1fr 1.18fr 1.09fr 1fr; } .about { grid-column: auto; } }
 </style>

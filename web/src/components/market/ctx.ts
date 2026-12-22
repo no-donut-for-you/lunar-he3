@@ -20,7 +20,7 @@ export function marketCtx(locale: Locale) {
   // Conservative ratio: today's low against the oldest high, rounded down to the tens.
   const times = first ? Math.floor(m.price.current.low / first.high / 10) * 10 : 0;
   return {
-    t, m, fmt, code: locale.code, cite: sourceIndex(m), num: (n: number) => num.format(n), date: dateFormatter(locale.code),
+    t, m, fmt, code: locale.code, cite: sourceIndex(m), num: (n: number) => num.format(n), date: dateFormatter(locale.code), month: dateFormatter(locale.code, 'month'),
     range: (a: string, b: string) => t('inspect.range', { low: a, high: b }),
     today: new Date().toISOString().slice(0, 10), urls: feedUrls(locale),
     priceGrowth: { times, year: first ? span(first.period)[1] : 0 },

@@ -1,26 +1,10 @@
 ---
-/** Page head for every Learn page: "Learn / page" trail, display title, optional chip and meta line, lead. */
+/** Page head of every Learn page: the yellow kicker leads back to Learn, then title, one line and a small note (model, date). */
 import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
 import { href } from '@/i18n/paths';
-interface Props { locale: Locale; t: T; title: string; crumb?: string; lead?: string; meta?: string; chip?: string }
-const { locale, t, title, crumb = title, lead, meta, chip } = Astro.props;
+import PageHead from '@/components/ui/PageHead.astro';
+interface Props { locale: Locale; t: T; title: string; lead?: string; note?: string }
+const { locale, t, ...rest } = Astro.props;
 ---
-<header class="learn-head">
-  <nav class="trail" aria-label={t('learn.trail')}>
-    <a href={href(locale, 'learn')}>{t('learn.title')}</a><span aria-hidden="true"> / </span><span aria-current="page">{crumb}</span>
-  </nav>
-  {(chip || meta) && <p class="meta">{chip && <span class="chip-model">{chip}</span>}{meta && <span>{meta}</span>}</p>}
-  <h1 class="display">{title}</h1>
-  {lead && <p class="lead">{lead}</p>}
-</header>
-<style>
-  .learn-head { padding-block: var(--s-8) var(--s-6); max-width: 72ch; }
-  .trail { font-size: var(--fs-small); color: var(--muted); margin-bottom: var(--s-5); }
-  .trail a { display: inline-flex; align-items: center; min-height: 24px; color: var(--text-2); }
-  .trail a:hover { color: var(--text); }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-3); font-size: var(--fs-small); color: var(--text-2); }
-  .chip-model { color: var(--text); text-transform: none; letter-spacing: 0.02em; }
-  h1 { font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); letter-spacing: -0.04em; margin: 0; }
-  .lead { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); color: var(--text-2); margin: var(--s-4) 0 0; max-width: 62ch; }
-</style>
+<PageHead kicker={t('learn.title')} href={href(locale, 'learn')} trail={t('learn.trail')} {...rest} />

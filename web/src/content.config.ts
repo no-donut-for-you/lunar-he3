@@ -6,7 +6,7 @@ const src = z.array(z.string()).optional();
 const kind = z.enum(['measured', 'modelled', 'claimed']);
 /** Story key figure: kind, a short line for the rail, and a range (inline, or ref: inventory | site:<validation name>). */
 const key = z.object({
-  short: z.string().optional(), kind, ref: z.string().optional(), format: z.string().optional(), unit: z.string().optional(),
+  short: z.string().optional(), note: z.string().optional(), kind, ref: z.string().optional(), format: z.string().optional(), unit: z.string().optional(),
   rangeCaption: z.string().optional(), measured: z.string().optional(),
   range: z.object({ low: z.number(), central: z.number(), high: z.number(), min: z.number().optional(), max: z.number().optional() }).optional(),
   marks: z.array(z.object({ value: z.number(), kind: z.enum(['measured', 'published', 'mean']), label: z.string().optional() })).optional(),

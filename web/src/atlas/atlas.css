@@ -1,108 +1,83 @@
-/* Atlas (design v2): the map fills the screen on #0E0F13. Over it only the search, the layer chip and the legend;
-   readability comes from --bg gradients at the top and bottom, never from boxes. The place panel sits on the end side. */
+/* Atlas (design v3): text on the background, the Moon between the layer list and the report, no boxes. The still image, the
+   light globe, Cesium and the names share one geometry: --d is the Moon's diameter in the opening view, --cx and --cy its
+   centre on the stage (opening.ts reads it back from .disc). */
 body.full { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-body.full main { flex: 1; min-height: 0; position: relative; background: #0E0F13; }
-.atlas { --gap: 24px; --report-w: 420px; position: relative; z-index: 1; height: 100%; width: 100%; overflow: hidden; }
-.map, .atlas-poster { position: absolute; inset: 0; }
-.globe { position: absolute; inset: 0; }
-/* poster: same framing as the opening camera (see atlas/poster.ts); Cesium fades in over it once its tiles are drawn */
-.atlas-poster { container-type: size; pointer-events: none; }
-.atlas-poster img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(100cqw * var(--poster-wide)); height: auto; max-width: none; }
-@container (aspect-ratio <= 1) { .atlas-poster img { width: calc(100cqh * var(--poster-tall)); } }
-.globe .cesium-widget { opacity: 0; transition: opacity 500ms var(--ease-out); }
-.atlas.live .globe .cesium-widget { opacity: 1; }
-/* light globe (light/): drawn over the poster in the same framing, so the poster goes as soon as it paints. Cesium is
-   drawn under it at the same camera, shown at once, and the light canvas fades out over it (useGlobe, swap.ts). */
-.light-globe { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity 300ms var(--ease-out); }
-.light-globe:active { cursor: grabbing; }
-.light-globe.out { opacity: 0; pointer-events: none; }
-.atlas.light-on .globe .cesium-widget { transition: none; }
-main:has(.atlas.light-on) .atlas-poster { visibility: hidden; }
-.globe-detail { position: absolute; z-index: 5; top: 84px; left: 50%; translate: -50% 0; margin: 0; color: var(--text-2); font-size: var(--fs-small); pointer-events: none; white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .light-globe { transition: none; } }
-.globe:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-/* What Cesium's own widget stylesheet did for the canvas (it is no longer fetched); credits are listed in the legend. */
+body.full main { flex: 1; min-height: 0; position: relative; overflow: hidden; container: stage / size; }
+/* small screens: the Moon fills the map above the report, a little past the end edge */
+.atlas, .atlas-poster {
+  --side: var(--gutter);
+  --sheet-h: calc(264px + env(safe-area-inset-bottom));
+  --map-w: 100cqw; --map-h: calc(100cqh - var(--sheet-h));
+  --d: var(--map-h);
+  --cx: min(50cqw, 100cqw - var(--d) / 2 + 14px); --cy: calc(var(--map-h) / 2);
+  --globe-x: calc(2 * var(--cx) - 100cqw); --globe-w: calc(200cqw - 2 * var(--cx));
+}
+/* large screens: list, Moon, report; phones on their side: Moon, report */
+@media (min-width: 1024px), (min-width: 640px) and (max-height: 560px) {
+  .atlas, .atlas-poster {
+    --side: max(var(--gutter), (100cqw - var(--wrap)) / 2 + var(--gutter));
+    --report-w: 22.45rem; --gap: 4rem; --list-w: 11.44rem; --under-list: 60px;
+    --map-w: calc(100cqw - var(--side) - var(--report-w)); --map-h: 100cqh;
+    --d: min(100cqh - 56.6px, var(--map-w) - var(--gap) - var(--side) - var(--under-list));
+    --cx: calc(var(--map-w) - var(--gap) - var(--d) / 2); --cy: calc(50cqh - 2px);
+    --globe-x: 0px; --globe-w: calc(2 * var(--cx));
+  }
+}
+@media (max-width: 1023px) and (min-width: 640px) and (max-height: 560px) {
+  .atlas, .atlas-poster { --report-w: 20rem; --gap: 1.5rem; --under-list: 0px; --d: min(100cqh - 24px, var(--map-w) - var(--gap) - var(--side)); }
+}
+.atlas { position: absolute; inset: 0; z-index: 1; }
+.map { position: absolute; top: 0; inset-inline-start: 0; width: var(--map-w); height: var(--map-h); overflow: hidden; }
+.globe { position: absolute; z-index: 0; top: calc(2 * var(--cy) - var(--map-h)); left: var(--globe-x); width: var(--globe-w); height: var(--map-h); touch-action: none; cursor: grab; }
+.globe:active { cursor: grabbing; }
+.globe:focus-visible { outline: none; }
+.map:has(.globe:focus-visible)::before { content: ""; position: absolute; z-index: 4; inset-block: 4px; inset-inline: 4px 12px; border: 2px solid var(--accent); border-radius: 8px; pointer-events: none; }
+.disc { position: absolute; width: var(--d); height: 1px; visibility: hidden; }
+
+/* the still image of the opening view (LCP), until the reader turns the Moon or picks another layer */
+.atlas-poster { position: absolute; top: 0; left: 0; width: var(--map-w); height: var(--map-h); overflow: hidden; pointer-events: none; }
+.atlas-poster img { position: absolute; left: var(--cx); top: var(--cy); translate: -50.15% -50%; width: calc(var(--d) / 0.9643); height: auto; max-width: none; }
+.light-globe, .globe .cesium-widget { opacity: 0; transition: opacity 200ms var(--ease-out); }
+.light-globe { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: none; }
+.atlas.moved.light-on .light-globe, .atlas.moved.live .globe .cesium-widget { opacity: 1; }
+/* Cesium takes over under the light globe, which then fades out (useGlobe, swap.ts) */
+.atlas .light-globe.out { opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease-out) 200ms; }
+main:has(.atlas.moved:is(.light-on, .live)) .atlas-poster { opacity: 0; transition: opacity 0s 220ms; }
+/* what Cesium's own widget stylesheet did for the canvas (it is not fetched); credits are in the legend and on About */
 .globe .cesium-widget { position: relative; display: block; overflow: hidden; }
 .globe .cesium-widget, .globe canvas { width: 100%; height: 100%; touch-action: none; }
 .globe .cesium-widget-credits { display: none; }
-.map-fade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(var(--bg), transparent 150px), linear-gradient(to top, var(--bg), transparent 150px); }
 
-/* top of the map: search and layer chip, text over a line */
-.map-top { position: absolute; z-index: 6; top: 28px; inset-inline-start: var(--gap); display: flex; gap: 34px; align-items: flex-end; }
-.search { position: relative; width: 300px; }
-.search input[type="search"] { width: 100%; height: 44px; padding: 0 8px 0 28px; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: transparent; font-size: 1rem; color: var(--text); }
-.search input[type="search"]:focus { outline: none; border-bottom-color: var(--text); }
-.search input[type="search"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.search input::placeholder { color: var(--text-2); }
-.search-ico { position: absolute; inset-inline-start: 2px; top: 50%; translate: 0 -50%; color: var(--text-2); pointer-events: none; }
-.search-key { position: absolute; inset-inline-end: 0; top: 50%; translate: 0 -50%; font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 7px; pointer-events: none; }
-.search input:not(:placeholder-shown) ~ .search-key { display: none; }
-.search-list { position: absolute; top: calc(100% + 6px); inset-inline: 0; width: max(100%, 340px); margin: 0; padding: 6px; list-style: none; border: 1px solid var(--line); border-radius: var(--r-md); max-height: min(60dvh, 420px); overflow-y: auto; background: var(--bg); box-shadow: var(--shadow-2); }
-.hit { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 6px 12px; border-radius: var(--r-sm); cursor: pointer; }
-.hit.on, .hit:hover { background: rgba(255, 255, 255, 0.06); }
-.hit-text { display: flex; flex-direction: column; min-width: 0; }
-.hit-name { font-weight: 550; }
-.hit-sub { font-size: var(--fs-small); color: var(--text-2); }
-.hit-val, .gold { color: var(--accent); font-family: var(--mono); font-size: var(--fs-small); white-space: nowrap; }
-.layer-chip { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--line-2); background: none; color: var(--text); font: inherit; font-size: 1rem; font-weight: 550; cursor: pointer; }
-.layer-chip[aria-expanded="true"], .layer-chip:hover { border-bottom-color: var(--text); }
-.layer-chip .layer-sw.sm { width: 18px; height: 18px; border-radius: 5px; }
-.chev { color: var(--text-2); margin-inline-start: 4px; }
+/* names over the Moon, the ring of the picked place, its real circle when seen up close */
+.names { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+.nm, .nm-pick { position: absolute; top: 0; left: 0; white-space: nowrap; color: #fff; font-size: 14px; font-weight: 500; line-height: 22px; text-shadow: 0 0 2px #000, 0 1px 4px #000, 0 0 10px rgba(0, 0, 0, 0.75); }
+.under { opacity: 0; }
+.nm { visibility: hidden; margin: -11px 0 0 9px; }
+.nm::before { content: ""; position: absolute; left: -12.5px; top: 7.5px; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 6px #000; }
+.nm-pick { margin: -11px 0 0 26px; font-size: 16px; font-weight: 700; }
+.nm-pick[hidden] { display: block; visibility: hidden; }
+.nm-pick.before { margin-left: -26px; translate: -100%; }
+.nm-pick.before::before { left: auto; right: -43px; }
+.nm-pick::before { content: ""; position: absolute; left: -43px; top: -6px; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3.5px #fff, 0 0 0 1px #000; }
+.nm-pick.before.in-circle::before { right: -29.5px; }
+.nm-pick.in-circle:not(.before)::before { left: -29.5px; }
+.nm-pick.in-circle::before { top: 7.5px; width: 7px; height: 7px; background: #fff; box-shadow: 0 0 0 1px #000; }
+.nm-circle { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nm-circle path { fill: none; stroke: #fff; stroke-width: 2; filter: drop-shadow(0 0 1px #000); }
 
-/* layer menu: a dropdown under the chip */
-.layer-menu { position: absolute; z-index: 9; top: 84px; inset-inline-start: calc(var(--gap) + 334px); width: 340px; max-height: calc(100% - 108px); overflow-y: auto; display: grid; gap: 6px; padding: 12px; background: var(--bg); border: 1px solid var(--line); box-shadow: var(--shadow-2); scrollbar-width: thin; }
-.menu-done { display: none; }
+/* text stays readable when the Moon is zoomed under it; nothing of this shows in the opening view */
+.map::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: var(--gap, 0px); background: linear-gradient(to left, var(--bg), transparent); pointer-events: none; }
+:dir(rtl) .map::after { background: linear-gradient(to right, var(--bg), transparent); }
 
-/* bottom left: legend */
-.map-legend { position: absolute; z-index: 5; bottom: 28px; inset-inline-start: calc(var(--gap) + 24px); display: flex; align-items: center; gap: 14px; font-size: var(--fs-small); color: var(--text-2); pointer-events: none; }
-.ml-name { color: var(--text); font-size: var(--fs-ui); }
-.ml-bar { width: 120px; height: 6px; border-radius: 3px; }
-.ml-span { font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); }
-
-/* nothing picked: tap anywhere, and the richest places */
-.richest { position: absolute; z-index: 5; top: 32px; inset-inline-end: 48px; width: 300px; max-height: calc(100% - 120px); overflow-y: auto; scrollbar-width: none; }
-.richest-h { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 6px; }
-.richest-lead { margin: 0 0 16px; color: var(--text-2); font-size: var(--fs-ui); line-height: 1.55; }
-.richest-list { list-style: none; margin: 0; padding: 0; }
-.richest-list li + li { border-top: 1px solid var(--line); }
-.richest-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-ui); text-align: start; cursor: pointer; }
-.richest-row:hover span:first-child { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.3em; }
-.richest-dl { margin-top: 16px; }
-
-/* on the map */
-.hover-tip { position: absolute; z-index: 8; top: 0; left: 0; display: grid; gap: 4px; min-width: 220px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); box-shadow: var(--shadow-1); pointer-events: none; }
-.ht-k { font-size: var(--fs-small); color: var(--text-2); }
-.ht-v { font-family: var(--mono); font-size: 1.25rem; }
-.ht-v small { font-size: var(--fs-small); color: var(--text-2); }
-.ht-c, .ht-none, .ht-low { font-size: var(--fs-small); color: var(--text-2); }
-.ht-low { max-width: 240px; }
-.toast { position: absolute; top: 84px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: var(--r-pill); z-index: 20; font-size: var(--fs-small); font-weight: 600; }
-.icon-btn, .x-btn { display: grid; place-items: center; background: none; color: var(--text-2); border: 0; width: 44px; height: 44px; cursor: pointer; flex: none; }
-.icon-btn:hover, .x-btn:hover { color: var(--text); }
-.small { font-size: var(--fs-small); }
-.label-mono.gold { color: var(--accent); }
-@media (pointer: coarse) { .icon-btn, .x-btn, .layer-chip, .search input[type="search"] { min-width: 48px; min-height: 48px; } }
-
-@media (min-width: 901px) {
-  .atlas.has-report .richest { display: none; }
-}
-@media (max-width: 900px) {
-  .atlas { --gap: 20px; }
-  .map-top { top: 8px; inset-inline: var(--gap); gap: 20px; }
-  .search { flex: 1; width: auto; }
-  .search-key { display: none; }
-  .layer-chip { gap: 8px; }
-  .layer-chip .chip-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .map-fade { background: linear-gradient(var(--bg), transparent 110px), linear-gradient(to top, var(--bg), transparent 200px); }
-  .map-legend { bottom: calc(16px + env(safe-area-inset-bottom)); inset-inline-start: var(--gap); gap: 10px; }
-  .globe-detail { top: 64px; }
-  .ml-bar { width: 72px; }
-  .richest { top: auto; bottom: calc(52px + env(safe-area-inset-bottom)); inset-inline: var(--gap); width: auto; max-height: 50%; }
-  .richest-lead { display: none; }
-  .richest-h { font-size: 1.0625rem; margin-bottom: 4px; }
-  .richest-row { min-height: 44px; }
-  .layer-menu { top: auto; bottom: 0; inset-inline: 0; width: 100%; max-height: 82dvh; border: 0; border-top: 1px solid var(--line-2); padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); animation: sheet-up var(--t-med) var(--ease-out); }
-  .menu-done { display: inline-flex; width: 100%; }
-}
-@keyframes sheet-up { from { opacity: 0; transform: translateY(24px); } }
+.hover-tip { position: absolute; z-index: 3; top: 0; left: 0; pointer-events: none; font-size: var(--fs-small); line-height: 1.4; color: #fff; white-space: nowrap; text-shadow: 0 0 2px #000, 0 1px 4px #000, 0 0 12px #000; }
+.hover-tip > span { display: block; }
+.hover-tip.flip > span { translate: -100%; width: max-content; }
+.ht-v { font-size: 1rem; font-weight: 700; }
+.ht-v small { font-size: var(--fs-small); font-weight: 500; }
+.globe-detail { position: absolute; z-index: 3; bottom: 20px; left: var(--cx); translate: -50% 0; margin: 0; color: #fff; font-size: var(--fs-small); white-space: nowrap; pointer-events: none; text-shadow: 0 1px 4px #000; }
+.x-btn { display: grid; place-items: center; width: 44px; height: 44px; margin: -15px -11px -15px -15px; padding: 0; border: 0; background: none; color: var(--text-2); cursor: pointer; flex: none; }
+.x-btn:hover { color: var(--text); }
+.gold { color: var(--accent); }
+@media (max-width: 1023px) { .globe-detail { left: 50%; bottom: 12px; } }
+.atlas-noscript { position: absolute; z-index: 2; inset: 0; overflow-y: auto; padding-block: 2rem; background: var(--bg); }
+.atlas-noscript ul { columns: 14rem 3; padding: 0; list-style: none; line-height: 2.4; }

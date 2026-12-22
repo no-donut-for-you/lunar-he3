@@ -1,71 +1,73 @@
 ---
 /**
- * "The map against every soil ever measured": one row per site with the map's range, its central value and
- * the measured soil (design v2: white diamond measured, orange dot our estimate, light band our range, no box).
- * Chang'e-5 and Chang'e-6 are the independent checks. The picture is hidden from screen readers; the table under
- * "See the numbers" carries the same values. `split` puts the words and legend beside the plot (Learn hub).
+ * "We hid the answer, and the map came close" (design v3): for each landing site two columns side by side, grey for the soil
+ * measured in a lab and yellow for what a map made without that site says. Values are written on the richest site and on the
+ * largest miss; the others, with the range, show on hover, tap or focus. Narrow places (phones, the method column) get
+ * horizontal bars with every value. The picture carries one sentence for screen readers; the table has every number.
  */
 import type { Locale } from '@/i18n/config';
 import type { T } from '@/i18n/t';
-import { calibrationRows, chartScale } from './calibration';
-import Accordion from '@/components/ui/Accordion.astro';
+import { looPpb } from '@/story/data';
+import { chartRows, chartScale, largestMiss } from './calibration';
+import CalibrationTable from './CalibrationTable.astro';
 import './calibration.css';
-interface Props { t: T; locale: Locale; id: string; title: string; level?: 2 | 3 | 4; chip?: string; split?: boolean }
-const { t, locale, id, title, level = 2, chip, split } = Astro.props;
-const rows = calibrationRows(t);
+interface Props { t: T; locale: Locale; id: string; level?: 2 | 3 | 4; kicker?: string }
+const { t, locale, id, level = 2, kicker } = Astro.props;
+const rows = chartRows(t);
 const { max, ticks } = chartScale(rows);
-const at = (v: number) => `${((Math.max(0, v) / max) * 100).toFixed(2)}%`;
-const nf = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 2 });
-const n1 = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 });
-const range = (r: { low: number; high: number }) => t('inspect.range', { low: n1.format(r.low), high: n1.format(r.high) });
-const measuredText = (r: (typeof rows)[number]) => r.measured.length === 2
-  ? t('learn.chart.two', { a: nf.format(r.measured[0]), sa: r.sources[0], b: nf.format(r.measured[1]), sb: r.sources[1] })
-  : nf.format(r.measured[0]);
+const miss = largestMiss(rows);
+const n1 = new Intl.NumberFormat(locale.code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const loo = new Intl.NumberFormat(locale.code, { maximumFractionDigits: 1 }).format(looPpb());
+const range = (r: { low: number; high: number }) => ({ low: n1.format(r.low), high: n1.format(r.high) });
+const alt = t('learn.chart.alt', { n: rows.length, a: rows[0].name, am: n1.format(rows[0].measured), ac: n1.format(rows[0].map), b: miss.name, bm: n1.format(miss.measured), bc: n1.format(miss.map) });
+const held = rows.filter((r) => r.inside).length;
+const note = [
+  held === rows.length ? t('learn.chart.noteAll') : t('learn.chart.noteSome', { k: held, n: rows.length }),
+  t('learn.chart.noteFew'), t('learn.chart.noteChange'),
+].join(/^(ja|zh)/.test(locale.code) ? '' : ' ');
 const H = `h${level}` as 'h2';
 ---
-<figure class:list={['cal', { split }]} aria-labelledby={`${id}-title`}>
-  <div class="cal-text">
-    <p class="cal-kicker">{t('learn.chart.kicker')}</p>
-    <H id={`${id}-title`} class="cal-title">{title}</H>
-    <slot name="text" />
-    {chip && <p class="cal-chip">{chip}</p>}
-    <ul class="legend">
-      <li><span class="k dia"></span>{t('learn.chart.legend.measured')}</li>
-      <li><span class="k dot"></span>{t('learn.chart.legend.central')}</li>
-      <li><span class="k band"></span>{t('learn.chart.legend.range')}</li>
-      <li><span class="k chk">{t('learn.chart.check')}</span>{t('learn.chart.legend.independent')}</li>
-    </ul>
-  </div>
-  <div class="cal-plot">
-    <div class="plot" aria-hidden="true" style={`--cols:${ticks.length - 1}`}>
-      {rows.map((r) => (
-        <div class:list={['row', { ind: r.independent }]}>
-          <span class="site">{r.name}{r.independent && <span class="chk"> {t('learn.chart.check')}</span>}</span>
-          <span class="lane">
-            <span class="band" style={`inset-inline-start:${at(r.low)};width:calc(${at(r.high)} - ${at(r.low)})`}></span>
-            <span class="dot" style={`inset-inline-start:${at(r.central)}`}></span>
-            {r.measured.map((v, i) => <span class:list={['dia', { ring: i > 0 }]} style={`inset-inline-start:${at(v)}`}></span>)}
-          </span>
-        </div>
-      ))}
-      <div class="row axis">
-        <span></span>
-        <span class="lane">{ticks.map((v) => <span class="ax" style={`inset-inline-start:${at(v)}`}>{n1.format(v)}</span>)}</span>
+<figure class="cal" aria-labelledby={`${id}-title`}>
+  <div class="cal-in">
+    <div class="cal-head">
+      <div>
+        {kicker && <p class="kicker">{kicker}</p>}
+        <H id={`${id}-title`} class="cal-title">{t('learn.chart.title')}</H>
+        <p class="lead cal-long">{t('learn.chart.short', { loo })}</p>
+        <p class="lead cal-short">{t('learn.chart.phone', { loo })}</p>
       </div>
-      <p class="cal-unit">{t('learn.chart.unit')}</p>
+      <ul class="cal-key">
+        <li><span class="lab"></span>{t('learn.chart.legend.measured')}</li>
+        <li><span class="map"></span>{t('learn.chart.legend.map')}</li>
+      </ul>
     </div>
-    <Accordion id={`${id}-n`} title={t('learn.chart.table')} level={level === 2 ? 3 : 4}>
-      <slot />
-      <div class="scroll">
-        <table>
-          <thead><tr><th scope="col">{t('learn.chart.col.site')}</th><th scope="col">{t('learn.chart.col.measured')}</th><th scope="col">{t('learn.chart.col.central')}</th><th scope="col">{t('learn.chart.col.range')}</th><th scope="col">{t('learn.chart.col.used')}</th></tr></thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr><th scope="row">{r.name}</th><td>{measuredText(r)}</td><td>{n1.format(r.central)}</td><td>{range(r)}</td><td>{t(r.independent ? 'learn.chart.no' : 'learn.chart.yes')}</td></tr>
-            ))}
-          </tbody>
-        </table>
+    <p class="cal-unit">{t('learn.chart.unitShort')}</p>
+    <div class="cal-plot" style={`--max:${max}`}>
+      <div role="img" aria-label={alt}>
+        <div class="cal-axis">{ticks.map((v) => <span style={`--v:${v}`}>{v === max ? `${v} ${t('units.ppb')}` : v}</span>)}</div>
+        <div class="cal-cols">
+          {rows.map((r) => <span class="pair"><span class="lab" style={`--v:${r.measured}`}></span><span class="map" style={`--v:${r.map}`}></span></span>)}
+        </div>
       </div>
-    </Accordion>
+      <ul class="cal-cols cal-hits">
+        {rows.map((r) => (
+          <li>
+            <button type="button" class:list={['hit', { on: r === rows[0] || r === miss }]} aria-label={t('learn.chart.tip', { name: r.name, m: n1.format(r.measured), c: n1.format(r.map), ...range(r) })}>
+              <span class="vals"><b class="lab" style={`--v:${r.measured}`}>{n1.format(r.measured)}</b><b class="map" style={`--v:${r.map}`}>{n1.format(r.map)}</b></span>
+              <span class="name">{r.name}</span>
+              <span class="range">{t('atlas.p.range', range(r))}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="cal-foot">
+      <p>{note}</p>
+      <button type="button" class="btn btn-arrow" data-acc="" aria-expanded="false" aria-controls={`${id}-n`}>{t('learn.chart.table')}</button>
+    </div>
+    <div id={`${id}-n`} class="cal-table" hidden="until-found"><CalibrationTable t={t} locale={locale} /></div>
   </div>
 </figure>
+<script>
+  import '../ui/accordion';
+</script>

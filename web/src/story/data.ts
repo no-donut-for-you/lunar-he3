@@ -4,7 +4,7 @@ import { manifest } from './legends';
 /** Build-time story data: reading time, key figures resolved from the grids manifest, rounding. */
 export type Kind = 'measured' | 'modelled' | 'claimed';
 export interface KeyIn {
-  short?: string; kind: Kind; ref?: string; format?: string; unit?: string; rangeCaption?: string; measured?: string;
+  short?: string; note?: string; kind: Kind; ref?: string; format?: string; unit?: string; rangeCaption?: string; measured?: string;
   range?: { low: number; central: number; high: number; min?: number; max?: number };
   marks?: Mark[];
 }
@@ -18,7 +18,8 @@ export interface ChapterIn {
 }
 export interface Range { low: number; central: number; high: number; min?: number; max?: number; marks: Mark[] }
 export interface KeyFigure {
-  kind: Kind; value: string; unit?: string; label: string; short: string; rangeCaption?: string;
+  /** note: the line under the big number (the key's own, or the figure's short name). */
+  kind: Kind; value: string; unit?: string; label: string; short: string; note: string; rangeCaption?: string;
   /** True when the range is ours (from the grids), false for a published span. */
   ours: boolean;
   range?: Range & { lowLabel: string; highLabel: string; label: string };
@@ -89,7 +90,7 @@ export function keyFigure(c: ChapterIn, locale: string, rangeText: (low: string,
   };
   return {
     kind: k.kind, ours: !!k.ref, value, unit: own ? k.unit : undefined, label: c.keyLabel ?? c.figure?.label ?? '',
-    short: k.short ?? (own ? fmt(r.central) : value), rangeCaption: k.rangeCaption, range,
+    short: k.short ?? (own ? fmt(r.central) : value), note: k.note ?? c.keyLabel ?? '', rangeCaption: k.rangeCaption, range,
   };
 }
 

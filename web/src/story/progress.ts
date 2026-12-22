@@ -1,8 +1,7 @@
 import { track } from '@/lib/track';
-import { markVisited } from '@/lib/visited';
 /**
  * Story progress in localStorage "helunar.story": the chapter last opened (`at`) and the chapters read (left for a later
- * one). Opening the last chapter also adds "story" to helunar.visited, which the header reads.
+ * one).
  */
 const KEY = 'helunar.story';
 export interface Progress { at: number; read: number[] }
@@ -21,14 +20,13 @@ function save(p: Progress) {
 }
 
 /** Chapter n opened: the chapter open before it counts as read. */
-export function openChapter(n: number, total: number) {
+export function openChapter(n: number) {
   const p = loadProgress();
   const read = new Set(p.read);
   if (p.at && p.at !== n) read.add(p.at);
   read.delete(n);
   save({ at: n, read: [...read].sort((a, b) => a - b) });
   track('story_chapter', { chapter: n });
-  if (n === total) markVisited('story');
 }
 
 export function resetProgress() {

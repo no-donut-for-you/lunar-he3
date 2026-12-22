@@ -1,0 +1,14 @@
+---
+import type { T } from '@/i18n/t';
+import NumberKind from './NumberKind.astro';
+/** A big number, what it is and, when it is a measurement or an estimate, where it comes from (home, market, method). */
+interface Props { t: T; value: string; label: string; kind?: 'measured' | 'modelled' | 'claimed' | 'orbit'; kindLabel?: string; hint?: string }
+const { t, value, label, kind, kindLabel, hint } = Astro.props;
+---
+<p class="num-big">{value}</p>
+<p class="stat-label">{label}</p>
+{kind && <NumberKind t={t} kind={kind} label={kindLabel} hint={hint} />}
+<style>
+  .num-big { margin: 0 0 0.93rem; color: var(--text); }
+  .stat-label { margin: 0 0 0.62rem; color: var(--text-2); font-size: 0.89rem; max-width: 34ch; }
+</style>

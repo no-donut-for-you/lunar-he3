@@ -1,15 +1,20 @@
-/* Market numbers (design v2): numbers between thin lines, split by thin vertical lines. */
-.mn { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); border-block: 1px solid var(--line); padding-block: var(--s-6); }
-.mn-item { display: grid; align-content: start; justify-items: start; gap: var(--s-2); padding-inline: clamp(20px, 3vw, 40px); min-width: 0; }
-.mn-item:first-child { padding-inline-start: 0; }
-.mn-item + .mn-item { border-inline-start: 1px solid var(--line); }
-.mn p { margin: 0; }
-.mn-value { font-family: var(--display); font-weight: 600; font-size: clamp(1.75rem, 1rem + 1.8vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; margin-top: var(--s-3) !important; font-variant-numeric: tabular-nums lining-nums; }
-.mn .mn-label { color: var(--text-2); font-size: var(--fs-body); max-width: 34ch; }
-.mn .mn-scale { width: 100%; max-width: 420px; margin-top: var(--s-4); }
-.mn .mn-scale .central { display: none; }
-@media (max-width: 860px) {
-  .mn { grid-template-columns: minmax(0, 1fr); padding-block: 0; }
-  .mn-item { padding: var(--s-5) 0; }
-  .mn-item + .mn-item { border-inline-start: 0; border-top: 1px solid var(--line); }
+/* Thin rows of the market pages (design v3): deals and companies. Columns from 1024 px (--cols), stacked below. */
+.m-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.m-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: baseline; margin: 0; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+.m-rows > li[hidden] { display: none; }
+.m-rows p { margin: 0; color: var(--text-2); }
+.m-rows :is(time, .who, .roles) { font-size: 0.9375rem; color: var(--text-2); }
+.m-rows > li > :is(.who, .what) { grid-column: 1 / -1; }
+.m-rows > li > .who:first-child { grid-column: 1; }
+.m-rows > li > :is(.kind, .roles) { grid-area: 1 / 2; }
+.m-rows strong { font-family: var(--display); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.01em; line-height: 1.3; color: var(--text); }
+.m-rows strong a { text-decoration: none; }
+.m-rows strong a:hover { color: var(--accent); }
+.m-rows .more { margin-top: 0.35rem; max-width: 60ch; font-size: var(--fs-small); color: var(--muted); }
+@media (min-width: 1024px) {
+  .m-rows { display: grid; grid-template-columns: var(--cols); column-gap: 1.5rem; margin-top: -0.667rem; }
+  .m-rows > li { grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0; align-content: center; min-height: 4.167rem; padding-block: 1rem 0.8rem; }
+  .m-rows > li > :is(.who, .what, .roles, .kind) { grid-area: auto; }
+  .m-rows > li > :is(.who, .what) { padding-inline-end: 1rem; }
+  .m-rows :is(time, .who, .roles) { font-size: 0.889rem; }
 }

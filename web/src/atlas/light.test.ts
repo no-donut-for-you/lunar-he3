@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { START, START_KM, posterPoint, diameterFraction } from './poster';
-import { between, dragged, liftedCenter, minKm, project, unproject, zoomed, MAX_KM } from './light/camera';
+import { between, dragged, minKm, project, unproject, zoomed, MAX_KM, type Cam } from './light/camera';
+import { FAR, lensFor, START } from './opening';
 import { BLOCK, BLOCK_LAYERS, blocksFor, placeBlock } from './blocks';
 import { regionStats } from './grid';
 import { readPlace } from './reading';
@@ -13,39 +13,42 @@ const near = (a: Point | null, b: Point | null, eps = 1e-6) => {
 };
 
 describe('light globe camera', () => {
-  it('opens on the poster: the same point under every pixel', () => {
-    const W = 412, H = 823, cam = { ...START, km: START_KM.tall };
-    const radius = (diameterFraction('tall') * H) / 2;
-    for (const [x, y] of [[206, 411.5], [120, 300], [300, 520], [206, 411.5 - radius * 0.97]]) {
-      near(unproject(cam, W, H, x, y), posterPoint('tall', (x - W / 2) / radius, -(y - H / 2) / radius));
+  const lens = lensFor(1280, 720, 330);
+  it('opens on the still image: the Moon as large as the stylesheet draws it, places where the picture has them', () => {
+    for (const r of [180, 330]) {
+      const l = lensFor(r * 2 + 40, r * 2 + 40, r), c = l.w / 2;
+      expect(unproject(START, l, c, c - r * 0.995)).not.toBeNull();
+      expect(unproject(START, l, c, c - r * 1.005)).toBeNull();
+      near(unproject(START, l, c, c), START);
+      // the Sea of Tranquility: right of the centre and a little below, as in assets/scenes/globo-he3.webp
+      const at = project(START, l, { lat: 8.5, lon: 31.4 })!;
+      expect((at.x - c) / r).toBeCloseTo(0.24, 1);
+      expect((at.y - c) / r).toBeCloseTo(0.04, 1);
     }
-    expect(unproject(cam, W, H, 2, 2)).toBeNull();
   });
   it('a tap picks the point drawn under it (project and unproject agree)', () => {
-    const cam = { lat: -30, lon: 170, km: 3000 };
-    const p = { lat: -25.5, lon: 176.25 };
-    const at = project(cam, 1280, 720, p)!;
-    near(unproject(cam, 1280, 720, at.x, at.y), p, 1e-6);
-    expect(project(cam, 1280, 720, { lat: 30, lon: -10 })).toBeNull();
+    for (const hdg of [0, -9.5, 140]) {
+      const cam: Cam = { lat: -30, lon: 170, km: 3000, hdg };
+      const p = { lat: -25.5, lon: 176.25 }, at = project(cam, lens, p)!;
+      near(unproject(cam, lens, at.x, at.y), p);
+      expect(project(cam, lens, { lat: 30, lon: -10 })).toBeNull();
+    }
+    expect(unproject(START, lens, 2, 2)).toBeNull();
+    expect(project(FAR, lens, { lat: 8.5, lon: 31.4 })).toBeNull();
   });
-  it('frames a picked place above the phone sheet as Cesium does', () => {
-    const c = liftedCenter({ lat: 0, lon: 23 }, 1200, 263, 823, Math.PI / 3);
-    expect(c.lon).toBe(23);
-    expect(c.lat).toBeLessThan(0);
-    // the place really shows 263 px above the centre
-    const at = project({ ...c, km: 1200 }, 412, 823, { lat: 0, lon: 23 })!;
-    expect(Math.abs(at.y - (823 / 2 - 263))).toBeLessThan(0.5);
-    expect(liftedCenter({ lat: 5, lon: 1 }, 1200, 0, 823, Math.PI / 3)).toEqual({ lat: 5, lon: 1 });
-  });
-  it('drags, zooms within its limits and flies the short way round', () => {
-    const c = { lat: 10, lon: 175, km: 4300 };
-    expect(dragged(c, 0, 1000, 412, 823).lat).toBeLessThanOrEqual(89.9);
-    expect(dragged(c, -50, 0, 412, 823).lon).toBeLessThan(-170);
+  it('drags with the finger whatever is up, zooms within its limits and flies the short way round', () => {
+    const c: Cam = { lat: 10, lon: 175, km: 4300, hdg: 0 };
+    expect(dragged(c, 0, 9000, lens.f).lat).toBeLessThanOrEqual(89.9);
+    expect(dragged(c, -120, 0, lens.f).lon).toBeLessThan(-170);
+    const turned: Cam = { lat: 5, lon: 20, km: 300, hdg: 35 }, p = { lat: 5, lon: 20 };
+    const at = project(dragged(turned, 12, -7, lens.f), lens, p)!;
+    expect(at.x - lens.w / 2).toBeCloseTo(12, 0);
+    expect(at.y - lens.h / 2).toBeCloseTo(-7, 0);
     expect(zoomed(c, 0.01, 2000).km).toBe(2000);
     expect(zoomed(c, 100, 2000).km).toBe(MAX_KM);
-    expect(Math.abs(between(c, { lat: 10, lon: -175, km: 4300 }, 0.5).lon)).toBeCloseTo(180, 6);
-    expect(minKm(412, 823, 2048)).toBeLessThan(minKm(412, 823, 1024));
-    expect(minKm(412, 823, 1024)).toBeLessThan(START_KM.tall);
+    expect(Math.abs(between(c, { lat: 10, lon: -175, km: 4300, hdg: 0 }, 0.5).lon)).toBeCloseTo(180, 6);
+    expect(minKm(lens.f, 2048)).toBeLessThan(minKm(lens.f, 1024));
+    expect(minKm(lens.f, 1024)).toBeLessThan(START.km);
   });
 });
 

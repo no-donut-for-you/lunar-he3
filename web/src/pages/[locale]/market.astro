@@ -1,11 +1,11 @@
 ---
-import MarketPage from '@/components/market/MarketPage.astro';
-import MarketNumbers from '@/components/market/MarketNumbers.astro';
-import ThreeDates from '@/components/market/ThreeDates.astro';
+import AllDates from '@/components/market/AllDates.astro';
 import BuyerList from '@/components/market/BuyerList.astro';
 import MarketLinks from '@/components/market/MarketLinks.astro';
+import MarketNumbers from '@/components/market/MarketNumbers.astro';
+import MarketPage from '@/components/market/MarketPage.astro';
+import ThreeDates from '@/components/market/ThreeDates.astro';
 import { citedIds, marketCtx } from '@/components/market/ctx';
-import { fitSites } from '@/story/data';
 import { localeByPath, localeStaticPaths } from '@/i18n/config';
 import { href } from '@/i18n/paths';
 
@@ -14,11 +14,11 @@ const locale = localeByPath(Astro.params.locale as string);
 const c = marketCtx(locale);
 const { t, m } = c;
 const sources = citedIds([m.price.current], m.supply, m.contracts, m.timeline);
-const next = { title: t('market.next.title'), body: t('market.next.body', { n: fitSites() }), href: href(locale, 'learn/method'), cta: t('market.next.cta') };
 ---
-<MarketPage locale={locale} c={c} title={t('market.title')} lead={t('market.lead')} sources={sources} next={next}>
+<MarketPage locale={locale} c={c} title={t('market.title')} lead={t('market.lead')} sources={sources}>
   <MarketNumbers c={c} />
-  <ThreeDates c={c} predictions={href(locale, 'learn/predictions')} />
-  <BuyerList c={c} all={`${c.sub('companies')}#deals`} />
-  <MarketLinks c={c} />
+  <ThreeDates c={c} />
+  <BuyerList c={c} />
+  <div class="band"><div class="wrap"><MarketLinks c={c} /></div></div>
+  <AllDates slot="refs" c={c} predictions={href(locale, 'learn/predictions')} />
 </MarketPage>

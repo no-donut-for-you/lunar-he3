@@ -1,51 +1,15 @@
 ---
-import NumberKind from '@/components/ui/NumberKind.astro';
-import { dateKey } from './format';
+import SectionTop from '@/components/ui/SectionTop.astro';
+import DealRows from './DealRows.astro';
 import type { MarketCtx } from './ctx';
-/** "Who is buying" (screen 07): the five newest deals as thin rows, then a link to all of them. Signed means confirmed by the parties. */
-interface Props { c: MarketCtx; all: string }
-const { c, all } = Astro.props;
-const { t, m, date } = c;
-const rows = [...m.contracts].sort((a, b) => dateKey(b.date).localeCompare(dateKey(a.date))).slice(0, 5);
+/** "Who is buying" (design v3): the five newest deals, then a link to all of them. */
+interface Props { c: MarketCtx }
+const { c } = Astro.props;
+const all = { href: `${c.sub('companies')}#deals`, label: c.t('market.buy.all', { n: c.m.contracts.length }) };
 ---
-<section class="buy" aria-labelledby="buy-title">
-  <div class="buy-head">
-    <div>
-      <p class="buy-kicker">{t('market.contracts')}</p>
-      <h2 id="buy-title" class="display">{t('market.buy.title')}</h2>
-    </div>
-    <a class="link" href={all}>{t('market.buy.all', { n: m.contracts.length })}</a>
+<section class="band" aria-labelledby="buy-title">
+  <div class="wrap">
+    <SectionTop id="buy-title" kicker={c.t('market.contracts')} title={c.t('market.buy.title')} link={all} />
+    <DealRows c={c} />
   </div>
-  <ul class="buy-list">
-    {rows.map((d) => (
-      <li>
-        <time datetime={d.date ?? undefined}>{date(d.date)}</time>
-        <p class="who"><strong>{d.buyer}</strong> <span>{t('market.buy.from', { seller: d.seller })}</span></p>
-        <p class="what">{d.volume}</p>
-        {d.confidence === 'verified'
-          ? <NumberKind t={t} kind="measured" label={t('market.buy.signed')} hint={t('market.confidenceHint.verified')} />
-          : <NumberKind t={t} kind="claimed" />}
-      </li>
-    ))}
-  </ul>
 </section>
-<style>
-  .buy-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-5); }
-  .buy-kicker { margin: 0; color: var(--text-2); font-size: var(--fs-small); }
-  h2 { font-size: var(--fs-h1); margin: 6px 0 0; }
-  .buy-head .link { font-size: var(--fs-small); color: var(--text); display: inline-flex; min-height: 44px; align-items: flex-end; padding-bottom: 6px; white-space: nowrap; }
-  .buy-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .buy-list li { display: grid; grid-template-columns: 9rem minmax(0, 1.2fr) minmax(0, 1.6fr) 7rem; gap: var(--s-5); align-items: baseline; padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
-  time { font-family: var(--mono); font-size: var(--fs-small); color: var(--muted); }
-  .buy-list p { margin: 0; font-size: var(--fs-body); }
-  .who strong { font-weight: 500; color: var(--text); }
-  .who span { color: var(--muted); }
-  .what { color: var(--text-2); }
-  .buy-list :global(.kind) { justify-self: end; }
-  @media (max-width: 860px) {
-    .buy-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--s-4); }
-    .who { grid-column: 1 / -1; grid-row: 2; }
-    .what { grid-column: 1 / -1; grid-row: 3; font-size: var(--fs-ui) !important; }
-    .buy-list :global(.kind) { grid-row: 1; grid-column: 2; }
-  }
-</style>

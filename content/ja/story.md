@@ -83,6 +83,7 @@ chapters:
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
       short: "{{med.proc0}}から{{med.tranq0}} ppb"
+      note: "最も豊かな平原での推定値の中央です。各地点の幅はもっと広くなります。"
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -102,7 +103,7 @@ chapters:
   - id: how-much
     title: "どれくらいあるのか"
     claim: "約{{t.central}}トン。ただし、ごく薄く広がっています。"
-    lead: "これは月の表面から3メートルまでの、私たちの中心推定値です。最も豊かな場所でも、1平方キロメートルを3メートル掘って得られるのは約{{kg.tranq}}から100キログラムだけです。"
+    lead: "これは、月の表面から深さ3メートルまでにあるヘリウム3の、私たちの中心推定値です。最も豊かな場所でも、1平方キロメートルを3メートル掘って得られるのは約{{kg.tranq}}から100キログラムだけです。"
     keyLabel: "ヘリウム3、緯度70°未満の月全体"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:

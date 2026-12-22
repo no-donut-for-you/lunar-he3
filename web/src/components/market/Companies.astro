@@ -1,75 +1,64 @@
 ---
 import Cite from '@/components/Cite.astro';
 import Confidence from '@/components/Confidence.astro';
-import SectionHead from './SectionHead.astro';
-import type { T } from '@/i18n/t';
+import SectionTop from '@/components/ui/SectionTop.astro';
 import { ext } from '@/lib/external';
-/** Companies and labs as thin rows in two columns, roles in plain text. The role filter needs JS; without it every row stays visible. */
-interface Co { id: string; name: string; country: string; role: string; roles: string[]; url?: string | null; note?: string; confidence?: string; sources?: string[] }
-interface Props { t: T; items: Co[]; cite: (ids?: string[]) => Array<{ id: string; n: number }> }
-const { t, items, cite } = Astro.props;
+import type { MarketCtx } from './ctx';
+import './market.css';
+/** Companies and labs as thin rows: name and country, what they do, their role. The role filter needs JS; without it every row stays. */
+interface Props { c: MarketCtx }
+const { t, m, cite } = Astro.props.c;
+const items = m.companies;
 const ORDER = ['seller', 'buyer', 'explorer', 'lander', 'fusion', 'supplier', 'equipment'];
 const roles = ORDER.filter((r) => items.some((c) => c.roles.includes(r)));
 ---
-<section id="companies" aria-labelledby="companies-title" data-companies>
-  <SectionHead kicker={t('market.co.kicker')} title={t('market.co.title', { n: items.length })} id="companies-title">
-    <div class="filter" role="group" aria-label={t('market.co.filter')}>
-      <button type="button" aria-pressed="true" data-role="">{t('market.co.all')}</button>
-      {roles.map((r) => <button type="button" aria-pressed="false" data-role={r}>{t(`market.role.${r}`)}</button>)}
-    </div>
-  </SectionHead>
-  <p class="sr-only" aria-live="polite" data-count data-tpl={t('market.co.shown', { n: '{n}' })}></p>
-  <ul class="grid">
-    {items.map((c) => (
-      <li class="co" data-roles={c.roles.join(' ')}>
-        <div class="head">
-          <h3>{c.url ? <a href={c.url} {...ext(c.url, 'nofollow')}>{c.name}<span class="sr-only"> ({t('market.external')})</span></a> : c.name}</h3>
+<section id="companies" class="band" aria-labelledby="companies-title" data-companies>
+  <div class="wrap">
+    <SectionTop id="companies-title" kicker={t('market.co.kicker')} title={t('market.co.title', { n: items.length })}>
+      <div class="filter" role="group" aria-label={t('market.co.filter')}>
+        <button type="button" aria-pressed="true" data-role="">{t('market.co.all')}</button>
+        {roles.map((r) => <button type="button" aria-pressed="false" data-role={r}>{t(`market.role.${r}`)}</button>)}
+      </div>
+    </SectionTop>
+    <p class="sr-only" aria-live="polite" data-count data-tpl={t('market.co.shown', { n: '{n}' })}></p>
+    <ul class="m-rows" style="--cols: minmax(0, 0.62fr) minmax(0, 1fr) auto">
+      {items.map((c) => (
+        <li data-roles={c.roles.join(' ')}>
+          <p class="who"><strong>{c.url ? <a href={c.url} {...ext(c.url, 'nofollow')}>{c.name}<span class="sr-only"> ({t('market.external')})</span></a> : c.name}</strong> <span>{c.country}</span></p>
+          <div class="what">
+            <p>{c.role}</p>
+            {c.note && (
+              <details>
+                <summary>{t('market.more')}</summary>
+                <p class="more">{c.note}<Cite refs={cite(c.sources)} /></p>
+                <p class="more"><Confidence t={t} level={c.confidence} /></p>
+              </details>
+            )}
+          </div>
           <span class="roles">{c.roles.map((r) => t(`market.role.${r}`)).join(' · ')}</span>
-        </div>
-        <p class="country">{c.country}</p>
-        <p class="what">{c.role}</p>
-        {c.note && (
-          <details>
-            <summary>{t('market.more')}</summary>
-            <p>{c.note}<Cite refs={cite(c.sources)} /> <Confidence t={t} level={c.confidence} /></p>
-          </details>
-        )}
-      </li>
-    ))}
-  </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('[data-companies]')) {
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-role]')];
-    const cards = [...root.querySelectorAll<HTMLElement>('[data-roles]')];
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-roles]')];
     const count = root.querySelector<HTMLElement>('[data-count]');
     for (const b of buttons) b.addEventListener('click', () => {
       const role = b.dataset.role ?? '';
       for (const x of buttons) x.setAttribute('aria-pressed', String(x === b));
-      let n = 0;
-      for (const c of cards) { const on = !role || (c.dataset.roles ?? '').split(' ').includes(role); c.hidden = !on; if (on) n++; }
-      if (count) count.textContent = (count.dataset.tpl ?? '').replace('{n}', String(n));
+      for (const r of rows) r.hidden = !!role && !(r.dataset.roles ?? '').split(' ').includes(role);
+      if (count) count.textContent = (count.dataset.tpl ?? '').replace('{n}', String(rows.filter((r) => !r.hidden).length));
     });
   }
 </script>
 <style>
-  .filter { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
-  .filter button { min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-2); font-size: var(--fs-ui); cursor: pointer; }
+  .filter { display: flex; flex-wrap: wrap; gap: 0 1.35rem; }
+  .filter button { min-height: 40px; padding: 0; border: 0; background: none; color: var(--text-2); font-size: var(--fs-ui); cursor: pointer; }
   .filter button:hover { color: var(--text); }
-  .filter button[aria-pressed='true'] { color: var(--text); border-bottom-color: var(--text); }
-  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-7); border-top: 1px solid var(--line); }
-  .grid [hidden] { display: none; }
-  .co { padding-block: var(--s-4); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
-  .head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
-  h3 { margin: 0; font-size: var(--fs-body); font-weight: 500; line-height: 1.35; }
-  h3 a { text-decoration-color: var(--line-2); }
-  h3 a:hover { text-decoration-color: currentColor; }
-  .roles { font-size: var(--fs-small); color: var(--muted); text-align: end; }
-  p { margin: 0; font-size: var(--fs-small); }
-  .country { color: var(--muted); }
-  .what { color: var(--text-2); font-size: var(--fs-ui); }
-  details { margin-top: 2px; }
-  summary { min-height: 44px; justify-content: flex-start; color: var(--text); width: fit-content; font-size: var(--fs-small); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.3em; }
-  details p { color: var(--text-2); max-width: 70ch; }
-  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .filter button[aria-pressed='true'] { color: var(--accent); font-weight: 600; }
+  summary { justify-content: flex-start; width: fit-content; min-height: 32px; color: var(--text); font-size: var(--fs-small); }
+  .roles { text-align: end; }
 </style>

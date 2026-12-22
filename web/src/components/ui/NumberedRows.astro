@@ -1,0 +1,46 @@
+---
+import { pad2 } from '@/story/page';
+/** Numbered rows with thin lines (design v3): yellow number, title, one line, a short note at the end, arrow. The Learn hub and
+ * the story index use it. `states`: labels that replace the note once a row is read or current (data-state, set on the client). */
+interface Row { href: string; title: string; body?: string; meta?: string }
+interface Props { rows: Row[]; label?: string; states?: { read: string; current: string } }
+const { rows, label, states } = Astro.props;
+---
+<ol class="nr" aria-label={label}>
+  {rows.map((r, i) => (
+    <li data-row={states && i + 1} data-state={states && 'next'}>
+      <a href={r.href}>
+        <span class="n" aria-hidden="true">{pad2(i + 1)}</span>
+        <span class="title">{r.title}</span>
+        <span class="body">{r.body}</span>
+        <span class="meta"><span class="s-next">{r.meta}</span>{states && <><span class="s-read">{states.read}</span><span class="s-current">{states.current}</span></>}</span>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+    </li>
+  ))}
+</ol>
+<style>
+  .nr { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li { border-bottom: 1px solid var(--line); }
+  a { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr) auto; align-items: center; column-gap: 0; row-gap: 0.25rem; padding-block: 1.1rem; color: var(--text); text-decoration: none; }
+  .n { color: var(--accent); font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: -0.03em; }
+  .title { font-family: var(--display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+  .body { grid-column: 2 / -1; color: var(--text-2); font-size: 1rem; line-height: 1.5; }
+  .meta { grid-column: 2 / -1; color: var(--muted); font-size: var(--fs-small); }
+  .meta:empty, .body:empty { display: none; }
+  .arrow { grid-column: 3; grid-row: 1; justify-self: end; color: var(--text-2); font-size: 1rem; }
+  a:hover .title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover .arrow { color: var(--text); }
+  .s-read, .s-current, [data-state='read'] .s-next, [data-state='current'] .s-next { display: none; }
+  [data-state='read'] .s-read, [data-state='current'] .s-current { display: inline; }
+  [data-state='current'] .s-current { color: var(--accent); font-weight: 600; }
+  @media (min-width: 860px) {
+    a { grid-template-columns: 5.72rem minmax(0, 0.838fr) minmax(0, 1fr) 5.5rem 2.89rem; min-height: 5.33rem; padding-block: 1.555rem; }
+    .n { font-size: 2rem; }
+    .title { font-size: 1.444rem; padding-inline-end: 1.5rem; }
+    .body, .meta, .arrow { grid-column: auto; grid-row: auto; }
+    .meta { text-align: end; font-size: 0.9167rem; }
+    .arrow { margin-inline-end: 6px; }
+    .meta:empty, .body:empty { display: block; }
+  }
+</style>

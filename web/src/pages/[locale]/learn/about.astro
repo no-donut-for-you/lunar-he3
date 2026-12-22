@@ -19,28 +19,30 @@ const cite = pageCitation(t, locale, '');
 const data = href(locale, 'learn/data');
 ---
 <Base locale={locale} title={t('about.title')} description={t('learn.aboutLead')}>
-  <div class="wrap about-page">
-    <LearnHead locale={locale} t={t} title={t('about.title')} crumb={t('learn.cards.aboutTitle')} lead={t('about.what')} />
+  <div class="wrap">
+    <LearnHead locale={locale} t={t} title={t('about.title')} lead={t('about.what')} />
     <div class="about">
       <section id="who" aria-labelledby="who-h">
-        <h2 id="who-h">{t('about.maker.title', { name: MAKER.name })}</h2>
-        <p>{t('about.maker.body')}</p>
-        <p class="links">
-          <a class="btn btn-arrow" href={`mailto:${MAKER.email}`}>{MAKER.email}</a>
-          <a class="btn btn-arrow" href={MAKER.repo} {...ext(MAKER.repo)}>{t('about.maker.repo')}</a>
-        </p>
+        <h2 id="who-h" class="title-s">{t('about.maker.title', { name: MAKER.name })}</h2>
+        <div>
+          <p>{t('about.maker.body')}</p>
+          <p class="links">
+            <a class="btn btn-arrow" href={`mailto:${MAKER.email}`}>{MAKER.email}</a>
+            <a class="btn btn-arrow" href={MAKER.repo} {...ext(MAKER.repo)}>{t('about.maker.repo')}</a>
+          </p>
+        </div>
       </section>
       <section aria-labelledby="why-h">
-        <h2 id="why-h">{t('about.whyTitle')}</h2>
-        <p>{t('about.why')}</p>
-        <p>{t('about.whoBody')}</p>
+        <h2 id="why-h" class="title-s">{t('about.whyTitle')}</h2>
+        <div><p>{t('about.why')}</p><p>{t('about.whoBody')}</p></div>
       </section>
       <section id="contact" aria-labelledby="contact-h">
-        <h2 id="contact-h">{t('about.contact')}</h2>
+        <h2 id="contact-h" class="title-s">{t('about.contact')}</h2>
         <p>{t('about.contactBody')} <a href={`mailto:${MAKER.email}`}>{MAKER.email}</a></p>
       </section>
       <Accordion id="credits" title={t('about.credits')} count={credits.length}>
         <p>{t('about.creditsLead')}</p>
+        <p>{t('about.creditsImages')}</p>
         <ul class="credits">{credits.map((c) => <li><a href={c.url} {...ext(c.url)}>{c.name}</a><span>{c.org}</span></li>)}</ul>
       </Accordion>
       <Accordion id="license" title={t('about.license')}>
@@ -53,22 +55,21 @@ const data = href(locale, 'learn/data');
       <CiteBox t={t} text={cite.text} accessed={cite.accessed} heading={t('about.cite')} id="about-cite" />
       <ReadMark page="about" />
     </div>
-    <div class="end"><NextStep kicker={t('nextStep')} title={t('learn.next.atlas.title')} body={t('learn.next.atlas.body')} href={href(locale, 'atlas')} cta={t('learn.next.atlas.cta')} /></div>
   </div>
+  <NextStep kicker={t('nextStep')} title={t('learn.next.atlas.title')} body={t('learn.next.atlas.body')} href={href(locale, 'atlas')} cta={t('learn.next.atlas.cta')} />
 </Base>
 <style>
-  .wrap.about-page { max-width: 1440px; padding-inline: clamp(16px, 6.6vw, 96px); }
-  .about { max-width: 848px; }
-  section { padding-block: var(--s-5); border-top: 1px solid var(--line); }
-  section h2 { font-family: var(--display); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 var(--s-3); }
-  section p { color: var(--text-2); margin: 0 0 var(--s-3); max-width: 76ch; }
-  .links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
+  .about { margin-bottom: var(--band); }
+  section { display: grid; gap: 0.75rem 4rem; padding-block: 1.75rem; border-top: 1px solid var(--line); scroll-margin-top: var(--header-h); }
+  section h2 { margin: 0; }
+  section p { max-width: 34.5em; margin: 0 0 0.75rem; color: var(--text-2); }
+  section :is(p, div p):last-child { margin-bottom: 0; }
+  section p > a:not(.btn) { color: var(--accent); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; }
   .about :global(.acc:first-of-type) { border-top: 1px solid var(--line); }
-  .credits { list-style: none; margin: var(--s-4) 0 0; padding: 0; }
-  .credits li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-4); padding-block: var(--s-3); border-top: 1px solid var(--line); margin: 0; }
-  .credits a { display: inline-flex; align-items: center; min-height: 24px; color: var(--text); }
+  .credits { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .credits li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin: 0; padding-block: 0.75rem; border-top: 1px solid var(--line); }
+  .credits a { color: var(--text); text-decoration-color: var(--line-2); }
   .credits span { color: var(--muted); font-size: var(--fs-small); }
-  .about :global(.cite) { margin-top: var(--s-7); }
-  .end { max-width: 848px; margin: var(--s-8) 0 var(--s-9); }
-  .end :global(.next-step) { border-top: 0; }
+  @media (min-width: 1024px) { section { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); } }
 </style>

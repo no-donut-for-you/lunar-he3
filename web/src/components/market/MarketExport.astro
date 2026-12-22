@@ -10,9 +10,9 @@ const { t } = Astro.props;
   <a class="link" href="/market/events.json" download data-export="json">{t('market.export.json')}</a>
 </p>
 <style>
-  .mx { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); font-size: var(--fs-small); color: var(--text-2); margin: var(--s-5) 0 0; }
+  .mx { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; margin: 0; }
   .mx span { flex-basis: 100%; }
-  .mx a { display: inline-flex; min-height: 24px; align-items: center; font-size: var(--fs-small); }
+  .mx a { display: inline-flex; min-height: 32px; align-items: center; }
 </style>
 <script>
   import { track } from '@/lib/track';

@@ -16,11 +16,10 @@ RAMPS = {
                 "#b48a3e", "#e09a6b", "#fbb0a8", "#faccfa"],
     "gray":    ["#000000", "#ffffff"],
     "psr":     ["#08306b00", "#2171b5ff", "#6baed6ff", "#c6dbefff"],   # 0 = transparent
-    # Helunar He-3 ramp v2 (2026-12): wine to peach, high values light. The even five-stop ramp
-    # #3B1B2E #7A2E3A #D9542A #FF8A4C #FFE0B8 sampled at the earlier stop positions, so the legend values stay the same.
-    # (position 0..1, colour); alpha ramps with value, transparent below 1.5 ppb
-    "helio":   [(0, "#3b1b2e"), (0.20, "#6d2a38"), (0.40, "#b34530"), (0.55, "#e15f31"),
-                (0.70, "#f77f45"), (0.85, "#ffac77"), (1.00, "#ffe0b8")],
+    # Helunar He-3 ramp v3 (2026-12): helium yellow. Luminance rises from start to end, so it reads in greyscale and
+    # for colour-blind readers. (position 0..1, colour); alpha ramps with value, transparent below 1.5 ppb
+    "helio":   [(0, "#40220a"), (0.20, "#a8600a"), (0.40, "#fabe14"),
+                (0.60, "#ffe250"), (0.80, "#fff8cd"), (1.00, "#fffdf0")],
 }
 RENDER = {"helio": {"alphaRamp": [[1.5, 0.12], [6, 0.55], [11, 0.92]], "transparentBelow": round(1.5 / 18, 6)}}  # [value, alpha]
 

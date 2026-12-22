@@ -8,6 +8,6 @@
 .sg-legend.on { opacity: 1; transform: none; }
 .sg-legend-row { display: flex; align-items: center; gap: var(--s-3); }
 .sg-legend-title { font-size: var(--fs-small); color: var(--text); }
-.sg-legend-bar { width: 96px; height: 4px; border-radius: 2px; direction: ltr; }
-.sg-legend-scale { font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); direction: ltr; }
-.sg-legend-caption { font-size: var(--fs-label); color: var(--muted); margin-top: var(--s-1); }
+.sg-legend-bar { width: 96px; height: 6px; border-radius: 3px; direction: ltr; }
+.sg-legend-scale { font-size: var(--fs-small); color: var(--text-2); direction: ltr; }
+.sg-legend-caption { font-size: var(--fs-small); color: var(--muted); margin-top: var(--s-1); }

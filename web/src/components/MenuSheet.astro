@@ -3,83 +3,65 @@ import type { Locale } from '@/i18n/config';
 import { LOCALES } from '@/i18n/config';
 import { translator } from '@/i18n/t';
 import { href, pageOf } from '@/i18n/paths';
-import { STEPS, type StepId } from './nav';
-/** Phone menu (design v2): the four sections as rows between thin lines (current underlined, visited with a green dot), languages as text, footer links. */
-interface Props { locale: Locale; current: StepId | null; model: string }
-const { locale, current, model } = Astro.props;
+import Logo from './Logo.astro';
+import { STEPS, stepLabel, type StepId } from './nav';
+/** Phone menu (design v3): the sections as rows between thin lines (current in yellow), the atlas button, languages as text, two links. */
+interface Props { locale: Locale; current: StepId | null }
+const { locale, current } = Astro.props;
 const t = translator(locale);
 const page = pageOf(Astro.url.pathname);
 ---
 <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-label={t('nav.menu')}>
-  <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" /></svg>
 </button>
-<dialog class="menu-sheet" data-menu aria-label={t('nav.menu')} data-done-label={t('nav.done')}>
+<dialog class="menu-sheet" data-menu aria-label={t('nav.menu')}>
   <div class="ms-head">
-    <span class="brand-sm">Helunar</span>
-    <button type="button" class="ms-close" data-menu-close aria-label={t('nav.close')}><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></button>
+    <span class="ms-brand"><Logo wordmark /></span>
+    <button type="button" class="ms-close" data-menu-close aria-label={t('nav.close')}><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg></button>
   </div>
   <ul class="ms-path">
     {STEPS.map((s) => (
-      <li data-step={s.id} class:list={{ here: s.id === current }}>
-        <a href={href(locale, s.page)} aria-current={s.id === current ? 'page' : undefined}>
-          <strong><span class="ms-name">{t(`nav.${s.id === 'story' ? 'home' : s.id}`)}</span><span class="seen" aria-hidden="true"></span><span class="sr-only" data-done-sr></span></strong>
-          <span>{t(`nav.desc.${s.id}`)}</span>
-        </a>
-      </li>
+      <li><a href={href(locale, s.page)} aria-current={s.id === current ? 'page' : undefined}><strong>{t(stepLabel(s.id))}</strong><span>{t(`nav.desc.${s.id}`)}</span></a></li>
     ))}
   </ul>
+  <a class="btn btn-primary btn-arrow ms-cta" href={href(locale, 'atlas')}>{t('home.openAtlas')}</a>
   <p class="ms-label">{t('nav.language')}</p>
   <div class="ms-langs">
-    {LOCALES.map((l) => <a href={href(l, page)} lang={l.htmlLang} hreflang={l.htmlLang} data-lang={l.path} aria-current={l.path === locale.path ? 'true' : undefined} aria-label={l.label}>{l.short}</a>)}
+    {LOCALES.map((l) => <a href={href(l, page)} lang={l.htmlLang} hreflang={l.htmlLang} data-lang={l.path} aria-current={l.path === locale.path ? 'true' : undefined}>{l.label}</a>)}
   </div>
   <ul class="ms-links">
     <li><a href={href(locale, 'learn/faq')}>{t('nav.links.faq')}</a></li>
-    <li><a href={href(locale, 'learn/data')}>{t('nav.links.data')}</a></li>
     <li><a href={href(locale, 'learn/about')}>{t('nav.links.about')}</a></li>
   </ul>
-  <p class="ms-model">{model}</p>
 </dialog>
 <script>
-  import { visited } from '@/lib/visited';
   const dlg = document.querySelector<HTMLDialogElement>('[data-menu]');
-  document.querySelector('[data-menu-open]')?.addEventListener('click', () => {
-    const done = visited();
-    const label = dlg?.dataset.doneLabel ?? '';
-    dlg?.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => {
-      const isDone = done.includes(el.dataset.step ?? '') && !el.classList.contains('here');
-      el.classList.toggle('done', isDone);
-      const sr = el.querySelector<HTMLElement>('[data-done-sr]');
-      if (sr) sr.textContent = isDone ? ` ${label}` : '';
-    });
-    dlg?.showModal();
-  });
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => dlg?.showModal());
   dlg?.querySelector('[data-menu-close]')?.addEventListener('click', () => dlg.close());
   dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 </script>
 <style>
   .menu-btn { display: none; width: 44px; height: 44px; margin-inline-end: -10px; border: 0; background: none; color: var(--text); place-items: center; cursor: pointer; }
-  @media (max-width: 760px) { .menu-btn { display: inline-grid; } }
-  .menu-sheet { margin: 0; inset: 0; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; padding: 10px 22px 32px; background: var(--bg); color: var(--text); overflow-y: auto; }
+  @media (max-width: 899px) { .menu-btn { display: inline-grid; } }
+  .menu-sheet { margin: 0; inset: 0; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; padding: 0 var(--gutter) 2rem; background: var(--bg); color: var(--text); overflow-y: auto; }
   .menu-sheet::backdrop { background: rgba(0, 0, 0, 0.6); }
-  .ms-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  .brand-sm { font-family: var(--display); font-weight: 600; font-size: 1.0625rem; }
+  .ms-head { display: flex; justify-content: space-between; align-items: center; height: var(--header-h); }
+  .ms-brand { display: inline-flex; align-items: center; gap: 8px; }
   .ms-close { width: 44px; height: 44px; margin-inline-end: -10px; border: 0; background: none; color: var(--text); display: grid; place-items: center; cursor: pointer; }
   .ms-path { list-style: none; margin: 0; padding: 0; }
   .ms-path li { border-top: 1px solid var(--line); }
   .ms-path li:last-child { border-bottom: 1px solid var(--line); }
-  .ms-path a { display: grid; gap: 2px; padding: 16px 0; text-decoration: none; color: var(--text); }
-  .ms-path strong { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
-  .here .ms-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-  .ms-path a > span { color: var(--text-2); font-size: var(--fs-ui); }
-  .seen { display: none; width: 5px; height: 5px; border-radius: 50%; background: var(--ok); }
-  .done .seen { display: block; }
-  .ms-label { color: var(--muted); font-size: var(--fs-small); margin: 24px 0 4px; }
-  .ms-langs { display: flex; flex-wrap: wrap; gap: 0 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-  .ms-langs a { min-height: 44px; display: inline-flex; align-items: center; color: var(--text-2); text-decoration: none; font-family: var(--mono); font-size: var(--fs-small); }
-  .ms-langs a[aria-current='true'] { color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
-  .ms-links { list-style: none; margin: 12px 0 0; padding: 0; }
+  .ms-path a { display: grid; gap: 2px; padding: 1rem 0; text-decoration: none; color: var(--text); }
+  .ms-path strong { font-family: var(--display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .ms-path a[aria-current='page'] strong { color: var(--accent); }
+  .ms-path span { color: var(--text-2); font-size: var(--fs-ui); }
+  .ms-cta { width: 100%; margin-top: 1.5rem; }
+  .ms-label { color: var(--muted); font-size: var(--fs-small); margin: 1.5rem 0 0.25rem; }
+  .ms-langs { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .ms-langs a { min-height: 44px; display: inline-flex; align-items: center; color: var(--text-2); text-decoration: none; font-size: var(--fs-ui); }
+  .ms-langs a[aria-current='true'] { color: var(--accent); }
+  .ms-links { list-style: none; margin: 0.75rem 0 0; padding: 0; }
   .ms-links a { display: flex; align-items: center; min-height: 44px; color: var(--text-2); text-decoration: none; }
-  .ms-model { margin: 16px 0 0; color: var(--muted); font-size: var(--fs-small); }
   @media (prefers-reduced-motion: no-preference) { .menu-sheet[open] { animation: ms-in var(--t-med) var(--ease-out); } }
   @keyframes ms-in { from { opacity: 0; transform: translateY(8px); } }
 </style>

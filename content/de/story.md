@@ -77,7 +77,7 @@ chapters:
   - id: best-spots
     title: "Wo die besten Stellen liegen"
     claim: "Die reichsten Ebenen enthalten etwa {{med.proc0}} bis {{med.tranq0}} Teile pro Milliarde."
-    lead: "Zwei dunkle, titanreiche Ebenen auf der Vorderseite fallen auf: Mare Tranquillitatis und Oceanus Procellarum. Das sind unsere Schätzungen, und die Spanne an jedem Punkt ist breiter."
+    lead: "Zwei dunkle, titanreiche Ebenen auf der Vorderseite fallen auf: das Meer der Ruhe und der Ozean der Stürme. Das sind unsere Schätzungen, und die Spanne an jedem Punkt ist breiter."
     keyLabel: "Median auf den reichsten Ebenen"
     view: { layer: he3, lat: 15, lon: -20, zoom: 1.4 }
     figure:
@@ -86,6 +86,7 @@ chapters:
       sources: [M1, S1, S5, S23, S32, S49, S46]
     key:
       short: "{{med.proc0}} bis {{med.tranq0}} ppb"
+      note: "Die Mitte unserer Schätzung auf den reichsten Ebenen. Die Spanne an jedem Punkt ist breiter."
       kind: modelled
       ref: "site:Apollo 11"
       format: "{n} ppb"
@@ -112,7 +113,7 @@ chapters:
   - id: how-much
     title: "Wie viel es gibt"
     claim: "Etwa {{t.central}} Tonnen, sehr dünn verteilt."
-    lead: "Das ist unsere zentrale Schätzung für die oberen 3 Meter des Mondes. Selbst an den reichsten Stellen enthält ein Quadratkilometer, 3 Meter tief abgetragen, nur etwa {{kg.tranq}} bis 100 Kilogramm."
+    lead: "Das ist unsere zentrale Schätzung für das Helium-3 in den oberen 3 Metern des Mondes. Selbst an den reichsten Stellen enthält ein Quadratkilometer, 3 Meter tief abgetragen, nur etwa {{kg.tranq}} bis 100 Kilogramm."
     keyLabel: "Helium-3, ganzer Mond unter 70°"
     view: { layer: he3, lat: 0, lon: 0, zoom: 1 }
     figure:
